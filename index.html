@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BPK PKK KAJ</title>
+<meta name="description" content="Kalender kegiatan BPK PKK KAJ dan data pewarta & pengajar FKPM FKPP.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170c0d);--ink:light-dark(#1d1012,#f6eded);--mute:light-dark(#6d5a5c,#b9a5a7);--line:light-dark(#eadfe0,#3a2427);--soft:light-dark(#fbf3f3,#221315);--gold:#c9a227;--red:light-dark(#b3121f,#e2434f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+header{background:var(--gold);color:#1d1012;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+header .in,main{max-width:960px;margin:0 auto}
+header .brand{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header img{height:72px;width:auto;filter:brightness(0)}
+h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+header p{margin:6px 0 0;opacity:.85}
+main{padding:clamp(24px,4vw,48px) max(5vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+a.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--soft);transition:border-color .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--red);outline:none}
+a.card b{font-size:22px;font-weight:800}
+a.card span{color:var(--mute)}
+a.card em{font-style:normal;color:var(--red);font-weight:700;margin-top:8px}
+footer{max-width:960px;margin:0 auto;padding:0 max(5vw,16px) 32px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="in"><div class="brand"><img src="kalender/logo.png" alt="Logo BPK PKK KAJ"><div><h1>BPK PKK KAJ</h1><p>Badan Pelayanan Keuskupan Pembaharuan Karismatik Katolik Keuskupan Agung Jakarta</p></div></div></div></header>
+<main>
+  <a class="card" href="kalender/"><b>Kalender Kegiatan</b><span>Jadwal kegiatan BPK per bulan, bisa disaring menurut bidang, seksi dan tempat.</span><em>Buka kalender →</em></a>
+  <a class="card" href="pewarta/"><b>Pewarta &amp; Pengajar</b><span>Daftar pewarta dan pengajar FKPM FKPP, kompetensi seminar, dan data PD.</span><em>Buka direktori →</em></a>
+</main>
+<footer>BPK PKK KAJ</footer>
+</body>
+</html>
