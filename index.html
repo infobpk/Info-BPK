@@ -35,8 +35,9 @@ a{color:inherit}
 
 <style>
 .top{background:var(--gold);color:#1d1012;padding:clamp(24px,4vw,44px) 0 clamp(72px,9vw,96px)}
-.brand{display:flex;align-items:center;gap:clamp(14px,2vw,22px)}
-.brand img{height:clamp(60px,8vw,86px);width:auto;flex:none;filter:brightness(0)}
+.brand{display:flex;align-items:center;gap:clamp(16px,2.6vw,30px)}
+@media(max-width:480px){.brand{flex-direction:column;align-items:flex-start;gap:12px}}
+.brand img{height:clamp(96px,13vw,150px);width:auto;flex:none;filter:brightness(0)}
 .top h1{margin:0;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
 .top p{margin:6px 0 0;opacity:.85;max-width:60ch}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:calc(-1 * clamp(52px,7vw,72px))}
@@ -57,7 +58,7 @@ a{color:inherit}
 
 <div class="wrap">
 <nav class="big" aria-label="Halaman utama">
-  <a href="kalender/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/></svg></span><div><b>Kalender Kegiatan</b><span id="kcount">Semua jadwal kegiatan BPK</span></div><span class="ar" aria-hidden="true">→</span></a>
+  <a href="kalender/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/></svg></span><div><b>Kalender Kegiatan</b><span id="kcount">Kegiatan BPK di tahun 2027</span></div><span class="ar" aria-hidden="true">→</span></a>
   <a href="pewarta/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></svg></span><div><b>Pewarta &amp; Pengajar</b><span>Data pewarta dan pengajar FKPM FKPP</span></div><span class="ar" aria-hidden="true">→</span></a>
 </nav>
 </div>
@@ -130,7 +131,7 @@ fetch('kalender/kegiatan.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then
   const dated=D.filter(e=>e.tgl);
   const th=String(now.getFullYear()<2027?2027:now.getFullYear());
   const nTh=dated.filter(e=>e.tgl.startsWith(th+'-')).length;
-  if(nTh)$('kcount').textContent=`${nTh.toLocaleString('id-ID')} kegiatan di tahun ${th}`;
+  if(nTh)$('kcount').textContent=`Kegiatan BPK di tahun ${th}`;
   const hariIni=dated.filter(e=>e.tgl===T).sort(sel);
   const head=$('today').querySelector('.dt').outerHTML+libHTML(T);
   const nextAll=dated.filter(e=>e.tgl>T).sort((a,b)=>a.tgl<b.tgl?-1:a.tgl>b.tgl?1:sel(a,b));
