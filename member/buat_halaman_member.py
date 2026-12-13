@@ -3,7 +3,8 @@
 
 Halaman koordinator memakai tampilan yang sama persis dengan halaman umum,
 tetapi TIDAK membawa data apa pun: datanya diambil dari Supabase setelah login.
-Jalankan setelah tampilan pewarta/index.html berubah:
+Jalankan setelah pewarta/index.html atau kalender/index.html diganti
+(skrip ini juga memasang menu member/nav.js di halaman umum):
 
     python3 member/buat_halaman_member.py
 
@@ -59,7 +60,24 @@ BPKMember.mulai({
 '''
 
 
+HALAMAN_UMUM = {'index.html': 'member/nav.js', 'kalender/index.html': '../member/nav.js', 'pewarta/index.html': '../member/nav.js'}
+
+
+def pasang_nav():
+    """Pasang member/nav.js di halaman umum (aman dijalankan berulang)."""
+    for f, src in HALAMAN_UMUM.items():
+        path = os.path.join(AKAR, f)
+        s = open(path, encoding='utf-8').read()
+        tag = '<script src="%s" defer></script>' % src
+        if tag in s:
+            continue
+        s = s.replace('</body>', tag + '\n</body>', 1)
+        open(path, 'w', encoding='utf-8').write(s)
+        print('menu member dipasang di', f)
+
+
 def main():
+    pasang_nav()
     s = open(SUMBER, encoding='utf-8').read()
 
     # 1. Buang data umum; data koordinator diisi dari Supabase setelah login.
@@ -72,7 +90,7 @@ def main():
     # 3. Alamat relatif: halaman ini satu folder lebih dalam.
     for a, b in [('href="../"', 'href="../../"'), ('href="../kalender/"', 'href="../../kalender/"'),
                  ('href="../pewarta/"', 'href="../../pewarta/"'), ('href="../favicon', 'href="../../favicon'),
-                 ('href="../apple-touch-icon', 'href="../../apple-touch-icon'), ('src="logo/', 'src="../../pewarta/logo/')]:
+                 ('href="../apple-touch-icon', 'href="../../apple-touch-icon'), ('src="logo/', 'src="../../pewarta/logo/'), ('src="../member/nav.js"', 'src="../nav.js"')]:
         s = s.replace(a, b)
     # 4. Menu situs: tandai halaman ini.
     s = s.replace(' aria-current="page"><span class="sn-l">Pewarta', '><span class="sn-l">Pewarta')
@@ -114,7 +132,8 @@ NAV_HARIAN = """<style>
 <nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">BPK PKK KAJ</span><span class="sn-s">BPK</span></a><a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a></div></nav>
 """
 
-SHIM_HARIAN = r"""<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+SHIM_HARIAN = r"""<script src="../nav.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../config.js"></script>
 <script src="../akses.js"></script>
 <script>

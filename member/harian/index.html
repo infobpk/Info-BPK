@@ -169,7 +169,8 @@ document.querySelectorAll(".tab button[data-t]").forEach(function(b){b.addEventL
 ["fb","fm","fd","fs","fp"].forEach(function(i){$(i).addEventListener("change",table)});$("fq").addEventListener("input",table);
 $("sub").textContent="Memuat data…";
 BPKHarianData().then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){use(t,"")}).catch(function(){msg("Data kegiatan tidak bisa dimuat. Coba muat ulang halaman.")});
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</script><script src="../nav.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../config.js"></script>
 <script src="../akses.js"></script>
 <script>

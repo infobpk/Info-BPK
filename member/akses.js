@@ -153,7 +153,16 @@
     document.documentElement.style.overflow = '';
   }
 
+  function simpanAkses(m) {
+    try {
+      if (m) localStorage.setItem('bpk-member-akses', JSON.stringify({ koordinator: !!m.koordinator, harian: !!m.harian, admin: !!m.admin }));
+      else localStorage.removeItem('bpk-member-akses');
+    } catch (x) {}
+    if (window.BPKNav) window.BPKNav();
+  }
+
   function keluar() {
+    simpanAkses(null);
     var done = function () { location.reload(); };
     sb.auth.signOut().then(done, done);
   }
@@ -182,13 +191,14 @@
 
   var sudah = false;
   function lanjut(session) {
-    if (!session) { layarMasuk(); return Promise.resolve(); }
+    if (!session) { simpanAkses(null); layarMasuk(); return Promise.resolve(); }
     if (sudah) return Promise.resolve();
     layarMuat('Memeriksa akses…');
     var user = session.user;
     return sb.from('member').select('koordinator,harian,penyetuju,admin,nama').eq('user_id', user.id).maybeSingle().then(function (r) {
       if (r.error) throw r.error;
       var m = r.data || {};
+      simpanAkses(m);
       var boleh = opsi.hal === 'admin' ? m.admin : (m[opsi.hal] || m.admin);
       if (!boleh) { layarTanpaAkses(user.email); return; }
       sudah = true;
@@ -220,7 +230,7 @@
       if (!window.supabase || !window.supabase.createClient) { layarGalat('Pustaka login tidak bisa dimuat. Periksa koneksi internet lalu muat ulang halaman.'); return; }
       sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'bpk-member-auth' } });
       sb.auth.getSession().then(function (r) { return lanjut(r.data && r.data.session); }).catch(function () { layarMasuk(); });
-      sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_OUT' && sudah) location.reload(); });
+      sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_OUT') { simpanAkses(null); if (sudah) location.reload(); } });
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', jalan); else jalan();
   }

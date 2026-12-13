@@ -15,8 +15,9 @@ Halaman `index.html` di folder utama berisi tautan ke semua halaman.
 
 - Kalender: ganti file `kalender/kegiatan.json`, lalu commit dan push.
 - Pewarta & Pengajar: ganti `pewarta/index.html` (data ada di dalam file ini). Foto baru diletakkan di `pewarta/foto/`.
-  Setelah tampilan `pewarta/index.html` berubah, jalankan `python3 member/buat_halaman_member.py` supaya
-  halaman Versi Koordinator ikut berubah.
+  Setelah `pewarta/index.html` atau `kalender/index.html` diganti, jalankan `python3 member/buat_halaman_member.py`.
+  Skrip ini memasang lagi menu member (`member/nav.js`) di halaman umum dan membuat ulang halaman Versi Koordinator.
+  Tanpa langkah ini, link Versi Koordinator/Harian di menu atas akan hilang dari halaman yang diganti.
 
 Jangan unggah data versi koordinator atau versi harian (yang memuat nomor HP, usia, biaya) ke repositori ini,
 karena repositori GitHub Pages gratis harus publik. Data itu hanya diunggah lewat `member/admin/`.

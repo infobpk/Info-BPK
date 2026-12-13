@@ -18,6 +18,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta
 .sitenav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:#f3e6e7;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
 .sitenav a[aria-current=page]{color:#fff;border-bottom-color:var(--gold)}
 .sitenav a.sn-home{font-weight:800;padding-left:0;margin-right:8px;color:var(--gold)}
+.sitenav .sn-s{display:none}
+@media(max-width:480px){.sitenav .sn-l{display:none}.sitenav .sn-s{display:inline}.sitenav a{padding:0 12px}}
+.sitenav .sn-in::-webkit-scrollbar{display:none}
 .wrap{max-width:1120px;margin:0 auto;padding:28px max(5vw,16px) 90px}
 h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
 .lede{color:var(--mute);margin:0 0 24px;max-width:70ch}
@@ -50,7 +53,7 @@ td.c,th.c{text-align:center}
 </style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../">BPK PKK KAJ</a><a href="../koordinator/">Versi Koordinator</a><a href="../harian/">Versi Harian</a><a href="./" aria-current="page">Unggah Data</a></div></nav>
+<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">BPK PKK KAJ</span><span class="sn-s">BPK</span></a><a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="../koordinator/"><span class="sn-l">Versi Koordinator</span><span class="sn-s">Koordinator</span></a><a href="../harian/"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a><a href="./" aria-current="page" data-sn-end><span class="sn-l">Unggah Data</span><span class="sn-s">Unggah</span></a></div></nav>
 <main class="wrap">
   <h1>Unggah data Area Member</h1>
   <p class="lede">Data di halaman ini disimpan di Supabase, bukan di GitHub, jadi hanya member yang punya akses yang bisa melihatnya. Unggahan baru langsung menggantikan data lama.</p>
@@ -95,6 +98,7 @@ td.c,th.c{text-align:center}
   </section>
 </main>
 
+<script src="../nav.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../config.js"></script>
 <script src="../akses.js"></script>
