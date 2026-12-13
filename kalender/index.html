@@ -72,7 +72,7 @@ button,input,select{font:inherit;color:inherit}
 .months button small{opacity:.75;font-weight:400;margin-left:4px}
 </style>
 <header class="top">
-<div class="brand"><img src="logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>Kalender Kegiatan BPK <span id="thJ">2027</span></h1><p class="upd" id="upd">Data diperbarui 11 Desember 2026, pukul 10.22 WIB</p></div><div class="acts"><button type="button" class="act" id="tbBtn" aria-pressed="false">Lihat Tabel</button></div></div>
+<div class="brand"><img src="logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>Kalender Kegiatan BPK <span id="thJ">2027</span></h1><p class="upd" id="upd">Data diperbarui 13 Desember 2026, pukul 07.37 WIB</p></div><div class="acts"><button type="button" class="act" id="tbBtn" aria-pressed="false">Lihat Tabel</button></div></div>
 </header>
 <style>
 .side{position:sticky;top:0;z-index:10}.sl{display:none}
@@ -206,6 +206,11 @@ table.kg{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
 .ev b{display:block;font-weight:600;line-height:1.35}
 .ev .meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
 .ev .meta span{white-space:nowrap}
+.nojam{color:var(--red);font-weight:700}.ev.nj b,.ev.nj .nojam{color:light-dark(#9e0f1b,#ff8a93)}
+.kg tr.nj td.jm,.kg tr.nj b{color:var(--red)}.kg tr.nj td.jm{font-weight:700}
+.kg tr.nj td,.kg tbody tr.nj:hover td{background:light-dark(#f8c4c9,#4d1a20);color:light-dark(#9e0f1b,#ff8a93)}.kg tr.nj td:first-child{box-shadow:inset 5px 0 0 var(--red)}.kg tr.nj td.no,.kg tr.nj td.jm,.kg tr.nj b{color:light-dark(#9e0f1b,#ff8a93)}
+.ev.nj{background:light-dark(#f8c4c9,#4d1a20);border-left-color:var(--red)!important;border-radius:0 8px 8px 0;padding-right:8px}
+@media(max-width:700px){.kg tr.nj{background:light-dark(#f8c4c9,#4d1a20);border:2px solid var(--red)}.kg tr.nj td:first-child{box-shadow:none}.kg tr.nj td,.kg tbody tr.nj:hover td{background:none}}
 .empty{padding:24px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center}
 .reset{border:0;background:none;color:var(--red);text-decoration:underline;cursor:pointer;padding:0;font-size:14px}
 details{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
@@ -232,10 +237,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 let DATA=[],bulan=-1,pilih=null,TH=2027,tb=false,TBB=-1;const sel=new Set();
 const now=new Date();const todayISO=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-const warna=b=>WARNA[b]||'#8a7a7b';
+const bids=e=>String(e.bidang||'—').split(/\s*&\s*/);
+const warna=b=>WARNA[b]||WARNA[String(b||'').split(/\s*&\s*/)[0]]||'#8a7a7b';
 const label=b=>b==='SEKRETARIAT BPK'?'Sekretariat<span class="x"> BPK</span>':b==='YCCR'?'YCCR':esc(b.charAt(0)+b.slice(1).toLowerCase());
 function cocok(e){
-  if(sel.size&&!sel.has(e.bidang||'—'))return false;
+  if(sel.size&&!bids(e).some(b=>sel.has(b)))return false;
   if($('seksi').value&&e.seksi!==$('seksi').value)return false;
   if($('tempat').value&&e.tempat!==$('tempat').value)return false;
   const q=$('q').value.trim().toLowerCase();
@@ -243,7 +249,8 @@ function cocok(e){
   return true;
 }
 function evHTML(e){
-  return `<div class="ev" style="--c:${warna(e.bidang)}"><b>${esc(e.nama||'(tanpa nama)')}</b><div class="meta">${e.jam?`<span>${esc(e.jam.replace('-','–'))}</span>`:''}<span>${esc(e.seksi||e.bidang)}</span>${e.tempat?`<span>${esc(e.tempat)}</span>`:''}${e.ruang?`<span>${esc(e.ruang)}</span>`:''}</div></div>`;
+  const nj=e.m==null;
+  return `<div class="ev${nj?' nj':''}" style="--c:${warna(e.bidang)}"><b>${esc(e.nama||'(tanpa nama)')}</b><div class="meta">${nj?`<span class="nojam">${e.jam?esc(e.jam)+' (jam tidak terbaca)':'Jam belum diisi'}</span>`:`<span>${esc(e.jam.replace('-','–'))}</span>`}<span>${esc(e.seksi||e.bidang)}</span>${e.tempat?`<span>${esc(e.tempat)}</span>`:''}${e.ruang?`<span>${esc(e.ruang)}</span>`:''}</div></div>`;
 }
 function renderTahun(){
   const byDay={};DATA.forEach(e=>{if(e.tgl&&cocok(e))(byDay[e.tgl]=byDay[e.tgl]||[]).push(e)});
@@ -287,7 +294,8 @@ function render(){
   $('lainSum').textContent=`Kegiatan tanpa tanggal pasti (${lain.length})`;
   $('lainList').innerHTML=lain.map(e=>`<div class="day"><div><div class="wd">${esc(e.tglTeks)}</div></div><div>${evHTML(e)}</div></div>`).join('');
 }
-const nmB=b=>b==='SEKRETARIAT BPK'?'Sekretariat BPK':b==='YCCR'?'YCCR':b?b.charAt(0)+b.slice(1).toLowerCase():'–';
+const nm1=b=>b==='SEKRETARIAT BPK'?'Sekretariat BPK':b==='YCCR'?'YCCR':b.charAt(0)+b.slice(1).toLowerCase();
+const nmB=b=>b?String(b).split(/\s*&\s*/).map(nm1).join(' & '):'–';
 function renderTb(){
   const pre=TBB<0?TH+'-':`${TH}-${String(TBB+1).padStart(2,'0')}-`;
   const pm=Array(12).fill(0);DATA.forEach(e=>{if(e.tgl&&e.tgl.startsWith(TH+'-')&&cocok(e))pm[+e.tgl.slice(5,7)-1]++});
@@ -297,7 +305,7 @@ function renderTb(){
   $('tbTitle').textContent=TBB<0?`Tabel kegiatan ${TH}`:`Tabel kegiatan ${BLN[TBB]} ${TH}`;
   $('tbHint').textContent=`${L.length.toLocaleString('id-ID')} kegiatan${fil?' yang cocok dengan saringan':''}${tanpa?`, termasuk ${tanpa} tanpa tanggal pasti di bagian akhir`:''}. Klik tanggal untuk membukanya di kalender.`;
   $('tbBody').innerHTML=L.length?L.map((e,i)=>{const dt=e.tgl?new Date(e.tgl+'T00:00'):null;
-    return `<tr><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${esc(e.jam||'–')}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan"><b>${esc(e.nama||'–')}</b></td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td></tr>`}).join(''):'<tr><td colspan="8" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
+    return `<tr${e.m==null?' class="nj"':''}><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${e.m==null?(e.jam?esc(e.jam)+' (tidak terbaca)':'Belum diisi'):esc(e.jam)}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan"><b>${esc(e.nama||'–')}</b></td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td></tr>`}).join(''):'<tr><td colspan="8" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
 }
 function isiBulan(){
   const per={};DATA.forEach(e=>{if(e.tgl){const y=+e.tgl.slice(0,4);per[y]=(per[y]||0)+1}});
@@ -310,7 +318,7 @@ function isiBulan(){
 function atas(){scrollTo(0,0);const s=document.querySelector('.isi');if(s)s.scrollTo(0,0)}
 function isiSeksi(){
   const v=$('seksi').value;
-  const ss=[...new Set(DATA.filter(e=>!sel.size||sel.has(e.bidang||'—')).map(e=>e.seksi).filter(Boolean))].sort();
+  const ss=[...new Set(DATA.filter(e=>!sel.size||bids(e).some(b=>sel.has(b))).map(e=>e.seksi).filter(Boolean))].sort();
   $('seksi').innerHTML='<option value="">Semua seksi</option>'+ss.map(s=>`<option>${esc(s)}</option>`).join('');
   $('seksi').value=ss.includes(v)?v:'';
 }
@@ -319,7 +327,7 @@ function bangunFilter(){
   const uniq=k=>[...new Set(DATA.map(e=>e[k]).filter(Boolean))].sort();
   isiSeksi();
   $('tempat').innerHTML+=uniq('tempat').map(s=>`<option>${esc(s)}</option>`).join('');
-  const bid=uniq('bidang').sort((a,b)=>(b==='SEKRETARIAT BPK')-(a==='SEKRETARIAT BPK'));
+  const bid=[...new Set(DATA.flatMap(e=>e.bidang?bids(e):[]))].sort().sort((a,b)=>(b==='SEKRETARIAT BPK')-(a==='SEKRETARIAT BPK'));
   $('chips').innerHTML=bid.map(b=>`<button class="chip" aria-pressed="false" data-b="${esc(b)}"><i style="background:${warna(b)}"></i><span>${label(b)}</span></button>`).join('');
   $('legend').innerHTML=bid.map(b=>`<span class="lb"><i style="background:${warna(b)}"></i>${label(b)}</span>`).join('')+'<span><i style="background:var(--red);border-radius:2px"></i>Libur nasional</span><span><i style="background:#f4a417;border-radius:2px"></i>Cuti bersama</span>';
 }

@@ -119,11 +119,13 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const nmB=b=>b==='SEKRETARIAT BPK'?'Sekretariat BPK':b==='YCCR'?'YCCR':b?b.charAt(0)+b.slice(1).toLowerCase():'';
+const nm1=b=>b==='SEKRETARIAT BPK'?'Sekretariat BPK':b==='YCCR'?'YCCR':b.charAt(0)+b.slice(1).toLowerCase();
+const nmB=b=>b?String(b).split(/\s*&\s*/).map(nm1).join(' & '):'';
+const wr=b=>WARNA[b]||WARNA[String(b||'').split(/\s*&\s*/)[0]]||'#8a7a7b';
 const now=new Date(),T=iso(now),t0=pd(T);
 const sel=(a,b)=>(a.m??9999)-(b.m??9999);
 const evHTML=e=>{const tp=[e.tempat,e.ruang].filter(Boolean).map(esc).join(' · ');const bd=nmB(e.bidang);
-  return `<div class="ev"><i style="background:${WARNA[e.bidang]||'#8a7a7b'}"></i><div><b>${esc(e.nama||'Kegiatan')}</b><div class="meta">${e.jam?`<span class="jm">${esc(e.jam)}</span>`:''}${e.jam&&tp?' · ':''}${tp}</div>${bd?`<div class="bd" style="color:${WARNA[e.bidang]||'inherit'}">${esc(bd)}${e.seksi?` <span style="color:var(--mute);font-weight:600">· ${esc(e.seksi)}</span>`:''}</div>`:''}</div></div>`};
+  return `<div class="ev"><i style="background:${wr(e.bidang)}"></i><div><b>${esc(e.nama||'Kegiatan')}</b><div class="meta">${e.jam?`<span class="jm">${esc(e.jam)}</span>`:''}${e.jam&&tp?' · ':''}${tp}</div>${bd?`<div class="bd" style="color:${wr(e.bidang)}">${esc(bd)}${e.seksi?` <span style="color:var(--mute);font-weight:600">· ${esc(e.seksi)}</span>`:''}</div>`:''}</div></div>`};
 const libHTML=k=>LIBUR[k]?`<span class="lib${LIBUR[k][1]?' cb':''}">${LIBUR[k][1]?'Cuti bersama: ':''}${esc(LIBUR[k][0])}</span>`:'';
 const sisa=k=>{const n=Math.round((pd(k)-t0)/864e5);return n===1?'Besok':`${n} hari lagi`};
 
