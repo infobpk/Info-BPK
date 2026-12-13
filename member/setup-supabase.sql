@@ -81,7 +81,7 @@ create policy "admin ubah" on public.data_halaman
 
 -- 3. Catatan bersama halaman Harian (persetujuan & hitungan kunjungan)
 create table if not exists public.harian_catatan (
-  path    text primary key,                -- 'cek/...' atau 'kunjungan/<user_id>'
+  path    text primary key,                -- 'cek/...', 'kalender/...' atau 'kunjungan/<user_id>'
   isi     jsonb not null default '{}'::jsonb,
   diubah  timestamptz not null default now(),
   oleh    uuid default auth.uid()
@@ -95,16 +95,16 @@ drop policy if exists "harian tulis" on public.harian_catatan;
 create policy "harian tulis" on public.harian_catatan
   for insert to authenticated with check (
     (path = 'kunjungan/' || auth.uid()::text and public.punya_akses('harian'))
-    or (path like 'cek/%' and public.punya_akses('penyetuju')));
+    or ((path like 'cek/%' or path like 'kalender/%') and public.punya_akses('penyetuju')));
 drop policy if exists "harian ubah" on public.harian_catatan;
 create policy "harian ubah" on public.harian_catatan
   for update to authenticated
   using (
     (path = 'kunjungan/' || auth.uid()::text and public.punya_akses('harian'))
-    or (path like 'cek/%' and public.punya_akses('penyetuju')))
+    or ((path like 'cek/%' or path like 'kalender/%') and public.punya_akses('penyetuju')))
   with check (
     (path = 'kunjungan/' || auth.uid()::text and public.punya_akses('harian'))
-    or (path like 'cek/%' and public.punya_akses('penyetuju')));
+    or ((path like 'cek/%' or path like 'kalender/%') and public.punya_akses('penyetuju')));
 
 -- 4. Pengunjung tanpa login tidak boleh membaca apa pun ---------------
 revoke all on public.member, public.data_halaman, public.harian_catatan from anon;

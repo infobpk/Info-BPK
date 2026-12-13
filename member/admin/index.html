@@ -77,11 +77,11 @@ td.c,th.c{text-align:center}
       <h2 id="h-h">Kalender Kegiatan (Versi Harian)</h2>
       <p class="now" id="now-h">Memeriksa data saat ini…</p>
       <ol>
-        <li>Minta Claude memperbarui data Dashboard Harian dan menyiapkan file <b>data-harian.csv</b>.</li>
+        <li>Minta Claude memperbarui data Kalender Harian dan menyiapkan file <b>data-harian.json</b> (atau unduh CSV dari Google Sheet "Form responses 1").</li>
         <li>Pilih file itu di bawah, periksa teks "Data per", lalu unggah.</li>
       </ol>
-      <label for="f-h">File data harian (.csv)</label>
-      <input id="f-h" type="file" accept=".csv,text/csv">
+      <label for="f-h">File data harian (.json atau .csv)</label>
+      <input id="f-h" type="file" accept=".json,.csv,application/json,text/csv">
       <label for="l-h">Teks "Data per"</label>
       <input id="l-h" type="text" placeholder="contoh: 13 Des 2026, 10.30 WIB">
       <div class="prev" id="p-h" hidden></div>
@@ -98,10 +98,10 @@ td.c,th.c{text-align:center}
   </section>
 </main>
 
-<script src="../nav.js" defer></script>
+<script src="../nav.js?v=202612132006" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../config.js"></script>
-<script src="../akses.js"></script>
+<script src="../config.js?v=202612132006"></script>
+<script src="../akses.js?v=202612132006"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -161,13 +161,14 @@ td.c,th.c{text-align:center}
   });
 
   // --- Harian ---
-  function barisCSV(t) {
+  function barisCSV(t, d) {
+    d = d || ',';
     var r = [], row = [], f = '', q = false;
     for (var i = 0; i < t.length; i++) {
       var c = t[i];
       if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
       else if (c === '"') q = true;
-      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === d) { row.push(f); f = ''; }
       else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(f); r.push(row); row = []; f = ''; }
       else f += c;
     }
@@ -180,13 +181,22 @@ td.c,th.c{text-align:center}
     var f = this.files[0]; if (!f) { $('p-h').hidden = true; return; }
     f.text().then(function (text) {
       text = text.replace(/^﻿/, '');
-      var v = barisCSV(text);
-      if (v.length < 2) throw new Error('File CSV kosong.');
-      var head = v[0].map(function (h) { return h.trim().toUpperCase(); });
-      if (!head.some(function (h) { return h.indexOf('TANGGAL') >= 0; }) || !head.some(function (h) { return h.indexOf('NAMA KEGIATAN') >= 0; }))
-        throw new Error('Kolom tidak dikenali. File harus punya kolom TANGGAL KEGIATAN dan NAMA KEGIATAN.');
-      siapH = text;
-      prev('p-h', '<b>' + (v.length - 1) + ' kegiatan</b>, ' + head.length + ' kolom: ' + esc(v[0].join(', ')));
+      var v;
+      if (/^\s*[\[{]/.test(text)) {
+        v = JSON.parse(text);
+        if (v && !Array.isArray(v)) v = v.values || (v.content && v.content.values);
+        if (!Array.isArray(v)) throw new Error('Isi file JSON tidak dikenali.');
+      } else {
+        var b1 = text.split(/\r?\n/)[0] || '';
+        v = barisCSV(text, b1.split(';').length > b1.split(',').length ? ';' : ',');
+      }
+      if (v.length < 2) throw new Error('File kosong.');
+      var head = v[0].map(function (h) { return String(h).trim().toLowerCase(); });
+      var ada = function (re) { return head.some(function (h) { return re.test(h); }); };
+      if (!ada(/tanggal/) || !ada(/nama kegiatan/) || head.indexOf('bidang') < 0)
+        throw new Error('Kolom tidak dikenali. File harus punya kolom TANGGAL KEGIATAN, NAMA KEGIATAN, dan BIDANG.');
+      siapH = JSON.stringify(v);
+      prev('p-h', '<b>' + (v.length - 1) + ' baris kegiatan</b>, ' + head.length + ' kolom: ' + esc(v[0].join(', ')));
       $('b-h').disabled = false;
     }).catch(function (e) { prev('p-h', esc(e.message || e), true); });
   });

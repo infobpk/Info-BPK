@@ -17,13 +17,15 @@ import os
 import re
 import sys
 
+import time
+VERSI = time.strftime('%Y%m%d%H%M')
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SUMBER = os.path.join(AKAR, 'pewarta', 'index.html')
 TUJUAN = os.path.join(AKAR, 'member', 'koordinator', 'index.html')
 
 LOADER = r'''<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../config.js"></script>
-<script src="../akses.js"></script>
+<script src="../config.js?v=VERSI"></script>
+<script src="../akses.js?v=VERSI"></script>
 <script>
 BPKMember.mulai({
   hal: 'koordinator',
@@ -68,10 +70,13 @@ def pasang_nav():
     for f, src in HALAMAN_UMUM.items():
         path = os.path.join(AKAR, f)
         s = open(path, encoding='utf-8').read()
-        tag = '<script src="%s" defer></script>' % src
-        if tag in s:
+        tag = '<script src="%s?v=%s" defer></script>' % (src, VERSI)
+        s2, n = re.subn(r'<script src="%s(\?v=\w+)?" defer></script>' % re.escape(src), tag, s)
+        if n == 0:
+            s2 = s.replace('</body>', tag + '\n</body>', 1)
+        if s2 == s:
             continue
-        s = s.replace('</body>', tag + '\n</body>', 1)
+        s = s2
         open(path, 'w', encoding='utf-8').write(s)
         print('menu member dipasang di', f)
 
@@ -90,7 +95,7 @@ def main():
     # 3. Alamat relatif: halaman ini satu folder lebih dalam.
     for a, b in [('href="../"', 'href="../../"'), ('href="../kalender/"', 'href="../../kalender/"'),
                  ('href="../pewarta/"', 'href="../../pewarta/"'), ('href="../favicon', 'href="../../favicon'),
-                 ('href="../apple-touch-icon', 'href="../../apple-touch-icon'), ('src="logo/', 'src="../../pewarta/logo/'), ('src="../member/nav.js"', 'src="../nav.js"')]:
+                 ('href="../apple-touch-icon', 'href="../../apple-touch-icon'), ('src="logo/', 'src="../../pewarta/logo/'), ('src="../member/nav.js', 'src="../nav.js')]:
         s = s.replace(a, b)
     # 4. Menu situs: tandai halaman ini.
     s = s.replace(' aria-current="page"><span class="sn-l">Pewarta', '><span class="sn-l">Pewarta')
@@ -102,7 +107,7 @@ def main():
                   '<title>Pewarta &amp; Pengajar FKPM FKPP (Versi Koordinator)</title>\n<meta name="robots" content="noindex,nofollow">')
     s = s.replace('<h1>Data Pewarta &amp; Pengajar</h1>', '<h1>Data Pewarta &amp; Pengajar <span class="lengkap">(Versi Koordinator)</span></h1>')
     # 6. Login & pemuat data.
-    s = s.replace('</body>', LOADER + '</body>', 1)
+    s = s.replace('</body>', LOADER.replace('VERSI', VERSI) + '</body>', 1)
 
     # Pengaman: halaman ini tidak boleh membawa data pribadi.
     data = re.search(r'<script id="data" type="application/json">(.*?)</script>', s, re.S).group(1)
@@ -113,12 +118,14 @@ def main():
 
 
 # ---------------------------------------------------------------------------
-# Halaman Harian: dibuat dari index.html Dashboard Harian (artifact Claude).
+# Halaman Harian: dibuat dari artifact "Harian_Kalender BPK" (index.html).
+#     python3 member/buat_halaman_member.py --harian path/ke/index.html
+# File pendukung (logo.png, setujui-awal.json) diletakkan di member/harian/.
 # ---------------------------------------------------------------------------
 TUJUAN_HARIAN = os.path.join(AKAR, 'member', 'harian', 'index.html')
 
 NAV_HARIAN = """<style>
-.sitenav{background:#1d1012;color:#fff;font:600 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;padding:0 max(5vw,16px);margin:-20px -20px 20px}
+.sitenav{flex:none;background:#1d1012;color:#fff;font:600 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;padding:0 max(5vw,16px)}
 .sitenav .sn-in{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:1320px;margin:0 auto}
 .sitenav .sn-in::-webkit-scrollbar{display:none}
 .sitenav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:#f3e6e7;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
@@ -132,13 +139,13 @@ NAV_HARIAN = """<style>
 <nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">BPK PKK KAJ</span><span class="sn-s">BPK</span></a><a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a></div></nav>
 """
 
-SHIM_HARIAN = r"""<script src="../nav.js" defer></script>
+SHIM_HARIAN = r"""<script src="../nav.js?v=VERSI" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../config.js"></script>
-<script src="../akses.js"></script>
+<script src="../config.js?v=VERSI"></script>
+<script src="../akses.js?v=VERSI"></script>
 <script>
 (function () {
-  var sb = null, M = {}, UID = null, CSV = '';
+  var sb = null, M = {}, UID = null, ISI = [];
   var T = 'harian_catatan';
   function ref(path) {
     var r = {
@@ -176,10 +183,14 @@ SHIM_HARIAN = r"""<script src="../nav.js" defer></script>
     return function () { mati = true; clearInterval(t); document.removeEventListener('visibilitychange', v); };
   }
   var DB = { doc: ref, collection: koleksi };
-  var USER = { id: async function () { return UID; }, canEdit: async function () { return !!M.penyetuju; } };
+  var USER = {
+    id: async function () { return UID; },
+    isOwner: async function () { return !!M.admin; },
+    canEdit: async function () { return !!M.penyetuju; }
+  };
   window.claude = { use: async function (n) { return n === 'db' ? DB : n === 'user' ? USER : null; } };
   window.BPKHarianData = function () {
-    return Promise.resolve({ ok: true, text: function () { return Promise.resolve(CSV); } });
+    return Promise.resolve({ ok: true, json: function () { return Promise.resolve(ISI); } });
   };
   BPKMember.mulai({
     hal: 'harian',
@@ -188,8 +199,8 @@ SHIM_HARIAN = r"""<script src="../nav.js" defer></script>
     siap: async function (x) {
       sb = x.sb; M = x.member; UID = x.user.id;
       var d = await BPKMember.ambilData('harian');
-      CSV = d.isi;
-      window.BPK_AS = d.label || '';
+      ISI = JSON.parse(d.isi);
+      window.BPK_SNAP_AT = Date.parse(d.diperbarui) || 0;
       var a = document.getElementById('bpk-app'), s = document.createElement('script');
       s.textContent = a.textContent;
       a.after(s);
@@ -202,17 +213,16 @@ SHIM_HARIAN = r"""<script src="../nav.js" defer></script>
 
 def harian(sumber):
     s = open(sumber, encoding='utf-8').read()
-    # Skrip utama ditunda sampai login & data siap.
     i = s.index('<script>', s.index('<body'))
     s = s[:i] + '<script type="text/x-bpk-app" id="bpk-app">' + s[i + len('<script>'):]
-    assert s.count('fetch("data.csv",{cache:"no-store"})') == 1, 'pemuat data.csv tidak ditemukan'
-    s = s.replace('fetch("data.csv",{cache:"no-store"})', 'BPKHarianData()')
-    s, n = re.subn(r'var AS="[^"]*";', 'var AS=window.BPK_AS||"";', s, count=1)
-    assert n == 1, 'variabel AS tidak ditemukan'
+    assert s.count("fetch('data.json')") == 1, 'pemuat data.json tidak ditemukan'
+    s = s.replace("fetch('data.json')", 'BPKHarianData()')
+    s, n = re.subn(r'const SNAP_AT=(\+new Date\([^)]*\));', r'const SNAP_AT=window.BPK_SNAP_AT||\1;', s, count=1)
+    assert n == 1, 'SNAP_AT tidak ditemukan'
     s = s.replace('<body>', '<body>\n' + NAV_HARIAN, 1)
-    s = s.replace('</title>', '</title><meta name="robots" content="noindex,nofollow">', 1)
-    s = s.replace('</body>', SHIM_HARIAN + '</body>', 1)
-    assert 'data.csv' not in s
+    s = re.sub(r'<title>([^<]*)</title>', r'<title>Kalender Kegiatan BPK (Versi Harian)</title><meta name="robots" content="noindex,nofollow">', s, count=1)
+    s = s.replace('</body>', SHIM_HARIAN.replace('VERSI', VERSI) + '</body>', 1)
+    assert 'data.json' not in s
     os.makedirs(os.path.dirname(TUJUAN_HARIAN), exist_ok=True)
     open(TUJUAN_HARIAN, 'w', encoding='utf-8').write(s)
     print('ditulis:', os.path.relpath(TUJUAN_HARIAN, AKAR), len(s), 'byte')
