@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unggah Data Member - BPK PKK KAJ</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170c0d);--ink:light-dark(#1d1012,#f6eded);--mute:light-dark(#6d5a5c,#b9a5a7);--line:light-dark(#eadfe0,#3a2427);--soft:light-dark(#fbf3f3,#221315);--gold:#c9a227;--red:light-dark(#b3121f,#e2434f);--ok:light-dark(#067647,#4ad08a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+.sitenav{background:#1d1012;color:#fff;font:600 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;padding:0 max(5vw,16px)}
+.sitenav .sn-in{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:1120px;margin:0 auto}
+.sitenav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:#f3e6e7;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.sitenav a[aria-current=page]{color:#fff;border-bottom-color:var(--gold)}
+.sitenav a.sn-home{font-weight:800;padding-left:0;margin-right:8px;color:var(--gold)}
+.wrap{max-width:1120px;margin:0 auto;padding:28px max(5vw,16px) 90px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.lede{color:var(--mute);margin:0 0 24px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:20px 22px;background:var(--bg)}
+.card h2{font-size:19px;margin:0 0 4px}
+.now{font-size:14px;color:var(--mute);margin:0 0 14px}
+.now b{color:var(--ink)}
+ol{margin:0 0 14px;padding-left:20px;color:var(--mute);font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=file],input[type=text]{width:100%;font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+.prev{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.prev[hidden]{display:none}
+.prev.err{border-color:var(--red);color:var(--red)}
+button{font:inherit;cursor:pointer}
+.go{margin-top:14px;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700}
+.go:disabled{opacity:.5;cursor:default}
+.msg{margin-top:10px;font-size:14px;min-height:20px}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--red)}
+.mem{margin-top:28px}
+.mem h2{font-size:19px;margin:0 0 4px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--soft);font-weight:700}
+td.c,th.c{text-align:center}
+.y{color:var(--ok);font-weight:700}.n{color:var(--mute)}
+.f{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.f input{width:auto;min-width:220px;font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../">BPK PKK KAJ</a><a href="../koordinator/">Versi Koordinator</a><a href="../harian/">Versi Harian</a><a href="./" aria-current="page">Unggah Data</a></div></nav>
+<main class="wrap">
+  <h1>Unggah data Area Member</h1>
+  <p class="lede">Data di halaman ini disimpan di Supabase, bukan di GitHub, jadi hanya member yang punya akses yang bisa melihatnya. Unggahan baru langsung menggantikan data lama.</p>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="h-k">
+      <h2 id="h-k">Pewarta &amp; Pengajar (Versi Koordinator)</h2>
+      <p class="now" id="now-k">Memeriksa data saat ini…</p>
+      <ol>
+        <li>Minta Claude memperbarui data Pewarta &amp; Pengajar dan menyiapkan file data koordinator.</li>
+        <li>Pilih file itu di bawah: <b>data-koordinator.json</b> atau file HTML versi koordinator.</li>
+      </ol>
+      <label for="f-k">File data koordinator</label>
+      <input id="f-k" type="file" accept=".json,.html,.htm,application/json,text/html">
+      <div class="prev" id="p-k" hidden></div>
+      <button class="go" id="b-k" type="button" disabled>Unggah data koordinator</button>
+      <div class="msg" id="m-k" role="status"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-h">
+      <h2 id="h-h">Kalender Kegiatan (Versi Harian)</h2>
+      <p class="now" id="now-h">Memeriksa data saat ini…</p>
+      <ol>
+        <li>Minta Claude memperbarui data Dashboard Harian dan menyiapkan file <b>data-harian.csv</b>.</li>
+        <li>Pilih file itu di bawah, periksa teks "Data per", lalu unggah.</li>
+      </ol>
+      <label for="f-h">File data harian (.csv)</label>
+      <input id="f-h" type="file" accept=".csv,text/csv">
+      <label for="l-h">Teks "Data per"</label>
+      <input id="l-h" type="text" placeholder="contoh: 13 Des 2026, 10.30 WIB">
+      <div class="prev" id="p-h" hidden></div>
+      <button class="go" id="b-h" type="button" disabled>Unggah data harian</button>
+      <div class="msg" id="m-h" role="status"></div>
+    </section>
+  </div>
+
+  <section class="mem" aria-labelledby="h-m">
+    <h2 id="h-m">Daftar member</h2>
+    <p class="now">Untuk menambah member atau mengubah aksesnya, buka dashboard Supabase: <b>Authentication &gt; Users &gt; Add user</b> untuk akun baru, lalu centang aksesnya di <b>Table Editor &gt; member</b>.</p>
+    <div class="f"><label for="q" style="margin:0">Cari</label><input id="q" type="search" placeholder="email atau nama"><span id="cnt"></span></div>
+    <div class="tbl"><table><thead><tr><th>Email</th><th>Nama</th><th class="c">Koordinator</th><th class="c">Harian</th><th class="c">Penyetuju</th><th class="c">Admin</th></tr></thead><tbody id="tm"><tr><td colspan="6">Memuat…</td></tr></tbody></table></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../config.js"></script>
+<script src="../akses.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return BPKMember.esc(s); };
+  var sb = null, siapK = null, siapH = null, MEM = [];
+  var BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  function stempel() {
+    var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear() + ', ' + p(d.getHours()) + '.' + p(d.getMinutes()) + ' WIB';
+  }
+  function waktu(iso) {
+    try { return new Date(iso).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' }) + ' WIB'; } catch (e) { return iso; }
+  }
+  function prev(id, html, err) { var p = $(id); p.hidden = false; p.className = 'prev' + (err ? ' err' : ''); p.innerHTML = html; }
+  function msg(id, t, kind) { var m = $(id); m.textContent = t; m.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+  async function status() {
+    var r = await sb.from('data_halaman').select('id,label,diperbarui');
+    var by = {};
+    (r.data || []).forEach(function (x) { by[x.id] = x; });
+    [['koordinator', 'now-k'], ['harian', 'now-h']].forEach(function (a) {
+      var x = by[a[0]];
+      $(a[1]).innerHTML = x ? 'Data saat ini: <b>' + esc(x.label || '-') + '</b> (diunggah ' + esc(waktu(x.diperbarui)) + ')' : 'Belum ada data. Unggah file pertama di bawah.';
+    });
+  }
+
+  // --- Koordinator ---
+  function ambilJSON(text) {
+    var t = text.trim();
+    if (t.charAt(0) === '{') return JSON.parse(t);
+    var doc = new DOMParser().parseFromString(text, 'text/html');
+    var s = doc.getElementById('data');
+    if (!s) throw new Error('File HTML ini tidak berisi data (blok id="data" tidak ada).');
+    return JSON.parse(s.textContent);
+  }
+  $('f-k').addEventListener('change', function () {
+    siapK = null; $('b-k').disabled = true; msg('m-k', '');
+    var f = this.files[0]; if (!f) { $('p-k').hidden = true; return; }
+    f.text().then(function (text) {
+      var D = ambilJSON(text);
+      if (!Array.isArray(D.rows) || !Array.isArray(D.pewarta)) throw new Error('Isi file tidak dikenali sebagai data Pewarta & Pengajar.');
+      if (D.pub) throw new Error('Ini data VERSI UMUM (tanpa usia dan nomor HP). Pilih file versi koordinator.');
+      var hp = D.rows.concat(D.pewarta).filter(function (r) { return r.hp; }).length;
+      siapK = { isi: JSON.stringify(D), label: D.updated || stempel() };
+      prev('p-k', 'Data per <b>' + esc(siapK.label) + '</b><br>' + D.rows.length + ' pengajar, ' + D.pewarta.length + ' pewarta, ' + (D.pd || []).length + ' kelompok PD. ' + hp + ' orang dengan nomor HP.');
+      $('b-k').disabled = false;
+    }).catch(function (e) { prev('p-k', esc(e.message || e), true); });
+  });
+  $('b-k').addEventListener('click', async function () {
+    if (!siapK) return;
+    this.disabled = true; msg('m-k', 'Mengunggah…');
+    var r = await sb.from('data_halaman').upsert({ id: 'koordinator', isi: siapK.isi, label: siapK.label, diperbarui: new Date().toISOString() });
+    if (r.error) { this.disabled = false; msg('m-k', BPKMember.pesanGalat(r.error), 'err'); return; }
+    msg('m-k', 'Berhasil. Halaman Versi Koordinator sekarang memakai data per ' + siapK.label + '.', 'ok');
+    $('f-k').value = ''; siapK = null; status();
+  });
+
+  // --- Harian ---
+  function barisCSV(t) {
+    var r = [], row = [], f = '', q = false;
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(f); r.push(row); row = []; f = ''; }
+      else f += c;
+    }
+    if (f !== '' || row.length) { row.push(f); r.push(row); }
+    return r.filter(function (x) { return x.some(function (v) { return v.trim(); }); });
+  }
+  $('l-h').value = stempel();
+  $('f-h').addEventListener('change', function () {
+    siapH = null; $('b-h').disabled = true; msg('m-h', '');
+    var f = this.files[0]; if (!f) { $('p-h').hidden = true; return; }
+    f.text().then(function (text) {
+      text = text.replace(/^﻿/, '');
+      var v = barisCSV(text);
+      if (v.length < 2) throw new Error('File CSV kosong.');
+      var head = v[0].map(function (h) { return h.trim().toUpperCase(); });
+      if (!head.some(function (h) { return h.indexOf('TANGGAL') >= 0; }) || !head.some(function (h) { return h.indexOf('NAMA KEGIATAN') >= 0; }))
+        throw new Error('Kolom tidak dikenali. File harus punya kolom TANGGAL KEGIATAN dan NAMA KEGIATAN.');
+      siapH = text;
+      prev('p-h', '<b>' + (v.length - 1) + ' kegiatan</b>, ' + head.length + ' kolom: ' + esc(v[0].join(', ')));
+      $('b-h').disabled = false;
+    }).catch(function (e) { prev('p-h', esc(e.message || e), true); });
+  });
+  $('b-h').addEventListener('click', async function () {
+    if (!siapH) return;
+    var label = $('l-h').value.trim() || stempel();
+    this.disabled = true; msg('m-h', 'Mengunggah…');
+    var r = await sb.from('data_halaman').upsert({ id: 'harian', isi: siapH, label: label, diperbarui: new Date().toISOString() });
+    if (r.error) { this.disabled = false; msg('m-h', BPKMember.pesanGalat(r.error), 'err'); return; }
+    msg('m-h', 'Berhasil. Halaman Versi Harian sekarang memakai data per ' + label + '.', 'ok');
+    $('f-h').value = ''; siapH = null; status();
+  });
+
+  // --- Member ---
+  function tabel() {
+    var q = $('q').value.trim().toLowerCase();
+    var L = MEM.filter(function (m) { return !q || (m.email || '').toLowerCase().indexOf(q) >= 0 || (m.nama || '').toLowerCase().indexOf(q) >= 0; });
+    var yn = function (b) { return b ? '<span class="y">Ya</span>' : '<span class="n">-</span>'; };
+    $('tm').innerHTML = L.length ? L.map(function (m) {
+      return '<tr><td>' + esc(m.email) + '</td><td>' + esc(m.nama || '') + '</td><td class="c">' + yn(m.koordinator) + '</td><td class="c">' + yn(m.harian) + '</td><td class="c">' + yn(m.penyetuju) + '</td><td class="c">' + yn(m.admin) + '</td></tr>';
+    }).join('') : '<tr><td colspan="6">Tidak ada member yang cocok.</td></tr>';
+    var k = MEM.filter(function (m) { return m.koordinator; }).length, h = MEM.filter(function (m) { return m.harian; }).length;
+    $('cnt').textContent = MEM.length + ' akun · ' + k + ' akses koordinator · ' + h + ' akses harian';
+  }
+  $('q').addEventListener('input', tabel);
+
+  BPKMember.mulai({
+    hal: 'admin',
+    judul: 'Unggah Data Member',
+    akar: '../../',
+    siap: async function (x) {
+      sb = x.sb;
+      await status();
+      var r = await sb.from('member').select('email,nama,koordinator,harian,penyetuju,admin').order('email');
+      MEM = r.data || [];
+      tabel();
+    }
+  });
+})();
+</script>
+</body>
+</html>
