@@ -220,6 +220,14 @@ label:has(> .f-on){color:var(--ink);font-weight:700}
 .pzm-x{min-height:44px;min-width:120px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.15);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.pzm-x:hover{background:rgba(255,255,255,.28)}.pzm-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){.pzm:not([hidden]) img{animation:pz .18s ease-out}@keyframes pz{from{transform:scale(.85);opacity:.4}}}
 </style></head><body>
+<style id="bpk-sticky">
+html body .sitenav{position:sticky;top:0;z-index:60;--snh:52px}
+html body .sitenav a{min-height:52px;box-sizing:border-box}
+html body{--snh:52px}
+html body .side{top:var(--snh)}
+@media(min-width:900px){html body .wrap>.side{top:calc(var(--snh) + 16px);max-height:calc(100vh - var(--snh) - 32px)}}
+@media print{html body .sitenav{position:static}}
+</style>
 <style>
 .sitenav{flex:none;position:relative;z-index:50;background:#1d1012;color:#fff;font:600 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;padding:0 max(5vw,16px)}
 .sitenav .sn-in{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:1320px;margin:0 auto}
@@ -234,7 +242,7 @@ label:has(> .f-on){color:var(--ink);font-weight:700}
 @media(max-width:480px){.sitenav .sn-l{display:none}.sitenav .sn-s{display:inline}.sitenav a{padding:0 12px}}
 @media print{.sitenav{display:none}}
 </style>
-<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../"><span class="sn-l">BPK PKK KAJ</span><span class="sn-s">BPK</span></a><a href="../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../pewarta/" aria-current="page"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a></div></nav>
+<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../"><span class="sn-l">Halaman Utama</span><span class="sn-s">Utama</span></a><a href="../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../pewarta/" aria-current="page"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a></div></nav>
 
 <div class="pzm" id="pzm" hidden role="dialog" aria-modal="true" aria-label="Foto diperbesar"><figure><img id="pzm-img" alt=""><figcaption id="pzm-cap"></figcaption><button type="button" class="pzm-x" id="pzm-x">Tutup</button></figure></div>
 <div class="hkm" id="hkm" hidden><div class="hkm-box hk" role="dialog" aria-modal="true" aria-labelledby="hkm-h"><div class="hk-top"><h2 id="hkm-h">Hubungi</h2><button type="button" class="hk-x" id="hkm-x" aria-label="Tutup">✕</button></div><div id="hlist"></div></div></div>
@@ -664,5 +672,5 @@ if (location.hash && location.hash !== '#pewarta') { try { history.replaceState(
 route(true);
 }
 </script>
-<script src="../member/nav.js?v=202612132018" defer></script>
+<script src="../member/nav.js?v=202612132300" defer></script>
 </body></html>

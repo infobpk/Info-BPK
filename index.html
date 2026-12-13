@@ -22,6 +22,14 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<style id="bpk-sticky">
+html body .sitenav{position:sticky;top:0;z-index:60;--snh:52px}
+html body .sitenav a{min-height:52px;box-sizing:border-box}
+html body{--snh:52px}
+html body .side{top:var(--snh)}
+@media(min-width:900px){html body .wrap>.side{top:calc(var(--snh) + 16px);max-height:calc(100vh - var(--snh) - 32px)}}
+@media print{html body .sitenav{position:static}}
+</style>
 <style>
 .sitenav{background:#1d1012;color:#fff;font:600 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;padding:0 max(5vw,16px)}
 .sitenav .sn-in{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:1320px;margin:0 auto}
@@ -33,7 +41,7 @@ a{color:inherit}
 .sitenav .sn-s{display:none}
 @media(max-width:480px){.sitenav .sn-l{display:none}.sitenav .sn-s{display:inline}.sitenav a{padding:0 12px}}
 </style>
-<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="./" aria-current="page"><span class="sn-l">BPK PKK KAJ</span><span class="sn-s">BPK</span></a><a href="kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a></div></nav>
+<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="./" aria-current="page"><span class="sn-l">Halaman Utama</span><span class="sn-s">Utama</span></a><a href="kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a></div></nav>
 
 <style>
 .top{background:var(--gold);color:#1d1012;padding:clamp(24px,4vw,44px) 0 clamp(72px,9vw,96px)}
@@ -57,16 +65,16 @@ a{color:inherit}
 @media(max-width:640px){.big{grid-template-columns:minmax(0,1fr)}.big a{padding:16px 18px;gap:14px}.big .ic{height:64px}.big .ic1{height:88px;width:74px}}
 </style>
 <style>
-.top .brand{position:relative}
-.mbr{position:absolute;top:calc(-1 * clamp(10px,2.4vw,30px));right:0;display:flex;flex-direction:column;align-items:stretch;gap:4px;z-index:2}
-.mbr a{display:flex;align-items:center;justify-content:flex-start;gap:6px;min-height:30px;padding:4px 11px;border-radius:999px;background:rgba(29,16,18,.88);color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;line-height:1.1;white-space:nowrap}
+.sitenav{position:sticky;top:0;z-index:50}
+.top{padding-top:clamp(12px,1.6vw,18px)}
+.mbr{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:0 max(2vw,16px);margin-bottom:clamp(10px,1.8vw,18px)}
+.mbr a{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 12px;border-radius:999px;background:rgba(29,16,18,.88);color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;line-height:1.1;white-space:nowrap}
 .mbr a svg{color:#c9a227;flex:none}
 .mbr a:hover{background:#1d1012;color:#c9a227}
 .mbr a:focus-visible{outline:3px solid #1d1012;outline-offset:2px}
-@media(min-width:481px) and (max-width:1100px){.top .brand>div{padding-right:175px}}
-@media(max-width:640px){.mbr a{font-size:12px;padding:4px 9px;min-height:28px}}
+@media(max-width:480px){.mbr a{font-size:12px;padding:4px 10px;min-height:28px}}
 </style>
-<header class="top"><div class="wrap brand"><img src="kalender/logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>BPK PKK KAJ</h1><p>Badan Pelayanan Keuskupan Pembaharuan Karismatik Katolik Keuskupan Agung Jakarta</p></div><nav class="mbr" id="member" aria-label="Area Member (perlu login)"><a href="member/koordinator/"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pewarta · Koordinator</a><a href="member/harian/"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Kalender · Harian</a></nav></div></header>
+<header class="top"><nav class="mbr" id="member" aria-label="Area Member (perlu login)"><a href="member/koordinator/"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pewarta Pengajar - Koordinator</a><a href="member/harian/"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Kalender · Harian</a></nav><div class="wrap brand"><img src="kalender/logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>BPK PKK KAJ</h1><p>Badan Pelayanan Keuskupan Pembaharuan Karismatik Katolik Keuskupan Agung Jakarta</p></div></div></header>
 
 <div class="wrap">
 <nav class="big" aria-label="Halaman utama">
@@ -77,7 +85,7 @@ a{color:inherit}
 
 
 <style>
-.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,36px);padding-top:clamp(28px,4vw,48px);padding-bottom:48px;align-items:start}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,36px);padding-top:clamp(28px,4vw,48px);padding-bottom:48px;align-items:start}
 @media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
 h2{margin:0 0 14px;font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.01em;font-weight:800}
 .today{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
@@ -164,6 +172,6 @@ fetch('kalender/kegiatan.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then
 });
 }
 </script>
-<script src="member/nav.js?v=202612132018" defer></script>
+<script src="member/nav.js?v=202612132300" defer></script>
 </body>
 </html>

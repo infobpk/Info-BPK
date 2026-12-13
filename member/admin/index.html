@@ -53,7 +53,15 @@ td.c,th.c{text-align:center}
 </style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">BPK PKK KAJ</span><span class="sn-s">BPK</span></a><a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="../koordinator/"><span class="sn-l">Versi Koordinator</span><span class="sn-s">Koordinator</span></a><a href="../harian/"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a><a href="./" aria-current="page" data-sn-end><span class="sn-l">Unggah Data</span><span class="sn-s">Unggah</span></a></div></nav>
+<style id="bpk-sticky">
+html body .sitenav{position:sticky;top:0;z-index:60;--snh:52px}
+html body .sitenav a{min-height:52px;box-sizing:border-box}
+html body{--snh:52px}
+html body .side{top:var(--snh)}
+@media(min-width:900px){html body .wrap>.side{top:calc(var(--snh) + 16px);max-height:calc(100vh - var(--snh) - 32px)}}
+@media print{html body .sitenav{position:static}}
+</style>
+<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">Halaman Utama</span><span class="sn-s">Utama</span></a><a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="../koordinator/"><span class="sn-l">Versi Koordinator</span><span class="sn-s">Koordinator</span></a><a href="../harian/"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a><a href="./" aria-current="page" data-sn-end><span class="sn-l">Unggah Data</span><span class="sn-s">Unggah</span></a></div></nav>
 <main class="wrap">
   <h1>Unggah data Area Member</h1>
   <p class="lede">Data di halaman ini disimpan di Supabase, bukan di GitHub, jadi hanya member yang punya akses yang bisa melihatnya. Unggahan baru langsung menggantikan data lama.</p>
@@ -83,7 +91,8 @@ td.c,th.c{text-align:center}
       <label for="f-h">File data harian (.json atau .csv)</label>
       <input id="f-h" type="file" accept=".json,.csv,application/json,text/csv">
       <label for="l-h">Teks "Data per"</label>
-      <input id="l-h" type="text" placeholder="contoh: 13 Des 2026, 10.30 WIB">
+      <input id="l-h" type="text" placeholder="contoh: 13 Des 2026, 10.30 WIB" aria-describedby="l-h-k">
+      <p class="now" id="l-h-k" style="margin:6px 0 0">Isi dengan waktu data diambil dari Google Sheet, bukan waktu unggah.</p>
       <div class="prev" id="p-h" hidden></div>
       <button class="go" id="b-h" type="button" disabled>Unggah data harian</button>
       <div class="msg" id="m-h" role="status"></div>
@@ -112,6 +121,14 @@ td.c,th.c{text-align:center}
     var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
     var p = function (n) { return String(n).padStart(2, '0'); };
     return d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear() + ', ' + p(d.getHours()) + '.' + p(d.getMinutes()) + ' WIB';
+  }
+  function waktuLabel(t) {
+    var m = String(t || '').match(/(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*\s+(\d{4}),?\s*(?:pukul\s*)?(\d{1,2})[.:](\d{2})/i);
+    if (!m) return null;
+    var b = BULAN.map(function (x) { return x.toLowerCase(); }).indexOf(m[2].toLowerCase());
+    if (b < 0) b = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[2].toLowerCase());
+    if (b < 0) return null;
+    return new Date(Date.UTC(+m[3], b, +m[1], +m[4] - 7, +m[5])).toISOString();
   }
   function waktu(iso) {
     try { return new Date(iso).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' }) + ' WIB'; } catch (e) { return iso; }
@@ -204,7 +221,7 @@ td.c,th.c{text-align:center}
     if (!siapH) return;
     var label = $('l-h').value.trim() || stempel();
     this.disabled = true; msg('m-h', 'Mengunggah…');
-    var r = await sb.from('data_halaman').upsert({ id: 'harian', isi: siapH, label: label, diperbarui: new Date().toISOString() });
+    var r = await sb.from('data_halaman').upsert({ id: 'harian', isi: siapH, label: label, diperbarui: waktuLabel(label) || new Date().toISOString() });
     if (r.error) { this.disabled = false; msg('m-h', BPKMember.pesanGalat(r.error), 'err'); return; }
     msg('m-h', 'Berhasil. Halaman Versi Harian sekarang memakai data per ' + label + '.', 'ok');
     $('f-h').value = ''; siapH = null; status();

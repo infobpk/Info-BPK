@@ -61,6 +61,21 @@ BPKMember.mulai({
 </script>
 '''
 
+# Banner hitam (menu situs) menempel di atas saat halaman digulir, di semua halaman.
+STICKY = """<style id="bpk-sticky">
+html body .sitenav{position:sticky;top:0;z-index:60;--snh:52px}
+html body .sitenav a{min-height:52px;box-sizing:border-box}
+html body{--snh:52px}
+html body .side{top:var(--snh)}
+@media(min-width:900px){html body .wrap>.side{top:calc(var(--snh) + 16px);max-height:calc(100vh - var(--snh) - 32px)}}
+@media print{html body .sitenav{position:static}}
+</style>"""
+
+
+def sisip_sticky(s):
+    s = re.sub(r'<style id="bpk-sticky">.*?</style>\n?', '', s, flags=re.S)
+    return s.replace('<body>', '<body>\n' + STICKY, 1)
+
 
 HALAMAN_UMUM = {'index.html': 'member/nav.js', 'kalender/index.html': '../member/nav.js', 'pewarta/index.html': '../member/nav.js'}
 
@@ -74,6 +89,7 @@ def pasang_nav():
         s2, n = re.subn(r'<script src="%s(\?v=\w+)?" defer></script>' % re.escape(src), tag, s)
         if n == 0:
             s2 = s.replace('</body>', tag + '\n</body>', 1)
+        s2 = sisip_sticky(s2)
         if s2 == s:
             continue
         s = s2
@@ -83,6 +99,9 @@ def pasang_nav():
 
 def main():
     pasang_nav()
+    adm = os.path.join(AKAR, 'member', 'admin', 'index.html')
+    isi = sisip_sticky(open(adm, encoding='utf-8').read())
+    open(adm, 'w', encoding='utf-8').write(isi)
     s = open(SUMBER, encoding='utf-8').read()
 
     # 1. Buang data umum; data koordinator diisi dari Supabase setelah login.
@@ -136,7 +155,7 @@ NAV_HARIAN = """<style>
 .sitenav .sn-s{display:none}
 @media(max-width:480px){.sitenav .sn-l{display:none}.sitenav .sn-s{display:inline}.sitenav a{padding:0 12px}}
 </style>
-<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">BPK PKK KAJ</span><span class="sn-s">BPK</span></a><a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a></div></nav>
+<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">Halaman Utama</span><span class="sn-s">Utama</span></a><a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a></div></nav>
 """
 
 SHIM_HARIAN = r"""<script src="../nav.js?v=VERSI" defer></script>
@@ -220,6 +239,7 @@ def harian(sumber):
     s, n = re.subn(r'const SNAP_AT=(\+new Date\([^)]*\));', r'const SNAP_AT=window.BPK_SNAP_AT||\1;', s, count=1)
     assert n == 1, 'SNAP_AT tidak ditemukan'
     s = s.replace('<body>', '<body>\n' + NAV_HARIAN, 1)
+    s = sisip_sticky(s)
     s = re.sub(r'<title>([^<]*)</title>', r'<title>Kalender Kegiatan BPK (Versi Harian)</title><meta name="robots" content="noindex,nofollow">', s, count=1)
     s = s.replace('</body>', SHIM_HARIAN.replace('VERSI', VERSI) + '</body>', 1)
     assert 'data.json' not in s
