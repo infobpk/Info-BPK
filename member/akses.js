@@ -78,7 +78,7 @@
     if (/invalid login credentials/i.test(m)) return 'ID/email atau kata sandi salah.';
     if (/email not confirmed/i.test(m)) return 'Akun ini belum dikonfirmasi. Minta admin mencentang "Auto Confirm" atau mengonfirmasi akun Anda.';
     if (/rate limit|too many/i.test(m)) return 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.';
-    if (/password should be at least|at least \d+ char/i.test(m)) return 'Kata sandi terlalu pendek (minimal 8 karakter).';
+    if (/password should be at least|at least \d+ char/i.test(m)) return 'Kata sandi terlalu pendek (minimal 6 karakter).';
     if (/same.*password|different from the old/i.test(m)) return 'Kata sandi baru harus berbeda dari yang lama.';
     if (/failed to fetch|network/i.test(m)) return 'Tidak bisa terhubung ke server. Periksa koneksi internet lalu coba lagi.';
     return 'Terjadi kesalahan: ' + m;
@@ -142,9 +142,9 @@
   }
 
   function gantiSandi() {
-    tampil('<p>Buat kata sandi baru (minimal 8 karakter).</p><form id="bpk-cf" novalidate>' +
-      '<label for="bpk-n1">Kata sandi baru</label><input id="bpk-n1" type="password" autocomplete="new-password" minlength="8">' +
-      '<label for="bpk-n2">Ulangi kata sandi baru</label><input id="bpk-n2" type="password" autocomplete="new-password" minlength="8">' +
+    tampil('<p>Buat kata sandi baru (minimal 6 karakter).</p><form id="bpk-cf" novalidate>' +
+      '<label for="bpk-n1">Kata sandi baru</label><input id="bpk-n1" type="password" autocomplete="new-password" minlength="6">' +
+      '<label for="bpk-n2">Ulangi kata sandi baru</label><input id="bpk-n2" type="password" autocomplete="new-password" minlength="6">' +
       '<button class="gp" type="submit" id="bpk-cs">Simpan kata sandi</button>' +
       '<button class="gs" type="button" id="bpk-cb">Batal</button><div class="ge" id="bpk-cg" role="alert"></div></form>');
     document.getElementById('bpk-n1').focus();
@@ -153,7 +153,7 @@
       ev.preventDefault();
       var a = document.getElementById('bpk-n1').value, b = document.getElementById('bpk-n2').value,
         g = document.getElementById('bpk-cg'), s = document.getElementById('bpk-cs');
-      if (a.length < 8) { g.textContent = 'Kata sandi minimal 8 karakter.'; return; }
+      if (a.length < 6) { g.textContent = 'Kata sandi minimal 6 karakter.'; return; }
       if (a !== b) { g.textContent = 'Kedua kata sandi tidak sama.'; return; }
       s.disabled = true; s.textContent = 'Menyimpan…';
       sb.auth.updateUser({ password: a }).then(function (r) {

@@ -599,7 +599,7 @@ function muat(v,at){VER=String(at);let d;try{d=bacaSheet(v)}catch(e){lapor('Kolo
   DATA=d;hitungCek();bangunFilter();render();$('upd').textContent='Data diperbarui '+waktu(at);return true}
 function lapor(x){$('live').hidden=!x;$('liveT').textContent=x||''}
 let MCPSIAP=false;
-function tombol(){$('liveB').hidden=!CANAP||(MCPSIAP&&!MCP);$('csvB').hidden=!CANAP}
+function tombol(){$('liveB').hidden=true;$('csvB').hidden=!window.BPK_UNGGAH}
 BPKHarianData().then(r=>r.json()).then(v=>{if(!DARIDB)muat(v,SNAP_AT)}).catch(()=>{if(!DARIDB)$('upd').textContent='Data kegiatan gagal dimuat. Muat ulang halaman.'});
 const vals=p=>{if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){return null}}if(!p)return null;if(Array.isArray(p.values))return p.values;if(p.content&&Array.isArray(p.content.values))return p.content.values;if(p.range&&!p.values)return[];return null};
 function salahLive(er){const c=er&&er.code;
@@ -610,8 +610,7 @@ function salahLive(er){const c=er&&er.code;
   else if(c==='blocked_by_policy')lapor('Google Sheets tidak tersedia untuk halaman ini.');
   else if(c==='response_too_large')lapor('Data di Google Sheet terlalu besar untuk diambil sekaligus.');
   else lapor((er&&er.message?er.message+' ':'')+'Gagal mengambil data dari Google Sheet'+(c?' (kode: '+c+')':'')+'. Data sebelumnya tetap ditampilkan.')}
-async function simpan(all,at){if(!DB){lapor('Data terbaru tampil di layar Anda saja, karena penyimpanan tidak tersedia.');return}
-  try{const n=Math.ceil(all.length/150);for(let i=0;i<n;i++)await DB.doc('kalender/p'+i).set({json:JSON.stringify(all.slice(i*150,i*150+150))});await DB.doc('kalender/meta').set({at,n});lapor('Data berhasil diperbarui untuk semua orang.')}catch(e){lapor('Data terbaru tampil di layar Anda, tetapi gagal disimpan untuk semua orang. Coba lagi.')}}
+async function simpan(all,at){try{await window.BPKSimpanHarian(all,at);lapor('Data berhasil diperbarui untuk semua orang.')}catch(e){lapor('Data terbaru tampil di layar Anda, tetapi gagal disimpan untuk semua orang. Coba lagi.')}}
 function csv(t){t=t.replace(/^\uFEFF/,'');const first=t.split(/\r?\n/)[0]||'',D=first.split(';').length>first.split(',').length?';':',',r=[];let row=[],f='',q=false;
   for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===D){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);r.push(row);row=[];f=''}else f+=c}
   if(f!==''||row.length){row.push(f);r.push(row)}return r.filter(x=>x.some(y=>String(y).trim()))}
@@ -631,7 +630,7 @@ async function perbarui(){const b=$('liveB');if(!MCP){b.disabled=true;b.textCont
   b.disabled=false;b.textContent='↻ Perbarui data'}
 $('liveB').addEventListener('click',perbarui);
 const MCPP=(async()=>{try{MCP=window.claude&&claude.use?await claude.use('mcp'):null}catch(e){MCP=null}MCPSIAP=true;tombol();return MCP})();
-(async()=>{try{DB=window.claude&&claude.use?await claude.use('db'):null;if(!DB)return;const m=await DB.doc('kalender/meta').get();const d=m.exists?m.data():null;if(!d||!(d.n>0)||!(+d.at>SNAP_AT))return;
+(async()=>{try{DB=window.claude&&claude.use?await claude.use('db'):null;return;const m=await DB.doc('kalender/meta').get();const d=m.exists?m.data():null;if(!d||!(d.n>0)||!(+d.at>SNAP_AT))return;
   let all=[];for(let i=0;i<d.n;i++){const s=await DB.doc('kalender/p'+i).get();const x=s.exists?s.data():null;if(!x||typeof x.json!=='string')return;const part=JSON.parse(x.json);if(!Array.isArray(part))return;all=all.concat(part)}
   if(muat(all,d.at))DARIDB=true}catch(e){}})();
 /* ---- jumlah kunjungan: hanya pemilik yang melihat ---- */
@@ -655,10 +654,10 @@ $('ceksec').addEventListener('click',ev=>{const t=ev.target;
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&APOPEN){APOPEN=false;renderApr()}});
 }
 </script>
-<script src="../nav.js?v=202612132300" defer></script>
+<script src="../nav.js?v=202612141222" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../config.js?v=202612132300"></script>
-<script src="../akses.js?v=202612132300"></script>
+<script src="../config.js?v=202612141222"></script>
+<script src="../akses.js?v=202612141222"></script>
 <script>
 (function () {
   var sb = null, M = {}, UID = null, ISI = [];
@@ -674,7 +673,15 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&APOPEN){APOPEN=fa
         var q = await sb.from(T).upsert({ path: path, isi: obj, diubah: new Date().toISOString() });
         if (q.error) throw q.error;
       },
-      onSnapshot: function (cb, err) { return pantau(r.get, cb, err); }
+      onSnapshot: function (cb, err) {
+        // Cek dulu kolom "diubah" (kecil); isi lengkap hanya diambil bila berubah.
+        var tanda = async function () {
+          var q = await sb.from(T).select('diubah').eq('path', path).maybeSingle();
+          if (q.error) throw q.error;
+          return q.data ? q.data.diubah : '-';
+        };
+        return pantau(r.get, cb, err, tanda);
+      }
     };
     return r;
   }
@@ -686,15 +693,30 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&APOPEN){APOPEN=fa
       var docs = q.data.map(function (x) { return { id: x.path.slice(awal.length), data: function () { return x.isi; } }; });
       return { docs: docs, size: docs.length };
     };
-    return { doc: function (id) { return ref(awal + id); }, onSnapshot: function (cb, err) { return pantau(ambil, cb, err); } };
+    var tanda = async function () {
+      var q = await sb.from(T).select('path,diubah').like('path', awal + '%');
+      if (q.error) throw q.error;
+      return q.data.map(function (x) { return x.path + '@' + x.diubah; }).sort().join('|');
+    };
+    return { doc: function (id) { return ref(awal + id); }, onSnapshot: function (cb, err) { return pantau(ambil, cb, err, tanda); } };
   }
-  // Pengganti "onSnapshot": baca sekarang, lalu baca ulang tiap 30 detik dan saat halaman dibuka lagi.
-  function pantau(ambil, cb, err) {
-    var mati = false;
-    var jalan = function () { if (!mati) ambil().then(function (s) { if (!mati) cb(s); }, function (e) { if (!mati && err) err(e); }); };
-    jalan();
-    var t = setInterval(jalan, 30000);
-    var v = function () { if (document.visibilityState === 'visible') jalan(); };
+  // Pengganti "onSnapshot": baca sekarang, lalu tiap 30 detik (hanya saat halaman terlihat)
+  // periksa tanda perubahan; data lengkap diambil ulang hanya bila ada yang berubah.
+  function pantau(ambil, cb, err, tanda) {
+    var mati = false, akhir = null, sibuk = false;
+    var muat = function () { return ambil().then(function (s) { if (!mati) cb(s); }); };
+    var jalan = async function (paksa) {
+      if (mati || sibuk || (!paksa && document.visibilityState !== 'visible')) return;
+      sibuk = true;
+      try {
+        var t = tanda ? await tanda() : null;
+        if (paksa || !tanda || t !== akhir) { await muat(); akhir = t; }
+      } catch (e) { if (!mati && err) err(e); }
+      sibuk = false;
+    };
+    jalan(true);
+    var t = setInterval(function () { jalan(false); }, 30000);
+    var v = function () { if (document.visibilityState === 'visible') jalan(false); };
     document.addEventListener('visibilitychange', v);
     return function () { mati = true; clearInterval(t); document.removeEventListener('visibilitychange', v); };
   }
@@ -705,6 +727,15 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&APOPEN){APOPEN=fa
     canEdit: async function () { return !!M.penyetuju; }
   };
   window.claude = { use: async function (n) { return n === 'db' ? DB : n === 'user' ? USER : null; } };
+  // Simpan hasil Import CSV ke data_halaman 'harian' (sama dengan halaman Unggah Data).
+  window.BPKSimpanHarian = async function (all, at) {
+    var B = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    var w = new Date(at + 7 * 3600000);
+    var p2 = function (n) { return String(n).padStart(2, '0'); };
+    var label = w.getUTCDate() + ' ' + B[w.getUTCMonth()] + ' ' + w.getUTCFullYear() + ', ' + p2(w.getUTCHours()) + '.' + p2(w.getUTCMinutes()) + ' WIB';
+    var q = await sb.from('data_halaman').upsert({ id: 'harian', isi: JSON.stringify(all), label: label, diperbarui: new Date(at).toISOString() });
+    if (q.error) throw q.error;
+  };
   window.BPKHarianData = function () {
     return Promise.resolve({ ok: true, json: function () { return Promise.resolve(ISI); } });
   };
@@ -714,6 +745,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&APOPEN){APOPEN=fa
     akar: '../../',
     siap: async function (x) {
       sb = x.sb; M = x.member; UID = x.user.id;
+      window.BPK_UNGGAH = !!(M.admin || M.unggah_harian);
       var d = await BPKMember.ambilData('harian');
       ISI = JSON.parse(d.isi);
       window.BPK_SNAP_AT = Date.parse(d.diperbarui) || 0;
