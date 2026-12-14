@@ -3,27 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalender Kegiatan BPK</title>
-<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
-<link rel="icon" type="image/png" sizes="512x512" href="../favicon-512.png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="artifact-thumbnail" href="thumb.png">
-<meta name="claude:search" content="Kalender kegiatan tahun 2027 dalam bentuk kalender bulanan dan agenda. Tampilan awal berisi 12 bulan sekaligus; pengunjung memilih bulan, mengklik tanggal, dan menyaring kegiatan menurut bidang, seksi, tempat, atau kata kunci. Ada pilihan tahun dan tombol Tabel yang menampilkan semua kegiatan dalam bentuk tabel per bulan. Tampilan merah dan kuning dengan titik berwarna per bidang di setiap tanggal, mirip kalender dinding paroki. Hari libur nasional dan cuti bersama ditandai merah dan jingga.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<title>BPK PKK KAJ</title>
+<meta name="description" content="Kegiatan hari ini dan kegiatan terdekat BPK PKK KAJ, dengan tautan ke Kalender Kegiatan dan data Pewarta & Pengajar FKPM FKPP.">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: a parish wall calendar people check before planning
-   IDEA the printed yearly calendar hung in the secretariat, gold header band, flame-coloured marks
-   PICTURE the month grid itself, each day carrying coloured dots per bidang
-   COLOUR gold #c9a227 band with dark ink, red #b3121f marks, flame #f4a417 accent, white ground; night #170c0d
-   TYPE Plus Jakarta Sans 800 titles + 400 body
-   LAYOUT laptop: grid left 55%, agenda right; phone: title, grid, agenda */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#170c0d);--ink:light-dark(#1d1012,#f6eded);--mute:light-dark(#6d5a5c,#b9a5a7);--red:light-dark(#b3121f,#e2434f);--band:#c9a227;--flame:#f4a417;--line:light-dark(#eadfe0,#3a2427);--soft:light-dark(#fbf3f3,#221315)}
+/* Papan informasi BPK: pita emas seperti kalender dinding, daftar kegiatan dengan tanggal besar menggantung */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170c0d);--ink:light-dark(#1d1012,#f6eded);--mute:light-dark(#6d5a5c,#b9a5a7);--line:light-dark(#eadfe0,#3a2427);--soft:light-dark(#fbf3f3,#221315);--gold:#c9a227;--red:light-dark(#b3121f,#e2434f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-button,input,select{font:inherit;color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -37,328 +31,147 @@ html body .side{top:var(--snh)}
 @media print{html body .sitenav{position:static}}
 </style>
 <style>
-.sitenav{flex:none;position:relative;z-index:50;background:#1d1012;color:#fff;font:600 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;padding:0 max(5vw,16px)}
+.sitenav{background:#1d1012;color:#fff;font:600 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;padding:0 max(5vw,16px)}
 .sitenav .sn-in{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:1320px;margin:0 auto}
-.sitenav .sn-in::-webkit-scrollbar{display:none}
 .sitenav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:#f3e6e7;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
 .sitenav a:hover{color:#fff;background:rgba(255,255,255,.08)}
 .sitenav a[aria-current=page]{color:#fff;border-bottom-color:#c9a227}
-.sitenav a.sn-home{font-weight:800;letter-spacing:.01em;padding-left:0;margin-right:8px;color:#c9a227}
-.sitenav a.sn-home:hover{background:none;color:#e3be4a}
+.sitenav a.sn-home{font-weight:800;padding-left:0;margin-right:8px;color:#c9a227}
 .sitenav a:focus-visible{outline:3px solid #c9a227;outline-offset:-3px}
 .sitenav .sn-s{display:none}
 @media(max-width:480px){.sitenav .sn-l{display:none}.sitenav .sn-s{display:inline}.sitenav a{padding:0 12px}}
-@media print{.sitenav{display:none}}
 </style>
-<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../"><span class="sn-l">Halaman Utama</span><span class="sn-s">Utama</span></a><a href="../kalender/" aria-current="page"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a></div></nav>
+<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="./" aria-current="page"><span class="sn-l">Halaman Utama</span><span class="sn-s">Utama</span></a><a href="kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a></div></nav>
 
 <style>
-.top{background:var(--band);color:#1d1012;padding:22px max(5vw,16px) 14px}
-.brand{display:flex;align-items:center;gap:clamp(12px,2vw,20px)}.brand img{filter:brightness(0);height:clamp(56px,8vw,84px);width:auto;flex:none}
-.top .upd{margin:6px 0 0;font-size:14px;opacity:.85}
-.top h1{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
-.top p{margin:6px 0 0;opacity:.9;max-width:62ch}
-.brand{flex-wrap:wrap}.brand>div:not(.acts){flex:1 1 200px}
-.acts{display:flex;gap:8px;margin-left:clamp(16px,3vw,40px)}
-.brand>div:not(.acts){flex:0 1 auto}
-.act{border:1px solid rgba(29,16,18,.45);background:transparent;color:#1d1012;border-radius:10px;padding:8px 18px;min-height:44px;font-weight:700;cursor:pointer;font-size:15px}
-.act:hover{background:rgba(29,16,18,.08)}.act[aria-pressed=true]{background:#1d1012;color:#fff;border-color:#1d1012}
-.act:focus-visible{outline:3px solid #1d1012;outline-offset:2px}
-@media(max-width:640px){.acts{margin-left:0}}
-.thn{display:flex;align-items:center;gap:8px;border:1px solid rgba(29,16,18,.35);border-radius:999px;padding:2px 12px 2px 4px;cursor:pointer;flex:none;color:#1d1012}
-.thn.on{background:#1d1012;border-color:#1d1012;color:#fff}
-.thn select{border:0;background:transparent;color:inherit;font-weight:800;font-size:16px;min-height:36px;padding:0 4px;cursor:pointer}
-.thn select option{color:var(--ink);background:var(--bg)}
-.thn small{font-size:13px;white-space:nowrap;opacity:.85}
-.thn select:focus-visible{outline:3px solid var(--flame);outline-offset:2px;border-radius:6px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:820px){.mon{display:flex;gap:6px;align-items:center}.mon .months{flex:1}.thn small{display:none}}
-.mon{background:var(--band);padding:0 max(5vw,16px) 14px}
-.months{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
-.months button{flex:none;border:1px solid rgba(29,16,18,.35);background:transparent;color:#1d1012;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600}
-.months button[aria-pressed=true]{background:#1d1012;color:#fff;border-color:#1d1012}
-.months button small{opacity:.75;font-weight:400;margin-left:4px}
+.top{background:var(--gold);color:#1d1012;padding:clamp(24px,4vw,44px) 0 clamp(72px,9vw,96px)}
+.brand{display:flex;align-items:center;gap:clamp(16px,2.6vw,30px)}
+@media(max-width:480px){.brand{flex-direction:column;align-items:flex-start;gap:12px}}
+.brand img{height:clamp(96px,13vw,150px);width:auto;flex:none;filter:brightness(0)}
+.top h1{margin:0;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.top p{margin:6px 0 0;opacity:.85;max-width:60ch}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:calc(-1 * clamp(52px,7vw,72px))}
+.big a{display:flex;align-items:center;gap:18px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 6px 20px rgba(29,16,18,.10);transition:transform .15s,border-color .15s}
+.big a:hover{transform:translateY(-2px);border-color:var(--red)}
+.big a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.big .ic{flex:none;height:76px;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 8px;border-radius:14px;background:#fff;border:1px solid #eadfe0}
+.big .ic img{height:100%;width:auto;display:block}
+.big .ic2{padding:6px}
+.big .ic1{height:104px;width:88px;padding:6px}
+.big .ic1 img{height:100%;width:100%;object-fit:contain}
+.big b{display:block;font-size:clamp(20px,2.4vw,24px);font-weight:800;line-height:1.15}
+.big span{display:block;color:var(--mute);font-size:15px;margin-top:3px}
+.big .ar{margin-left:auto;font-size:24px;color:var(--red);flex:none}
+@media(max-width:640px){.big{grid-template-columns:minmax(0,1fr)}.big a{padding:16px 18px;gap:14px}.big .ic{height:64px}.big .ic1{height:88px;width:74px}}
 </style>
-<header class="top">
-<div class="brand"><img src="logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>Kalender Kegiatan BPK <span id="thJ">2027</span></h1><p class="upd" id="upd">Data diperbarui 14 Desember 2026, pukul 22.18 WIB</p></div><div class="acts"><button type="button" class="act" id="tbBtn" aria-pressed="false">Lihat Tabel</button></div></div>
-</header>
 <style>
-.side{position:sticky;top:0;z-index:10}.sl{display:none}
-@media(min-width:821px){
-.wrap{display:grid;grid-template-columns:320px minmax(0,1fr);flex:1;min-height:0}
-body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}.top{flex:none}
-.side{position:static;height:100%;min-height:0;overflow-y:auto;background:var(--soft);border-right:1px solid var(--line)}
-.isi{height:100%;min-height:0;overflow-y:auto}
-.mon{padding:20px 16px 8px;background:transparent}
-.sl{display:block!important;margin:0 0 10px;font-size:13px;font-weight:600;color:var(--mute)}
-.side .months button{border-color:var(--line);background:var(--bg);color:var(--ink)}
-.side .months button:hover{border-color:var(--band)}
-.side .months button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#1d1012}
-.side .thn{border-radius:10px;border-color:var(--line);background:var(--bg);color:var(--ink);margin-bottom:8px;padding:4px 12px 4px 4px}
-.side .thn small{margin-left:auto}.side .thn.on{background:var(--band);border-color:var(--band);color:#1d1012}
-.side .filters .sl{margin:0}
-.top{border-bottom:1px solid var(--line)}
-.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:0}
-.months button{padding:8px 6px}
-.side .filters{flex-direction:column;align-items:stretch;padding:16px;border-bottom:0}
-.side .filters input,.side .filters select{flex:none;width:100%}
-.side .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.side .chip{padding:6px 10px;font-size:13px}.side .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.side .chip i{flex:none}
-}
+.sitenav{position:sticky;top:0;z-index:50}
+.top{padding-top:clamp(12px,1.6vw,18px)}
+.mbr{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:0 max(2vw,16px);margin-bottom:clamp(10px,1.8vw,18px)}
+.mbr a{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 12px;border-radius:999px;background:rgba(29,16,18,.88);color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;line-height:1.1;white-space:nowrap}
+.mbr a svg{color:#c9a227;flex:none}
+.mbr a:hover{background:#1d1012;color:#c9a227}
+.mbr a:focus-visible{outline:3px solid #1d1012;outline-offset:2px}
+@media(max-width:480px){.mbr a{font-size:12px;padding:4px 10px;min-height:28px}}
 </style>
+<header class="top"><nav class="mbr" id="member" aria-label="Area Member (perlu login)"><a href="member/koordinator/"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pewarta Pengajar - Koordinator</a><a href="member/harian/"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Kalender · Harian</a></nav><div class="wrap brand"><img src="kalender/logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>BPK PKK KAJ</h1><p>Badan Pelayanan Keuskupan Pembaharuan Karismatik Katolik Keuskupan Agung Jakarta</p></div></div></header>
+
 <div class="wrap">
-<aside class="side" aria-label="Pilih bulan dan saring kegiatan">
-<div class="mon"><h2 class="sl">Tahun &amp; bulan</h2><label class="thn" id="thnL"><span class="sr">Pilih tahun</span><select id="thn" aria-label="Pilih tahun"></select><small id="thnN"></small></label><nav class="months" id="months" aria-label="Pilih bulan"></nav></div>
+<nav class="big" aria-label="Halaman utama">
+  <a href="kalender/"><span class="ic ic1"><img src="emblem-bpk.png" alt="" width="239" height="360"></span><div><b>Kalender Kegiatan</b><span id="kcount">Kegiatan BPK di tahun 2027</span></div><span class="ar" aria-hidden="true">→</span></a>
+  <a href="pewarta/"><span class="ic ic2"><img src="pewarta/logo/fkpm.png" alt="" width="227" height="320"><img src="pewarta/logo/fkpp.png" alt="" width="227" height="320"></span><div><b>Pewarta &amp; Pengajar</b><span>Data pewarta dan pengajar FKPM FKPP</span></div><span class="ar" aria-hidden="true">→</span></a>
+</nav>
+</div>
+
 
 <style>
-.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--soft)}
-.filters input,.filters select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
-.filters input{flex:1 1 220px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px}
-.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
-.chips.aktif .chip[aria-pressed=false]{opacity:.45}
-@media(max-width:600px){.filters{gap:8px}.filters input{flex:1 1 100%}.filters select{flex:1 1 0;width:0;padding:0 8px}.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.chip{padding:6px 8px;font-size:13px;gap:5px;justify-content:center}.chip i{flex:none;width:8px;height:8px}.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip .x{display:none}}
-.filters button:focus-visible,.filters input:focus-visible,.filters select:focus-visible,.months button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,36px);padding-top:clamp(28px,4vw,48px);padding-bottom:48px;align-items:start}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+h2{margin:0 0 14px;font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.01em;font-weight:800}
+.today{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.today .dt{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.today .dt b{font-size:clamp(48px,6vw,64px);line-height:.9;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.today .dt span{font-weight:700;font-size:17px;line-height:1.3}
+.today .dt small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.lib{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.lib.cb{background:#f4a417;color:#1d1012}
+.none{color:var(--mute);margin:0}
+.none b{color:var(--ink)}
+.ev{display:grid;grid-template-columns:12px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0;padding-top:0}
+.ev i{width:12px;height:12px;border-radius:50%;margin-top:6px}
+.ev b{display:block;font-weight:700;line-height:1.35}
+.ev .meta{color:var(--mute);font-size:14px;line-height:1.45}
+.ev .meta .jm{color:var(--ink);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev .bd{font-size:13px;font-weight:700}
+.days{display:flex;flex-direction:column;gap:0}
+.day{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.day:first-child{border-top:0;padding-top:0}
+.day .d{text-align:left}
+.day .d b{display:block;font-size:38px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.day .d span{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.day .d small{display:block;font-size:13px;color:var(--mute)}
+.day .d em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:var(--red);margin-top:4px}
+.all{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;color:var(--red);text-decoration:none}
+.all:hover{text-decoration:underline}
+.err{color:var(--mute)}
+@media(max-width:480px){.day{grid-template-columns:60px minmax(0,1fr);gap:12px}.day .d b{font-size:32px}.today{padding:18px}}
 </style>
-<style>
-[hidden]{display:none!important}
-.tahun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;padding:22px max(5vw,16px) 40px;max-width:1300px;margin:0 auto}
-@media(max-width:1280px){.tahun{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.tahun{grid-template-columns:minmax(0,1fr)}}
-.tahun>.legend{grid-column:1/-1;margin:0}
-.mini{border:0;padding:0;background:none;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;width:100%}
-.mini:focus-visible{outline:3px solid var(--flame);outline-offset:4px}
-.mini h3{margin:0 0 8px;font-size:20px;font-weight:800;letter-spacing:-.01em}.mini:hover h3{color:var(--red)}
-.ys{width:100%}.cal.ys .d{min-height:50px;padding:4px 5px;cursor:pointer}.cal.ys .dn{font-size:12px;padding:4px 5px}.cal.ys .d .n{font-size:13px}
-.ys .hl,.ys .cnt{display:none}.ys .dots{gap:2px}.ys .dots i{width:6px;height:6px}
-.calhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.calhead h2{margin:0;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
-.back{border:0;background:none;color:var(--red);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:15px;font-weight:600}
-</style>
-
-<section class="filters" id="filtersec" aria-label="Saring kegiatan"><h2 class="sl">Saring kegiatan</h2>
-<div class="chips" id="chips" role="group" aria-label="Bidang"></div>
-
-<input id="q" type="search" placeholder="Cari nama kegiatan, seksi, ruang…" aria-label="Cari">
-<select id="seksi" aria-label="Seksi"><option value="">Semua seksi</option></select>
-<select id="tempat" aria-label="Tempat"><option value="">Semua tempat</option></select>
-</section>
-</aside>
-<div class="isi">
-<style>
-.tb{padding:22px max(5vw,16px) 40px}
-@media(min-width:821px){.tb{padding:22px clamp(16px,3vw,40px) 40px}}
-.tbh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.tbs select{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;padding:0 10px;cursor:pointer}
-.tbs select:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
-.tb .hint{color:var(--mute);margin:0 0 12px;font-size:14px}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table.kg{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
-.kg th{position:sticky;top:0;z-index:2;background:var(--soft);color:var(--mute);font-weight:700;text-align:left;font-size:13px;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
-.kg td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.kg tr:last-child td{border-bottom:0}
-.kg tbody tr:hover td{background:var(--soft)}
-.kg .no{color:var(--mute);font-variant-numeric:tabular-nums;width:1%}
-.kg .jm{white-space:nowrap;font-variant-numeric:tabular-nums}
-.kg .bd{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.kg .bd i{width:9px;height:9px;border-radius:50%;flex:none}
-.kg .tg{border:0;background:none;padding:0;color:var(--red);font-weight:700;cursor:pointer;text-align:left;white-space:nowrap;font-size:14px}.kg .tg small{display:block;color:var(--mute);font-weight:400;font-size:12px}
-.kg .tg:hover{text-decoration:underline}
-@media(max-width:700px){.tw{border:0;overflow:visible}table.kg{min-width:0}.kg thead{display:none}.kg,.kg tbody{display:block}.kg tr{display:block;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}
-.kg td{display:flow-root;border:0;padding:3px 0 3px 6.5em;text-align:left}.kg td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--mute);font-size:12px;font-weight:600}.kg td.no{padding-left:0}.kg td.no::before{display:none}.kg tbody tr:hover td{background:none}}
-</style>
-<section class="tb" id="tbsec" hidden aria-label="Tabel kegiatan">
-<div class="calhead"><div class="tbh"><h2 id="tbTitle">Tabel kegiatan</h2><label class="tbs"><span class="sr">Pilih bulan</span><select id="tbBln" aria-label="Pilih bulan"></select></label></div><button class="back" id="tbBack">Kembali ke kalender</button></div>
-<p class="hint" id="tbHint"></p>
-<div class="tw"><table class="kg"><thead><tr><th>No</th><th>Tanggal</th><th>Jam</th><th>Bidang</th><th>Seksi</th><th>Kegiatan</th><th>Tempat</th><th>Ruang</th></tr></thead><tbody id="tbBody"></tbody></table></div>
-</section>
-<section class="tahun" id="tahun" aria-label="Kalender 12 bulan 2027"></section>
-
-<style>
-.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding:22px max(5vw,16px) 40px;max-width:1300px;margin:0 auto}
-@media(max-width:1180px){.main{grid-template-columns:minmax(0,1fr)}}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.cal .dn{font-size:13px;color:var(--mute);padding:6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:600}
-.cal .d{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:84px;padding:6px 7px;background:var(--bg);cursor:pointer;text-align:left;border-top:0;border-left:0;display:flex;flex-direction:column;gap:4px}
-.cal .d.out{background:var(--soft);cursor:default;color:var(--mute)}
-.cal .d .n{font-weight:800;font-size:15px}
-.cal .d.sun .n{color:var(--red)}
-.cal .d.sel{outline:3px solid var(--flame);outline-offset:-3px}
-.cal .d.today .n{background:var(--red);color:#fff;border-radius:6px;padding:0 5px;align-self:flex-start}
-.cal .d.lib{background:light-dark(#fdeced,#2a1416)}.cal .d.lib .n{color:var(--red)}.cal .d.cb .n{color:light-dark(#a86200,#f4a417)}
-.hl{font-size:11px;line-height:1.25;color:var(--red);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cb .hl{color:light-dark(#a86200,#f4a417)}
-.libur{font-size:14px;font-weight:600;color:var(--red);padding:2px 0 6px}.libur.cb{color:light-dark(#a86200,#f4a417)}
-.dots{display:flex;flex-wrap:wrap;gap:3px}
-.dots i{width:9px;height:9px;border-radius:50%}
-.cnt{font-size:12px;color:var(--mute);margin-top:auto}
-@media(max-width:820px){.legend .lb{display:none}}
-@media(max-width:520px){.cal .d{min-height:58px;padding:4px}.cnt,.hl{display:none}.dots i{width:7px;height:7px}}
-.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:13px;color:var(--mute)}
-.legend span{display:inline-flex;gap:5px;align-items:center}.legend i{width:9px;height:9px;border-radius:50%}
-</style>
-<main class="main" id="mainsec" hidden>
-<section aria-label="Kalender bulan">
-<div class="calhead"><h2 id="calTitle"></h2><button class="back" id="back">Lihat 12 bulan</button></div>
-<div class="cal" id="cal"></div>
-<div class="legend" id="legend"></div>
-</section>
-
-<style>
-.agenda h2{margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
-.agenda .hint{color:var(--mute);margin:0 0 12px;font-size:14px}
-.day{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.day .big{font-size:30px;font-weight:800;line-height:1;color:var(--red)}
-.day .wd{font-size:13px;color:var(--mute)}
-.ev{padding:6px 0 8px 12px;border-left:4px solid var(--c);margin-bottom:6px}
-.ev b{display:block;font-weight:600;line-height:1.35}
-.ev .meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
-.ev .meta span{white-space:nowrap}
-.nojam{color:var(--red);font-weight:700}.ev.nj b,.ev.nj .nojam{color:light-dark(#9e0f1b,#ff8a93)}
-.kg tr.nj td.jm,.kg tr.nj b{color:var(--red)}.kg tr.nj td.jm{font-weight:700}
-.kg tr.nj td,.kg tbody tr.nj:hover td{background:light-dark(#f8c4c9,#4d1a20);color:light-dark(#9e0f1b,#ff8a93)}.kg tr.nj td:first-child{box-shadow:inset 5px 0 0 var(--red)}.kg tr.nj td.no,.kg tr.nj td.jm,.kg tr.nj b{color:light-dark(#9e0f1b,#ff8a93)}
-.ev.nj{background:light-dark(#f8c4c9,#4d1a20);border-left-color:var(--red)!important;border-radius:0 8px 8px 0;padding-right:8px}
-@media(max-width:700px){.kg tr.nj{background:light-dark(#f8c4c9,#4d1a20);border:2px solid var(--red)}.kg tr.nj td:first-child{box-shadow:none}.kg tr.nj td,.kg tbody tr.nj:hover td{background:none}}
-.empty{padding:24px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center}
-.reset{border:0;background:none;color:var(--red);text-decoration:underline;cursor:pointer;padding:0;font-size:14px}
-details{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
-summary{cursor:pointer;font-weight:600}
-</style>
-<section class="agenda" aria-live="polite">
-<h2 id="agTitle">Agenda</h2>
-<p class="hint" id="agHint"></p>
-<div id="agenda"></div>
-<details id="lain"><summary id="lainSum">Kegiatan tanpa tanggal pasti</summary><div id="lainList"></div></details>
-</section>
+<main class="wrap main">
+  <section aria-labelledby="h-today"><h2 id="h-today">Kegiatan hari ini</h2><div class="today" id="today"><p class="none">Memuat kegiatan…</p></div></section>
+  <section aria-labelledby="h-next"><h2 id="h-next">Kegiatan terdekat</h2><div class="days" id="next"><p class="none">Memuat kegiatan…</p></div><a class="all" href="kalender/">Lihat semua di Kalender →</a></section>
 </main>
-</div>
-</div>
 
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px 0 28px}
+</style>
+<footer><div class="wrap">BPK PKK KAJ · Data kegiatan mengikuti Kalender Kegiatan BPK.</div></footer>
 
 <script>
 {
-const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const WARNA={'EVANGELISASI':'#b3121f','PEMBINAAN':'#f4a417','PELAYANAN':'#1f7a4d','PENGEMBANGAN':'#2b5fb4','SEKRETARIAT BPK':'#6b3fa0','YCCR':'#e0568a'};
 const LIBUR={'2027-01-01':['Tahun Baru 2027 Masehi',0],'2027-01-05':['Isra Mikraj Nabi Muhammad SAW',0],'2027-02-05':['Tahun Baru Imlek',1],'2027-02-06':['Tahun Baru Imlek 2578 Kongzili',0],'2027-03-08':['Hari Suci Nyepi',0],'2027-03-09':['Idul Fitri',1],'2027-03-10':['Idul Fitri 1448 H',0],'2027-03-11':['Idul Fitri 1448 H',0],'2027-03-12':['Idul Fitri',1],'2027-03-15':['Idul Fitri',1],'2027-03-25':['Wafat Yesus Kristus',1],'2027-03-26':['Wafat Yesus Kristus',0],'2027-03-28':['Paskah',0],'2027-05-01':['Hari Buruh',0],'2027-05-06':['Kenaikan Yesus Kristus',0],'2027-05-17':['Idul Adha 1448 H',0],'2027-05-18':['Idul Adha',1],'2027-05-19':['Hari Raya Waisak',1],'2027-05-20':['Hari Raya Waisak 2571 BE',0],'2027-06-01':['Hari Lahir Pancasila',0],'2027-06-06':['Tahun Baru Islam 1449 H',0],'2027-08-15':['Maulid Nabi Muhammad SAW',0],'2027-08-17':['Hari Kemerdekaan RI',0],'2027-12-24':['Kelahiran Yesus Kristus',1],'2027-12-25':['Hari Raya Natal',0],'2027-12-26':['Isra Mikraj Nabi Muhammad SAW',0]};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const JUMLAH=7;
 const $=id=>document.getElementById(id);
-let DATA=[],bulan=-1,pilih=null,TH=2027,tb=false,TBB=-1;const sel=new Set();
-const now=new Date();const todayISO=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-const bids=e=>String(e.bidang||'—').split(/\s*&\s*/);
-const warna=b=>WARNA[b]||WARNA[String(b||'').split(/\s*&\s*/)[0]]||'#8a7a7b';
-const label=b=>b==='SEKRETARIAT BPK'?'Sekretariat<span class="x"> BPK</span>':b==='YCCR'?'YCCR':esc(b.charAt(0)+b.slice(1).toLowerCase());
-function cocok(e){
-  if(sel.size&&!bids(e).some(b=>sel.has(b)))return false;
-  if($('seksi').value&&e.seksi!==$('seksi').value)return false;
-  if($('tempat').value&&e.tempat!==$('tempat').value)return false;
-  const q=$('q').value.trim().toLowerCase();
-  if(q&&!(`${e.nama} ${e.seksi} ${e.bidang} ${e.ruang} ${e.tempat}`.toLowerCase().includes(q)))return false;
-  return true;
-}
-function evHTML(e){
-  const nj=e.m==null;
-  return `<div class="ev${nj?' nj':''}" style="--c:${warna(e.bidang)}"><b>${esc(e.nama||'(tanpa nama)')}</b><div class="meta">${nj?`<span class="nojam">${e.jam?esc(e.jam)+' (jam tidak terbaca)':'Jam belum diisi'}</span>`:`<span>${esc(e.jam.replace('-','–'))}</span>`}<span>${esc(e.seksi||e.bidang)}</span>${e.tempat?`<span>${esc(e.tempat)}</span>`:''}${e.ruang?`<span>${esc(e.ruang)}</span>`:''}</div></div>`;
-}
-function renderTahun(){
-  const byDay={};DATA.forEach(e=>{if(e.tgl&&cocok(e))(byDay[e.tgl]=byDay[e.tgl]||[]).push(e)});
-  $('tahun').innerHTML=`<div class="legend">${$('legend').innerHTML}</div>`+BLN.map((nm,m)=>{
-    const st=new Date(TH,m,1).getDay(),n=new Date(TH,m+1,0).getDate();
-    let g=HARI.map(d=>`<span class="dn">${d.slice(0,3)}</span>`).join('')+'<span class="d out"></span>'.repeat(st);
-    for(let d=1;d<=n;d++){const iso=`${TH}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,lb=LIBUR[iso],ev=byDay[iso]||[],sun=(st+d-1)%7===0;
-      g+=`<span class="d${sun?' sun':''}${lb?(lb[1]?' cb':' lib'):''}"${lb?` title="${esc(lb[0])}"`:''}><span class="n">${d}</span><span class="dots">${ev.slice(0,6).map(e=>`<i style="background:${warna(e.bidang)}"></i>`).join('')}</span></span>`}
-    g+='<span class="d out"></span>'.repeat((7-(st+n)%7)%7);
-    return `<button class="mini" data-m="${m}" aria-label="${nm} ${TH}, ${Object.keys(byDay).filter(k=>k.startsWith(`${TH}-${String(m+1).padStart(2,'0')}`)).reduce((a,k)=>a+byDay[k].length,0)} kegiatan"><h3>${nm} ${TH}</h3><span class="cal ys">${g}</span></button>`}).join('');
-}
-function render(){
-  const y=TH,m=bulan,th=m<0;
-  $('thJ').textContent=TH;$('tahun').setAttribute('aria-label',`Kalender 12 bulan ${TH}`);
-  $('thnL').classList.toggle('on',tb?TBB<0:th);
-  [...$('months').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===(tb?TBB:m)));
-  $('tbBtn').setAttribute('aria-pressed',tb);$('tbBtn').textContent=tb?'Lihat Kalender':'Lihat Tabel';$('tbsec').hidden=!tb;
-  if(tb){$('tahun').hidden=true;$('mainsec').hidden=true;renderTb();return}
-  $('tahun').hidden=!th;$('mainsec').hidden=th;
-  if(th){renderTahun();return}
-  $('calTitle').textContent=`${BLN[m]} ${y}`;
-  const list=DATA.filter(e=>e.tgl&&cocok(e));
-  const byDay={};list.forEach(e=>{(byDay[e.tgl]=byDay[e.tgl]||[]).push(e)});
-  const first=new Date(y,m,1),start=first.getDay(),days=new Date(y,m+1,0).getDate();
-  let h=HARI.map(d=>`<div class="dn">${d.slice(0,3)}</div>`).join('');
-  for(let i=0;i<start;i++)h+='<div class="d out" aria-hidden="true"></div>';
-  for(let d=1;d<=days;d++){
-    const iso=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const ev=byDay[iso]||[];
-    const dow=(start+d-1)%7;const lb=LIBUR[iso];
-    h+=`<button class="d${dow===0?' sun':''}${iso===pilih?' sel':''}${iso===todayISO?' today':''}${lb?(lb[1]?' cb':' lib'):''}" data-d="${iso}" aria-label="${d} ${BLN[m]}${lb?`, ${lb[1]?'cuti bersama ':''}${esc(lb[0])}`:''}, ${ev.length} kegiatan"><span class="n">${d}</span>${lb?`<span class="hl">${lb[1]?'Cuti bersama':esc(lb[0])}</span>`:''}<span class="dots">${ev.slice(0,8).map(e=>`<i style="background:${warna(e.bidang)}"></i>`).join('')}</span>${ev.length?`<span class="cnt">${ev.length} kegiatan</span>`:''}</button>`;
-  }
-  const tail=(7-(start+days)%7)%7;for(let i=0;i<tail;i++)h+='<div class="d out" aria-hidden="true"></div>';
-  $('cal').innerHTML=h;
-  const prefix=`${y}-${String(m+1).padStart(2,'0')}`;
-  const tampil=pilih&&pilih.startsWith(prefix)?[pilih]:[...new Set([...Object.keys(byDay),...Object.keys(LIBUR)])].filter(k=>k.startsWith(prefix)).sort();
-  $('agTitle').textContent=pilih&&pilih.startsWith(prefix)?`${HARI[new Date(pilih+'T00:00').getDay()]}, ${+pilih.slice(8)} ${BLN[m]}`:`Agenda ${BLN[m]}`;
-  const total=tampil.reduce((s,k)=>s+(byDay[k]||[]).length,0);
-  $('agHint').innerHTML=pilih&&pilih.startsWith(prefix)?`${total} kegiatan. <button class="reset" id="semua">Lihat sebulan</button>`:`${total} kegiatan di ${tampil.filter(k=>byDay[k]).length} hari. Klik tanggal untuk melihat satu hari.`;
-  $('agenda').innerHTML=tampil.length&&(total||tampil.some(k=>LIBUR[k]))?tampil.map(k=>{const dt=new Date(k+'T00:00');const ev=(byDay[k]||[]).sort((a,b)=>(a.m??9999)-(b.m??9999));const lb=LIBUR[k];return ev.length||lb?`<div class="day"><div><div class="big">${dt.getDate()}</div><div class="wd">${HARI[dt.getDay()]}</div></div><div>${lb?`<div class="libur${lb[1]?' cb':''}">${lb[1]?'Cuti bersama: ':''}${esc(lb[0])}</div>`:''}${ev.map(evHTML).join('')}</div></div>`:''}).join(''):`<div class="empty">Tidak ada kegiatan yang cocok.<br><button class="reset" id="hapus">Hapus semua saringan</button></div>`;
-  const lain=DATA.filter(e=>!e.tgl&&cocok(e));
-  $('lainSum').textContent=`Kegiatan tanpa tanggal pasti (${lain.length})`;
-  $('lainList').innerHTML=lain.map(e=>`<div class="day"><div><div class="wd">${esc(e.tglTeks)}</div></div><div>${evHTML(e)}</div></div>`).join('');
-}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const nm1=b=>b==='SEKRETARIAT BPK'?'Sekretariat BPK':b==='YCCR'?'YCCR':b.charAt(0)+b.slice(1).toLowerCase();
-const nmB=b=>b?String(b).split(/\s*&\s*/).map(nm1).join(' & '):'–';
-function renderTb(){
-  const pre=TBB<0?TH+'-':`${TH}-${String(TBB+1).padStart(2,'0')}-`;
-  const pm=Array(12).fill(0);DATA.forEach(e=>{if(e.tgl&&e.tgl.startsWith(TH+'-')&&cocok(e))pm[+e.tgl.slice(5,7)-1]++});
-  $('tbBln').innerHTML=`<option value="-1">Semua bulan (${pm.reduce((a,b)=>a+b,0)})</option>`+BLN.map((b,i)=>`<option value="${i}">${b} (${pm[i]})</option>`).join('');$('tbBln').value=String(TBB);
-  const L=DATA.filter(e=>(e.tgl?e.tgl.startsWith(pre):TBB<0)&&cocok(e)).sort((a,b)=>a.tgl&&b.tgl?(a.tgl<b.tgl?-1:a.tgl>b.tgl?1:(a.m??9999)-(b.m??9999)):a.tgl?-1:b.tgl?1:0);
-  const fil=sel.size||$('seksi').value||$('tempat').value||$('q').value.trim(),tanpa=L.filter(e=>!e.tgl).length;
-  $('tbTitle').textContent=TBB<0?`Tabel kegiatan ${TH}`:`Tabel kegiatan ${BLN[TBB]} ${TH}`;
-  $('tbHint').textContent=`${L.length.toLocaleString('id-ID')} kegiatan${fil?' yang cocok dengan saringan':''}${tanpa?`, termasuk ${tanpa} tanpa tanggal pasti di bagian akhir`:''}. Klik tanggal untuk membukanya di kalender.`;
-  $('tbBody').innerHTML=L.length?L.map((e,i)=>{const dt=e.tgl?new Date(e.tgl+'T00:00'):null;
-    return `<tr${e.m==null?' class="nj"':''}><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${e.m==null?(e.jam?esc(e.jam)+' (tidak terbaca)':'Belum diisi'):esc(e.jam)}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan"><b>${esc(e.nama||'–')}</b></td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td></tr>`}).join(''):'<tr><td colspan="8" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
-}
-function isiBulan(){
-  const per={};DATA.forEach(e=>{if(e.tgl){const y=+e.tgl.slice(0,4);per[y]=(per[y]||0)+1}});
-  const th=[...new Set([2027,...Object.keys(per).map(Number)])].sort((a,b)=>a-b);if(!th.includes(TH))TH=2027;
-  $('thn').innerHTML=th.map(y=>`<option value="${y}">${y}</option>`).join('');$('thn').value=String(TH);
-  $('thnN').textContent=`${(per[TH]||0).toLocaleString('id-ID')} kegiatan`;
-  const cnt={};DATA.forEach(e=>{if(e.tgl&&e.tgl.startsWith(TH+'-')){const mm=+e.tgl.slice(5,7)-1;cnt[mm]=(cnt[mm]||0)+1}});
-  $('months').innerHTML=BLN.map((b,i)=>`<button aria-pressed="false" data-m="${i}">${b.slice(0,3)}<small>${cnt[i]||0}</small></button>`).join('');
-}
-function atas(){scrollTo(0,0);const s=document.querySelector('.isi');if(s)s.scrollTo(0,0)}
-function isiSeksi(){
-  const v=$('seksi').value;
-  const ss=[...new Set(DATA.filter(e=>!sel.size||bids(e).some(b=>sel.has(b))).map(e=>e.seksi).filter(Boolean))].sort();
-  $('seksi').innerHTML='<option value="">Semua seksi</option>'+ss.map(s=>`<option>${esc(s)}</option>`).join('');
-  $('seksi').value=ss.includes(v)?v:'';
-}
-function bangunFilter(){
-  isiBulan();
-  const uniq=k=>[...new Set(DATA.map(e=>e[k]).filter(Boolean))].sort();
-  isiSeksi();
-  $('tempat').innerHTML+=uniq('tempat').map(s=>`<option>${esc(s)}</option>`).join('');
-  const bid=[...new Set(DATA.flatMap(e=>e.bidang?bids(e):[]))].sort().sort((a,b)=>(b==='SEKRETARIAT BPK')-(a==='SEKRETARIAT BPK'));
-  $('chips').innerHTML=bid.map(b=>`<button class="chip" aria-pressed="false" data-b="${esc(b)}"><i style="background:${warna(b)}"></i><span>${label(b)}</span></button>`).join('');
-  $('legend').innerHTML=bid.map(b=>`<span class="lb"><i style="background:${warna(b)}"></i>${label(b)}</span>`).join('')+'<span><i style="background:var(--red);border-radius:2px"></i>Libur nasional</span><span><i style="background:#f4a417;border-radius:2px"></i>Cuti bersama</span>';
-}
-$('months').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(tb){const k=+b.dataset.m;TBB=TBB===k?-1:k;render();atas();return}bulan=+b.dataset.m;pilih=null;render();if(innerWidth>820)atas()});
-$('thn').addEventListener('change',()=>{TH=+$('thn').value;TBB=-1;bulan=-1;pilih=null;isiBulan();render();atas()});
-$('thnL').addEventListener('click',e=>{if(e.target.tagName==='SELECT')return;if(tb)TBB=-1;else{bulan=-1;pilih=null}render();atas()});
-$('tbBtn').addEventListener('click',()=>{tb=!tb;render();atas()});
-$('tbBln').addEventListener('change',()=>{TBB=+$('tbBln').value;render();atas()});
-$('tbBack').addEventListener('click',()=>{tb=false;render();atas()});
-$('tbBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(+g.slice(0,4)!==TH){TH=+g.slice(0,4);isiBulan()}bulan=+g.slice(5,7)-1;pilih=g;tb=false;render();atas()});
-$('tahun').addEventListener('click',e=>{const b=e.target.closest('button.mini');if(!b)return;bulan=+b.dataset.m;pilih=null;render();scrollTo(0,0);document.querySelector('.isi').scrollTo(0,0)});
-$('back').addEventListener('click',()=>{bulan=-1;pilih=null;render()});
-$('cal').addEventListener('click',e=>{const b=e.target.closest('button.d');if(!b)return;pilih=pilih===b.dataset.d?null:b.dataset.d;render()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));$('chips').classList.toggle('aktif',sel.size>0);isiSeksi();render()});
-['q','seksi','tempat'].forEach(id=>$(id).addEventListener('input',render));
-document.addEventListener('click',e=>{if(e.target.id==='semua'){pilih=null;render()}if(e.target.id==='hapus'){sel.clear();$('chips').classList.remove('aktif');isiSeksi();$('q').value='';$('seksi').value='';$('tempat').value='';[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed','false'));render()}});
-fetch('kegiatan.json').then(r=>r.json()).then(d=>{
-  DATA=d;bangunFilter();
-  bulan=-1;
-  render();
-}).catch(()=>{$('upd').textContent='Data kegiatan gagal dimuat. Muat ulang halaman.'});
+const nmB=b=>b?String(b).split(/\s*&\s*/).map(nm1).join(' & '):'';
+const wr=b=>WARNA[b]||WARNA[String(b||'').split(/\s*&\s*/)[0]]||'#8a7a7b';
+const now=new Date(),T=iso(now),t0=pd(T);
+const sel=(a,b)=>(a.m??9999)-(b.m??9999);
+const evHTML=e=>{const tp=[e.tempat,e.ruang].filter(Boolean).map(esc).join(' · ');const bd=nmB(e.bidang);
+  return `<div class="ev"><i style="background:${wr(e.bidang)}"></i><div><b>${esc(e.nama||'Kegiatan')}</b><div class="meta">${e.jam?`<span class="jm">${esc(e.jam)}</span>`:''}${e.jam&&tp?' · ':''}${tp}</div>${bd?`<div class="bd" style="color:${wr(e.bidang)}">${esc(bd)}${e.seksi?` <span style="color:var(--mute);font-weight:600">· ${esc(e.seksi)}</span>`:''}</div>`:''}</div></div>`};
+const libHTML=k=>LIBUR[k]?`<span class="lib${LIBUR[k][1]?' cb':''}">${LIBUR[k][1]?'Cuti bersama: ':''}${esc(LIBUR[k][0])}</span>`:'';
+const sisa=k=>{const n=Math.round((pd(k)-t0)/864e5);return n===1?'Besok':`${n} hari lagi`};
+
+$('today').innerHTML=`<div class="dt"><b>${now.getDate()}</b><span>${HARI[now.getDay()]}<small>${BLN[now.getMonth()]} ${now.getFullYear()}</small></span></div><p class="none">Memuat kegiatan…</p>`;
+
+fetch('kalender/kegiatan.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
+  const dated=D.filter(e=>e.tgl);
+  const th=String(now.getFullYear()<2027?2027:now.getFullYear());
+  const nTh=dated.filter(e=>e.tgl.startsWith(th+'-')).length;
+  if(nTh)$('kcount').textContent=`Kegiatan BPK di tahun ${th}`;
+  const hariIni=dated.filter(e=>e.tgl===T).sort(sel);
+  const head=$('today').querySelector('.dt').outerHTML+libHTML(T);
+  const nextAll=dated.filter(e=>e.tgl>T).sort((a,b)=>a.tgl<b.tgl?-1:a.tgl>b.tgl?1:sel(a,b));
+  if(hariIni.length){$('today').innerHTML=head+hariIni.map(evHTML).join('')}
+  else{const nx=nextAll[0];
+    $('today').innerHTML=head+`<p class="none">Tidak ada kegiatan BPK hari ini.${nx?` Kegiatan berikutnya: <b>${HARI[pd(nx.tgl).getDay()]}, ${pd(nx.tgl).getDate()} ${BLN[pd(nx.tgl).getMonth()]} ${pd(nx.tgl).getFullYear()}</b> (${sisa(nx.tgl).toLowerCase()}).`:''}</p>`}
+  const pick=nextAll.slice(0,JUMLAH);
+  if(!pick.length){$('next').innerHTML='<p class="none">Belum ada kegiatan terjadwal berikutnya.</p>';return}
+  const by={};pick.forEach(e=>{(by[e.tgl]=by[e.tgl]||[]).push(e)});
+  $('next').innerHTML=Object.keys(by).sort().map(k=>{const d=pd(k);
+    return `<div class="day"><div class="d"><b>${d.getDate()}</b><span>${HARI[d.getDay()]}</span><small>${BLN[d.getMonth()].slice(0,3)} ${d.getFullYear()}</small><em>${sisa(k)}</em></div><div>${libHTML(k)}${by[k].map(evHTML).join('')}</div></div>`}).join('');
+}).catch(()=>{
+  const m='<p class="err">Data kegiatan gagal dimuat. Muat ulang halaman, atau buka langsung Kalender Kegiatan.</p>';
+  $('today').innerHTML=$('today').querySelector('.dt').outerHTML+m;$('next').innerHTML=m;
+});
 }
 </script>
-<script src="../member/nav.js?v=202612132300" defer></script>
+<script src="member/nav.js?v=202612132300" defer></script>
 </body>
 </html>
