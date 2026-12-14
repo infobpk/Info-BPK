@@ -246,6 +246,7 @@
     document.getElementById('bpk-o').addEventListener('click', function () { var done = function () { location.reload(); }; simpanAkses(null); sb.auth.signOut({ scope: 'local' }).then(done, done); });
   }
   var jaga = { aktif: false, gerak: 0, kirim: 0, tutup: false };
+  var TOKEN = null;   // token login terakhir, untuk melepas giliran saat tab ditutup
   function mulaiJaga(email) {
     if (jaga.aktif) return;
     jaga.aktif = true;
@@ -261,12 +262,26 @@
       }, function () { /* gangguan jaringan: coba lagi pada detak berikutnya */ });
     };
     setInterval(function () { detak(false); }, 60000);
+    // Tab/browser ditutup (atau pindah halaman): lepaskan giliran seperti menekan "Keluar".
+    window.addEventListener('pagehide', function () {
+      if (jaga.tutup || !TOKEN) return;
+      try {
+        fetch(CFG.SUPABASE_URL + '/rest/v1/rpc/lepas_sesi', {
+          method: 'POST', keepalive: true,
+          headers: { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_KEY, Authorization: 'Bearer ' + TOKEN },
+          body: JSON.stringify({ p_perangkat: idPerangkat() })
+        }).catch(function () {});
+      } catch (x) { /* abaikan: giliran tetap lepas sendiri setelah batas menit */ }
+    });
+    // Halaman dibuka kembali dari tombol Back/riwayat: minta giliran lagi.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { jaga.gerak = Date.now(); detak(true); } });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { jaga.gerak = Date.now(); detak(true); } });
   }
 
   var sudah = false;
   function lanjut(session) {
     if (!session) { simpanAkses(null); layarMasuk(); return Promise.resolve(); }
+    TOKEN = session.access_token || TOKEN;
     if (sudah) return Promise.resolve();
     layarMuat('Memeriksa akses…');
     var user = session.user;
@@ -310,7 +325,7 @@
       if (!window.supabase || !window.supabase.createClient) { layarGalat('Pustaka login tidak bisa dimuat. Periksa koneksi internet lalu muat ulang halaman.'); return; }
       sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'bpk-member-auth' } });
       sb.auth.getSession().then(function (r) { return lanjut(r.data && r.data.session); }).catch(function () { layarMasuk(); });
-      sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_OUT') { simpanAkses(null); if (sudah) location.reload(); } });
+      sb.auth.onAuthStateChange(function (ev, ses) { TOKEN = ses ? ses.access_token : null; if (ev === 'SIGNED_OUT') { simpanAkses(null); if (sudah) location.reload(); } });
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', jalan); else jalan();
   }
