@@ -8,5 +8,8 @@
 // JANGAN PERNAH menaruh "service_role" / "secret" key di sini.
 window.BPK_SUPABASE = {
   SUPABASE_URL: 'https://tzkwrtjqnqgaowxfomvb.supabase.co',
-  SUPABASE_KEY: 'sb_publishable_YQb-C1Ezb-kvWicfa_Nj-w_JJix6NOX'
+  SUPABASE_KEY: 'sb_publishable_YQb-C1Ezb-kvWicfa_Nj-w_JJix6NOX',
+  // Login dengan ID: member mengetik ID (tanpa @), lalu {id} diganti dengan ID itu.
+  // Contoh: ID "budi.s" -> akun Supabase "info.bpkpkk.kaj+budi.s@gmail.com".
+  ID_EMAIL: 'info.bpkpkk.kaj+{id}@gmail.com'
 };

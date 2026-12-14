@@ -11,6 +11,22 @@
   };
   var sb = null, opsi = {}, gate = null;
 
+  // --- Login dengan ID ---
+  var POLA_ID = CFG.ID_EMAIL || '';
+  function keEmail(isi) {
+    isi = String(isi || '').trim();
+    if (isi.indexOf('@') >= 0 || !POLA_ID) return isi;
+    return POLA_ID.replace('{id}', isi.toLowerCase());
+  }
+  function namaTampil(email) {
+    if (!POLA_ID || !email) return email || '';
+    var a = POLA_ID.split('{id}');
+    var e = String(email).toLowerCase();
+    if (a.length === 2 && e.indexOf(a[0].toLowerCase()) === 0 && e.slice(-a[1].length) === a[1].toLowerCase() && e.length > a[0].length + a[1].length)
+      return email.slice(a[0].length, email.length - a[1].length);
+    return email;
+  }
+
   var css = '' +
     '#bpk-gate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;' +
     'background:light-dark(#fbf3f3,#170c0d);color:light-dark(#1d1012,#f6eded);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light dark;overflow:auto}' +
@@ -59,7 +75,7 @@
   }
   function pesanGalat(e) {
     var m = (e && (e.message || e.error_description || e)) + '';
-    if (/invalid login credentials/i.test(m)) return 'Email atau kata sandi salah.';
+    if (/invalid login credentials/i.test(m)) return 'ID/email atau kata sandi salah.';
     if (/email not confirmed/i.test(m)) return 'Akun ini belum dikonfirmasi. Minta admin mencentang "Auto Confirm" atau mengonfirmasi akun Anda.';
     if (/rate limit|too many/i.test(m)) return 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.';
     if (/password should be at least|at least \d+ char/i.test(m)) return 'Kata sandi terlalu pendek (minimal 8 karakter).';
@@ -89,9 +105,9 @@
 
   function layarMasuk(galat) {
     tampil(
-      '<p>Masuk dengan email dan kata sandi yang diberikan admin.</p>' +
+      '<p>Masuk dengan ID (atau email) dan kata sandi yang diberikan admin.</p>' +
       '<form id="bpk-f" novalidate>' +
-      '<label for="bpk-e">Email</label><input id="bpk-e" type="email" autocomplete="username" inputmode="email" required>' +
+      '<label for="bpk-e">ID atau email</label><input id="bpk-e" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>' +
       '<label for="bpk-p">Kata sandi</label><input id="bpk-p" type="password" autocomplete="current-password" required>' +
       '<label class="gt"><input type="checkbox" id="bpk-l"> Tampilkan kata sandi</label>' +
       '<button class="gp" type="submit" id="bpk-s">Masuk</button>' +
@@ -104,9 +120,9 @@
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var g = document.getElementById('bpk-g'), s = document.getElementById('bpk-s');
-      if (!e.value.trim() || !p.value) { g.textContent = 'Isi email dan kata sandi.'; return; }
+      if (!e.value.trim() || !p.value) { g.textContent = 'Isi ID atau email, dan kata sandi.'; return; }
       s.disabled = true; s.textContent = 'Memeriksa…'; g.textContent = '';
-      sb.auth.signInWithPassword({ email: e.value.trim(), password: p.value }).then(function (r) {
+      sb.auth.signInWithPassword({ email: keEmail(e.value), password: p.value }).then(function (r) {
         if (r.error) throw r.error;
         try { localStorage.setItem('bpk-email', e.value.trim()); } catch (x) {}
         return lanjut(r.data.session);
@@ -115,7 +131,7 @@
   }
 
   function layarTanpaAkses(email) {
-    tampil('<p>Akun <b>' + esc(email) + '</b> belum punya akses ke halaman ini. Hubungi admin BPK bila Anda seharusnya bisa membukanya.</p>' +
+    tampil('<p>Akun <b>' + esc(namaTampil(email)) + '</b> belum punya akses ke halaman ini. Hubungi admin BPK bila Anda seharusnya bisa membukanya.</p>' +
       '<button class="gp" type="button" id="bpk-o">Masuk dengan akun lain</button>' + kembali());
     document.getElementById('bpk-o').addEventListener('click', keluar);
   }
@@ -155,7 +171,7 @@
 
   function simpanAkses(m) {
     try {
-      if (m) localStorage.setItem('bpk-member-akses', JSON.stringify({ koordinator: !!m.koordinator, harian: !!m.harian, admin: !!m.admin }));
+      if (m) localStorage.setItem('bpk-member-akses', JSON.stringify({ koordinator: !!m.koordinator, harian: !!(m.harian || m.unggah_harian), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian) }));
       else localStorage.removeItem('bpk-member-akses');
     } catch (x) {}
     if (window.BPKNav) window.BPKNav();
@@ -163,8 +179,10 @@
 
   function keluar() {
     simpanAkses(null);
+    jaga.tutup = true;
     var done = function () { location.reload(); };
-    sb.auth.signOut().then(done, done);
+    var lepas = sb.rpc('lepas_sesi', { p_perangkat: idPerangkat() }).then(function () {}, function () {});
+    lepas.then(function () { return sb.auth.signOut({ scope: 'local' }); }).then(done, done);
   }
 
   function pasangBar(email, member) {
@@ -172,11 +190,11 @@
     var akar = opsi.akar || '../../';
     var links = '';
     if (member.koordinator && opsi.hal !== 'koordinator') links += '<a href="' + akar + 'member/koordinator/">Pewarta &amp; Pengajar (Koordinator)</a>';
-    if (member.harian && opsi.hal !== 'harian') links += '<a href="' + akar + 'member/harian/">Kalender Kegiatan (Harian)</a>';
-    if (member.admin && opsi.hal !== 'admin') links += '<a href="' + akar + 'member/admin/">Unggah data (admin)</a>';
+    if ((member.harian || member.unggah_harian) && opsi.hal !== 'harian') links += '<a href="' + akar + 'member/harian/">Kalender Kegiatan (Harian)</a>';
+    if ((member.admin || member.unggah_harian) && opsi.hal !== 'admin') links += '<a href="' + akar + 'member/admin/">Unggah data</a>';
     var bar = el('div', { id: 'bpk-bar' },
-      '<button type="button" aria-expanded="false" aria-controls="bpk-bm"><i aria-hidden="true"></i><span>' + esc(email) + '</span></button>' +
-      '<div class="bm" id="bpk-bm" hidden><small>Masuk sebagai ' + esc(email) + '</small>' + links +
+      '<button type="button" aria-expanded="false" aria-controls="bpk-bm"><i aria-hidden="true"></i><span>' + esc(namaTampil(email)) + '</span></button>' +
+      '<div class="bm" id="bpk-bm" hidden><small>Masuk sebagai ' + esc(namaTampil(email)) + '</small>' + links +
       '<button type="button" data-a="sandi">Ganti kata sandi</button><button type="button" data-a="keluar">Keluar</button></div>');
     document.body.appendChild(bar);
     var tb = bar.querySelector('button'), m = bar.querySelector('.bm');
@@ -189,23 +207,85 @@
     });
   }
 
+
+  // --- Giliran ID: satu akun dipakai di satu perangkat pada satu waktu (admin tidak dibatasi) ---
+  function idPerangkat() {
+    try {
+      var v = localStorage.getItem('bpk-perangkat');
+      if (!v) {
+        v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2));
+        localStorage.setItem('bpk-perangkat', v);
+      }
+      return v;
+    } catch (x) { return 'tanpa-penyimpanan'; }
+  }
+  function jamWIB(t) {
+    try { return new Date(t).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }).replace(':', '.') + ' WIB'; }
+    catch (x) { return ''; }
+  }
+  function klaim() {
+    return sb.rpc('klaim_sesi', { p_perangkat: idPerangkat() }).then(function (r) {
+      if (r.error) {
+        // Fungsi belum dipasang (SQL giliran belum dijalankan): jangan mengunci member.
+        if (/klaim_sesi|PGRST202|does not exist|schema cache/i.test((r.error.code || '') + ' ' + (r.error.message || ''))) return { ok: true };
+        throw r.error;
+      }
+      return r.data || { ok: true };
+    });
+  }
+  function layarDipakai(email, h, tadiMasuk) {
+    var jam = h && h.bebas ? jamWIB(h.bebas) : '';
+    var teks = tadiMasuk
+      ? 'ID <b>' + esc(namaTampil(email)) + '</b> sekarang sedang dipakai di perangkat lain, jadi halaman ini ditutup.'
+      : 'ID <b>' + esc(namaTampil(email)) + '</b> sedang dipakai di perangkat lain.';
+    tampil('<p>' + teks + (jam ? ' Bisa dicoba lagi sekitar pukul <b>' + esc(jam) + '</b>.' : '') + '</p>' +
+      '<p>Satu ID hanya bisa dipakai di satu perangkat pada satu waktu. ID bisa dipakai lagi setelah pemakainya menekan "Keluar" atau tidak aktif selama ' + esc((h && h.menit) || 15) + ' menit.</p>' +
+      '<button class="gp" type="button" id="bpk-r">Coba lagi</button>' +
+      '<button class="gs" type="button" id="bpk-o">Masuk dengan ID lain</button>' + kembali());
+    document.getElementById('bpk-r').addEventListener('click', function () { location.reload(); });
+    document.getElementById('bpk-o').addEventListener('click', function () { var done = function () { location.reload(); }; simpanAkses(null); sb.auth.signOut({ scope: 'local' }).then(done, done); });
+  }
+  var jaga = { aktif: false, gerak: 0, kirim: 0, tutup: false };
+  function mulaiJaga(email) {
+    if (jaga.aktif) return;
+    jaga.aktif = true;
+    jaga.gerak = jaga.kirim = Date.now();
+    var catat = function () { jaga.gerak = Date.now(); };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(function (e) { window.addEventListener(e, catat, { passive: true, capture: true }); });
+    var detak = function (paksa) {
+      if (jaga.tutup || document.visibilityState !== 'visible') return;
+      if (!paksa && jaga.gerak <= jaga.kirim) return;   // tidak ada gerakan sejak tanda terakhir
+      jaga.kirim = Date.now();
+      klaim().then(function (h) {
+        if (h && h.ok === false && h.alasan !== 'login') { jaga.tutup = true; var b = document.getElementById('bpk-bar'); if (b) b.remove(); layarDipakai(email, h, true); }
+      }, function () { /* gangguan jaringan: coba lagi pada detak berikutnya */ });
+    };
+    setInterval(function () { detak(false); }, 60000);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { jaga.gerak = Date.now(); detak(true); } });
+  }
+
   var sudah = false;
   function lanjut(session) {
     if (!session) { simpanAkses(null); layarMasuk(); return Promise.resolve(); }
     if (sudah) return Promise.resolve();
     layarMuat('Memeriksa akses…');
     var user = session.user;
-    return sb.from('member').select('koordinator,harian,penyetuju,admin,nama').eq('user_id', user.id).maybeSingle().then(function (r) {
+    return sb.from('member').select('*').eq('user_id', user.id).maybeSingle().then(function (r) {
       if (r.error) throw r.error;
       var m = r.data || {};
       simpanAkses(m);
-      var boleh = opsi.hal === 'admin' ? m.admin : (m[opsi.hal] || m.admin);
+      var boleh = opsi.hal === 'admin' ? (m.admin || m.unggah_harian) : (m[opsi.hal] || m.admin || (opsi.hal === 'harian' && m.unggah_harian));
       if (!boleh) { layarTanpaAkses(user.email); return; }
-      sudah = true;
-      layarMuat('Memuat data…');
-      return Promise.resolve(opsi.siap({ sb: sb, user: user, member: m })).then(function () {
-        tutupGate();
-        pasangBar(user.email, m);
+      var cek = m.admin ? Promise.resolve({ ok: true }) : klaim();
+      return cek.then(function (h) {
+        if (h && h.ok === false) { layarDipakai(user.email, h, false); return; }
+        sudah = true;
+        layarMuat('Memuat data…');
+        return Promise.resolve(opsi.siap({ sb: sb, user: user, member: m })).then(function () {
+          tutupGate();
+          pasangBar(user.email, m);
+          if (!m.admin) mulaiJaga(user.email);
+        });
       });
     }).catch(function (err) {
       sudah = false;
@@ -235,5 +315,5 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', jalan); else jalan();
   }
 
-  window.BPKMember = { mulai: mulai, ambilData: ambilData, esc: esc, pesanGalat: pesanGalat, client: function () { return sb; } };
+  window.BPKMember = { mulai: mulai, namaTampil: namaTampil, keEmail: keEmail, ambilData: ambilData, esc: esc, pesanGalat: pesanGalat, client: function () { return sb; } };
 })();
