@@ -69,6 +69,11 @@ html body{--snh:52px}
 html body .side{top:var(--snh)}
 @media(min-width:900px){html body .wrap>.side{top:calc(var(--snh) + 16px);max-height:calc(100vh - var(--snh) - 32px)}}
 @media print{html body .sitenav{position:static}}
+html body .sitenav a,html body .sitenav a.sn-home{color:#fff}
+html body .sitenav a.sn-home{padding-left:14px}
+html body .sitenav a.sn-home:hover{color:#fff;background:rgba(255,255,255,.08)}
+html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:hover{background:var(--band,#c9a227);color:var(--sn-aktif-teks,#1d1012);border-bottom-color:transparent}
+@media(max-width:480px){html body .sitenav a.sn-home{padding-left:12px}html body .sitenav .sn-in.sn-penuh a.sn-home{padding-left:7px}}
 </style>"""
 
 
@@ -157,6 +162,7 @@ NAV_HARIAN = """<style>
 .sitenav a:focus-visible{outline:3px solid #c9a227;outline-offset:-3px}
 .sitenav .sn-s{display:none}
 @media(max-width:480px){.sitenav .sn-l{display:none}.sitenav .sn-s{display:inline}.sitenav a{padding:0 12px}}
+.sitenav{--sn-aktif-teks:#fff}
 </style>
 <nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">Halaman Utama</span><span class="sn-s">Utama</span></a><a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a></div></nav>
 """
@@ -288,6 +294,10 @@ def harian(sumber):
     assert s.count(lama) == 1, 'pemuat kalender/meta tidak ditemukan'
     s = s.replace(lama, "return;const m=await DB.doc('kalender/meta').get();")
     s = s.replace('<body>', '<body>\n' + NAV_HARIAN, 1)
+    if 'rel="icon"' not in s:
+        s = s.replace('</head>', '<link rel="icon" type="image/png" sizes="64x64" href="../../favicon.png">\n'
+                      '<link rel="icon" type="image/png" sizes="512x512" href="../../favicon-512.png">\n'
+                      '<link rel="apple-touch-icon" href="../../apple-touch-icon.png">\n</head>', 1)
     s = sisip_sticky(s)
     s = re.sub(r'<title>([^<]*)</title>', r'<title>Kalender Kegiatan BPK (Versi Harian)</title><meta name="robots" content="noindex,nofollow">', s, count=1)
     s = s.replace('</body>', SHIM_HARIAN.replace('VERSI', VERSI) + '</body>', 1)

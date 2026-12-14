@@ -60,6 +60,11 @@ html body{--snh:52px}
 html body .side{top:var(--snh)}
 @media(min-width:900px){html body .wrap>.side{top:calc(var(--snh) + 16px);max-height:calc(100vh - var(--snh) - 32px)}}
 @media print{html body .sitenav{position:static}}
+html body .sitenav a,html body .sitenav a.sn-home{color:#fff}
+html body .sitenav a.sn-home{padding-left:14px}
+html body .sitenav a.sn-home:hover{color:#fff;background:rgba(255,255,255,.08)}
+html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:hover{background:var(--band,#c9a227);color:var(--sn-aktif-teks,#1d1012);border-bottom-color:transparent}
+@media(max-width:480px){html body .sitenav a.sn-home{padding-left:12px}html body .sitenav .sn-in.sn-penuh a.sn-home{padding-left:7px}}
 </style>
 <nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">Halaman Utama</span><span class="sn-s">Utama</span></a><a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="../koordinator/"><span class="sn-l">Versi Koordinator</span><span class="sn-s">Koordinator</span></a><a href="../harian/"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a><a href="./" aria-current="page" data-sn-end><span class="sn-l">Unggah Data</span><span class="sn-s">Unggah</span></a></div></nav>
 <main class="wrap">

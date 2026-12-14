@@ -227,6 +227,11 @@ html body{--snh:52px}
 html body .side{top:var(--snh)}
 @media(min-width:900px){html body .wrap>.side{top:calc(var(--snh) + 16px);max-height:calc(100vh - var(--snh) - 32px)}}
 @media print{html body .sitenav{position:static}}
+html body .sitenav a,html body .sitenav a.sn-home{color:#fff}
+html body .sitenav a.sn-home{padding-left:14px}
+html body .sitenav a.sn-home:hover{color:#fff;background:rgba(255,255,255,.08)}
+html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:hover{background:var(--band,#c9a227);color:var(--sn-aktif-teks,#1d1012);border-bottom-color:transparent}
+@media(max-width:480px){html body .sitenav a.sn-home{padding-left:12px}html body .sitenav .sn-in.sn-penuh a.sn-home{padding-left:7px}}
 </style>
 <style>
 .sitenav{flex:none;position:relative;z-index:50;background:#1d1012;color:#fff;font:600 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;padding:0 max(5vw,16px)}
@@ -672,5 +677,5 @@ if (location.hash && location.hash !== '#pewarta') { try { history.replaceState(
 route(true);
 }
 </script>
-<script src="../member/nav.js?v=202612132300" defer></script>
+<script src="../member/nav.js?v=202612142321" defer></script>
 </body></html>
