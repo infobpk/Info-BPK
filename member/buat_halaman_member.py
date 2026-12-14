@@ -73,6 +73,9 @@ html body .side{top:var(--snh)}
 
 
 def sisip_sticky(s):
+    # label menu kiri: "Halaman Utama" (di HP: "Utama")
+    s = s.replace('<span class="sn-l">BPK PKK KAJ</span><span class="sn-s">BPK</span>',
+                  '<span class="sn-l">Halaman Utama</span><span class="sn-s">Utama</span>')
     s = re.sub(r'<style id="bpk-sticky">.*?</style>\n?', '', s, flags=re.S)
     return s.replace('<body>', '<body>\n' + STICKY, 1)
 
@@ -177,7 +180,15 @@ SHIM_HARIAN = r"""<script src="../nav.js?v=VERSI" defer></script>
         var q = await sb.from(T).upsert({ path: path, isi: obj, diubah: new Date().toISOString() });
         if (q.error) throw q.error;
       },
-      onSnapshot: function (cb, err) { return pantau(r.get, cb, err); }
+      onSnapshot: function (cb, err) {
+        // Cek dulu kolom "diubah" (kecil); isi lengkap hanya diambil bila berubah.
+        var tanda = async function () {
+          var q = await sb.from(T).select('diubah').eq('path', path).maybeSingle();
+          if (q.error) throw q.error;
+          return q.data ? q.data.diubah : '-';
+        };
+        return pantau(r.get, cb, err, tanda);
+      }
     };
     return r;
   }
@@ -189,15 +200,30 @@ SHIM_HARIAN = r"""<script src="../nav.js?v=VERSI" defer></script>
       var docs = q.data.map(function (x) { return { id: x.path.slice(awal.length), data: function () { return x.isi; } }; });
       return { docs: docs, size: docs.length };
     };
-    return { doc: function (id) { return ref(awal + id); }, onSnapshot: function (cb, err) { return pantau(ambil, cb, err); } };
+    var tanda = async function () {
+      var q = await sb.from(T).select('path,diubah').like('path', awal + '%');
+      if (q.error) throw q.error;
+      return q.data.map(function (x) { return x.path + '@' + x.diubah; }).sort().join('|');
+    };
+    return { doc: function (id) { return ref(awal + id); }, onSnapshot: function (cb, err) { return pantau(ambil, cb, err, tanda); } };
   }
-  // Pengganti "onSnapshot": baca sekarang, lalu baca ulang tiap 30 detik dan saat halaman dibuka lagi.
-  function pantau(ambil, cb, err) {
-    var mati = false;
-    var jalan = function () { if (!mati) ambil().then(function (s) { if (!mati) cb(s); }, function (e) { if (!mati && err) err(e); }); };
-    jalan();
-    var t = setInterval(jalan, 30000);
-    var v = function () { if (document.visibilityState === 'visible') jalan(); };
+  // Pengganti "onSnapshot": baca sekarang, lalu tiap 30 detik (hanya saat halaman terlihat)
+  // periksa tanda perubahan; data lengkap diambil ulang hanya bila ada yang berubah.
+  function pantau(ambil, cb, err, tanda) {
+    var mati = false, akhir = null, sibuk = false;
+    var muat = function () { return ambil().then(function (s) { if (!mati) cb(s); }); };
+    var jalan = async function (paksa) {
+      if (mati || sibuk || (!paksa && document.visibilityState !== 'visible')) return;
+      sibuk = true;
+      try {
+        var t = tanda ? await tanda() : null;
+        if (paksa || !tanda || t !== akhir) { await muat(); akhir = t; }
+      } catch (e) { if (!mati && err) err(e); }
+      sibuk = false;
+    };
+    jalan(true);
+    var t = setInterval(function () { jalan(false); }, 30000);
+    var v = function () { if (document.visibilityState === 'visible') jalan(false); };
     document.addEventListener('visibilitychange', v);
     return function () { mati = true; clearInterval(t); document.removeEventListener('visibilitychange', v); };
   }
@@ -208,6 +234,15 @@ SHIM_HARIAN = r"""<script src="../nav.js?v=VERSI" defer></script>
     canEdit: async function () { return !!M.penyetuju; }
   };
   window.claude = { use: async function (n) { return n === 'db' ? DB : n === 'user' ? USER : null; } };
+  // Simpan hasil Import CSV ke data_halaman 'harian' (sama dengan halaman Unggah Data).
+  window.BPKSimpanHarian = async function (all, at) {
+    var B = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    var w = new Date(at + 7 * 3600000);
+    var p2 = function (n) { return String(n).padStart(2, '0'); };
+    var label = w.getUTCDate() + ' ' + B[w.getUTCMonth()] + ' ' + w.getUTCFullYear() + ', ' + p2(w.getUTCHours()) + '.' + p2(w.getUTCMinutes()) + ' WIB';
+    var q = await sb.from('data_halaman').upsert({ id: 'harian', isi: JSON.stringify(all), label: label, diperbarui: new Date(at).toISOString() });
+    if (q.error) throw q.error;
+  };
   window.BPKHarianData = function () {
     return Promise.resolve({ ok: true, json: function () { return Promise.resolve(ISI); } });
   };
@@ -217,6 +252,7 @@ SHIM_HARIAN = r"""<script src="../nav.js?v=VERSI" defer></script>
     akar: '../../',
     siap: async function (x) {
       sb = x.sb; M = x.member; UID = x.user.id;
+      window.BPK_UNGGAH = !!(M.admin || M.unggah_harian);
       var d = await BPKMember.ambilData('harian');
       ISI = JSON.parse(d.isi);
       window.BPK_SNAP_AT = Date.parse(d.diperbarui) || 0;
@@ -238,6 +274,19 @@ def harian(sumber):
     s = s.replace("fetch('data.json')", 'BPKHarianData()')
     s, n = re.subn(r'const SNAP_AT=(\+new Date\([^)]*\));', r'const SNAP_AT=window.BPK_SNAP_AT||\1;', s, count=1)
     assert n == 1, 'SNAP_AT tidak ditemukan'
+    # Data kegiatan hanya berubah lewat halaman Unggah Data (admin):
+    # tombol "Perbarui data" / "Import CSV" dihilangkan, dan data hasil Import CSV lama di database tidak dipakai.
+    # Tombol "Import CSV" hanya untuk admin dan member yang dicentang "unggah_harian";
+    # hasilnya disimpan ke tempat yang sama dengan halaman Unggah Data (data_halaman 'harian').
+    s, n = re.subn(r'function tombol\(\)\{[^}]*\}', "function tombol(){$('liveB').hidden=true;$('csvB').hidden=!window.BPK_UNGGAH}", s, count=1)
+    assert n == 1, 'fungsi tombol tidak ditemukan'
+    s, n = re.subn(r'async function simpan\(all,at\)\{.*?\}\}(?=\s*function csv\()',
+                   "async function simpan(all,at){try{await window.BPKSimpanHarian(all,at);lapor('Data berhasil diperbarui untuk semua orang.')}"
+                   "catch(e){lapor('Data terbaru tampil di layar Anda, tetapi gagal disimpan untuk semua orang. Coba lagi.')}}", s, count=1, flags=re.S)
+    assert n == 1, 'fungsi simpan tidak ditemukan'
+    lama = "if(!DB)return;const m=await DB.doc('kalender/meta').get();"
+    assert s.count(lama) == 1, 'pemuat kalender/meta tidak ditemukan'
+    s = s.replace(lama, "return;const m=await DB.doc('kalender/meta').get();")
     s = s.replace('<body>', '<body>\n' + NAV_HARIAN, 1)
     s = sisip_sticky(s)
     s = re.sub(r'<title>([^<]*)</title>', r'<title>Kalender Kegiatan BPK (Versi Harian)</title><meta name="robots" content="noindex,nofollow">', s, count=1)

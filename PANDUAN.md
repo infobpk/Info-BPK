@@ -1,0 +1,126 @@
+# Panduan Situs Info BPK PKK KAJ
+
+Alamat situs: https://infobpk.github.io/Info-BPK/
+Repo: https://github.com/infobpk/Info-BPK (publik, jadi siapa pun bisa membaca isinya)
+
+> **Aturan utama:** repo ini publik. **Data pribadi tidak boleh masuk ke repo.** Data pribadi
+> mencakup nomor HP/WA, umur, nama pengisi formulir, dan biaya. Data pribadi hanya disimpan di
+> Supabase lewat halaman **Unggah Data**.
+
+---
+
+## 1. Susunan situs
+
+| Halaman | Alamat | Sumber data | Siapa yang bisa membuka |
+|---|---|---|---|
+| Halaman Utama | `/` | `kalender/kegiatan.json` | semua orang |
+| Kalender Kegiatan | `/kalender/` | `kalender/kegiatan.json` | semua orang |
+| Pewarta & Pengajar | `/pewarta/` | data di dalam `pewarta/index.html` (tanpa umur & HP) | semua orang |
+| Versi Koordinator | `/member/koordinator/` | Supabase `data_halaman` id `koordinator` | member dengan akses **koordinator** |
+| Versi Harian | `/member/harian/` | Supabase `data_halaman` id `harian` | member dengan akses **harian** |
+| Unggah Data | `/member/admin/` | Supabase | **admin** (dan member yang diberi hak **unggah_harian**, bila fiturnya diaktifkan) |
+
+Semua sumber data berasal dari **Google Sheet**:
+- **Tim FKPP_Data 2026_061** (id `19GEszf5R7Sh7UygCusHJHq6zex44Cf_UrpMkVmHd_F0`) dipakai untuk Pewarta & Pengajar. Tab **User ID** berisi daftar akun member.
+- **Sheet isian Google Form "Tambah kegiatan"** dipakai untuk Kalender dan Versi Harian.
+
+Tidak ada data yang berubah otomatis. Data di situs hanya berubah lewat **push ke GitHub** atau **Unggah Data**.
+
+## 2. Isi folder
+
+```
+index.html                 Halaman Utama
+kalender/index.html        Kalender umum (teks "Data diperbarui ..." ada di file ini)
+kalender/kegiatan.json     Data kegiatan umum (tanpa data pribadi)
+pewarta/index.html         Pewarta & Pengajar umum (data tertanam di <script id="data">)
+pewarta/foto/, logo/       Foto pengajar dan logo
+member/config.js           Alamat Supabase + kunci publik + pola email ID
+member/akses.js            Layar login, login dengan ID, giliran satu perangkat, menu member
+member/nav.js              Menambahkan link Versi Koordinator/Harian ke menu atas setelah login
+member/koordinator/        DIBUAT OTOMATIS dari pewarta/index.html (jangan disunting langsung)
+member/harian/             DIBUAT OTOMATIS dari member/sumber/harian-artifact.html
+member/admin/index.html    Halaman Unggah Data
+member/buat_halaman_member.py   Skrip pembuat halaman member (lihat bagian 5)
+member/sumber/             Sumber halaman Versi Harian (tanpa data)
+member/*.sql               SQL Supabase (lihat bagian 6)
+```
+
+## 3. Memperbarui data (lewat Claude)
+
+Gunakan skill **perbarui-situs-bpk** dengan perintah *"perbarui data kalender"* atau *"perbarui data pewarta"*.
+Claude menyiapkan dua jenis file:
+
+| Jenis | Contoh | Tujuan |
+|---|---|---|
+| File untuk GitHub | `kalender/kegiatan.json` + `kalender/index.html`, atau `pewarta/index.html` | timpa di folder repo, lalu Commit dan Push |
+| File RAHASIA | `data-harian.json`, `data-koordinator.json` | unggah di `/member/admin/`, **jangan disimpan di repo** |
+
+Saat mengunggah di Unggah Data, isi kotak **"Data per"** dengan waktu data diambil dari Sheet,
+misalnya `14 Des 2026, 13.05 WIB`.
+
+**Versi Harian tanpa Claude:** buka Sheet kegiatan, pilih File, Download, lalu CSV. Unggah file CSV itu di bagian Data Harian di halaman Unggah Data.
+
+## 4. Mengubah tampilan atau menambah halaman
+
+- Ubah file di repo secara langsung. Jangan mengubahnya lewat artifact lama, karena artifact lama tidak punya menu, login, dan banner versi situs.
+- Halaman baru boleh dicoba dulu sebagai artifact. Setelah desainnya selesai, minta Claude memasukkannya ke repo. Claude akan menambahkan menu, banner yang menempel, dan tautan dari Halaman Utama. Kalau halaman itu memuat data pribadi, Claude menaruhnya di Area Member.
+- Perubahan kecil seperti salah ketik bisa disunting langsung di github.com. Buka file-nya, klik ikon pensil, ubah teksnya, lalu klik Commit changes.
+- Saat menimpa file di Finder, **ganti per file**. Jangan pilih Replace pada seluruh folder, karena foto dan data di dalamnya bisa ikut terhapus.
+
+## 5. Skrip `member/buat_halaman_member.py`
+
+Jalankan skrip ini setelah tampilan halaman umum diubah:
+```
+python3 member/buat_halaman_member.py                      # Versi Koordinator + menu/banner di halaman umum
+python3 member/buat_halaman_member.py --harian member/sumber/harian-artifact.html   # Versi Harian
+```
+Skrip ini:
+- membuat ulang `member/koordinator/index.html` dari `pewarta/index.html`;
+- memasang `member/nav.js?v=...`, label "Halaman Utama", dan banner yang menempel di semua halaman;
+- membuat `member/harian/index.html` dari sumbernya. Datanya kemudian dibaca dari Supabase, tombol Import CSV hanya muncul untuk admin dan pengunggah harian, dan persetujuan diperiksa tiap 30 detik saat tab terlihat.
+
+Untuk pembaruan **data saja**, skrip ini tidak perlu dijalankan.
+
+## 6. Supabase (login dan data rahasia)
+
+Proyek **InfoBPKPKKAJ** di supabase.com, paket Free. Proyek gratis berhenti sementara (pause) kalau
+tidak aktif selama 7 hari.
+
+| Tabel | Isi |
+|---|---|
+| `member` | akun dan akses: `koordinator`, `harian`, `penyetuju`, `admin` (dan `unggah_harian` bila diaktifkan) |
+| `data_halaman` | data lengkap Koordinator dan Harian, diisi lewat Unggah Data |
+| `harian_catatan` | persetujuan dan penghitung kunjungan Versi Harian |
+| `pengaturan` | `menit_giliran`: berapa menit tidak aktif sebelum ID boleh dipakai perangkat lain (awal 15) |
+| `sesi_id` | perangkat yang sedang memakai tiap ID |
+
+File SQL di folder `member/`:
+- `setup-supabase.sql`: susunan lengkap, untuk catatan atau proyek baru.
+- `giliran-id.sql`: aturan satu ID untuk satu perangkat pada satu waktu. Sudah dijalankan.
+- `tambah-pengunggah.sql`: hak `unggah_harian`, opsional. Jalankan kalau fitur ini diperlukan.
+- `ganti-id.sql`: untuk mengganti ID seseorang. Ubah 2 nilai di dalamnya, lalu Run.
+
+### Tugas admin sehari-hari
+- **Menambah 1 member:** buka Authentication, Users, Add user. Isi email `info.bpkpkk.kaj+ID@gmail.com`, isi kata sandi (minimal 6 karakter), lalu centang **Auto Confirm User**. Setelah itu buka Table Editor, `member`, dan ubah aksesnya menjadi TRUE.
+- **Menambah banyak member:** siapkan Sheet dengan kolom Nama, ID, Akses, dan Kata sandi. Minta Claude membuatkan SQL pendaftarannya, lalu jalankan di SQL Editor. SQL ini aman dijalankan ulang.
+- **Member lupa kata sandi:** buka Authentication, Users, klik akun itu, lalu ganti password-nya.
+- **Membebaskan ID yang sedang dipakai:** buka Table Editor, `sesi_id`, lalu hapus baris akun itu.
+- **Mengubah batas giliran:** buka Table Editor, `pengaturan`, lalu ubah nilai `menit_giliran`.
+- **Melihat ID dan akses:** buka Table Editor, `member`, atau gulir ke bagian bawah halaman Unggah Data.
+- **Display name di daftar Users:** salin isi kolom `nama` ke metadata pengguna dengan SQL berikut. SQL ini aman dijalankan ulang:
+  ```sql
+  update auth.users u set raw_user_meta_data = coalesce(u.raw_user_meta_data,'{}'::jsonb)
+    || jsonb_build_object('display_name', m.nama, 'full_name', m.nama)
+  from public.member m where m.user_id = u.id and m.nama is not null;
+  ```
+
+### Login dengan ID
+ID `budi.s` sama dengan email `info.bpkpkk.kaj+budi.s@gmail.com`. Pola ini diatur di `member/config.js`.
+Huruf besar dan kecil dianggap sama. Gunakan huruf, angka, titik, atau strip, tanpa spasi.
+Member yang mendaftar dengan email biasa tetap login memakai emailnya.
+
+## 7. Keamanan
+
+- Jangan pernah memasukkan **service_role/secret key** Supabase ke repo atau ke chat. Yang dipakai hanya kunci *publishable* di `config.js`, dan kunci itu aman karena RLS aktif.
+- File RAHASIA, seperti data-*.json, daftar akun, dan SQL yang berisi kata sandi, disimpan di laptop saja.
+- Artifact lama yang berisi data pribadi di akun Claude tidak boleh dibagikan lagi. Jadikan artifact itu Private.

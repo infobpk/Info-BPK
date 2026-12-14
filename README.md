@@ -1,5 +1,8 @@
 # BPK PKK KAJ
 
+> Panduan lengkap (susunan situs, memperbarui data, Area Member, Supabase): lihat **[PANDUAN.md](PANDUAN.md)**.
+
+
 Situs statis BPK PKK KAJ, berisi halaman umum dan Area Member:
 
 - `kalender/` : Kalender Kegiatan BPK. Data kegiatan ada di `kalender/kegiatan.json`.
