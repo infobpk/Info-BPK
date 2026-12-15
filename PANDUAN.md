@@ -39,7 +39,7 @@ pewarta/index.html         Pewarta & Pengajar umum (data tertanam di <script id=
 pewarta/foto/, logo/       Foto pengajar dan logo
 member/config.js           Alamat Supabase + kunci publik + pola email ID
 member/akses.js            Layar login, login dengan ID, giliran satu perangkat, menu member
-member/nav.js              Menu member: belum login = tarik-turun "Halaman Khusus"; koordinator = Versi Koordinator; Harian = Koordinator + Harian; fkpp = Tim FKPP; admin = semuanya
+member/nav.js              Menu member: belum login = tarik-turun "Halaman Khusus"; koordinator = Versi Koordinator; Harian = Koordinator + Harian; fkpp/fkpp_tulis = Tim FKPP + Koordinator; admin = semuanya
 member/koordinator/        DIBUAT OTOMATIS dari pewarta/index.html (jangan disunting langsung)
 member/harian/             DIBUAT OTOMATIS dari member/sumber/harian-artifact.html
 member/admin/index.html    Halaman Unggah Data
@@ -142,6 +142,7 @@ Member yang mendaftar dengan email biasa tetap login memakai emailnya.
 
 ## Tim FKPP (`/member/fkpp/`)
 
+- Akses fkpp dan fkpp_tulis juga membuka Versi Koordinator (`member/fkpp-lihat-koordinator.sql`).
 - Hanya akun dengan kolom **fkpp** dicentang (Table Editor > member) dan admin yang bisa membuka halaman ini. Akses koordinator/harian tidak otomatis ikut.
 - Datanya (termasuk nomor HP) tidak ada di repo: unggah `data-fkpp.json` (RAHASIA) di halaman Unggah Data, bagian Tim FKPP.
 - **Tambah perutusan** (tab di halaman Tim FKPP): hanya untuk akun dengan kolom **fkpp_tulis** dicentang (dan admin). Isian langsung ditulis ke Google Sheet tab "7. Data Perutusan" lewat Apps Script `member/fkpp-tulis.gs` yang dipasang di Sheet itu (Ekstensi > Apps Script, Deploy sebagai Web app: Execute as Me, Who has access Anyone). Alamat Web app-nya diisi di `member/config.js` (`FKPP_TULIS_URL`). Skrip memeriksa token login ke Supabase (`punya_akses('fkpp_tulis')`) dan hanya boleh menulis ke tab itu; setiap sel yang ditambah diberi catatan siapa pengisinya. SQL: `member/tambah-fkpp-tulis.sql`.

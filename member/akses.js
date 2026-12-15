@@ -172,7 +172,7 @@
 
   function simpanAkses(m) {
     try {
-      if (m) localStorage.setItem('bpk-member-akses', JSON.stringify({ koordinator: !!(m.koordinator || m.harian || m.unggah_harian), harian: !!(m.harian || m.unggah_harian), fkpp: !!(m.fkpp || m.fkpp_tulis), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian) }));
+      if (m) localStorage.setItem('bpk-member-akses', JSON.stringify({ koordinator: !!(m.koordinator || m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis), harian: !!(m.harian || m.unggah_harian), fkpp: !!(m.fkpp || m.fkpp_tulis), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian) }));
       else localStorage.removeItem('bpk-member-akses');
     } catch (x) {}
     if (window.BPKNav) window.BPKNav();
@@ -190,7 +190,7 @@
     var old = document.getElementById('bpk-bar'); if (old) old.remove();
     var akar = opsi.akar || '../../';
     var links = '';
-    if ((member.koordinator || member.harian || member.unggah_harian) && opsi.hal !== 'koordinator') links += '<a href="' + akar + 'member/koordinator/">Pewarta &amp; Pengajar (Koordinator)</a>';
+    if ((member.koordinator || member.harian || member.unggah_harian || member.fkpp || member.fkpp_tulis) && opsi.hal !== 'koordinator') links += '<a href="' + akar + 'member/koordinator/">Pewarta &amp; Pengajar (Koordinator)</a>';
     if ((member.harian || member.unggah_harian) && opsi.hal !== 'harian') links += '<a href="' + akar + 'member/harian/">Kalender Kegiatan (Harian)</a>';
     if ((member.fkpp || member.fkpp_tulis || member.admin) && opsi.hal !== 'fkpp') links += '<a href="' + akar + 'member/fkpp/">Tim FKPP</a>';
     if ((member.admin || member.unggah_harian) && opsi.hal !== 'admin') links += '<a href="' + akar + 'member/admin/">Unggah data</a>';
@@ -291,7 +291,7 @@
       if (r.error) throw r.error;
       var m = r.data || {};
       simpanAkses(m);
-      var boleh = opsi.hal === 'admin' ? (m.admin || m.unggah_harian) : (m[opsi.hal] || m.admin || (opsi.hal === 'harian' && m.unggah_harian) || (opsi.hal === 'koordinator' && (m.harian || m.unggah_harian)) || (opsi.hal === 'fkpp' && m.fkpp_tulis));
+      var boleh = opsi.hal === 'admin' ? (m.admin || m.unggah_harian) : (m[opsi.hal] || m.admin || (opsi.hal === 'harian' && m.unggah_harian) || (opsi.hal === 'koordinator' && (m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis)) || (opsi.hal === 'fkpp' && m.fkpp_tulis));
       if (!boleh) { layarTanpaAkses(user.email); return; }
       var cek = m.admin ? Promise.resolve({ ok: true }) : klaim();
       return cek.then(function (h) {
