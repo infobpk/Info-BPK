@@ -1,9 +1,11 @@
 /* Menu atas situs untuk halaman member.
    - Belum login: menu tarik-turun "Halaman Khusus" berisi Versi Koordinator dan Versi Harian
      (membukanya akan meminta login).
-   - Sudah login: halaman yang boleh dibuka akun itu tampil langsung sebagai menu sendiri,
+   - Sudah login: halaman yang boleh dibuka akun itu tampil langsung sebagai menu sendiri
+     (di layar HP, bila lebih dari satu, tetap dalam tarik-turun 'Khusus'),
      koordinator melihat "Versi Koordinator"; akses Harian dan admin melihat keduanya;
-     Tim FKPP hanya untuk akun berakses FKPP (dan admin).
+     Tim FKPP hanya untuk akun berakses FKPP (dan admin);
+     Admin (Unggah Data) hanya untuk admin dan pengunggah harian.
    Dipasang di semua halaman: <script src=".../member/nav.js" defer></script>
    Tidak menghubungi server: hanya membaca tanda login yang disimpan akses.js. */
 (function () {
@@ -14,7 +16,8 @@
   var LINKS = [
     { path: 'member/koordinator/', l: 'Versi Koordinator', s: 'Koordinator', hak: 'koordinator' },
     { path: 'member/harian/', l: 'Versi Harian', s: 'Harian', hak: 'harian' },
-    { path: 'member/fkpp/', l: 'Tim FKPP', s: 'FKPP', hak: 'fkpp', khusus: true }
+    { path: 'member/fkpp/', l: 'Tim FKPP', s: 'FKPP', hak: 'fkpp', khusus: true },
+    { path: 'member/admin/', l: 'Admin', s: 'Admin', hak: 'unggah', khusus: true }
   ];
   function baca(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function jalur(u) { try { return new URL(u, location.href).pathname.replace(/index\.html$/, ''); } catch (e) { return u; } }
@@ -66,7 +69,6 @@
     var akses = baca('bpk-member-akses');
     var login = !!baca('bpk-member-auth');
     var sini = jalur(location.href);
-    var akhir = nav.querySelector('[data-sn-end]');
 
     // buang link member lama dan menu lama, lalu pasang ulang
     LINKS.forEach(function (L) {
@@ -77,16 +79,23 @@
     });
     var lama = nav.querySelector('.sn-dd'); if (lama) lama.remove();
     if (menu) { menu.remove(); menu = null; tombol = null; }
+    var akhir = nav.querySelector('[data-sn-end]');
 
     var masuk = login && akses;
-    if (masuk) {
+    // Halaman member yang boleh dibuka akun ini.
+    // Akses Harian dan admin melihat Koordinator & Harian; koordinator hanya Versi Koordinator.
+    // Tim FKPP hanya untuk akun berakses FKPP (dan admin); Admin untuk admin & pengunggah harian.
+    var boleh = !masuk ? [] : LINKS.filter(function (L) {
+      var ok = L.khusus ? (akses[L.hak] || akses.admin) : (akses[L.hak] || akses.admin || akses.harian);
+      return ok || sini === jalur(akar + L.path);
+    });
+    // Layar sempit dan lebih dari satu halaman member: tetap pakai tarik-turun supaya menu muat.
+    var sempit = window.innerWidth <= 480;
+    var langsung = masuk && !(sempit && boleh.length > 1);
+    if (langsung) {
       // Sudah login: halaman yang boleh dibuka tampil langsung sebagai menu sendiri.
-      LINKS.forEach(function (L) {
+      boleh.forEach(function (L) {
         var tuju = jalur(akar + L.path);
-        // Akses Harian dan admin melihat semua halaman member; koordinator hanya Versi Koordinator.
-        // Tim FKPP hanya untuk akun berakses FKPP (dan admin).
-        var boleh = L.khusus ? (akses[L.hak] || akses.admin) : (akses[L.hak] || akses.admin || akses.harian);
-        if (!boleh && sini !== tuju) return;
         var a = document.createElement('a');
         a.href = akar + L.path;
         a.setAttribute('data-sn-mbr', '');
@@ -96,7 +105,8 @@
       });
     }
     // Belum login: satu menu tarik-turun "Halaman Khusus" berisi semua halaman member (meminta login).
-    var isi = masuk ? [] : LINKS;
+    // Sudah login di layar HP: tarik-turun berisi halaman yang boleh dibuka saja.
+    var isi = langsung ? [] : masuk ? boleh : LINKS;
     if (isi.length) {
       gaya();
       var diSini = isi.some(function (L) { return sini === jalur(akar + L.path); });
@@ -161,7 +171,12 @@
 
   document.addEventListener('click', function (e) { if (menu && !menu.hidden && !menu.contains(e.target)) tutup(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutup(true); });
-  window.addEventListener('resize', function () { tutup(false); });
+  var lebarLama = window.innerWidth <= 480;
+  window.addEventListener('resize', function () {
+    tutup(false);
+    var k = window.innerWidth <= 480;
+    if (k !== lebarLama) { lebarLama = k; pasang(); }
+  });
   window.addEventListener('scroll', function () { if (menu && !menu.hidden) letak(); }, true);
 
   window.BPKNav = pasang;
