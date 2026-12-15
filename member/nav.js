@@ -130,7 +130,7 @@
       menu.hidden = true;
       menu.innerHTML = isi.map(function (L) {
         var cur = sini === jalur(akar + L.path) ? ' aria-current="page"' : '';
-        return '<a role="menuitem" href="' + akar + L.path + '"' + cur + '>' + L.l + '</a>';
+        return '<a role="menuitem" href="' + akar + L.path + '"' + cur + '>' + L.l.replace(/^Versi /, '') + '</a>';
       }).join('');
       document.body.appendChild(menu);
 
