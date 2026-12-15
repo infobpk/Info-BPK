@@ -106,7 +106,8 @@ h2{margin:0 0 14px;font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spaci
 .days{display:flex;flex-direction:column;gap:0}
 .day{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
 .day:first-child{border-top:0;padding-top:0}
-.day .d{text-align:left}
+.day .d{text-align:left;display:block;color:inherit;text-decoration:none;border-radius:10px;align-self:start}.day a.d:hover b,.day a.d:hover span{color:var(--red)}.day a.d:focus-visible,.today a.dt:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.today a.dt{color:inherit;text-decoration:none;width:fit-content;border-radius:10px}.today a.dt:hover span{color:var(--red)}.today a.nxl{color:inherit}.today a.nxl:hover{color:var(--red)}
 .day .d b{display:block;font-size:38px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
 .day .d span{display:block;font-size:14px;font-weight:700;margin-top:4px}
 .day .d small{display:block;font-size:13px;color:var(--mute)}
@@ -151,7 +152,7 @@ const evHTML=e=>{const tp=[e.tempat,e.ruang].filter(Boolean).map(esc).join(' · 
 const libHTML=k=>LIBUR[k]?`<span class="lib${LIBUR[k][1]?' cb':''}">${LIBUR[k][1]?'Cuti bersama: ':''}${esc(LIBUR[k][0])}</span>`:'';
 const sisa=k=>{const n=Math.round((pd(k)-t0)/864e5);return n===1?'Besok':`${n} hari lagi`};
 
-$('today').innerHTML=`<div class="dt"><b>${now.getDate()}</b><span>${HARI[now.getDay()]}<small>${BLN[now.getMonth()]} ${now.getFullYear()}</small></span></div><p class="none">Memuat kegiatan…</p>`;
+$('today').innerHTML=`<a class="dt" href="kalender/?tgl=${T}" title="Buka tanggal ini di Kalender"><b>${now.getDate()}</b><span>${HARI[now.getDay()]}<small>${BLN[now.getMonth()]} ${now.getFullYear()}</small></span></a><p class="none">Memuat kegiatan…</p>`;
 
 fetch('kalender/kegiatan.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
   const dated=D.filter(e=>e.tgl);
@@ -163,20 +164,20 @@ fetch('kalender/kegiatan.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then
   const nextAll=dated.filter(e=>e.tgl>T).sort((a,b)=>a.tgl<b.tgl?-1:a.tgl>b.tgl?1:sel(a,b));
   if(hariIni.length){$('today').innerHTML=head+hariIni.map(evHTML).join('')}
   else{const nx=nextAll[0];
-    $('today').innerHTML=head+`<p class="none">Tidak ada kegiatan BPK hari ini.${nx?` Kegiatan berikutnya: <b>${HARI[pd(nx.tgl).getDay()]}, ${pd(nx.tgl).getDate()} ${BLN[pd(nx.tgl).getMonth()]} ${pd(nx.tgl).getFullYear()}</b> (${sisa(nx.tgl).toLowerCase()}).`:''}</p>`}
+    $('today').innerHTML=head+`<p class="none">Tidak ada kegiatan BPK hari ini.${nx?` Kegiatan berikutnya: <a class="nxl" href="kalender/?tgl=${nx.tgl}"><b>${HARI[pd(nx.tgl).getDay()]}, ${pd(nx.tgl).getDate()} ${BLN[pd(nx.tgl).getMonth()]} ${pd(nx.tgl).getFullYear()}</b></a> (${sisa(nx.tgl).toLowerCase()}).`:''}</p>`}
   const pick=nextAll.slice(0,JUMLAH);
   if(!pick.length){$('next').innerHTML='<p class="none">Belum ada kegiatan terjadwal berikutnya.</p>';return}
   const by={};pick.forEach(e=>{(by[e.tgl]=by[e.tgl]||[]).push(e)});
   $('next').innerHTML=Object.keys(by).sort().map(k=>{const d=pd(k);
-    return `<div class="day"><div class="d"><b>${d.getDate()}</b><span>${HARI[d.getDay()]}</span><small>${BLN[d.getMonth()].slice(0,3)} ${d.getFullYear()}</small><em>${sisa(k)}</em></div><div>${libHTML(k)}${by[k].map(evHTML).join('')}</div></div>`}).join('');
+    return `<div class="day"><a class="d" href="kalender/?tgl=${k}" title="Buka tanggal ini di Kalender"><b>${d.getDate()}</b><span>${HARI[d.getDay()]}</span><small>${BLN[d.getMonth()].slice(0,3)} ${d.getFullYear()}</small><em>${sisa(k)}</em></a><div>${libHTML(k)}${by[k].map(evHTML).join('')}</div></div>`}).join('');
 }).catch(()=>{
   const m='<p class="err">Data kegiatan gagal dimuat. Muat ulang halaman, atau buka langsung Kalender Kegiatan.</p>';
   $('today').innerHTML=$('today').querySelector('.dt').outerHTML+m;$('next').innerHTML=m;
 });
 }
 </script>
-<script src="member/nav.js?v=202612151643" defer></script>
-<script src="member/config.js?v=202612151643" defer></script>
-<script src="member/kunjungan.js?v=202612151643" data-hal="beranda" defer></script>
+<script src="member/nav.js?v=202612151649" defer></script>
+<script src="member/config.js?v=202612151649" defer></script>
+<script src="member/kunjungan.js?v=202612151649" data-hal="beranda" defer></script>
 </body>
 </html>
