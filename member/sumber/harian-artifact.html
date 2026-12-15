@@ -118,6 +118,13 @@ button,input,select{font:inherit;color:inherit}
 .ys .hl,.ys .cnt{display:none}.ys .dots{gap:2px}.ys .dots i{width:6px;height:6px}
 .calhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .calhead h2{margin:0;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.mnav{display:flex;align-items:center;gap:10px}.mnav h2{min-width:0}
+.nb{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.nb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nb:hover:not(:disabled){border-color:var(--band);background:var(--soft)}
+.nb:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.nb:disabled{opacity:.35;cursor:default}
+.calhead:has(.mnav){align-items:center}
 .back{border:0;background:none;color:var(--red);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:15px;font-weight:600}
 </style>
 
@@ -281,7 +288,7 @@ table.kg{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
 </style>
 <main class="main" id="mainsec" hidden>
 <section aria-label="Kalender bulan">
-<div class="calhead"><h2 id="calTitle"></h2><button class="back" id="back">Lihat 12 bulan</button></div>
+<div class="calhead"><div class="mnav"><button type="button" class="nb" id="prevM" aria-label="Bulan sebelumnya" title="Bulan sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="calTitle"></h2><button type="button" class="nb" id="nextM" aria-label="Bulan berikutnya" title="Bulan berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="back" id="back">Lihat 12 bulan</button></div>
 <div class="cal" id="cal"></div>
 <p class="geser-hint">Geser kiri atau kanan untuk pindah bulan.</p>
 <div class="legend" id="legend"></div>
@@ -506,7 +513,7 @@ function render(){
   if(cek){$('tahun').hidden=true;$('mainsec').hidden=true;renderCek();return}
   $('tahun').hidden=!th;$('mainsec').hidden=th;
   if(th){renderTahun();return}
-  $('calTitle').textContent=`${BLN[m]} ${y}`;
+  $('calTitle').textContent=`${BLN[m]} ${y}`;{const a=thnAda();$('prevM').disabled=m===0&&!a.includes(y-1);$('nextM').disabled=m===11&&!a.includes(y+1);}
   const list=DATA.filter(e=>e.tgl&&cocok(e));
   const byDay={};list.forEach(e=>{(byDay[e.tgl]=byDay[e.tgl]||[]).push(e)});
   const first=new Date(y,m,1),start=first.getDay(),days=new Date(y,m+1,0).getDate();
@@ -573,6 +580,8 @@ $('back').addEventListener('click',()=>{bulan=-1;pilih=null;render()});
 const thnAda=()=>[...$('thn').options].map(o=>+o.value);
 function geser(n){if(bulan<0||rk||tb||cek)return;let m=bulan+n,y=TH;if(m<0){m=11;y--}if(m>11){m=0;y++}
   if(y!==TH){if(!thnAda().includes(y))return;TH=y;isiBulan()}bulan=m;pilih=null;render()}
+$('prevM').addEventListener('click',()=>geser(-1));
+$('nextM').addEventListener('click',()=>geser(1));
 /* Geser kiri/kanan (HP) di kalender bulan untuk pindah bulan: ke kiri = bulan sebelumnya, ke kanan = bulan berikutnya */
 (function(){const el=$('cal').closest('section')||$('cal');el.style.touchAction='pan-y';let x0=null,y0=0,x1=0,y1=0,t0=0;
 const selesai=()=>{if(x0===null)return;const dx=x1-x0,dy=y1-y0;x0=null;if(bulan<0)return;
