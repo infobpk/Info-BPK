@@ -112,6 +112,7 @@ File SQL di folder `member/`:
 - **Menambah 1 member:** buka Authentication, Users, Add user. Isi email `info.bpkpkk.kaj+ID@gmail.com`, isi kata sandi (minimal 6 karakter), lalu centang **Auto Confirm User**. Setelah itu buka Table Editor, `member`, dan ubah aksesnya menjadi TRUE.
 - **Menambah banyak member:** siapkan Sheet dengan kolom Nama, ID, Akses, dan Kata sandi. Minta Claude membuatkan SQL pendaftarannya, lalu jalankan di SQL Editor. SQL ini aman dijalankan ulang.
 - **Member lupa kata sandi:** buka Authentication, Users, klik akun itu, lalu ganti password-nya.
+- **Akses Harian = juga Versi Koordinator:** akun dengan akses Harian (atau pengunggah Harian) otomatis boleh membuka Versi Koordinator. Aturan ini dipasang dengan `member/harian-lihat-koordinator.sql` (sudah termasuk di `setup-supabase.sql`). Koordinator tetap hanya melihat Versi Koordinator.
 - **Membebaskan ID yang sedang dipakai:** buka Table Editor, `sesi_id`, lalu hapus baris akun itu.
 - **Mengubah batas giliran:** buka Table Editor, `pengaturan`, lalu ubah nilai `menit_giliran`.
 - **Melihat ID dan akses:** buka Table Editor, `member`, atau gulir ke bagian bawah halaman Unggah Data.

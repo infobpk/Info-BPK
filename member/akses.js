@@ -171,7 +171,7 @@
 
   function simpanAkses(m) {
     try {
-      if (m) localStorage.setItem('bpk-member-akses', JSON.stringify({ koordinator: !!m.koordinator, harian: !!(m.harian || m.unggah_harian), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian) }));
+      if (m) localStorage.setItem('bpk-member-akses', JSON.stringify({ koordinator: !!(m.koordinator || m.harian || m.unggah_harian), harian: !!(m.harian || m.unggah_harian), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian) }));
       else localStorage.removeItem('bpk-member-akses');
     } catch (x) {}
     if (window.BPKNav) window.BPKNav();
@@ -189,7 +189,7 @@
     var old = document.getElementById('bpk-bar'); if (old) old.remove();
     var akar = opsi.akar || '../../';
     var links = '';
-    if (member.koordinator && opsi.hal !== 'koordinator') links += '<a href="' + akar + 'member/koordinator/">Pewarta &amp; Pengajar (Koordinator)</a>';
+    if ((member.koordinator || member.harian || member.unggah_harian) && opsi.hal !== 'koordinator') links += '<a href="' + akar + 'member/koordinator/">Pewarta &amp; Pengajar (Koordinator)</a>';
     if ((member.harian || member.unggah_harian) && opsi.hal !== 'harian') links += '<a href="' + akar + 'member/harian/">Kalender Kegiatan (Harian)</a>';
     if ((member.admin || member.unggah_harian) && opsi.hal !== 'admin') links += '<a href="' + akar + 'member/admin/">Unggah data</a>';
     var bar = el('div', { id: 'bpk-bar' },
@@ -289,7 +289,7 @@
       if (r.error) throw r.error;
       var m = r.data || {};
       simpanAkses(m);
-      var boleh = opsi.hal === 'admin' ? (m.admin || m.unggah_harian) : (m[opsi.hal] || m.admin || (opsi.hal === 'harian' && m.unggah_harian));
+      var boleh = opsi.hal === 'admin' ? (m.admin || m.unggah_harian) : (m[opsi.hal] || m.admin || (opsi.hal === 'harian' && m.unggah_harian) || (opsi.hal === 'koordinator' && (m.harian || m.unggah_harian)));
       if (!boleh) { layarTanpaAkses(user.email); return; }
       var cek = m.admin ? Promise.resolve({ ok: true }) : klaim();
       return cek.then(function (h) {
