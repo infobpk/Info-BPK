@@ -257,6 +257,9 @@ $$;
 --     melihat Tim FKPP. Admin selalu bisa.
 -- =====================================================================
 
+-- Kolom "unggah_harian" dipakai aturan di bawah; dibuat bila belum ada (default: tidak dicentang).
+alter table public.member add column if not exists unggah_harian boolean not null default false;
+
 -- 1. Kolom akses baru
 alter table public.member add column if not exists fkpp boolean not null default false;
 comment on column public.member.fkpp is 'Boleh buka halaman Tim FKPP';

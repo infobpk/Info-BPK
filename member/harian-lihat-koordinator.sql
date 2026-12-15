@@ -10,6 +10,9 @@
 -- Untuk membatalkan: jalankan ulang bagian 2 dari tambah-pengunggah.sql.
 -- =====================================================================
 
+-- Kolom "unggah_harian" dipakai aturan di bawah; dibuat bila belum ada (default: tidak dicentang).
+alter table public.member add column if not exists unggah_harian boolean not null default false;
+
 create or replace function public.punya_akses(hal text)
 returns boolean language sql stable security definer set search_path = '' as $$
   select coalesce((
