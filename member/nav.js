@@ -1,5 +1,8 @@
-/* Menu atas situs: tambahkan menu tarik-turun "Halaman Khusus" berisi Versi Koordinator
-   dan Versi Harian bila pengunjung sudah login sebagai member (dan punya aksesnya).
+/* Menu atas situs untuk halaman member.
+   - Belum login: menu tarik-turun "Halaman Khusus" berisi Versi Koordinator dan Versi Harian
+     (membukanya akan meminta login).
+   - Sudah login: halaman yang boleh dibuka akun itu tampil langsung sebagai menu sendiri,
+     misalnya koordinator melihat "Versi Koordinator".
    Dipasang di semua halaman: <script src=".../member/nav.js" defer></script>
    Tidak menghubungi server: hanya membaca tanda login yang disimpan akses.js. */
 (function () {
@@ -73,10 +76,22 @@
     var lama = nav.querySelector('.sn-dd'); if (lama) lama.remove();
     if (menu) { menu.remove(); menu = null; tombol = null; }
 
-    var isi = LINKS.filter(function (L) {
-      var boleh = login && akses && (akses[L.hak] || akses.admin);
-      return boleh || sini === jalur(akar + L.path);
-    });
+    var masuk = login && akses;
+    if (masuk) {
+      // Sudah login: halaman yang boleh dibuka tampil langsung sebagai menu sendiri.
+      LINKS.forEach(function (L) {
+        var tuju = jalur(akar + L.path);
+        if (!(akses[L.hak] || akses.admin) && sini !== tuju) return;
+        var a = document.createElement('a');
+        a.href = akar + L.path;
+        a.setAttribute('data-sn-mbr', '');
+        if (sini === tuju) a.setAttribute('aria-current', 'page');
+        a.innerHTML = '<span class="sn-l">' + L.l + '</span><span class="sn-s">' + L.s + '</span>';
+        if (akhir) nav.insertBefore(a, akhir); else nav.appendChild(a);
+      });
+    }
+    // Belum login: satu menu tarik-turun "Halaman Khusus" berisi semua halaman member (meminta login).
+    var isi = masuk ? [] : LINKS;
     if (isi.length) {
       gaya();
       var diSini = isi.some(function (L) { return sini === jalur(akar + L.path); });
@@ -124,7 +139,7 @@
       });
     }
 
-    var banyak = nav.querySelectorAll('a').length > 4;
+    var banyak = nav.querySelectorAll('a').length > 3;
     nav.classList.toggle('sn-penuh', banyak);
     if (banyak && !document.getElementById('sn-penuh-css')) {
       var st = document.createElement('style');
