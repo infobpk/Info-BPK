@@ -1,9 +1,11 @@
 -- =====================================================================
 -- Penghitung pengunjung halaman umum (Beranda, Kalender, Pewarta)
 -- Jalankan SEKALI di Supabase: SQL Editor > New query > tempel > Run.
--- Aman dijalankan ulang. Tidak menyimpan data pribadi apa pun:
+-- Tidak menyimpan data pribadi apa pun:
 -- hanya angka per halaman per tanggal.
 -- Satu browser dihitung sekali per hari (dicatat di browser pengunjung).
+-- PERHATIAN: bagian paling bawah MENGOSONGKAN hitungan (mulai dari nol).
+-- Kalau nanti dijalankan ulang hanya untuk memperbarui fungsi, hapus dulu baris "delete" di bawah.
 -- =====================================================================
 
 create table if not exists public.kunjungan (
@@ -49,3 +51,6 @@ revoke all on function public.catat_kunjungan(text[]) from public;
 revoke all on function public.ringkas_kunjungan() from public;
 grant execute on function public.catat_kunjungan(text[]) to anon, authenticated;
 grant execute on function public.ringkas_kunjungan() to anon, authenticated;
+
+-- Mulai dari nol: kosongkan semua hitungan.
+delete from public.kunjungan;
