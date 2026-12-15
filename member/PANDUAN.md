@@ -38,7 +38,7 @@ pewarta/index.html         Pewarta & Pengajar umum (data tertanam di <script id=
 pewarta/foto/, logo/       Foto pengajar dan logo
 member/config.js           Alamat Supabase + kunci publik + pola email ID
 member/akses.js            Layar login, login dengan ID, giliran satu perangkat, menu member
-member/nav.js              Menu member: belum login = tarik-turun "Halaman Khusus"; sudah login = menu sesuai akses
+member/nav.js              Menu member: belum login = tarik-turun "Halaman Khusus"; koordinator = Versi Koordinator; Harian/admin = keduanya
 member/koordinator/        DIBUAT OTOMATIS dari pewarta/index.html (jangan disunting langsung)
 member/harian/             DIBUAT OTOMATIS dari member/sumber/harian-artifact.html
 member/admin/index.html    Halaman Unggah Data

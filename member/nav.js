@@ -2,7 +2,7 @@
    - Belum login: menu tarik-turun "Halaman Khusus" berisi Versi Koordinator dan Versi Harian
      (membukanya akan meminta login).
    - Sudah login: halaman yang boleh dibuka akun itu tampil langsung sebagai menu sendiri,
-     misalnya koordinator melihat "Versi Koordinator".
+     koordinator melihat "Versi Koordinator"; akses Harian dan admin melihat keduanya.
    Dipasang di semua halaman: <script src=".../member/nav.js" defer></script>
    Tidak menghubungi server: hanya membaca tanda login yang disimpan akses.js. */
 (function () {
@@ -81,7 +81,8 @@
       // Sudah login: halaman yang boleh dibuka tampil langsung sebagai menu sendiri.
       LINKS.forEach(function (L) {
         var tuju = jalur(akar + L.path);
-        if (!(akses[L.hak] || akses.admin) && sini !== tuju) return;
+        // Akses Harian dan admin melihat semua halaman member; koordinator hanya Versi Koordinator.
+        if (!(akses[L.hak] || akses.admin || akses.harian) && sini !== tuju) return;
         var a = document.createElement('a');
         a.href = akar + L.path;
         a.setAttribute('data-sn-mbr', '');

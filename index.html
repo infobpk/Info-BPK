@@ -72,14 +72,8 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 <style>
 .sitenav{position:sticky;top:0;z-index:50}
 .top{padding-top:clamp(12px,1.6vw,18px)}
-.mbr{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:0 max(2vw,16px);margin-bottom:clamp(10px,1.8vw,18px)}
-.mbr a{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 12px;border-radius:999px;background:rgba(29,16,18,.88);color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;line-height:1.1;white-space:nowrap}
-.mbr a svg{color:#c9a227;flex:none}
-.mbr a:hover{background:#1d1012;color:#c9a227}
-.mbr a:focus-visible{outline:3px solid #1d1012;outline-offset:2px}
-@media(max-width:480px){.mbr a{font-size:12px;padding:4px 10px;min-height:28px}}
 </style>
-<header class="top"><nav class="mbr" id="member" aria-label="Area Member (perlu login)"><a href="member/koordinator/"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pewarta Pengajar - Koordinator</a><a href="member/harian/"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Kalender · Harian</a></nav><div class="wrap brand"><img src="kalender/logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>BPK PKK KAJ</h1><p>Badan Pelayanan Keuskupan Pembaharuan Karismatik Katolik Keuskupan Agung Jakarta</p></div></div></header>
+<header class="top"><div class="wrap brand"><img src="kalender/logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>BPK PKK KAJ</h1><p>Badan Pelayanan Keuskupan Pembaharuan Karismatik Katolik Keuskupan Agung Jakarta</p></div></div></header>
 
 <div class="wrap">
 <nav class="big" aria-label="Halaman utama">
@@ -177,6 +171,6 @@ fetch('kalender/kegiatan.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then
 });
 }
 </script>
-<script src="member/nav.js?v=202612151241" defer></script>
+<script src="member/nav.js?v=202612151245" defer></script>
 </body>
 </html>
