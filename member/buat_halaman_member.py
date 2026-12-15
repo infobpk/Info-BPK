@@ -89,6 +89,7 @@ def sisip_sticky(s):
     return s.replace('<body>', '<body>\n' + STICKY, 1)
 
 
+KUNJUNGAN = {'index.html': 'beranda', 'kalender/index.html': 'kalender', 'pewarta/index.html': 'pewarta'}
 HALAMAN_UMUM = {'index.html': 'member/nav.js', 'kalender/index.html': '../member/nav.js', 'pewarta/index.html': '../member/nav.js'}
 
 
@@ -101,6 +102,15 @@ def pasang_nav():
         s2, n = re.subn(r'<script src="%s(\?v=\w+)?" defer></script>' % re.escape(src), tag, s)
         if n == 0:
             s2 = s.replace('</body>', tag + '\n</body>', 1)
+        # Penghitung pengunjung (member/kunjungan.js, butuh config.js).
+        dasar = src[:-len('nav.js')]
+        hal = KUNJUNGAN[f]
+        kj = ('<script src="%sconfig.js?v=%s" defer></script>\n<script src="%skunjungan.js?v=%s" data-hal="%s" defer></script>'
+              % (dasar, VERSI, dasar, VERSI, hal))
+        s2, n = re.subn(r'<script src="%sconfig\.js(\?v=\w+)?" defer></script>\n<script src="%skunjungan\.js(\?v=\w+)?" data-hal="\w+" defer></script>'
+                        % (re.escape(dasar), re.escape(dasar)), kj, s2)
+        if n == 0:
+            s2 = s2.replace(tag, tag + '\n' + kj, 1)
         s2 = sisip_sticky(s2)
         if s2 == s:
             continue
@@ -123,6 +133,8 @@ def main():
     i = s.index('<script id="data"')
     j = s.index('<script>', i)
     s = s[:j] + '<script type="text/x-bpk-app" id="bpk-app">' + s[j + len('<script>'):]
+    # Penghitung pengunjung hanya untuk halaman umum.
+    s = re.sub(r'<script src="\.\./member/(config|kunjungan)\.js[^"]*"[^>]*></script>\n?', '', s)
     # 3. Alamat relatif: halaman ini satu folder lebih dalam.
     for a, b in [('href="../"', 'href="../../"'), ('href="../kalender/"', 'href="../../kalender/"'),
                  ('href="../pewarta/"', 'href="../../pewarta/"'), ('href="../favicon', 'href="../../favicon'),

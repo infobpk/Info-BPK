@@ -148,3 +148,9 @@ Member yang mendaftar dengan email biasa tetap login memakai emailnya.
 - **Tambah perutusan** (tab di halaman Tim FKPP): hanya untuk akun dengan kolom **fkpp_tulis** dicentang (dan admin). Isian langsung ditulis ke Google Sheet tab "7. Data Perutusan" lewat Apps Script `member/fkpp-tulis.gs` yang dipasang di Sheet itu (Ekstensi > Apps Script, Deploy sebagai Web app: Execute as Me, Who has access Anyone). Alamat Web app-nya diisi di `member/config.js` (`FKPP_TULIS_URL`). Skrip memeriksa token login ke Supabase (`punya_akses('fkpp_tulis')`) dan hanya boleh menulis ke tab itu; setiap sel yang ditambah diberi catatan siapa pengisinya. SQL: `member/tambah-fkpp-tulis.sql`.
 - Tabel di halaman Tim FKPP baru ikut berubah untuk semua orang setelah data Tim FKPP diperbarui (data-fkpp.json diunggah ulang).
 - Foto diambil dari `pewarta/foto/`; foto yang tidak ada di sana disimpan di `member/fkpp/foto/`.
+
+## Penghitung pengunjung
+
+- Beranda, Kalender, dan Pewarta memuat `member/kunjungan.js` (dipasang otomatis oleh `buat_halaman_member.py`). Satu browser dihitung sekali per hari. Tidak ada data pribadi yang disimpan, hanya angka per halaman per tanggal (tabel `kunjungan`).
+- Angka tampil di kaki Beranda: hari ini, bulan ini, total. Arahkan kursor ke angka untuk melihat jumlah per halaman.
+- SQL: `member/kunjungan.sql`.

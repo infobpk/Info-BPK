@@ -123,8 +123,12 @@ h2{margin:0 0 14px;font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spaci
 
 <style>
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px 0 28px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer .kj{display:inline-flex;align-items:center;gap:6px}
+footer .kj b{color:var(--ink);font-weight:700}
+footer .kj-i{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
-<footer><div class="wrap">BPK PKK KAJ · Data kegiatan mengikuti Kalender Kegiatan BPK.</div></footer>
+<footer><div class="wrap"><span>BPK PKK KAJ · Data kegiatan mengikuti Kalender Kegiatan BPK.</span><span id="kunjungan" class="kj" hidden></span></div></footer>
 
 <script>
 {
@@ -171,6 +175,8 @@ fetch('kalender/kegiatan.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then
 });
 }
 </script>
-<script src="member/nav.js?v=202612151541" defer></script>
+<script src="member/nav.js?v=202612151558" defer></script>
+<script src="member/config.js?v=202612151558" defer></script>
+<script src="member/kunjungan.js?v=202612151558" data-hal="beranda" defer></script>
 </body>
 </html>
