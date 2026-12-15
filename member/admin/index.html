@@ -102,20 +102,33 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       <button class="go" id="b-h" type="button" disabled>Unggah data harian</button>
       <div class="msg" id="m-h" role="status"></div>
     </section>
+    <section class="card" aria-labelledby="h-f">
+      <h2 id="h-f">Tim FKPP</h2>
+      <p class="now" id="now-f">Memeriksa data saat ini…</p>
+      <ol>
+        <li>Minta Claude menyiapkan file <b>data-fkpp.json</b> (RAHASIA).</li>
+        <li>Pilih file itu di bawah, periksa ringkasannya, lalu unggah.</li>
+      </ol>
+      <label for="f-f">File data Tim FKPP</label>
+      <input id="f-f" type="file" accept=".json,.html,.htm,application/json,text/html">
+      <div class="prev" id="p-f" hidden></div>
+      <button class="go" id="b-f" type="button" disabled>Unggah data Tim FKPP</button>
+      <div class="msg" id="m-f" role="status"></div>
+    </section>
   </div>
 
   <section class="mem" aria-labelledby="h-m">
     <h2 id="h-m">Daftar member</h2>
     <p class="now">Untuk menambah member atau mengubah aksesnya, buka dashboard Supabase: <b>Authentication &gt; Users &gt; Add user</b> untuk akun baru, lalu centang aksesnya di <b>Table Editor &gt; member</b>.</p>
     <div class="f"><label for="q" style="margin:0">Cari</label><input id="q" type="search" placeholder="ID, email, atau nama"><span id="cnt"></span></div>
-    <div class="tbl"><table><thead><tr><th>ID / Email</th><th>Nama</th><th class="c">Koordinator</th><th class="c">Harian</th><th class="c">Penyetuju</th><th class="c">Unggah Harian</th><th class="c">Admin</th></tr></thead><tbody id="tm"><tr><td colspan="7">Memuat…</td></tr></tbody></table></div>
+    <div class="tbl"><table><thead><tr><th>ID / Email</th><th>Nama</th><th class="c">Koordinator</th><th class="c">Harian</th><th class="c">Penyetuju</th><th class="c">Unggah Harian</th><th class="c">Tim FKPP</th><th class="c">Admin</th></tr></thead><tbody id="tm"><tr><td colspan="8">Memuat…</td></tr></tbody></table></div>
   </section>
 </main>
 
-<script src="../nav.js?v=202612151248" defer></script>
+<script src="../nav.js?v=202612151346" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../config.js?v=202612151248"></script>
-<script src="../akses.js?v=202612151248"></script>
+<script src="../config.js?v=202612151346"></script>
+<script src="../akses.js?v=202612151346"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -145,7 +158,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     var r = await sb.from('data_halaman').select('id,label,diperbarui');
     var by = {};
     (r.data || []).forEach(function (x) { by[x.id] = x; });
-    [['koordinator', 'now-k'], ['harian', 'now-h']].forEach(function (a) {
+    [['koordinator', 'now-k'], ['harian', 'now-h'], ['fkpp', 'now-f']].forEach(function (a) {
       var x = by[a[0]];
       if (!$(a[1])) return;
       $(a[1]).innerHTML = x ? 'Data saat ini: <b>' + esc(x.label || '-') + '</b> (diunggah ' + esc(waktu(x.diperbarui)) + ')' : 'Belum ada data. Unggah file pertama di bawah.';
@@ -233,16 +246,38 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     $('f-h').value = ''; siapH = null; status();
   });
 
+  // --- Tim FKPP ---
+  var siapF = null;
+  $('f-f').addEventListener('change', function () {
+    siapF = null; $('b-f').disabled = true; msg('m-f', '');
+    var f = this.files[0]; if (!f) { $('p-f').hidden = true; return; }
+    f.text().then(function (text) {
+      var D = ambilJSON(text);
+      if (!Array.isArray(D.rows) || !Array.isArray(D.pw) || !D.koor) throw new Error('Isi file tidak dikenali sebagai data Tim FKPP.');
+      siapF = { isi: JSON.stringify(D), label: D.updated || stempel() };
+      prev('p-f', 'Data per <b>' + esc(siapF.label) + '</b><br>' + D.rows.length + ' baris pengajar, ' + D.pw.length + ' pewarta, ' + (D.sem || []).length + ' seminar.');
+      $('b-f').disabled = false;
+    }).catch(function (e) { prev('p-f', esc(e.message || e), true); });
+  });
+  $('b-f').addEventListener('click', async function () {
+    if (!siapF) return;
+    this.disabled = true; msg('m-f', 'Mengunggah…');
+    var r = await sb.from('data_halaman').upsert({ id: 'fkpp', isi: siapF.isi, label: siapF.label, diperbarui: new Date().toISOString() });
+    if (r.error) { this.disabled = false; msg('m-f', BPKMember.pesanGalat(r.error), 'err'); return; }
+    msg('m-f', 'Berhasil. Halaman Tim FKPP sekarang memakai data per ' + siapF.label + '.', 'ok');
+    $('f-f').value = ''; siapF = null; status();
+  });
+
   // --- Member ---
   function tabel() {
     var q = $('q').value.trim().toLowerCase();
     var L = MEM.filter(function (m) { return !q || (m.email || '').toLowerCase().indexOf(q) >= 0 || (m.nama || '').toLowerCase().indexOf(q) >= 0; });
     var yn = function (b) { return b ? '<span class="y">Ya</span>' : '<span class="n">-</span>'; };
     $('tm').innerHTML = L.length ? L.map(function (m) {
-      return '<tr><td title="' + esc(m.email) + '">' + esc(BPKMember.namaTampil(m.email)) + '</td><td>' + esc(m.nama || '') + '</td><td class="c">' + yn(m.koordinator) + '</td><td class="c">' + yn(m.harian) + '</td><td class="c">' + yn(m.penyetuju) + '</td><td class="c">' + yn(m.unggah_harian) + '</td><td class="c">' + yn(m.admin) + '</td></tr>';
-    }).join('') : '<tr><td colspan="7">Tidak ada member yang cocok.</td></tr>';
+      return '<tr><td title="' + esc(m.email) + '">' + esc(BPKMember.namaTampil(m.email)) + '</td><td>' + esc(m.nama || '') + '</td><td class="c">' + yn(m.koordinator) + '</td><td class="c">' + yn(m.harian) + '</td><td class="c">' + yn(m.penyetuju) + '</td><td class="c">' + yn(m.unggah_harian) + '</td><td class="c">' + yn(m.fkpp) + '</td><td class="c">' + yn(m.admin) + '</td></tr>';
+    }).join('') : '<tr><td colspan="8">Tidak ada member yang cocok.</td></tr>';
     var k = MEM.filter(function (m) { return m.koordinator; }).length, h = MEM.filter(function (m) { return m.harian; }).length;
-    $('cnt').textContent = MEM.length + ' akun · ' + k + ' akses koordinator · ' + h + ' akses harian';
+    $('cnt').textContent = MEM.length + ' akun · ' + k + ' akses koordinator · ' + h + ' akses harian · ' + MEM.filter(function (m) { return m.fkpp; }).length + ' akses FKPP';
   }
   $('q').addEventListener('input', tabel);
 
@@ -255,6 +290,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       if (!x.member.admin) {
         // Pengunggah harian: hanya bagian Kalender Kegiatan (Versi Harian).
         $('h-k').closest('section').remove();
+        $('h-f').closest('section').remove();
         document.querySelector('section.mem').remove();
         document.querySelector('main h1').textContent = 'Unggah data Kalender Harian';
         document.querySelector('.grid').style.gridTemplateColumns = 'minmax(0,1fr)';

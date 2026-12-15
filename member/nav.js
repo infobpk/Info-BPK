@@ -2,7 +2,8 @@
    - Belum login: menu tarik-turun "Halaman Khusus" berisi Versi Koordinator dan Versi Harian
      (membukanya akan meminta login).
    - Sudah login: halaman yang boleh dibuka akun itu tampil langsung sebagai menu sendiri,
-     koordinator melihat "Versi Koordinator"; akses Harian dan admin melihat keduanya.
+     koordinator melihat "Versi Koordinator"; akses Harian dan admin melihat keduanya;
+     Tim FKPP hanya untuk akun berakses FKPP (dan admin).
    Dipasang di semua halaman: <script src=".../member/nav.js" defer></script>
    Tidak menghubungi server: hanya membaca tanda login yang disimpan akses.js. */
 (function () {
@@ -12,7 +13,8 @@
   var JUDUL = { l: 'Halaman Khusus', s: 'Khusus' };
   var LINKS = [
     { path: 'member/koordinator/', l: 'Versi Koordinator', s: 'Koordinator', hak: 'koordinator' },
-    { path: 'member/harian/', l: 'Versi Harian', s: 'Harian', hak: 'harian' }
+    { path: 'member/harian/', l: 'Versi Harian', s: 'Harian', hak: 'harian' },
+    { path: 'member/fkpp/', l: 'Tim FKPP', s: 'FKPP', hak: 'fkpp', khusus: true }
   ];
   function baca(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function jalur(u) { try { return new URL(u, location.href).pathname.replace(/index\.html$/, ''); } catch (e) { return u; } }
@@ -82,7 +84,9 @@
       LINKS.forEach(function (L) {
         var tuju = jalur(akar + L.path);
         // Akses Harian dan admin melihat semua halaman member; koordinator hanya Versi Koordinator.
-        if (!(akses[L.hak] || akses.admin || akses.harian) && sini !== tuju) return;
+        // Tim FKPP hanya untuk akun berakses FKPP (dan admin).
+        var boleh = L.khusus ? (akses[L.hak] || akses.admin) : (akses[L.hak] || akses.admin || akses.harian);
+        if (!boleh && sini !== tuju) return;
         var a = document.createElement('a');
         a.href = akar + L.path;
         a.setAttribute('data-sn-mbr', '');

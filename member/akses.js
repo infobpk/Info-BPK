@@ -1,5 +1,5 @@
 /* Area Member BPK PKK KAJ - login & cek akses (Supabase).
-   Dipakai oleh member/koordinator, member/harian, dan member/admin.
+   Dipakai oleh member/koordinator, member/harian, member/fkpp, dan member/admin.
    Halaman memanggil BPKMember.mulai({ hal, judul, akar, siap }). */
 (function () {
   'use strict';
@@ -7,6 +7,7 @@
   var NAMA_HAL = {
     koordinator: 'Pewarta & Pengajar (Versi Koordinator)',
     harian: 'Kalender Kegiatan (Versi Harian)',
+    fkpp: 'Tim FKPP',
     admin: 'Unggah Data Member'
   };
   var sb = null, opsi = {}, gate = null;
@@ -171,7 +172,7 @@
 
   function simpanAkses(m) {
     try {
-      if (m) localStorage.setItem('bpk-member-akses', JSON.stringify({ koordinator: !!(m.koordinator || m.harian || m.unggah_harian), harian: !!(m.harian || m.unggah_harian), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian) }));
+      if (m) localStorage.setItem('bpk-member-akses', JSON.stringify({ koordinator: !!(m.koordinator || m.harian || m.unggah_harian), harian: !!(m.harian || m.unggah_harian), fkpp: !!m.fkpp, admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian) }));
       else localStorage.removeItem('bpk-member-akses');
     } catch (x) {}
     if (window.BPKNav) window.BPKNav();
@@ -191,6 +192,7 @@
     var links = '';
     if ((member.koordinator || member.harian || member.unggah_harian) && opsi.hal !== 'koordinator') links += '<a href="' + akar + 'member/koordinator/">Pewarta &amp; Pengajar (Koordinator)</a>';
     if ((member.harian || member.unggah_harian) && opsi.hal !== 'harian') links += '<a href="' + akar + 'member/harian/">Kalender Kegiatan (Harian)</a>';
+    if ((member.fkpp || member.admin) && opsi.hal !== 'fkpp') links += '<a href="' + akar + 'member/fkpp/">Tim FKPP</a>';
     if ((member.admin || member.unggah_harian) && opsi.hal !== 'admin') links += '<a href="' + akar + 'member/admin/">Unggah data</a>';
     var bar = el('div', { id: 'bpk-bar' },
       '<button type="button" aria-expanded="false" aria-controls="bpk-bm"><i aria-hidden="true"></i><span>' + esc(namaTampil(email)) + '</span></button>' +

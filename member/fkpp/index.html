@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tim FKPP</title><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tenang dan rapi, alat kerja tim pelayanan
+   IDEA: kartu pengajar - seperti kartu identitas pelayan yang dibawa ke seminar
+   PICTURE: kartu besar pengajar terpilih dengan monogram dan peta sesi yang dikuasai
+   COLOUR and TYPE: putih, tinta hampir hitam, merah api (Roh Kudus) sebagai aksen; Plus Jakarta Sans
+   LAYOUT: pemilih di atas, kartu di bawahnya, tabel kompetensi; satu kolom di ponsel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--panel:light-dark(#f6f4f2,#1d1b19);--ink:light-dark(#1b1916,#f3efe9);--mute:light-dark(#6b645c,#a9a198);--line:light-dark(#e4dfd8,#34302b);--fire:light-dark(#d23a1f,#ff6a45);--fire-ink:#fff;--ok:light-dark(#1f7a4d,#5fd39a);--warn:light-dark(#a86200,#f2b04c);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+.lede{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.stamp{font-size:13px;color:var(--mute);margin-top:6px}
+.picker{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute);font-weight:500}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+.wide{grid-column:1/-1}
+.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.nav button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+.nav .pos{font-size:14px;color:var(--mute)}
+.card{margin-top:28px;border-radius:20px;background:var(--panel);overflow:hidden;border:1px solid var(--line)}
+.card-top{background:var(--fire);color:var(--fire-ink);padding:clamp(20px,3vw,32px);display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.mono{flex:none;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);display:grid;place-items:center;font-weight:800;font-size:28px;letter-spacing:.02em}
+.who{flex:1 1 260px}
+.who h2{margin:0;font-size:clamp(24px,3.6vw,34px);line-height:1.1;font-weight:800;text-wrap:balance}
+.who .pd{margin-top:4px;opacity:.9}
+.badge{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:#fff}
+.badge.Aktif{color:#1f7a4d}.badge.Catatan{color:#a86200}.badge.Tidak{color:#b3261e}
+button.badge,button.st{font:inherit;border:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+button.st{white-space:nowrap;background:none;padding:6px 0;min-height:32px;font-size:13px;font-weight:700;text-align:left}
+button.badge{min-height:28px}
+.dlg{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.45)}
+.dlg[hidden]{display:none}
+.dlg-box{background:var(--bg);color:var(--ink);border-radius:18px;max-width:520px;width:100%;max-height:85vh;overflow:auto;padding:22px 22px 18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.dlg-box h4{margin:0;font-size:20px;line-height:1.2;font-weight:800}
+.dlg-box .st{display:inline-block;margin-top:4px}
+.dlg-box h5{margin:18px 0 6px;font-size:13px;color:var(--mute);font-weight:500}
+.dlg-box p{margin:0 0 6px}
+.dlg-box ol{margin:0;padding:0;list-style:none}
+.dlg-box li{padding:10px 0;border-top:1px solid var(--line)}
+.dlg-box li small{display:block;color:var(--mute);font-size:13px}
+.dlg-box li .up{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.dlg-x{font:inherit;font-weight:700;margin-top:16px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.who h2 .agetx{font-size:.62em;font-weight:700;opacity:.92;white-space:nowrap;margin-left:6px}
+.who h2 .badge{margin:0 0 0 10px;vertical-align:middle;font-size:13px;font-weight:700;line-height:1.4;letter-spacing:0;white-space:nowrap;position:relative;top:-2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:16px 24px;padding:clamp(20px,3vw,32px);margin:0}
+.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:2px 0 0;font-weight:500}
+.nums{display:flex;gap:32px;flex-wrap:wrap;padding:0 clamp(20px,3vw,32px) clamp(20px,3vw,28px)}
+.nums b{display:block;font-size:clamp(30px,4vw,40px);line-height:1;font-weight:800;color:var(--fire);font-variant-numeric:tabular-nums}
+.nums span{font-size:13px;color:var(--mute)}
+h3{font-size:20px;margin:36px 0 4px;font-weight:800}
+.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.code{font-weight:800}.full{display:block;font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{min-width:2em;text-align:center;padding:3px 7px;border-radius:6px;font-size:13px;font-weight:700;border:1px solid var(--line);color:var(--mute)}
+.chip.on{background:var(--fire);border-color:var(--fire);color:var(--fire-ink)}
+.empty{color:var(--mute);padding:20px 0}
+.yr{flex-direction:row;align-items:center;gap:10px;margin-top:14px;font-size:14px}.yr select{width:auto;min-width:110px}
+.hp{margin-top:6px;font-weight:700}.hp a{color:inherit}.wa-ic{display:inline-block;font-size:11px;font-weight:800;padding:1px 5px;border-radius:4px;background:#fff;color:#128c3e;vertical-align:1px}
+td a.tel{color:var(--ink);white-space:nowrap}
+.bars{display:grid;gap:8px;margin-top:14px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font:inherit;color:var(--ink);background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;min-height:40px}
+.bar .lb{font-weight:700;font-size:15px}
+.bar .tr{height:22px;border-radius:6px;background:var(--panel);overflow:hidden;border:1px solid var(--line)}
+.bar .fl{height:100%;background:var(--fire);border-radius:5px 0 0 5px}
+.bar.zero .fl{background:var(--mute)}
+.bar .vl{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}.bar .vl b{font-size:16px}
+.bar[aria-pressed=true] .lb{color:var(--fire)}.bar[aria-pressed=true] .tr{outline:2px solid var(--fire);outline-offset:1px}
+.kpis{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px}
+.kpis b{display:block;font-size:clamp(28px,4vw,38px);line-height:1;font-weight:800;color:var(--fire);font-variant-numeric:tabular-nums}
+.kpis span{font-size:13px;color:var(--mute)}
+.names{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:14px 16px;background:var(--panel);border-radius:12px;border:1px solid var(--line)}
+.names:empty{display:none}
+@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.tabs a{flex:none;padding:10px 14px}}
+@media(max-width:600px){.bar{grid-template-columns:6em minmax(0,1fr) 5.6em;gap:8px}}
+.daynav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.daynav button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.daynav input{width:auto;min-width:170px}
+.dayh{margin:22px 0 4px;font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.15}
+.dayh small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:4px}
+.ev{margin-top:16px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.ev-h{display:flex;gap:14px;align-items:center;padding:14px 18px;background:var(--fire);color:var(--fire-ink);flex-wrap:wrap}
+.ev-h .sm{font-weight:800;font-size:22px;line-height:1}
+.ev-h .pd{flex:1 1 220px;font-weight:700}.ev-h .pd small{display:block;font-weight:500;opacity:.9;font-size:13px}
+.ev-h .no{font-size:13px;font-weight:700;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px}
+.ev ul{list-style:none;margin:0;padding:6px 18px 10px}
+.ev li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ev li:first-child{border-top:0}
+.ev li .ss{font-weight:800}.ev li .ss small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+@media(max-width:600px){.ev li{grid-template-columns:4.5em minmax(0,1fr);row-gap:2px}.ev li .tl{grid-column:2}}
+.ev a.tel{color:var(--ink);white-space:nowrap}
+.soon{margin-top:26px}
+.grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:18px}
+.grp button{font:inherit;text-align:left;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:44px}
+.grp button b{font-size:clamp(30px,4vw,40px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--fire)}
+.grp button span{font-weight:700}.grp button small{color:var(--mute);font-size:13px}
+.grp button[aria-pressed=true]{background:var(--fire);border-color:var(--fire);color:var(--fire-ink)}
+.grp button[aria-pressed=true] b,.grp button[aria-pressed=true] small{color:var(--fire-ink)}
+.grp .tot{background:var(--bg)}
+.split{display:flex;height:16px;border-radius:999px;overflow:hidden;margin-top:16px;border:1px solid var(--line)}
+.split i{display:block;height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13px;color:var(--mute)}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.semc{margin-top:18px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+.semc-h{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding:16px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.semc-h .cd{font-size:28px;font-weight:800;color:var(--fire);line-height:1}
+.semc-h .nm2{flex:1 1 240px;font-weight:800;font-size:18px;line-height:1.25}.semc-h .nm2 small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.semc-h .st2{display:flex;gap:18px}.semc-h .st2 div{text-align:right}.semc-h .st2 b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}.semc-h .st2 span{font-size:12px;color:var(--mute)}
+.semc table{margin:0}.semc td,.semc th{padding-inline:20px}
+.semc td.sid{font-weight:800;white-space:nowrap;width:4.5em}
+button.cnt{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;min-height:32px}
+@media(max-width:600px){.semc td,.semc th{padding-inline:0}.semc tbody{display:block;padding:0 16px}.semc-h .st2 div{text-align:left}}
+@media(min-width:601px){.picker.pk2{grid-template-columns:1fr 1fr;max-width:820px}.picker.pk2>label.wide{grid-column:auto}}.addf label{min-width:0}.addf input[type=date]{-webkit-appearance:none;appearance:none;box-sizing:border-box;display:block;min-width:0;max-width:100%;width:100%;text-align:left;height:44px;padding-block:0}.addf input[type=date]::-webkit-date-and-time-value{text-align:left}
+.addf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:20px;max-width:820px}.addf>label,.addf>label.wide{grid-column:span 6}.addf>label:nth-child(4),.addf>label:nth-child(5){grid-column:span 3}@media(max-width:600px){.addf>label,.addf>label.wide,.addf>label:nth-child(4),.addf>label:nth-child(5){grid-column:1/-1}}
+.prev{margin-top:16px;max-width:820px;padding:14px 16px;border-radius:12px;background:var(--panel);border:1px dashed var(--line);font-weight:700;overflow-wrap:anywhere}
+.prev small{display:block;font-weight:500;color:var(--mute);font-size:13px;margin-bottom:4px}
+.btn{font:inherit;font-weight:800;font-size:16px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:light-dark(#1f7a4d,#3fb27a);color:#fff;cursor:pointer;margin-top:16px}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{margin-top:14px;max-width:820px;padding:12px 16px;border-radius:12px;font-weight:600}
+.msg:empty{display:none}.msg.ok{background:light-dark(#e3f3ea,#163326);color:light-dark(#145c39,#9fe3bf)}.msg.err{background:light-dark(#fdecea,#3a1714);color:light-dark(#8c1d18,#ffb4ab)}.msg.info{background:var(--panel);color:var(--ink)}
+.addlog{margin-top:22px;max-width:820px}
+.tblwrap{overflow-x:auto}
+.picker input,.picker select,.addf input,.addf select,.daynav input,.yr select{background:light-dark(#eef8f2,#14261c);border:1.5px solid light-dark(#9fd3b5,#2f6b4b);color:var(--ink)}
+.picker input::placeholder,.addf input::placeholder{color:light-dark(#5f8f74,#7fb898)}
+.picker label,.addf label,.yr{color:light-dark(#1f7a4d,#7fd3a5);font-weight:700}
+.picker .on,.addf .on,.yr select.on{background:light-dark(#cfeedd,#1d4a33);border-color:light-dark(#1f7a4d,#3fb27a);font-weight:700}
+@media(min-width:601px){#v-komp th.num,#v-komp td.num{text-align:center}#klist .ses .chips{display:grid;grid-template-columns:repeat(5,max-content);gap:4px;max-width:none}}
+.tblwrap table{font-size:14px}.tblwrap td,.tblwrap th{padding-inline:6px}
+@media(max-width:600px){.tblwrap{overflow-x:visible}}
+.dek{margin-top:26px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.dek-h{background:light-dark(#1f7a4d,#1d4a33);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.dek-h b{font-size:20px;font-weight:800}.dek-h span{font-size:13px;opacity:.9}
+.dek-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;padding:14px 18px;background:light-dark(#eef8f2,#14261c);border-bottom:1px solid var(--line)}
+.dek-k div{font-size:14px}.dek-k small{display:block;font-size:12px;font-weight:700;color:light-dark(#1f7a4d,#7fd3a5)}
+.pdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;padding:14px 18px;background:var(--panel)}
+.pdc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.pdc h4{margin:0;font-size:16px;font-weight:800;line-height:1.25}.pdc h4 small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.pdc .row{font-size:14px}.pdc .row small{display:block;font-size:12px;color:var(--mute)}
+.wa{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;white-space:nowrap;min-height:32px;margin-right:10px}
+.wa:hover{text-decoration-color:#1fa855}.wa svg{flex:none;width:18px;height:18px}
+.semlist{margin:2px 0 0;padding:0;list-style:none;font-size:13px}.semlist li{padding:3px 0;border-top:1px dashed var(--line)}.semlist li:first-child{border-top:0}
+td a.web{color:var(--ink);overflow-wrap:anywhere;font-size:14px}
+.role{font-size:13px;font-weight:700;color:var(--fire)}
+.ses .chips{flex-wrap:wrap;gap:4px;max-width:15em}.ses .chip{min-width:1.9em;padding:3px 5px}
+@media(max-width:600px){.stack td.ses{padding-inline-start:0}.stack td.ses::before{float:none;display:block;width:auto;margin:0 0 4px}}
+.tabs{display:flex;gap:8px;margin-top:22px;padding-bottom:4px;flex-wrap:wrap;--tg:light-dark(#1f7a4d,#3fb27a);--tg-soft:light-dark(#e3f3ea,#163326);--tg-ink:light-dark(#145c39,#9fe3bf)}
+.tabs a{padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;color:var(--tg-ink);background:var(--tg-soft);border:1px solid color-mix(in srgb,var(--tg) 35%,transparent);border-radius:999px;text-decoration:none;transition:background .15s}
+.tabs a[hidden]{display:none}
+.tabs a:hover{background:color-mix(in srgb,var(--tg) 22%,var(--tg-soft))}
+.tabs a:focus-visible{outline:3px solid var(--tg);outline-offset:2px}
+.tabs a[aria-current=page]{color:#fff;background:var(--tg);border-color:var(--tg)}
+.sems{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.sems button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.sems button span{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.sems button[aria-pressed=true]{background:var(--fire);border-color:var(--fire);color:var(--fire-ink)}
+.sems button[aria-pressed=true] span{color:var(--fire-ink);opacity:.85}
+.sesis{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sesis button{font:inherit;font-size:14px;font-weight:700;min-width:44px;min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.sesis button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{margin:18px 0 6px;font-weight:700}
+.count small{font-weight:400;color:var(--mute)}
+.av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:var(--panel);border:1px solid var(--line)}.av0{display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute)}.nmc{display:flex;align-items:center;gap:10px}
+img[data-fz]{cursor:zoom-in}.fbox{text-align:center;max-width:min(92vw,440px)}.fbox img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--panel);margin:0 auto 12px}.fbox h4{margin:0 0 12px}
+.fl{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--mute);text-underline-offset:3px}.fl:hover{color:var(--fire)}.ki{font:inherit;font-size:12px;margin-left:6px;padding:0 6px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}.allb{font:inherit;font-size:13px;font-weight:700;margin-left:10px;padding:3px 12px;min-height:32px;border-radius:999px;border:1px solid var(--fire);background:var(--bg);color:var(--fire);cursor:pointer;vertical-align:middle}.fchip{font:inherit;font-size:13px;margin-left:8px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.nm{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.st{font-size:13px;font-weight:700;white-space:nowrap}.st.Aktif{color:var(--ok)}.st.Catatan{color:var(--warn)}.st.Tidak{color:var(--bad)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}}}
+a[href^="https://wa.me/"],a[href^="https://wa.me/"].tel,a[href^="https://wa.me/"].wa{color:light-dark(#1f7a4d,#7fd3a5);text-decoration-color:light-dark(#9fd3b5,#2f6b4b)}
+.card-top .hp a[href^="https://wa.me/"]{display:inline-block;background:#fff;color:#1f7a4d;padding:2px 8px;border-radius:6px;text-decoration:none;font-weight:700}
+
+/* tata letak: tab di kiri (laptop), tetap sama di HP */
+@media(max-width:900px){.lay{display:flex;flex-direction:column}.lay>.main{display:contents}.lay .yrrow{order:-1}.lay>.side{min-width:0}}
+@media(min-width:901px){
+.wrap{max-width:1480px}.lay{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 32px;margin-top:22px;align-items:start}
+.side{align-self:stretch;border-right:1px solid var(--line);padding-right:22px}
+.side .tabs{flex-direction:column;flex-wrap:nowrap;margin-top:0;gap:6px;overflow:visible;position:sticky;top:16px}
+.side .tabs a{border-radius:12px;justify-content:flex-start;padding:10px 14px;line-height:1.3}
+.main{min-width:0}.main>.yrrow{margin-top:0}.main table.stack{display:block;overflow-x:auto}
+}
+.kside{display:none}
+@media(min-width:901px){.side .kside:not([hidden]){display:block;margin:2px 0 8px 4px;padding:6px 0 8px 10px;border-left:3px solid var(--tg)}.kside select,.kside input{font-size:14px;padding-left:10px;padding-right:24px}.kside-h{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:10px}.kside .picker{grid-template-columns:1fr;margin-top:0;gap:12px}.kside .picker label{min-width:0}.side.has-f .tabs{position:static}}
+@media(min-width:901px){.side .tabs a[data-f]{justify-content:space-between}.side .tabs a[data-f]::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px -2px 10px;transition:transform .15s}.side .tabs a[data-f=closed]::after{transform:rotate(-45deg);margin-bottom:0}}
+.yrrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin-top:14px}.yrrow .yr{margin-top:0}#yrnote{margin:0}
+h1.ttl{display:flex;align-items:center;gap:16px}.ttl .logo{flex:none;display:block;height:clamp(60px,9vw,84px)}.ttl .logo img{height:100%;width:auto;max-width:none;display:block}@media(prefers-color-scheme:dark){.ttl .logo img{filter:invert(1)}}
+.hdr{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px}.hdr .stamp{margin:0;padding-top:.5em}
+.pfoto{object-fit:cover;padding:0;border:3px solid rgba(255,255,255,.85);background:#fff;width:120px;height:120px}.card-top{flex-wrap:nowrap}.card-top>.who{min-width:0;flex:1}@media(max-width:600px){.card-top{gap:14px;align-items:flex-start}.pfoto{width:84px;height:84px}.card-top .mono:not(.pfoto){width:60px;height:60px;font-size:22px}}
+</style><link rel="icon" type="image/png" sizes="64x64" href="../../favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../../favicon-512.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+</head><body>
+<style id="bpk-sticky">
+html body .sitenav{position:sticky;top:0;z-index:60;--snh:52px}
+html body .sitenav a{min-height:52px;box-sizing:border-box}
+html body{--snh:52px}
+html body .side{top:var(--snh)}
+@media(min-width:900px){html body .wrap>.side{top:calc(var(--snh) + 16px);max-height:calc(100vh - var(--snh) - 32px)}}
+@media print{html body .sitenav{position:static}}
+html body .sitenav a,html body .sitenav a.sn-home{color:#fff}
+html body .sitenav a.sn-home{padding-left:14px}
+html body .sitenav a.sn-home:hover{color:#fff;background:rgba(255,255,255,.08)}
+html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:hover{background:var(--band,#c9a227);color:var(--sn-aktif-teks,#1d1012);border-bottom-color:transparent}
+@media(max-width:480px){html body .sitenav a.sn-home{padding-left:12px}html body .sitenav .sn-in.sn-penuh a.sn-home{padding-left:7px}}
+</style>
+<style>
+.sitenav{flex:none;background:#1d1012;color:#fff;font:600 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;padding:0 max(5vw,16px)}
+.sitenav .sn-in{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:1320px;margin:0 auto}
+.sitenav .sn-in::-webkit-scrollbar{display:none}
+.sitenav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:#f3e6e7;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.sitenav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.sitenav a[aria-current=page]{color:#fff;border-bottom-color:#c9a227}
+.sitenav a.sn-home{font-weight:800;padding-left:0;margin-right:8px;color:#c9a227}
+.sitenav a:focus-visible{outline:3px solid #c9a227;outline-offset:-3px}
+.sitenav .sn-s{display:none}
+@media(max-width:480px){.sitenav .sn-l{display:none}.sitenav .sn-s{display:inline}.sitenav a{padding:0 12px}}
+.sitenav{--sn-aktif-teks:#fff}
+</style>
+<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">Beranda</span><span class="sn-s">Beranda</span></a><a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="./" aria-current="page"><span class="sn-l">Tim FKPP</span><span class="sn-s">FKPP</span></a></div></nav>
+
+<div class="dlg" id="fdlg" hidden><div class="dlg-box fbox" role="dialog" aria-modal="true" aria-labelledby="fdlg-h"><img id="fdlg-i" alt=""><h4 id="fdlg-h"></h4><button type="button" class="dlg-x" id="fdlg-x">Tutup</button></div></div>
+<div class="dlg" id="stdlg" hidden><div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="stdlg-h"><h4 id="stdlg-h"></h4><div id="stdlg-b"></div><button type="button" class="dlg-x" id="stdlg-x">Tutup</button></div></div>
+<div class="wrap">
+  <div class="hdr">
+  <h1 class="ttl"><span class="logo"><img src="data:image/png;base64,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" alt="Logo FKPP BPK PKK KAJ"></span>Profil Pengajar FKPP</h1>
+  <div class="stamp" id="stamp"></div>
+  </div>
+  <div class="lay">
+  <aside class="side">
+  <nav class="tabs" aria-label="Tampilan"><a href="#kompetensi" id="t-komp">Daftar pengajar</a><div class="kside" id="fb-komp" hidden><div class="picker" id="fp-komp"></div></div><a href="#profil" id="t-profil">Profil pengajar</a><div class="kside" id="fb-profil" hidden><div class="picker" id="fp-profil"></div></div><a href="#koordinator-dekenat" id="t-kdek" hidden>Koordinator Dekenat</a><a href="#koordinator-pd" id="t-koor" hidden>Koordinator PD</a><a href="#statistik" id="t-stat">Statistik</a><a href="#jumlah" id="t-jml">Pewarta &amp; pengajar</a><div class="kside" id="fb-jml" hidden><div class="picker" id="fp-jml"></div></div><a href="#seminar" id="t-sem">Seminar</a><div class="kside" id="fb-sem" hidden><div class="picker" id="fp-sem"></div></div><a href="#data-pd" id="t-dpd">Data PD</a><div class="kside" id="fb-dpd" hidden><div class="picker" id="fp-dpd"></div></div><a href="#jadwal" id="t-jdw">Jadwal hari ini</a><a href="#tambah" id="t-add" hidden>Tambah perutusan</a></nav>
+  </aside>
+  <div class="main">
+  <div class="yrrow"><label class="yr">Tahun<select id="yr"></select></label><p class="count" id="yrnote" hidden></p></div>
+
+
+  <section id="v-profil">
+  <div class="picker pk2">
+    <label class="wide">Cari nama<input id="q" type="search" placeholder="Ketik nama…" autocomplete="off"></label>
+    <label class="wide">Pengajar<select id="pick"></select></label>
+  </div>
+  <div class="nav"><button id="prev" type="button">‹ Sebelumnya</button><button id="next" type="button">Berikutnya ›</button><span class="pos" id="pos"></span></div>
+
+  <div id="card"></div>
+
+  <h3>Kompetensi seminar</h3>
+  <p class="sub">Sesi berwarna adalah sesi yang dikuasai (P = pendahuluan, PT = pembekalan tim).</p>
+  <table class="stack"><thead><tr><th>Seminar</th><th>Sesi yang dikuasai</th><th class="num" id="th-ajar">Mengajar</th></tr></thead><tbody id="komp"></tbody></table>
+
+  <h3 id="h-riwayat">Riwayat mengajar</h3>
+  <p class="sub">Dari tab Data Perutusan. Paroki diambil dari tab SP bila nomor SP dan seminarnya cocok.</p>
+  <table class="stack"><thead><tr><th>Tanggal</th><th>Seminar</th><th>Sesi</th><th>Tempat</th><th>Paroki</th><th>No SP</th></tr></thead><tbody id="riwayat"></tbody></table>
+  </section>
+
+  <section id="v-jdw" hidden>
+    <div class="daynav">
+      <button type="button" id="jprev">‹ Sebelumnya</button>
+      <input type="date" id="jdate" aria-label="Pilih tanggal">
+      <button type="button" id="jnext">Berikutnya ›</button>
+      <button type="button" id="jtoday">Hari ini</button>
+    </div>
+    <h3 class="dayh" id="jh"></h3>
+    <div id="jlist"></div>
+    <div class="soon" id="jsoon"></div>
+  </section>
+
+  <section id="v-jml" hidden>
+    <div class="picker">
+      <label>Dekenat domisili<select id="wd"><option value="">Semua dekenat</option></select></label>
+      <label>PDPKK / Komkat<select id="wk"><option value="">Semua</option></select></label>
+      <label>Cari nama / PD<input id="wq" type="search" placeholder="Ketik nama atau PD…" autocomplete="off"></label>
+    </div>
+    <div class="grp" id="wgrp" role="group" aria-label="Kelompok"></div>
+    <div class="split" id="wsplit" aria-hidden="true"></div>
+    <div class="lg" id="wlg"></div>
+    <h3 id="wlh">Daftar nama</h3>
+    <p class="count" id="wcount"></p>
+    <table class="stack"><thead><tr><th>Nama</th><th>Kelompok</th><th>PD / Komkat</th><th>Dekenat domisili</th><th>Paroki domisili</th><th>No. HP</th></tr></thead><tbody id="wlist"></tbody></table>
+  </section>
+
+  <section id="v-sem" hidden>
+    <div class="picker">
+      <label>Pembinaan<select id="mc"><option value="">Semua pembinaan</option></select></label>
+      <label>Seminar<select id="ms"><option value="">Semua seminar</option></select></label>
+    </div>
+    <p class="sub" style="margin-top:12px">Ketuk angka pengajar untuk membuka daftar pengajar aktif yang menguasai sesi itu.</p>
+    <div id="mlist"></div>
+  </section>
+
+  <section id="v-add" hidden>
+    <h3>Tambah data perutusan</h3>
+    <p class="sub" id="asub">Data ditulis ke tab "7. Data Perutusan" di Google Sheet, di kolom kosong pertama pada baris pengajar.</p>
+    <div class="msg info" id="amode">Memeriksa akses…</div>
+    <form id="aform" autocomplete="off" hidden>
+      <div class="addf">
+        <label class="wide">Cari nama pengajar<input id="anq" type="search" placeholder="Ketik sebagian nama…" autocomplete="off"></label>
+        <label class="wide">Pengajar<select id="an" required></select></label>
+        <label class="wide">Surat perutusan (No SP · seminar · PD)<select id="asp" required></select></label>
+        <label>Sesi<select id="ass" required></select></label>
+        <label>Tanggal<input type="date" id="adt" required></label>
+      </div>
+      <div class="prev" id="aprev"></div>
+      <button type="submit" class="btn" id="abtn" disabled>Simpan ke Google Sheet</button>
+      <button type="button" class="btn" id="afit" style="background:var(--panel);color:var(--ink);border:1px solid var(--line);margin-left:8px" disabled>Rapikan lebar kolom saja</button>
+      <button type="button" class="btn" id="aundo" style="background:var(--panel);color:var(--ink);border:1px solid var(--line);margin-left:8px" disabled>Batalkan simpan terakhir</button>
+    </form>
+    <div class="msg" id="amsg" role="status" aria-live="polite"></div>
+    <div class="addlog" id="alog"></div>
+    <div class="addlog" id="aqbox" hidden>
+      <h3>Antrean menunggu dikirim ke Google Sheet <span id="aqn" style="color:var(--mute);font-weight:500"></span></h3>
+      <p class="sub" id="aqsub"></p>
+      <button type="button" class="btn" id="aqall" hidden>Kirim semua ke Sheet</button>
+      <div id="aq"></div>
+    </div>
+  </section>
+
+  <section id="v-stat" hidden>
+    <h3 id="sh1">Jumlah mengajar pengajar aktif</h3>
+    <p class="sub">Hanya pengajar berstatus Aktif. Pengajar dengan catatan khusus atau tidak aktif tidak dihitung. Ketuk satu baris untuk melihat namanya.</p>
+    <div class="kpis" id="skpi"></div>
+    <div class="bars" id="sbars" role="group" aria-label="Sebaran jumlah mengajar"></div>
+    <div class="names" id="snames"></div>
+
+    <h3 id="sh2">PD yang mengadakan seminar</h3>
+    <div class="picker">
+      <label>Dekenat<select id="sd"><option value="">Semua dekenat</option></select></label>
+      <label>Seminar<select id="ss"><option value="">Semua seminar</option></select></label>
+      <label>Nama PD<select id="spd"><option value="">Semua PD</option></select></label>
+      <label>Cari PD / paroki<input id="sq" type="search" placeholder="Ketik nama PD atau paroki…" autocomplete="off"></label>
+    </div>
+    <div class="kpis" id="spkpi"></div>
+    <p class="count" id="scount"></p>
+    <table class="stack"><thead><tr><th>No. SP</th><th>Seminar</th><th>PD / Komkat</th><th>Paroki</th><th>Dekenat</th><th>Tanggal</th><th class="num">Sesi</th><th class="num">Pengajar</th></tr></thead><tbody id="slist"></tbody></table>
+
+    <h3>Pewarta &amp; pengajar per dekenat domisili</h3>
+    <p class="sub">Semua pewarta di sheet Pewarta, dikelompokkan menurut dekenat domisili.</p>
+    <table class="stack"><thead><tr><th>Dekenat domisili</th><th class="num">FKPM &amp; FKPP</th><th class="num">FKPP saja</th><th class="num">FKPM saja</th><th class="num">Jumlah</th></tr></thead><tbody id="wdek"></tbody></table>
+  </section>
+
+  <section id="v-dpd" hidden>
+    <div class="picker">
+      <label class="wide">Cari<input id="pq" type="search" placeholder="Nama PD, koordinator, atau paroki…" autocomplete="off"></label>
+      <label>Dekenat<select id="pa2"><option value="">Semua dekenat</option></select></label>
+      <label>Paroki<select id="pp2"><option value="">Semua paroki</option></select></label>
+      <label>Hari PD<select id="ph2"><option value="">Semua hari</option></select></label>
+    </div>
+    <p class="count" id="pcount"></p>
+    <div id="plist"></div>
+  </section>
+
+  <section id="v-kdek" hidden>
+    <div class="picker">
+      <label class="wide">Cari nama<input id="dq" type="search" placeholder="Ketik nama…" autocomplete="off"></label>
+      <label>Dekenat<select id="da"><option value="">Semua dekenat</option></select></label>
+      <label>Koordinator<select id="dr"><option value="">Semua</option></select></label>
+    </div>
+    <p class="count" id="dcount"></p>
+    <table class="stack"><thead><tr><th>Dekenat</th><th>Koordinator</th><th>Nama</th><th>No. HP</th></tr></thead><tbody id="oarea"></tbody></table>
+  </section>
+
+  <section id="v-koor" hidden>
+    <div class="picker">
+      <label class="wide">Cari<input id="oq" type="search" placeholder="Nama PD, koordinator, atau paroki…" autocomplete="off"></label>
+      <label>Dekenat<select id="oa"><option value="">Semua dekenat</option></select></label>
+      <label>Paroki<select id="op"><option value="">Semua paroki</option></select></label>
+      <label>Koordinator<select id="ok"><option value="">Semua</option><option value="ada">Ada koordinator</option><option value="kosong">Belum ada koordinator</option></select></label>
+    </div>
+    <p class="count" id="ocount"></p>
+    <table class="stack"><thead><tr><th>Dekenat</th><th>Nama PD</th><th>Paroki</th><th>Koordinator</th><th>No. WhatsApp</th><th>Jadwal</th><th>Website</th></tr></thead><tbody id="olist"></tbody></table>
+  </section>
+
+  <section id="v-komp" hidden>
+    <div class="sems" id="sems" role="group" aria-label="Pilih seminar"></div>
+    <div class="picker">
+      <div class="wide" style="font-size:13px;color:var(--mute);font-weight:500">Sesi<div class="sesis" id="sesis" role="group" aria-label="Pilih sesi"></div></div><span id="kanchor" hidden></span>
+      <label>Cari nama / perutusan / dekenat / paroki<input id="kq" type="search" placeholder="Ketik nama, PD, dekenat, atau paroki…" autocomplete="off"></label>
+      <label>Nama pengajar<select id="kn"><option value="">Semua pengajar</option></select></label>
+      <label>Dekenat domisili<select id="kd"><option value="">Semua dekenat</option></select></label>
+      <label>Paroki domisili<select id="kp"><option value="">Semua paroki</option></select></label>
+      <label>Perutusan<select id="kpd"><option value="">Semua perutusan</option></select></label>
+      <label>Status<select id="kst"><option value="">Semua status</option></select></label>
+      <label id="lbl-kjs">Jumlah mengajar<select id="kjs"><option value="">Semua</option></select></label>
+    </div>
+    <p class="count" id="kcount"></p>
+    <div class="tblwrap"><table class="stack"><thead><tr><th>Nama</th><th class="num">Usia</th><th class="num" id="th-ktot">Total mengajar</th><th class="num" id="th-kajar">Jumlah mengajar</th><th>Perutusan</th><th>Dekenat domisili</th><th>Paroki domisili</th><th>No. HP</th><th>Sesi yang dikuasai</th><th>Status</th></tr></thead><tbody id="klist"></tbody></table></div>
+  </section>
+
+  <p class="sub" id="acode" hidden style="margin-top:40px;font-size:12px">Kode akses Anda: <code style="user-select:all"></code> · kirim kode ini ke admin bila Anda perlu menambah data perutusan.</p>
+  </div>
+  </div>
+</div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script id="foto" type="application/json">{"Matias Ignatius Susanto": "../../pewarta/foto/matias-ignatius-susanto.jpg", "AF. Leonardy": "../../pewarta/foto/af-leonardy.jpg", "Adeline Riady": "../../pewarta/foto/adeline-riady.jpg", "Agatha Eva Leonita": "../../pewarta/foto/agatha-eva-leonita.jpg", "Agustinus Hendro Sudianto": "../../pewarta/foto/agustinus-hendro-sudianto.jpg", "Agustinus Hermawan": "../../pewarta/foto/agustinus-hermawan.jpg", "Agustinus Istar": "../../pewarta/foto/agustinus-istar.jpg", "Albertus Karel Wunardi": "../../pewarta/foto/albertus-karel-wunardi.jpg", "Ali Setianegara": "../../pewarta/foto/ali-setianegara.jpg", "Aloysius Sofyan": "../../pewarta/foto/aloysius-sofyan.jpg", "Angela Merici Yuny": "../../pewarta/foto/angela-merici-yuny.jpg", "Anita Rusly": "../../pewarta/foto/anita-rusly.jpg", "Anita Sutandi": "../../pewarta/foto/anita-sutandi.jpg", "Antonius Ekahananta": "../../pewarta/foto/antonius-ekahananta.jpg", "Antonius Laba": "../../pewarta/foto/antonius-laba.jpg", "Arnoldus Jansen Jimly": "../../pewarta/foto/arnoldus-jansen-jimly.jpg", "Awi Chris Biantoro": "../../pewarta/foto/awi-chris-biantoro.jpg", "Benedictus Petrus Benny Dwi Nugroho": "../../pewarta/foto/benedictus-petrus-benny-dwi-nugroho.jpg", "Benyamin Ratu": "../../pewarta/foto/benyamin-ratu.jpg", "Bernadet Edith Arijani Witoha": "../../pewarta/foto/bernadet-edith-arijani-witoha.jpg", "Bernadeth Ladyana Oscar": "../../pewarta/foto/bernadeth-ladyana-oscar.jpg", "Berthalia Betty Berlian": "../../pewarta/foto/berthalia-betty-berlian.jpg", "Brigita Herlina Hidajat": "../../pewarta/foto/brigita-herlina-hidajat.jpg", "Cecilia Novalasa Bungakarna": "../../pewarta/foto/cecilia-novalasa-bungakarna.jpg", "Chara Matisse Po": "../../pewarta/foto/chara-matisse-po.jpg", "Christian Muliadi": "../../pewarta/foto/christian-muliadi.jpg", "Cynthia Geuther": "../../pewarta/foto/cynthia-geuther.jpg", "Dena Sukianto": "../../pewarta/foto/dena-sukianto.jpg", "Denny Suliawan": "../../pewarta/foto/denny-suliawan.jpg", "Devi Shanny": "../../pewarta/foto/devi-shanny.jpg", "Diana Salindeho": "../../pewarta/foto/diana-salindeho.jpg", "Donny Silvian": "../../pewarta/foto/donny-silvian.jpg", "Efie Theresia": "../../pewarta/foto/efie-theresia.jpg", "Eka Pratama Firgo": "../../pewarta/foto/eka-pratama-firgo.jpg", "Eko Nuryanto": "../../pewarta/foto/eko-nuryanto.jpg", "Elfridus Ludony": "../../pewarta/foto/elfridus-ludony.jpg", "Elis Asni": "../../pewarta/foto/elis-asni.jpg", "Elisabeth Angela Pin Pin": "../../pewarta/foto/elisabeth-angela-pin-pin.jpg", "Elisabeth Chia": "../../pewarta/foto/elisabeth-chia.jpg", "Eric Bogananta": "../../pewarta/foto/eric-bogananta.jpg", "Ernest Abraham Suryadipradja": "../../pewarta/foto/ernest-abraham-suryadipradja.jpg", "Erni Setiawati": "../../pewarta/foto/erni-setiawati.jpg", "Erwin Lesmana": "../../pewarta/foto/erwin-lesmana.jpg", "Eugenia Fransisca Juwana": "../../pewarta/foto/eugenia-fransisca-juwana.jpg", "FD Henny Dwi Widyasari": "../../pewarta/foto/fd-henny-dwi-widyasari.jpg", "FX Alex Yuniarto": "../../pewarta/foto/fx-alex-yuniarto.jpg", "FX Hiu Kurniawan": "../../pewarta/foto/fx-hiu-kurniawan.jpg", "FX. Charles Chai": "../../pewarta/foto/fx-charles-chai.jpg", "Ferdie Soethiono": "../../pewarta/foto/ferdie-soethiono.jpg", "Fernandez": "../../pewarta/foto/fernandez.jpg", "Ferry Lubis": "../../pewarta/foto/ferry-lubis.jpg", "Frans Albert Siman": "../../pewarta/foto/frans-albert-siman.jpg", "Fransisca Christina Arifin": "../../pewarta/foto/fransisca-christina-arifin.jpg", "Fransisca Romana Yenny": "../../pewarta/foto/fransisca-romana-yenny.jpg", "Fransisca Septy Mellia": "../../pewarta/foto/fransisca-septy-mellia.jpg", "Fransiscus Edi Susilo": "../../pewarta/foto/fransiscus-edi-susilo.jpg", "Gabriela Lemmy Agatha": "../../pewarta/foto/gabriela-lemmy-agatha.jpg", "Gertrude Kariyati Kuswandi": "../../pewarta/foto/gertrude-kariyati-kuswandi.jpg", "Gery Hartono": "../../pewarta/foto/gery-hartono.jpg", "Greeny Dewayanti": "../../pewarta/foto/greeny-dewayanti.jpg", "Greta Regina Jeanny Tan": "../../pewarta/foto/greta-regina-jeanny-tan.jpg", "Gunawan HP": "../../pewarta/foto/gunawan-hp.jpg", "HM. Rika Wirja": "../../pewarta/foto/hm-rika-wirja.jpg", "Hari Ongko": "../../pewarta/foto/hari-ongko.jpg", "Harry Widjaja": "../../pewarta/foto/harry-widjaja.jpg", "Hengky Sumarli": "../../pewarta/foto/hengky-sumarli.jpg", "Henny Yulianti": "../../pewarta/foto/henny-yulianti.jpg", "Herlina Theresia": "../../pewarta/foto/herlina-theresia.jpg", "Ignasius Trisno Kambali": "../../pewarta/foto/ignasius-trisno-kambali.jpg", "Ignatia Bernadette Maringka - Atje": "../../pewarta/foto/ignatia-bernadette-maringka-atje.jpg", "Ignatius Harry Sandjaja": "../../pewarta/foto/ignatius-harry-sandjaja.jpg", "Ignatius Popo Kosim": "../../pewarta/foto/ignatius-popo-kosim.jpg", "Ignatius Rudi Susanto Prasetijo": "../../pewarta/foto/ignatius-rudi-susanto-prasetijo.jpg", "Immanuel Budianto": "../../pewarta/foto/immanuel-budianto.jpg", "Irena Herdianto": "../../pewarta/foto/irena-herdianto.jpg", "Irene Purnomo": "../../pewarta/foto/irene-purnomo.jpg", "Irene Sheilla Haryjanto": "../../pewarta/foto/irene-sheilla-haryjanto.jpg", "Isodorus Dedy": "../../pewarta/foto/isodorus-dedy.jpg", "Janny Muliana": "../../pewarta/foto/janny-muliana.jpg", "Jessicha F. Kwok": "../../pewarta/foto/jessicha-f-kwok.jpg", "Johanes Teddy Ekayady": "../../pewarta/foto/johanes-teddy-ekayady.jpg", "Johanna Kaspar": "../../pewarta/foto/johanna-kaspar.jpg", "Krisnanda Andhika Svara": "../../pewarta/foto/krisnanda-andhika-svara.jpg", "Laurencia Shella": "../../pewarta/foto/laurencia-shella.jpg", "Laurentia Herlina Setyawati": "../../pewarta/foto/laurentia-herlina-setyawati.jpg", "Lilik Krisiawati": "../../pewarta/foto/lilik-krisiawati.jpg", "Lily Surgawati": "../../pewarta/foto/lily-surgawati.jpg", "Limeyati Lawoto": "../../pewarta/foto/limeyati-lawoto.jpg", "Lindawati Pielaat": "../../pewarta/foto/lindawati-pielaat.jpg", "Lisna G. Arifin": "../../pewarta/foto/lisna-g-arifin.jpg", "Luciana Kurniawan": "../../pewarta/foto/luciana-kurniawan.jpg", "Lucy Tjahjadi": "../../pewarta/foto/lucy-tjahjadi.jpg", "M. Regina Emmy Hutabarat": "../../pewarta/foto/m-regina-emmy-hutabarat.jpg", "MC. Chandrawati S.": "../../pewarta/foto/mc-chandrawati-s.jpg", "Marcellinus John Purnomo Budihardjo": "../../pewarta/foto/marcellinus-john-purnomo-budihardjo.jpg", "Marcus Brotoatmodjo": "../../pewarta/foto/marcus-brotoatmodjo.jpg", "Maria Anastasia Danny Suhadi - Cun Wahono": "../../pewarta/foto/maria-anastasia-danny-suhadi-cun-wahono.jpg", "Maria Immaculata Sri Wendah": "../../pewarta/foto/maria-immaculata-sri-wendah.jpg", "Maria Immaculata Yosephine - Irma": "../../pewarta/foto/maria-immaculata-yosephine-irma.jpg", "Maria Margareth Irma Hoesan": "../../pewarta/foto/maria-margareth-irma-hoesan.jpg", "Maria Monica Emmy Sriharjanti": "../../pewarta/foto/maria-monica-emmy-sriharjanti.jpg", "Marlina Chairul Tjhoea": "../../pewarta/foto/marlina-chairul-tjhoea.jpg", "Martha Maria Sri Wahyuni": "../../pewarta/foto/martha-maria-sri-wahyuni.jpg", "Matthew Theodore": "../../pewarta/foto/matthew-theodore.jpg", "Mirna Kartono": "../../pewarta/foto/mirna-kartono.jpg", "Monica Lenny Silvia": "../../pewarta/foto/monica-lenny-silvia.jpg", "Naniek Kardjono": "../../pewarta/foto/naniek-kardjono.jpg", "Noviantin Basri": "../../pewarta/foto/noviantin-basri.jpg", "Novita Hamdan": "../../pewarta/foto/novita-hamdan.jpg", "Patricia Hasni": "../../pewarta/foto/patricia-hasni.jpg", "Patrick Moniaga": "../../pewarta/foto/patrick-moniaga.jpg", "Paulus Alex Tengganus": "../../pewarta/foto/paulus-alex-tengganus.jpg", "Pieter Tutupolij": "../../pewarta/foto/pieter-tutupolij.jpg", "Pius Albert Soetiono Soetantio": "../../pewarta/foto/pius-albert-soetiono-soetantio.jpg", "Prihandana Prasetiawan - Han Han": "../../pewarta/foto/prihandana-prasetiawan-han-han.jpg", "Reinardus Eski": "../../pewarta/foto/reinardus-eski.jpg", "Reiner Rahardja": "../../pewarta/foto/reiner-rahardja.jpg", "Rita Wijaya": "../../pewarta/foto/rita-wijaya.jpg", "Robert Budiarto": "../../pewarta/foto/robert-budiarto.jpg", "Robert Madeng": "../../pewarta/foto/robert-madeng.jpg", "Rosalia Oniwati Tania Susanto - Sianny": "../../pewarta/foto/rosalia-oniwati-tania-susanto-sianny.jpg", "Rosalina Novita": "../../pewarta/foto/rosalina-novita.jpg", "Rosari Ananta": "../../pewarta/foto/rosari-ananta.jpg", "Roswinta Sakti": "../../pewarta/foto/roswinta-sakti.jpg", "Sandra Louise": "../../pewarta/foto/sandra-louise.jpg", "Sandrawaty Djuanda": "../../pewarta/foto/sandrawaty-djuanda.jpg", "Sebastianus Soemitro Tedjokusumo": "../../pewarta/foto/sebastianus-soemitro-tedjokusumo.jpg", "Silvia Tjandra": "../../pewarta/foto/silvia-tjandra.jpg", "Slamet Hendrikus": "../../pewarta/foto/slamet-hendrikus.jpg", "Standy Setiadi": "../../pewarta/foto/standy-setiadi.jpg", "Stefani Mursia Suryadinata": "../../pewarta/foto/stefani-mursia-suryadinata.jpg", "Stefani Sandra Carolina Wibowo": "../../pewarta/foto/stefani-sandra-carolina-wibowo.jpg", "Stefanus Oey": "../../pewarta/foto/stefanus-oey.jpg", "Stephanie Nathalia": "../../pewarta/foto/stephanie-nathalia.jpg", "Steven Hardiyanto Liem": "../../pewarta/foto/steven-hardiyanto-liem.jpg", "Suhanti": "../../pewarta/foto/suhanti.jpg", "Teresa Maria Ineke Turangan": "../../pewarta/foto/teresa-maria-ineke-turangan.jpg", "Theresia Djuli Quaasalmy": "../../pewarta/foto/theresia-djuli-quaasalmy.jpg", "Theresia Nursaida Sitinjak": "../../pewarta/foto/theresia-nursaida-sitinjak.jpg", "Thomas Hanidjaja": "../../pewarta/foto/thomas-hanidjaja.jpg", "Thomas Juswanto Prananto": "../../pewarta/foto/thomas-juswanto-prananto.jpg", "Thomas Sulasbi": "../../pewarta/foto/thomas-sulasbi.jpg", "Thomas Suraya": "../../pewarta/foto/thomas-suraya.jpg", "Titin Muliana Tjakra": "../../pewarta/foto/titin-muliana-tjakra.jpg", "Tjanoko Heru": "../../pewarta/foto/tjanoko-heru.jpg", "Tony Tandra": "../../pewarta/foto/tony-tandra.jpg", "Try Sulysto": "../../pewarta/foto/try-sulysto.jpg", "Vincentius Yudi Suyanto": "../../pewarta/foto/vincentius-yudi-suyanto.jpg", "Welly Alfons Rossall": "../../pewarta/foto/welly-alfons-rossall.jpg", "Wiwien Pangalila": "../../pewarta/foto/wiwien-pangalila.jpg", "Yasinta Heryati Maria - Sinta Soerio": "../../pewarta/foto/yasinta-heryati-maria-sinta-soerio.jpg", "Yasintha Grace Yanuar": "../../pewarta/foto/yasintha-grace-yanuar.jpg", "Yulius Hendrik": "../../pewarta/foto/yulius-hendrik.jpg", "Yustizia Elisa Sagita": "../../pewarta/foto/yustizia-elisa-sagita.jpg", "Yvonne Elizabeth Taroreh": "../../pewarta/foto/yvonne-elizabeth-taroreh.jpg", "dr Juanli": "../../pewarta/foto/dr-juanli.jpg", "Vinsencia Iskandar": "foto/vinsencia-iskandar.jpg", "Jeanice Audry Evilia": "foto/jeanice-audry-evilia.jpg", "Kodrat Wahyudi": "foto/kodrat-wahyudi.jpg", "Adriani Dewi Anggraini": "foto/adriani-dewi-anggraini.jpg", "Emnyjune C. Simatupang": "foto/emnyjune-c-simatupang.jpg", "Christophorus Charlys": "foto/christophorus-charlys.jpg", "Vinsensius Chandra": "foto/vinsensius-chandra.jpg", "Chandra Alberti - Abel": "../../pewarta/foto/chandra-alberti-abel.jpg"}</script>
+<script id="data" type="application/json">{}</script>
+<script type="text/x-bpk-app" id="bpk-app">
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const R = D.rows;
+R.sort((a, b) => a.n.localeCompare(b.n, 'id', { sensitivity: 'base' }));
+const stRank = (s) => ({ 'Aktif': 0, 'Catatan khusus': 1, 'Tidak aktif': 2 }[s] ?? 3);
+const ageOf = (p) => (typeof p.us === 'number' ? p.us : null);
+const hasNote = (p) => p.s && p.s !== 'Aktif' || !!((p.nt && p.nt.length) || (p.nh && p.nh.length));
+const SESN = Object.fromEntries((D.sem || []).map((x) => [x.k, Object.fromEntries((x.s || []).map((y) => [String(y.id), y.t]))]));
+const sesName = (k, t) => { const n = (SESN[k] || {})[t]; return n ? (/^\d+$/.test(t) ? `Sesi ${t}: ${n}` : n) : `Sesi ${t}`; };
+const FOTO = (() => { try { const o = JSON.parse(document.getElementById('foto').textContent); Object.keys(o).forEach((k) => { if (!/^data:image\/(jpeg|png|webp);base64,/.test(o[k]) && !/^(\.\.\/\.\.\/pewarta\/)?foto[b]?\/[a-z0-9-]+\.jpg$/.test(o[k])) delete o[k]; }); return o; } catch (e) { return {}; } })();
+const NAMA = {SHDR:'Seminar Hidup Dalam Roh',PHDR:'Pertumbuhan Hidup Dalam Roh',DKK:'Dasar Kedewasaan Kristiani',MYS:'Murid Yang Sejati',GDK:'Gambar Diri Kristiani',DKR:'Dasar-dasar Kepemimpinan Rohani',RR:'Mengembangkan Kepemimpinan PD Parokial',KKRK:'Mengenal Karunia & Karisma Roh Kudus',KPP:'Kursus Pelayanan Pribadi',MOS:'Mendoakan Orang Sakit',DISC:'Karunia Discernment',PLB:'Penyembuhan Luka Batin'};
+// Jumlah sesi resmi tiap seminar (tab 5. Seminar)
+const N_SESI = {SHDR:7,PHDR:5,DKK:8,MYS:7,GDK:8,DKR:8,RR:6,KKRK:8,KPP:4,MOS:7,DISC:4};
+const ORDER = ['PT', 'P', ...Array.from({length: 20}, (_, k) => String(k + 1))];
+const sesiResmi = (s, extra) => {
+  const base = [...(s === 'SHDR' ? ['PT', 'P'] : []), ...Array.from({length: N_SESI[s] || 7}, (_, k) => String(k + 1))];
+  const all = [...new Set([...base, ...(extra || [])])];
+  return all.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opt = (v, t) => `<option value="${esc(v)}">${esc(t ?? v)}</option>`;
+$('stamp').textContent = 'Data per ' + D.updated;
+const YEARS = D.years && D.years.length ? D.years : [new Date().getFullYear()];
+$('yr').innerHTML = YEARS.map((y) => opt(y)).join('');
+{ const cy = new Date(Date.now() + 7 * 3600e3).getUTCFullYear(); if (YEARS.includes(cy)) $('yr').value = String(cy); }
+const BLN = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const yr = () => +$('yr').value;
+const waNum = (h) => { let d = String(h).replace(/\D/g, ''); if (d.startsWith('0')) d = '62' + d.slice(1); else if (d.startsWith('8')) d = '62' + d; return d; };
+const waLink = (h, cls) => { const t = String(h).trim(); const d = waNum(t); return d.length >= 9 ? `<a class="${cls || ''}" href="https://wa.me/${d}" target="_blank" rel="noopener" title="Chat WhatsApp">${esc(t)}</a>` : esc(t); };
+const hpParts = (h) => String(h || '').split(/\s*[&\/,;]\s*|\s+dan\s+/i).map((x) => x.trim()).filter(Boolean);
+const ajar = (p, sem) => (p.t || []).filter((x) => x.y === yr() && (!sem || x.sem === sem));
+const SEM_ORDER = ['SHDR', 'PHDR', 'DKK', 'MYS', 'GDK', 'DKR', 'RR', 'KKRK', 'KPP', 'MOS', 'DISC'];
+const semIdx = (s) => { const i = SEM_ORDER.indexOf(s); return i < 0 ? 99 : i; };
+const semSort = (a, b) => semIdx(a) - semIdx(b) || a.localeCompare(b);
+R.forEach((p) => p.c.sort((x, y) => semSort(x[0], y[0])));
+const sems = [...new Set(R.flatMap((p) => p.c.map((c) => c[0])))].sort(semSort);
+let cur = null;
+function list() {
+  const q = $('q').value.trim().toLowerCase();
+  return R.filter((p) => !q || p.n.toLowerCase().includes(q));
+}
+const initials = (n) => n.replace(/[^A-Za-zÀ-ÿ ]/g, ' ').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+function render() {
+  const L = list();
+  const qq = $('q').value.trim();
+  if (!R.some((p) => p.n === cur)) cur = null;
+  if (qq && L.length && !L.some((p) => p.n === cur)) cur = L[0].n;
+  if (!cur && L.length) cur = L[Math.floor(Math.random() * L.length)].n;
+  if (qq && !L.length) {
+    $('pick').innerHTML = opt('', 'Tidak ada pengajar yang cocok');
+    $('prev').disabled = true; $('next').disabled = true;
+    $('pos').textContent = '';
+    $('card').innerHTML = `<div class="msg err" style="max-width:none;margin-top:24px">Tidak ada nama pengajar yang cocok dengan “${esc(qq)}”. Periksa ejaan atau ketik sebagian nama saja.</div>`;
+    $('komp').innerHTML = ''; $('riwayat').innerHTML = '';
+    document.querySelectorAll('#v-profil h3, #v-profil .sub, #v-profil table').forEach((el) => { el.hidden = true; });
+    return;
+  }
+  const inL = L.some((p) => p.n === cur);
+  $('pick').innerHTML = (inL || !cur ? '' : opt(cur, cur + ' (di luar filter)')) + L.map((p) => opt(p.n)).join('');
+  $('pick').value = cur || '';
+  if (!cur) {
+    $('prev').disabled = true; $('next').disabled = !L.length;
+    $('pos').textContent = `${L.length} pengajar`;
+    $('card').innerHTML = `<div class="msg info" style="max-width:none;margin-top:24px">Ketik nama di kotak <b>Cari nama</b> atau pilih pengajar dari daftar untuk melihat profilnya.</div>`;
+    $('komp').innerHTML = ''; $('riwayat').innerHTML = '';
+    document.querySelectorAll('#v-profil h3, #v-profil .sub, #v-profil table').forEach((el) => { el.hidden = true; });
+    return;
+  }
+  document.querySelectorAll('#v-profil h3, #v-profil .sub, #v-profil table').forEach((el) => { el.hidden = false; });
+  const i = L.findIndex((p) => p.n === cur);
+  $('prev').disabled = i <= 0; $('next').disabled = i < 0 || i >= L.length - 1;
+  $('pos').textContent = L.length ? (i >= 0 ? `${i + 1} dari ${L.length} pengajar` : `${L.length} pengajar cocok`) : 'Tidak ada pengajar yang cocok';
+  const p = R.find((x) => x.n === cur);
+  if (!p) { $('card').innerHTML = ''; $('komp').innerHTML = ''; return; }
+  const sesi = p.c.reduce((a, c) => a + c[1].length, 0);
+  $('card').innerHTML = `<article class="card"><div class="card-top">${FOTO[p.n] ? `<img class="mono pfoto" src="${esc(FOTO[p.n])}" alt="Foto ${esc(p.n)}" data-fz="${esc(p.n)}" title="Klik untuk memperbesar">` : `<div class="mono" aria-hidden="true">${esc(initials(p.n))}</div>`}<div class="who"><h2>${esc(p.n)} <span class="agetx">${ageOf(p) ?? '-'} thn</span>${p.s ? ` ${hasNote(p) ? `<button type="button" class="badge ${esc(String(p.s).split(' ')[0])}" data-st="${esc(p.n)}" title="Lihat keterangan">${esc(p.s)}</button>` : `<span class="badge ${esc(String(p.s).split(' ')[0])}">${esc(p.s)}</span>`}` : ''}</h2><div class="pd">${esc(p.pd || p.k || '')}</div>${p.hp ? `<div class="hp"><span class="wa-ic" aria-hidden="true">WA</span> ${hpParts(p.hp).map((h) => waLink(h)).join(' &amp; ')}</div>` : ''}</div></div>
+  <dl class="facts"><div><dt>Kategori</dt><dd>${esc(p.k || '—')}</dd></div><div><dt>Paroki domisili</dt><dd>${esc(p.pa || '—')}</dd></div><div><dt>Dekenat domisili</dt><dd>${esc(p.d)}</dd></div><div><dt>Surat perutusan 2026</dt><dd>${esc(p.sp)}</dd></div><div><dt>Upgrading SHDR</dt><dd>${esc(p.u || 'Belum')}</dd></div><div><dt>Upgrading PHDR</dt><dd>${esc(p.up || 'Belum')}</dd></div></dl>
+  <div class="nums"><div><b>${p.c.length}</b><span>seminar dikuasai</span></div><div><b>${sesi}</b><span>sesi dikuasai</span></div><div><b>${ajar(p).length}</b><span>kali mengajar ${yr()}</span></div><div><b>${new Set(ajar(p).map((x) => x.sem)).size}</b><span>seminar dilayani ${yr()}</span></div></div></article>`;
+  $('th-ajar').textContent = 'Mengajar ' + yr();
+  $('h-riwayat').textContent = 'Riwayat mengajar ' + yr();
+  const T = ajar(p);
+  $('riwayat').innerHTML = T.length ? T.map((x) => `<tr><td>${x.d} ${BLN[x.m] || ''} ${x.y}</td><td>${esc(x.sem)}</td><td>${esc(x.ss || '—')}</td><td>${esc(x.tp)}</td><td>${esc(x.pa ? x.pa + (x.dk ? ' · ' + x.dk : '') : '—')}</td><td>${esc(x.sp)}</td></tr>`).join('') : `<tr><td colspan="6" class="empty">Belum ada penugasan tercatat pada ${yr()}.</td></tr>`;
+  $('komp').innerHTML = p.c.length ? p.c.map(([s, have]) => {
+    const all = sesiResmi(s, have);
+    return `<tr><td><span class="code">${esc(s)}</span><span class="full">${esc(NAMA[s] || '')}</span></td><td class="ses"><div class="chips">${all.map((t) => `<span class="chip${have.includes(t) ? ' on' : ''}">${t}</span>`).join('')}</div></td><td class="num">${ajar(p, s).length}</td></tr>`;
+  }).join('') : '<tr><td colspan="3" class="empty">Belum ada kompetensi tercatat.</td></tr>';
+}
+const go = (n) => { cur = n; render(); };
+// ---------- Daftar per kompetensi ----------
+const URUT = ['PT', 'P', ...Array.from({length: 20}, (_, k) => String(k + 1))];
+let ksem = 'SHDR', ksesi = '', kage = '';
+if (!sems.includes(ksem)) ksem = sems[0];
+$('kd').insertAdjacentHTML('beforeend', [...new Set(R.map((p) => p.d))].sort().map((d) => opt(d)).join(''));
+const ST_ORDER = ['Aktif', 'Catatan khusus', 'Tidak aktif'];
+const stList = [...new Set(R.map((p) => p.s).filter(Boolean))].sort((a, b) => (ST_ORDER.indexOf(a) + 1 || 99) - (ST_ORDER.indexOf(b) + 1 || 99));
+$('kst').insertAdjacentHTML('beforeend', stList.map((s) => opt(s)).join(''));
+const stCls = (s) => String(s || '').split(' ')[0];
+function openSt(n) {
+  const p = R.find((x) => x.n === n); if (!p) return;
+  $('stdlg-h').textContent = p.n;
+  const nt = p.nt || [], nh = p.nh || [];
+  $('stdlg-b').innerHTML = `<span class="st ${esc(stCls(p.s))}">${esc(p.s)}</span>`
+    + (nt.length ? `<h5>Keterangan (Master Data)</h5>${nt.map((x) => `<p>${esc(x)}</p>`).join('')}` : '')
+    + (nh.length ? `<h5>Riwayat catatan tim FKPP (terbaru di atas)</h5><ol>${nh.map((e) => `<li><small>${esc([e.st, e.tg].filter(Boolean).join(' · ') || '—')}</small>${esc(e.a || '')}${e.b ? `<span class="up">Update: ${esc(e.b)}</span>` : ''}</li>`).join('')}</ol>` : '')
+    + (!nt.length && !nh.length ? '<p>Belum ada keterangan.</p>' : '');
+  $('stdlg').hidden = false; $('stdlg-x').focus();
+}
+const closeSt = () => { $('stdlg').hidden = true; };
+const closeF = () => { $('fdlg').hidden = true; $('fdlg-i').removeAttribute('src'); };
+document.addEventListener('click', (e) => {
+  const im = e.target.closest('img[data-fz]'); if (!im) return;
+  e.preventDefault(); e.stopPropagation();
+  const n = im.dataset.fz; $('fdlg-i').src = FOTO[n] || im.src; $('fdlg-i').alt = 'Foto ' + n; $('fdlg-h').textContent = n;
+  $('fdlg').hidden = false; $('fdlg-x').focus();
+}, true);
+$('fdlg-x').addEventListener('click', closeF);
+$('fdlg').addEventListener('click', (e) => { if (e.target.id === 'fdlg' || e.target.id === 'fdlg-i') closeF(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('fdlg').hidden) closeF(); });
+$('stdlg-x').addEventListener('click', closeSt);
+$('stdlg').addEventListener('click', (e) => { if (e.target.id === 'stdlg') closeSt(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('stdlg').hidden) closeSt(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-st]'); if (b) { e.stopPropagation(); openSt(b.dataset.st); } });
+const fbtn = (f, v, d) => `<button type="button" class="fl" data-f="${f}" data-v="${esc(v)}"${d ? ` data-d="${esc(d)}"` : ''} title="Tampilkan semua pengajar dengan pilihan ini">${esc(v)}</button>`;
+const kMatch = (p, q) => { const t = [p.n, p.pd, p.d, p.pa].filter(Boolean).join(' ').toLowerCase(); return q.split(/\s+/).every((w) => t.includes(w)); };
+function renderK() {
+  const d = $('kd').value, q = $('kq').value.trim().toLowerCase(), st = $('kst').value;
+  const kp = $('kp'), prevP = kp.value;
+  const parokis = [...new Set(R.filter((p) => !d || p.d === d).map((p) => p.pa).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  kp.innerHTML = opt('', 'Semua paroki') + parokis.map((x) => opt(x)).join('');
+  kp.value = parokis.includes(prevP) ? prevP : '';
+  const pa = kp.value;
+  const kpd = $('kpd'), prevD = kpd.value;
+  const pds = [...new Set(R.filter((p) => (!d || p.d === d) && (!pa || p.pa === pa)).map((p) => p.pd).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  kpd.innerHTML = opt('', 'Semua perutusan') + pds.map((x) => opt(x)).join('');
+  kpd.value = pds.includes(prevD) ? prevD : '';
+  const pd = kpd.value;
+  const base = (p) => (!d || p.d === d) && (!pa || p.pa === pa) && (!pd || p.pd === pd) && (!st || p.s === st);
+  $('sems').innerHTML = sems.map((s) => `<button type="button" data-s="${esc(s)}" title="${esc(NAMA[s] || s)}" aria-pressed="${s === ksem}">${esc(s)}<span>${R.filter((p) => base(p) && p.c.some((c) => c[0] === s)).length}</span></button>`).join('');
+  const seen = new Set(); R.forEach((p) => p.c.forEach((c) => { if (c[0] === ksem) c[1].forEach((t) => seen.add(t)); }));
+  const ses = sesiResmi(ksem, [...seen]);
+  if (ksesi && !ses.includes(ksesi)) ksesi = '';
+  $('sesis').innerHTML = [`<button type="button" data-t="" aria-pressed="${!ksesi}">Semua</button>`, ...ses.map((t) => `<button type="button" data-t="${esc(t)}" title="${esc(sesName(ksem, t))}" aria-pressed="${t === ksesi}">${esc(t)}</button>`)].join('');
+  const pre0 = R.map((p) => ({ p, c: p.c.find((c) => c[0] === ksem) })).filter(({ p, c }) => c && base(p) && (!q || kMatch(p, q)) && (!ksesi || c[1].includes(ksesi)));
+  const kn = $('kn'), prevN = kn.value;
+  const names = pre0.map(({ p }) => p.n).sort((a, b) => a.localeCompare(b, 'id', { sensitivity: 'base' }));
+  kn.innerHTML = opt('', names.length ? `Semua pengajar (${names.length})` : 'Tidak ada nama') + names.map((n) => opt(n)).join('');
+  kn.value = names.includes(prevN) ? prevN : '';
+  const pre = kn.value ? pre0.filter(({ p }) => p.n === kn.value) : pre0;
+  const kjs = $('kjs'), prevJ = kjs.value;
+  const jml = [...new Set(pre.map(({ p }) => ajar(p).length))].sort((a, b) => a - b);
+  kjs.innerHTML = opt('', 'Semua') + jml.map((n) => opt(String(n), n === 0 ? 'Belum pernah' : n + ' kali')).join('');
+  kjs.value = jml.includes(+prevJ) && prevJ !== '' ? prevJ : '';
+  $('th-kajar').textContent = 'Mengajar ' + ksem + ' ' + yr();
+  $('th-ktot').textContent = 'Total mengajar ' + yr();
+  for (const n of document.querySelectorAll('#lbl-kjs')) n.firstChild.textContent = 'Total mengajar ' + yr();
+  const rows = (kjs.value !== '' ? pre.filter(({ p }) => ajar(p).length === +kjs.value) : pre.slice()).filter(({ p }) => kage === '' || String(ageOf(p) ?? '') === kage)
+    .sort((x, y) => stRank(x.p.s) - stRank(y.p.s) || ajar(x.p).length - ajar(y.p).length || x.p.n.localeCompare(y.p.n, 'id', { sensitivity: 'base' }));
+  $('kcount').innerHTML = `${rows.length} pengajar <small>menguasai ${esc(ksem)}${ksesi ? ' sesi ' + esc(ksesi) : ''} · ${esc(NAMA[ksem] || '')} · dari total ${R.length} pengajar</small><button type="button" class="allb" id="k-all" title="Tampilkan kembali semua pengajar seminar ini">Semua</button>${kage !== '' ? `<button type="button" class="fchip" id="kage-x" title="Hapus saringan usia">Usia ${esc(kage)} ✕</button>` : ''}`;
+  $('klist').innerHTML = rows.length ? rows.map(({ p, c }) => `<tr><td><span class="nmc">${FOTO[p.n] ? `<img class="av" src="${esc(FOTO[p.n])}" alt="Foto ${esc(p.n)}" loading="lazy" data-fz="${esc(p.n)}" title="Klik untuk memperbesar">` : `<span class="av av0" aria-hidden="true">${esc(initials(p.n))}</span>`}<button type="button" class="nm" data-n="${esc(p.n)}">${esc(p.n)}</button></span></td><td class="num">${ageOf(p) != null ? fbtn('age', ageOf(p)) : '—'}</td><td class="num"><b>${ajar(p).length}</b></td><td class="num">${ajar(p, ksem).length}</td><td>${p.pd ? fbtn('kpd', p.pd) : '—'}</td><td>${p.d ? fbtn('kd', p.d) : '—'}</td><td>${p.pa ? fbtn('kp', p.pa, p.d) : '—'}</td><td>${p.hp ? waLink(hpParts(p.hp)[0], 'tel') : '—'}</td><td class="ses"><div class="chips">${c[1].map((t) => `<span class="chip on">${esc(t)}</span>`).join('')}</div></td><td>${p.s ? `<button type="button" class="st ${esc(stCls(p.s))}" data-f="kst" data-v="${esc(p.s)}" title="Tampilkan semua pengajar berstatus ${esc(p.s)}">${esc(p.s)}</button>` : '—'}${hasNote(p) ? `<button type="button" class="ki" data-st="${esc(p.n)}" title="Lihat keterangan">Keterangan</button>` : ''}</td></tr>`).join('') : '<tr><td colspan="10" class="empty">Tidak ada pengajar yang cocok.</td></tr>';
+}
+$('sems').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { ksem = b.dataset.s; ksesi = ''; renderK(); } });
+$('sesis').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { ksesi = b.dataset.t; renderK(); } });
+['kd', 'kp', 'kpd', 'kst', 'kjs', 'kn'].forEach((id) => $(id).addEventListener('change', renderK));
+$('kq').addEventListener('input', renderK);
+$('klist').addEventListener('click', (e) => {
+  const b = e.target.closest('.nm'); if (b) { cur = b.dataset.n; location.hash = 'profil'; return; }
+  const f = e.target.closest('[data-f]'); if (!f) return;
+  const k = f.dataset.f, v = f.dataset.v;
+  $('kq').value = ''; $('kn').value = ''; $('kjs').value = '';
+  if (k === 'age') kage = v;
+  else {
+    kage = '';
+    if (k === 'kd') { $('kd').value = v; $('kp').value = ''; $('kpd').value = ''; }
+    if (k === 'kp') { $('kd').value = f.dataset.d || ''; renderK(); $('kp').value = v; $('kpd').value = ''; }
+    if (k === 'kpd') { $('kd').value = ''; $('kp').value = ''; renderK(); $('kpd').value = v; }
+    if (k === 'kst') $('kst').value = v;
+  }
+  renderK();
+  try { $('kcount').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+});
+$('kcount').addEventListener('click', (e) => {
+  if (e.target.closest('#kage-x')) { kage = ''; renderK(); return; }
+  if (e.target.closest('#k-all')) { kage = ''; ksesi = ''; ['kq', 'kn', 'kd', 'kp', 'kpd', 'kst', 'kjs'].forEach((id) => { $(id).value = ''; }); renderK(); }
+});
+// ---------- Koordinator ----------
+const KO = D.koor || { pd: [], area: [] };
+const AREAS = [...new Set([...KO.pd.map((x) => x.a), ...KO.area.map((x) => x.a)].filter(Boolean))];
+$('oa').insertAdjacentHTML('beforeend', AREAS.map((a) => opt(a)).join(''));
+const telCell = (hp) => hp ? hpParts(hp).map((x) => waLink(x, 'tel')).join('<br>') : '—';
+const webCell = (w) => { if (!w) return '—'; const u = /^https?:\/\//i.test(w) ? w : 'https://' + w; return `<a class="web" href="${esc(u)}" target="_blank" rel="noopener">${esc(w.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, ''))}</a>`; };
+function renderO() {
+  const a = $('oa').value, q = $('oq').value.trim().toLowerCase(), kf = $('ok').value;
+  const op = $('op'), prevP = op.value;
+  const parokis = [...new Set(KO.pd.filter((x) => !a || x.a === a).map((x) => x.pa).filter(Boolean))].sort((x, y) => x.localeCompare(y));
+  op.innerHTML = opt('', 'Semua paroki') + parokis.map((x) => opt(x)).join('');
+  op.value = parokis.includes(prevP) ? prevP : '';
+  const pa = op.value;
+  const rows = KO.pd.filter((x) => (!a || x.a === a) && (!pa || x.pa === pa) && (!kf || (kf === 'ada') === !!x.ko) && (!q || [x.pd, x.pa, x.ko, x.a].join(' ').toLowerCase().includes(q)));
+  $('ocount').innerHTML = `${rows.length} PD <small>${a ? esc(a) : 'semua dekenat'}${pa ? ' · ' + esc(pa) : ''} · ${rows.filter((x) => x.ko).length} dengan koordinator</small>`;
+  $('olist').innerHTML = rows.length ? rows.map((x) => `<tr><td>${esc(x.a)}</td><td><b>${esc(x.pd)}</b></td><td>${esc(x.pa || '—')}</td><td>${esc(x.ko || '—')}</td><td>${telCell(x.hp)}</td><td>${esc(x.j || '—')}</td><td>${webCell(x.w)}</td></tr>`).join('') : '<tr><td colspan="7" class="empty">Tidak ada PD yang cocok.</td></tr>';
+}
+['oa', 'op', 'ok'].forEach((id) => $(id).addEventListener('change', renderO));
+const DAREAS = [...new Set(KO.area.map((x) => x.a).filter(Boolean))];
+$('da').insertAdjacentHTML('beforeend', DAREAS.map((a) => opt(a)).join(''));
+const ROLES = [...new Set(KO.area.map((x) => x.r))];
+$('dr').insertAdjacentHTML('beforeend', ROLES.map((r) => opt(r)).join(''));
+function renderD() {
+  const a = $('da').value, r = $('dr').value, q = $('dq').value.trim().toLowerCase();
+  const AR = KO.area.filter((x) => (!a || x.a === a) && (!r || x.r === r) && (!q || x.n.toLowerCase().includes(q)));
+  $('dcount').innerHTML = `${AR.length} koordinator <small>${a ? esc(a) : 'semua dekenat'}${r ? ' · ' + esc(r) : ''}</small>`;
+  $('oarea').innerHTML = AR.length ? AR.map((x) => `<tr><td>${esc(x.a || '—')}</td><td><span class="role">${esc(x.r)}</span></td><td><b>${esc(x.n)}</b></td><td>${telCell(x.hp)}</td></tr>`).join('') : '<tr><td colspan="4" class="empty">Tidak ada koordinator yang cocok.</td></tr>';
+}
+['da', 'dr'].forEach((id) => $(id).addEventListener('change', renderD));
+$('dq').addEventListener('input', renderD);
+$('oq').addEventListener('input', renderO);
+// ---------- Statistik ----------
+const SPL = D.spl || [];
+const SBLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fmtD = (x) => x ? `${x.d} ${SBLN[x.m - 1]}` : '';
+let sPick = null;
+$('sd').insertAdjacentHTML('beforeend', [...new Set(SPL.map((x) => x.dk).filter(Boolean))].sort((a, b) => a.localeCompare(b)).map((d) => opt(d)).join(''));
+$('ss').insertAdjacentHTML('beforeend', [...new Set(SPL.map((x) => x.sem))].sort(semSort).map((s) => opt(s, s + (NAMA[s] ? ' ' + '·' + ' ' + NAMA[s] : ''))).join(''));
+function renderS() {
+  renderWD();
+  const Y = yr();
+  $('sh1').textContent = 'Jumlah mengajar pengajar aktif ' + Y;
+  $('sh2').textContent = 'PD yang mengadakan seminar ' + Y;
+  const A = R.filter((p) => p.s === 'Aktif');
+  const n = A.map((p) => ajar(p).length);
+  const tot = n.reduce((a, b) => a + b, 0);
+  const maxK = Math.max(0, ...n);
+  const diutus = n.filter((x) => x > 0).length;
+  $('skpi').innerHTML = `<div><b>${A.length}</b><span>pengajar aktif</span></div><div><b>${diutus}</b><span>sudah diutus ${Y} (${A.length ? Math.round(diutus / A.length * 100) : 0}%)</span></div><div><b>${A.length - diutus}</b><span>belum diutus ${Y} (${A.length ? Math.round((A.length - diutus) / A.length * 100) : 0}%)</span></div>`;
+  const B = [];
+  for (let k = maxK; k >= 0; k--) B.push({ k, c: n.filter((x) => x === k).length });
+  const top = Math.max(1, ...B.map((b) => b.c));
+  if (sPick !== null && !B.some((b) => b.k === sPick && b.c)) sPick = null;
+  $('sbars').innerHTML = B.map((b) => { const pc = A.length ? b.c / A.length * 100 : 0; return `<button type="button" class="bar${b.k === 0 ? ' zero' : ''}" data-k="${b.k}" aria-pressed="${b.k === sPick}"><span class="lb">${b.k === 0 ? 'Belum diutus' : b.k + ' kali'}</span><span class="tr"><span class="fl" style="display:block;width:${(b.c / top * 100).toFixed(1)}%"></span></span><span class="vl"><b>${b.c}</b> · ${pc.toLocaleString('id-ID', { maximumFractionDigits: 1 })}%</span></button>`; }).join('');
+  $('snames').innerHTML = sPick === null ? '' : A.filter((p) => ajar(p).length === sPick).map((p) => `<button type="button" class="nm" data-n="${esc(p.n)}">${esc(p.n)}</button>`).join('');
+  // PD seminar
+  const d = $('sd').value, s = $('ss').value, q = $('sq').value.trim().toLowerCase();
+  const spd = $('spd'), prevPd = spd.value;
+  const pdl = [...new Set(SPL.filter((x) => !d || x.dk === d).map((x) => x.pd))].sort((a, b) => a.localeCompare(b));
+  spd.innerHTML = opt('', 'Semua PD') + pdl.map((x) => opt(x)).join('');
+  spd.value = pdl.includes(prevPd) ? prevPd : '';
+  const pdv = spd.value;
+  const ev = SPL.map((x) => {
+    const T = []; R.forEach((p) => (p.t || []).forEach((t) => { if (t.y === Y && t.sp.slice(0, 3) === x.no && t.sem === x.sem) T.push({ t, n: p.n }); }));
+    const ds = T.map((o) => o.t).sort((a, b) => a.m - b.m || a.d - b.d);
+    return { ...x, ses: new Set(T.map((o) => o.t.ss)).size, pg: new Set(T.map((o) => o.n)).size, d0: ds[0], d1: ds[ds.length - 1] };
+  });
+  const anyT = (x) => R.some((p) => (p.t || []).some((t) => t.sp.slice(0, 3) === x.no && t.sem === x.sem));
+  const cyr = new Date(Date.now() + 7 * 3600e3).getUTCFullYear();
+  const rows = ev.filter((x) => (x.d0 || (!anyT(x) && Y === cyr)) && (!d || x.dk === d) && (!s || x.sem === s) && (!pdv || x.pd === pdv) && (!q || [x.pd, x.pa].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => (a.d0 ? a.d0.m * 40 + a.d0.d : 999) - (b.d0 ? b.d0.m * 40 + b.d0.d : 999));
+  const bySem = {}; rows.forEach((x) => { bySem[x.sem] = (bySem[x.sem] || 0) + 1; });
+  $('spkpi').innerHTML = `<div><b>${rows.length}</b><span>seminar</span></div><div><b>${new Set(rows.map((x) => x.pd.toLowerCase())).size}</b><span>PD / komkat</span></div><div><b>${new Set(rows.map((x) => x.dk)).size}</b><span>dekenat</span></div>`;
+  $('scount').innerHTML = `${rows.length} seminar <small>${Object.keys(bySem).sort(semSort).map((k) => `${esc(k)} ${bySem[k]}`).join(' · ')}</small>`;
+  $('slist').innerHTML = rows.length ? rows.map((x) => `<tr><td class="code">${esc(x.no)}</td><td><span class="code">${esc(x.sem)}</span><span class="full">${esc(NAMA[x.sem] || '')}</span></td><td><b>${esc(x.pd)}</b></td><td>${esc(x.pa || '—')}</td><td>${esc(x.dk || '—')}</td><td style="white-space:nowrap">${x.d0 ? fmtD(x.d0) + (x.d1 && (x.d1.m !== x.d0.m || x.d1.d !== x.d0.d) ? ' – ' + fmtD(x.d1) : '') : '—'}</td><td class="num">${x.ses || '—'}</td><td class="num">${x.pg || '—'}</td></tr>`).join('') : '<tr><td colspan="8" class="empty">Tidak ada seminar yang cocok.</td></tr>';
+}
+$('sbars').addEventListener('click', (e) => { const b = e.target.closest('.bar'); if (b) { const k = +b.dataset.k; sPick = sPick === k ? null : k; renderS(); } });
+$('snames').addEventListener('click', (e) => { const b = e.target.closest('.nm'); if (b) { cur = b.dataset.n; location.hash = 'profil'; } });
+['sd', 'ss', 'spd'].forEach((id) => $(id).addEventListener('change', renderS));
+$('sq').addEventListener('input', renderS);
+// ---------- Jadwal hari ini ----------
+const HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const todayWIB = () => { const n = new Date(Date.now() + 7 * 3600e3); return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate())); };
+const iso = (d) => d.toISOString().slice(0, 10);
+const fromIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const longD = (d) => `${HARI[d.getUTCDay()]}, ${d.getUTCDate()} ${BULAN[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+const SESS = [];
+R.forEach((p) => (p.t || []).forEach((t) => SESS.push({ ...t, n: p.n, hp: p.hp })));
+const spInfo = (t) => SPL.find((x) => x.no === t.sp.slice(0, 3) && x.sem === t.sem) || {};
+const sesKey = (s) => { const i = ORDER.indexOf(s); return i < 0 ? 99 : i; };
+let jd = todayWIB();
+function evCards(list) {
+  const G = new Map();
+  list.forEach((s) => { const k = s.sp.slice(0, 3) + '|' + s.sem; if (!G.has(k)) G.set(k, []); G.get(k).push(s); });
+  return [...G.values()].map((L) => {
+    const t = L[0], I = spInfo(t);
+    L.sort((a, b) => sesKey(a.ss) - sesKey(b.ss) || a.n.localeCompare(b.n));
+    return `<article class="ev"><div class="ev-h"><span class="sm">${esc(t.sem)}</span><span class="pd">${esc(I.pd || t.tp || '')}<small>${esc(NAMA[t.sem] || '')} · ${esc([I.pa || t.pa, I.dk || t.dk].filter(Boolean).join(', '))}</small></span><span class="no">SP ${esc(t.sp)}</span></div><ul>${L.map((s) => `<li><span class="ss">Sesi ${esc(s.ss)}<small>${esc(s.ss === 'PT' ? 'Pembekalan tim' : s.ss === 'P' ? 'Pendahuluan' : '')}</small></span><span><button type="button" class="nm" data-n="${esc(s.n)}">${esc(s.n)}</button></span><span class="tl">${s.hp ? waLink(hpParts(s.hp)[0], 'tel') : ''}</span></li>`).join('')}</ul></article>`;
+  }).join('');
+}
+function renderJ() {
+  const y = jd.getUTCFullYear(), m = jd.getUTCMonth() + 1, d = jd.getUTCDate();
+  const isToday = iso(jd) === iso(todayWIB());
+  $('jdate').value = iso(jd);
+  $('t-jdw').textContent = 'Jadwal hari ini';
+  const L = SESS.filter((s) => s.y === y && s.m === m && s.d === d);
+  const nsem = new Set(L.map((s) => s.sp.slice(0, 3) + s.sem)).size;
+  $('jh').innerHTML = `${isToday ? 'Hari ini · ' : ''}${esc(longD(jd))}<small>${L.length ? `${nsem} seminar · ${L.length} sesi · ${new Set(L.map((s) => s.n)).size} pengajar` : 'Tidak ada seminar yang tercatat pada tanggal ini.'}</small>`;
+  $('jlist').innerHTML = evCards(L);
+  // jadwal terdekat berikutnya
+  const key = (s) => s.y * 10000 + s.m * 100 + s.d, cur = y * 10000 + m * 100 + d;
+  const nxt = SESS.filter((s) => key(s) > cur).sort((a, b) => key(a) - key(b))[0];
+  if (nxt) {
+    const nd = new Date(Date.UTC(nxt.y, nxt.m - 1, nxt.d));
+    const NL = SESS.filter((s) => key(s) === key(nxt));
+    $('jsoon').innerHTML = `<h3>Jadwal berikutnya: ${esc(longD(nd))}</h3>` + evCards(NL);
+  } else $('jsoon').innerHTML = '<p class="sub">Belum ada jadwal berikutnya yang tercatat.</p>';
+}
+const shiftJ = (k) => { jd = new Date(jd.getTime() + k * 864e5); renderJ(); };
+$('jprev').addEventListener('click', () => shiftJ(-1));
+$('jnext').addEventListener('click', () => shiftJ(1));
+$('jtoday').addEventListener('click', () => { jd = todayWIB(); renderJ(); });
+$('jdate').addEventListener('change', (e) => { if (e.target.value) { jd = fromIso(e.target.value); renderJ(); } });
+$('v-jdw').addEventListener('click', (e) => { const b = e.target.closest('.nm'); if (b) { cur = b.dataset.n; location.hash = 'profil'; } });
+// ---------- Jumlah pewarta & pengajar ----------
+const PW = (D.pw || []).slice().sort((a, b) => a.n.localeCompare(b.n, 'id', { sensitivity: 'base' }));
+const GL = { mp: 'FKPM & FKPP', p: 'FKPP saja', m: 'FKPM saja' };
+const GC = { mp: 'var(--fire)', p: 'light-dark(#1f7a4d,#3fb27a)', m: 'light-dark(#c98a12,#f2b04c)' };
+let wg = '', wpd = '', wpa = '';
+const DORD = ['Pusat','Utara','Selatan','Timur','Barat 1','Barat 2','Bekasi','Tangerang 1','Tangerang 2'];
+const dIdx = (d) => { const i = DORD.indexOf(d); return i < 0 ? (d === 'Tidak diisi' ? 999 : 100) : i; };
+$('wd').insertAdjacentHTML('beforeend', [...new Set(PW.map((x) => x.d))].sort((a, b) => dIdx(a) - dIdx(b) || a.localeCompare(b)).map((x) => opt(x)).join(''));
+$('wk').insertAdjacentHTML('beforeend', [...new Set(PW.map((x) => x.k))].sort((a, b) => (a === 'Tidak diisi') - (b === 'Tidak diisi') || a.localeCompare(b)).map((x) => opt(x)).join(''));
+function renderWD() {
+  const c = { mp: 0, p: 0, m: 0 }; PW.forEach((x) => c[x.g]++); const T = PW.length;
+  const byD = new Map(); PW.forEach((x) => { if (!byD.has(x.d)) byD.set(x.d, { mp: 0, p: 0, m: 0 }); byD.get(x.d)[x.g]++; });
+  const dk = [...byD.keys()].sort((a, b) => dIdx(a) - dIdx(b) || a.localeCompare(b));
+  $('wdek').innerHTML = dk.map((n) => { const v = byD.get(n); return `<tr><td><b>${esc(n)}</b></td><td class="num">${v.mp}</td><td class="num">${v.p}</td><td class="num">${v.m}</td><td class="num"><b>${v.mp + v.p + v.m}</b></td></tr>`; }).join('') + (dk.length > 1 ? `<tr><td><b>Jumlah</b></td><td class="num"><b>${c.mp}</b></td><td class="num"><b>${c.p}</b></td><td class="num"><b>${c.m}</b></td><td class="num"><b>${T}</b></td></tr>` : '') || '<tr><td colspan="5" class="empty">Tidak ada data.</td></tr>';
+}
+function renderW() {
+  const d = $('wd').value, k = $('wk').value, q = $('wq').value.trim().toLowerCase();
+  const F = PW.filter((x) => (!d || x.d === d) && (!k || x.k === k) && (!q || [x.n, x.pd].join(' ').toLowerCase().includes(q)));
+  const c = { mp: 0, p: 0, m: 0 }; F.forEach((x) => c[x.g]++);
+  const T = F.length, pc = (v) => T ? Math.round(v / T * 100) : 0;
+  $('wgrp').innerHTML = `<button type="button" class="tot" data-g="" aria-pressed="${wg === ''}"><b>${T}</b><span>Semua</span><small>FKPM ${c.mp + c.m} · FKPP ${c.mp + c.p}</small></button>` + ['mp', 'p', 'm'].map((g) => `<button type="button" data-g="${g}" aria-pressed="${wg === g}"><b>${c[g]}</b><span>${esc(GL[g])}</span><small>${pc(c[g])}% dari ${T}</small></button>`).join('');
+  $('wsplit').innerHTML = ['mp', 'p', 'm'].map((g) => `<i style="width:${T ? c[g] / T * 100 : 0}%;background:${GC[g]}"></i>`).join('');
+  $('wlg').innerHTML = ['mp', 'p', 'm'].map((g) => `<span><i style="background:${GC[g]}"></i>${esc(GL[g])}</span>`).join('');
+  const L = F.filter((x) => (!wg || x.g === wg) && (!wpd || x.pd === wpd) && (!wpa || x.pa === wpa));
+  $('wlh').textContent = 'Daftar nama' + (wg ? ' · ' + GL[wg] : '');
+  $('wcount').innerHTML = `${L.length} orang<button type="button" class="allb" id="w-all" title="Tampilkan kembali semua nama">Semua</button>${wpd ? `<button type="button" class="fchip" data-x="wpd" title="Hapus saringan">PD/Komkat: ${esc(wpd)} ✕</button>` : ''}${wpa ? `<button type="button" class="fchip" data-x="wpa" title="Hapus saringan">Paroki: ${esc(wpa)} ✕</button>` : ''}`;
+  $('wlist').innerHTML = L.length ? L.map((x) => `<tr><td><span class="nmc">${FOTO[x.n] ? `<img class="av" src="${esc(FOTO[x.n])}" alt="Foto ${esc(x.n)}" loading="lazy" data-fz="${esc(x.n)}" title="Klik untuk memperbesar">` : `<span class="av av0" aria-hidden="true">${esc(initials(x.n))}</span>`}${R.some((p) => p.n === x.n) ? `<button type="button" class="nm" data-n="${esc(x.n)}">${esc(x.n)}</button>` : `<b>${esc(x.n)}</b>`}</span></td><td><button type="button" class="fl role" style="color:${GC[x.g]};font-size:13px;font-weight:700" data-f="wg" data-v="${x.g}" title="Tampilkan semua ${esc(GL[x.g])}">${esc(GL[x.g])}</button></td><td>${x.pd ? `<button type="button" class="fl" data-f="wpd" data-v="${esc(x.pd)}" title="Tampilkan semua dari PD/Komkat ini">${esc(x.pd)}</button>` : '—'}</td><td>${x.d ? `<button type="button" class="fl" data-f="wd" data-v="${esc(x.d)}" title="Tampilkan semua dari dekenat ini">${esc(x.d)}</button>` : '—'}</td><td>${x.pa ? `<button type="button" class="fl" data-f="wpa" data-v="${esc(x.pa)}" title="Tampilkan semua dari paroki ini">${esc(x.pa)}</button>` : '—'}</td><td>${x.hp ? hpParts(x.hp).map((h) => waLink(h, 'tel')).join('<br>') : '—'}</td></tr>`).join('') : '<tr><td colspan="6" class="empty">Tidak ada nama yang cocok.</td></tr>';
+}
+$('wgrp').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { wg = b.dataset.g; renderW(); } });
+['wd', 'wk'].forEach((id) => $(id).addEventListener('change', renderW));
+$('wq').addEventListener('input', renderW);
+$('wlist').addEventListener('click', (e) => {
+  const b = e.target.closest('.nm'); if (b) { cur = b.dataset.n; location.hash = 'profil'; return; }
+  const f = e.target.closest('[data-f]'); if (!f) return;
+  const k = f.dataset.f, v = f.dataset.v;
+  $('wq').value = '';
+  if (k === 'wg') wg = v;
+  if (k === 'wd') { $('wd').value = v; wpa = ''; }
+  if (k === 'wpd') wpd = v;
+  if (k === 'wpa') wpa = v;
+  renderW();
+  try { $('wlh').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+});
+$('wcount').addEventListener('click', (e) => {
+  if (e.target.closest('#w-all')) { wg = ''; wpd = ''; wpa = ''; $('wd').value = ''; $('wk').value = ''; $('wq').value = ''; renderW(); return; }
+  const x = e.target.closest('[data-x]'); if (x) { if (x.dataset.x === 'wpd') wpd = ''; else wpa = ''; renderW(); }
+});
+// ---------- Seminar ----------
+const SEM = (D.sem || []).slice().sort((a, b) => semSort(a.k, b.k));
+$('mc').insertAdjacentHTML('beforeend', [...new Set(SEM.map((x) => x.cat))].map((c) => opt(c)).join(''));
+function renderM() {
+  const c = $('mc').value, ms = $('ms'), prev = ms.value;
+  const L0 = SEM.filter((x) => !c || x.cat === c);
+  ms.innerHTML = opt('', 'Semua seminar') + L0.map((x) => opt(x.k, x.k + ' · ' + x.nm)).join('');
+  ms.value = L0.some((x) => x.k === prev) ? prev : '';
+  const L = L0.filter((x) => !ms.value || x.k === ms.value);
+  const Y = yr(), AK = R.filter((p) => p.s === 'Aktif');
+  $('mlist').innerHTML = L.map((x) => {
+    const masters = AK.filter((p) => p.c.some((cc) => cc[0] === x.k));
+    const held = SPL.filter((e) => e.sem === x.k && R.some((p) => (p.t || []).some((t) => t.y === Y && t.sem === x.k && t.sp.slice(0, 3) === e.no))).length;
+    const rows = x.s.map((s) => {
+      const n = AK.filter((p) => p.c.some((cc) => cc[0] === x.k && cc[1].includes(s.id))).length;
+      const t = R.reduce((a, p) => a + (p.t || []).filter((tt) => tt.y === Y && tt.sem === x.k && tt.ss === s.id).length, 0);
+      return `<tr><td class="sid">${esc(s.id === 'PT' || s.id === 'P' ? s.id : 'Sesi ' + s.id)}</td><td>${esc(s.t)}</td><td class="num">${n ? `<button type="button" class="cnt" data-k="${esc(x.k)}" data-s="${esc(s.id)}">${n}</button>` : '0'}</td><td class="num">${t}</td></tr>`;
+    }).join('');
+    return `<article class="semc"><div class="semc-h"><span class="cd">${esc(x.k)}</span><span class="nm2">${esc(x.nm)}<small>${esc(x.cat)} · ${x.s.length} sesi</small></span><div class="st2"><div><b>${masters.length}</b><span>pengajar aktif</span></div><div><b>${held}</b><span>diadakan ${Y}</span></div></div></div><table class="stack"><thead><tr><th>Sesi</th><th>Judul sesi</th><th class="num">Pengajar aktif</th><th class="num">Mengajar ${Y}</th></tr></thead><tbody>${rows}</tbody></table></article>`;
+  }).join('') || '<p class="empty">Tidak ada seminar.</p>';
+}
+['mc', 'ms'].forEach((id) => $(id).addEventListener('change', renderM));
+$('mlist').addEventListener('click', (e) => { const b = e.target.closest('.cnt'); if (!b) return; ksem = b.dataset.k; ksesi = b.dataset.s; kage = ''; $('kst').value = 'Aktif'; ['kd', 'kp', 'kpd', 'kjs', 'kn'].forEach((id) => { $(id).value = ''; }); $('kq').value = ''; location.hash = 'kompetensi'; });
+// ---------- Tambah perutusan (tulis ke Google Sheet) ----------
+const SHEET_ID = '19GEszf5R7Sh7UygCusHJHq6zex44Cf_UrpMkVmHd_F0', TAB = "'7. Data Perutusan'", GS = 'Google Sheets';
+const ABLN = ['Jan','Feb','Mar','April','Mei','Juni','Juli','Agust','Sept','Okt','Nov','Des'];
+let undoArm = false;
+let MCP = null, DB = null, U0 = null, MYID = null, aBusy = false, ALLOW = false, MODE = 'none'; const aLog = [];
+// Kode akses pengguna yang boleh memakai form Tambah perutusan (selain pemilik)
+const ALLOW_IDS = [];
+const AN = R.filter((p) => p.s !== 'Tidak aktif');
+function aNames() {
+  const q = normN($('anq').value), prev = $('an').value;
+  const L = AN.filter((p) => !q || normN(p.n).includes(q));
+  $('an').innerHTML = opt('', L.length ? (q ? `Pilih dari ${L.length} nama yang cocok…` : 'Pilih pengajar…') : 'Tidak ada nama yang cocok') + L.map((p) => opt(p.n, p.n + (p.s === 'Catatan khusus' ? ' (catatan khusus)' : ''))).join('');
+  if (L.some((p) => p.n === prev)) $('an').value = prev; else if (L.length === 1) $('an').value = L[0].n;
+}
+$('asp').innerHTML = opt('', 'Pilih surat perutusan…') + SPL.map((x, i) => opt(String(i), `${x.no} · ${x.sem} · ${x.pd}${x.pa ? ' (' + x.pa + ')' : ''}`)).join('');
+$('adt').value = iso(todayWIB());
+const colL = (i) => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+const normN = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+aNames();
+$('anq').addEventListener('input', () => { aNames(); aUpd(); });
+function aSes() {
+  const x = SPL[+$('asp').value]; const prev = $('ass').value;
+  if (!x) { $('ass').innerHTML = opt('', 'Pilih SP dulu'); return; }
+  const S = (SEM.find((s) => s.k === x.sem) || {}).s;
+  const ids = S && S.length ? S.map((s) => s.id) : sesiResmi(x.sem, []);
+  $('ass').innerHTML = opt('', 'Pilih sesi…') + ids.map((id) => { const t = S && S.find((s) => s.id === id); return opt(id, (id === 'PT' || id === 'P' ? id : 'Sesi ' + id) + (t ? ' · ' + t.t : '')); }).join('');
+  if (ids.includes(prev)) $('ass').value = prev;
+}
+function aText() {
+  const x = SPL[+$('asp').value], ss = $('ass').value, dt = $('adt').value;
+  if (!x || !ss || !dt) return '';
+  const d = fromIso(dt);
+  return `${x.no}, ${x.sem} ${ss}, ${x.pd} ${d.getUTCDate()} ${ABLN[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+function aUpd() {
+  const t = aText(), n = $('an').value;
+  $('aprev').innerHTML = `<small>Yang akan ${MODE === 'queue' ? 'masuk antrean' : 'ditulis ke sheet'}${n ? ' untuk ' + esc(n) : ''}:</small>${t ? esc(t) : '—'}`;
+  $('abtn').disabled = !(ALLOW && MODE !== 'none' && t && n) || aBusy;
+  $('afit').disabled = !(ALLOW && MCP) || aBusy;
+  $('aundo').disabled = !(ALLOW && MCP && aLog.length) || aBusy;
+  if (!aLog.length && undoArm) { undoArm = false; $('aundo').textContent = 'Batalkan simpan terakhir'; }
+}
+$('asp').addEventListener('change', () => { aSes(); aUpd(); });
+['an', 'ass', 'adt'].forEach((id) => $(id).addEventListener('change', aUpd));
+aSes(); aUpd();
+const aMsg = (cls, html) => { $('amsg').className = 'msg ' + cls; $('amsg').innerHTML = html; };
+(async () => {
+  let U = null; try { U = await claude.use('user'); } catch (e) { U = null; }
+  let myId = null; try { myId = U ? await U.id() : null; } catch (e) { myId = null; }
+  U0 = U; MYID = myId;
+  try { ALLOW = !!(U && ((await U.isOwner()) || (await U.canEdit()) || (myId && ALLOW_IDS.includes(myId)))); } catch (e) { ALLOW = false; }
+  if (!ALLOW && myId) { const f = $('acode'); f.hidden = false; f.querySelector('code').textContent = myId; }
+  $('t-add').hidden = !ALLOW;
+  if (!ALLOW) {
+    $('amode').className = 'msg err'; $('amode').textContent = 'Tab ini hanya untuk pemilik artifact dan orang yang diberi akses edit.';
+    $('aform').hidden = true; if (location.hash === '#tambah') location.hash = 'profil';
+    return;
+  }
+  $('aform').hidden = false;
+  try { MCP = await claude.use('mcp'); } catch (e) { MCP = null; }
+  try { DB = await claude.use('db'); } catch (e) { DB = null; }
+  MODE = MCP ? 'direct' : DB ? 'queue' : 'none';
+  $('amode').className = 'msg ' + (MODE === 'none' ? 'err' : 'ok');
+  if (MODE === 'direct') {
+    $('amode').textContent = 'Terhubung. Data ditulis memakai akun Google Anda. Isian dari anggota tim yang masuk antrean bisa Anda kirim ke Sheet di bagian bawah.';
+  } else if (MODE === 'queue') {
+    $('amode').textContent = 'Isian Anda masuk ke antrean dulu. Admin akan memeriksa dan mengirimnya ke Google Sheet.';
+    $('asub').textContent = 'Isian disimpan di antrean artifact ini, lalu admin mengirimnya ke tab "7. Data Perutusan" di Google Sheet.';
+    $('abtn').textContent = 'Kirim ke antrean'; $('afit').hidden = true; $('aundo').hidden = true;
+  } else {
+    $('amode').textContent = 'Form ini belum bisa dipakai di tampilan ini. Buka artifact di claude.ai dengan akun yang diundang sebagai Editor.';
+  }
+  aUpd(); if (DB) aqStart();
+})();
+const SHEET_GID = 1041193769;
+async function fitCols(V) {
+  // lebar kolom B dan D.. mengikuti teks terpanjang di baris pengajar (ringkasan di bawah tabel tidak ikut dihitung)
+  const isT = (r) => r && String(r[1] || '').trim() !== '' && /^\d+$/.test(String(r[0] || '').trim());
+  const T = V.filter(isT); if (!T.length) return '';
+  const maxC = Math.max(...T.map((r) => r.length));
+  const px = (s) => Math.ceil(String(s || '').length * 7.3) + 18;
+  const req = [];
+  const wB = Math.max(140, ...T.map((r) => px(r[1])));
+  req.push({ updateDimensionProperties: { range: { sheetId: SHEET_GID, dimension: 'COLUMNS', startIndex: 1, endIndex: 2 }, properties: { pixelSize: Math.min(wB, 420) }, fields: 'pixelSize' } });
+  for (let c = 3; c < Math.max(maxC + 1, 4); c++) {
+    const w = Math.max(70, ...T.map((r) => px(r[c])));
+    req.push({ updateDimensionProperties: { range: { sheetId: SHEET_GID, dimension: 'COLUMNS', startIndex: c, endIndex: c + 1 }, properties: { pixelSize: Math.min(w, 520) }, fields: 'pixelSize' } });
+  }
+  await gs('update_spreadsheet', { spreadsheetId: SHEET_ID, requests: req });
+  return `B, D\u2013${colL(Math.max(maxC, 4) - 1)}`;
+}
+async function gs(tool, input) { const r = await MCP.callTool(GS, tool, input); return r && r.payload !== undefined ? r.payload : r; }
+const errText = (e) => { const c = e && (e.code || e.name) || ''; const m = String(e && (e.message || e) || ''); if (/permission|403|forbidden|denied|insufficient/i.test(m + c)) return 'Akun Google Anda belum punya akses EDIT ke sheet ini. Minta pemilik sheet (fkppbpk@gmail.com) memberi akses Editor.'; if (/not_connected|server_not_connected/i.test(m + c)) return 'Konektor Google Sheets belum terhubung di akun Claude Anda.'; return 'Gagal menyimpan: ' + esc(m || c || 'kesalahan tidak dikenal'); };
+$('afit').addEventListener('click', async () => {
+  if (!MCP || aBusy) return;
+  aBusy = true; aUpd(); aMsg('info', 'Menyesuaikan lebar kolom…');
+  try {
+    const pv = await gs('get_values', { spreadsheetId: SHEET_ID, range: TAB + '!A1:AZ400' });
+    const V = (pv && (pv.values || (pv.content && pv.content.values))) || [];
+    const cols = await fitCols(V);
+    aMsg('ok', `Lebar kolom ${esc(cols)} di tab 7. Data Perutusan sudah disesuaikan dengan isinya.`);
+  } catch (err) { aMsg('err', errText(err)); } finally { aBusy = false; aUpd(); }
+});
+// q: {n, sp, sem, ss, pd, pa, dk, y, m, d}
+const qText = (q) => `${q.sp}, ${q.sem} ${q.ss}, ${q.pd} ${q.d} ${ABLN[q.m - 1]} ${q.y}`;
+async function writeEntry(q, fromQ) {
+  const n = q.n, t = qText(q);
+  const pv = await gs('get_values', { spreadsheetId: SHEET_ID, range: TAB + '!A1:AZ400' });
+  const V = (pv && (pv.values || (pv.content && pv.content.values))) || [];
+  const ri = V.findIndex((r) => r && normN(r[1]) === normN(n) && /^\d+$/.test(String(r[0] || '').trim()));
+  if (ri < 0) throw { message: `Nama "${n}" belum ada di tab 7. Data Perutusan. Tambahkan dulu barisnya di sheet.`, plain: true };
+  const row = V[ri];
+  const dk = (s) => normN(s).replace(/\s*,\s*/g, ',').replace(/\s+20\d\d$/, '');
+  if (row.slice(3).some((c) => dk(c) === dk(t))) throw { message: `Data "${t}" untuk ${n} sudah ada di sheet.`, plain: true, dup: true };
+  let ci = 3; while (ci < row.length && String(row[ci] || '').trim() !== '') ci++;
+  const cell = colL(ci) + (ri + 1);
+  await gs('update_values', { spreadsheetId: SHEET_ID, range: TAB + '!' + cell, values: [[t]] });
+  let fNote = '';
+  try {
+    const isT = (r) => r && String(r[1] || '').trim() !== '' && /^\d+$/.test(String(r[0] || '').trim());
+    let a = ri; while (a - 1 >= 0 && isT(V[a - 1])) a--;
+    let z = ri; while (z + 1 < V.length && isT(V[z + 1])) z++;
+    const F = []; for (let r = a; r <= z; r++) F.push([`=COUNTA(D${r + 1}:${r + 1})`]);
+    await gs('update_formulas', { spreadsheetId: SHEET_ID, range: `${TAB}!C${a + 1}:C${z + 1}`, formulas: F });
+  } catch (fe) { fNote = ' (Catatan: rumus kolom Jumlah tidak berhasil diperbarui.)'; }
+  try { const V2 = V.map((r, i) => i === ri ? Object.assign([...r], { [ci]: t }) : r); await fitCols(V2); } catch (we) { fNote += ' (Catatan: lebar kolom tidak berhasil disesuaikan.)'; }
+  const p = R.find((x) => x.n === n);
+  if (p) { p.t = p.t || []; const tt = { y: q.y, m: q.m, d: q.d, sp: q.sp, sem: q.sem, ss: q.ss, tp: q.pd, pa: q.pa, dk: q.dk }; p.t.push(tt); SESS.push({ ...tt, n: p.n, hp: p.hp }); }
+  aLog.unshift({ n, t, cell, q, fromQ: fromQ || null });
+  aLogRender();
+  return { cell, t, fNote };
+}
+function aLogRender() {
+  if (!aLog.length) { $('alog').innerHTML = ''; return; }
+  $('alog').innerHTML = `<h3>Ditulis ke sheet di sesi ini</h3><table class="stack"><thead><tr><th>Pengajar</th><th>Data</th><th>Sel</th></tr></thead><tbody>${aLog.map((a) => `<tr><td><b>${esc(a.n)}</b></td><td>${esc(a.t)}</td><td>${esc(a.cell)}</td></tr>`).join('')}</tbody></table>`;
+}
+$('aform').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const n = $('an').value, x = SPL[+$('asp').value], ss = $('ass').value, dv = $('adt').value;
+  if (MODE === 'none' || !n || !x || !ss || !dv || aBusy) return;
+  const d = fromIso(dv);
+  const q = { n, sp: x.no, sem: x.sem, ss, pd: x.pd, pa: x.pa || '', dk: x.dk || '', y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() };
+  aBusy = true; aUpd();
+  try {
+    if (MODE === 'direct') {
+      aMsg('info', 'Menulis ke tab 7. Data Perutusan…');
+      const r = await writeEntry(q);
+      aMsg('ok', `Tersimpan di sheet, sel <b>${esc(r.cell)}</b>: ${esc(r.t)}.${esc(r.fNote)} Supaya terlihat permanen untuk semua yang membuka, minta Claude "perbarui data".`);
+    } else {
+      const t = qText(q);
+      if (AQ.some((a) => normN(a.n) === normN(n) && normN(qText(a)) === normN(t))) throw { message: 'Data yang sama sudah ada di antrean.', plain: true };
+      aMsg('info', 'Menyimpan ke antrean…');
+      await DB.collection('antrean').add({ ...q, by: MYID || '', at: new Date().toISOString() });
+      aMsg('ok', `Masuk antrean: <b>${esc(n)}</b>, ${esc(t)}. Admin akan mengirimnya ke Google Sheet.`);
+    }
+    $('ass').value = ''; aUpd();
+  } catch (err) {
+    aMsg('err', err && err.plain ? esc(err.message) : (MODE === 'queue' ? 'Gagal menyimpan ke antrean. Pastikan Anda membuka artifact dengan akun yang diundang sebagai Editor, lalu coba lagi.' : errText(err)));
+  } finally { aBusy = false; aUpd(); }
+});
+// ---------- Batalkan simpan terakhir ----------
+$('aundo').addEventListener('click', async () => {
+  if (!MCP || aBusy || !aLog.length) return;
+  const L = aLog[0];
+  if (!undoArm) {
+    undoArm = true; $('aundo').textContent = 'Ya, batalkan';
+    aMsg('info', `Data terakhir yang disimpan: <b>${esc(L.n)}</b>, ${esc(L.t)} (sel ${esc(L.cell)}). Ketuk <b>Ya, batalkan</b> untuk menghapusnya dari sheet${L.fromQ ? ' dan mengembalikannya ke antrean' : ''}.`);
+    return;
+  }
+  undoArm = false; $('aundo').textContent = 'Batalkan simpan terakhir';
+  aBusy = true; aUpd(); aMsg('info', `Memeriksa sel ${esc(L.cell)}…`);
+  try {
+    const pv = await gs('get_values', { spreadsheetId: SHEET_ID, range: TAB + '!' + L.cell });
+    const V = (pv && (pv.values || (pv.content && pv.content.values))) || [];
+    const cur = String((V[0] || [])[0] || '');
+    if (normN(cur) !== normN(L.t)) throw { message: `Isi sel ${L.cell} sudah berubah ("${cur || 'kosong'}"), jadi tidak dihapus. Periksa langsung di sheet.`, plain: true };
+    await gs('batch_clear_values', { spreadsheetId: SHEET_ID, ranges: [TAB + '!' + L.cell] });
+    const p = R.find((x) => x.n === L.n), q = L.q;
+    const same = (t) => t.y === q.y && t.m === q.m && t.d === q.d && t.sp === q.sp && t.sem === q.sem && t.ss === q.ss;
+    if (p && p.t) { const i = p.t.findIndex(same); if (i >= 0) p.t.splice(i, 1); }
+    const si = SESS.findIndex((t) => t.n === L.n && same(t)); if (si >= 0) SESS.splice(si, 1);
+    let back = '';
+    if (L.fromQ && DB) { try { await DB.collection('antrean').add(L.fromQ); back = ' Isian dikembalikan ke antrean.'; } catch (e) { back = ' (Isian tidak berhasil dikembalikan ke antrean.)'; } }
+    aLog.shift(); aLogRender();
+    aMsg('ok', `Dibatalkan: ${esc(L.t)} untuk <b>${esc(L.n)}</b> sudah dihapus dari sel ${esc(L.cell)}.${esc(back)}`);
+  } catch (err) { aMsg('err', err && err.plain ? esc(err.message) : errText(err)); }
+  finally { aBusy = false; aUpd(); }
+});
+document.addEventListener('click', (e) => { if (undoArm && !e.target.closest('#aundo')) { undoArm = false; $('aundo').textContent = 'Batalkan simpan terakhir'; } }, true);
+// ---------- Antrean (isian anggota tim, dikirim ke sheet oleh admin) ----------
+let AQ = [], aqBusy = false, aqTimer = null;
+const validQ = (a) => a && typeof a.n === 'string' && R.some((p) => p.n === a.n) && /^\d{1,4}$/.test(String(a.sp || '')) && /^[A-Z]{2,5}$/.test(String(a.sem || '')) && /^[A-Z0-9]{1,3}$/.test(String(a.ss || '')) && typeof a.pd === 'string' && a.pd.length < 120 && Number.isInteger(a.y) && a.y > 2000 && a.y < 2100 && Number.isInteger(a.m) && a.m >= 1 && a.m <= 12 && Number.isInteger(a.d) && a.d >= 1 && a.d <= 31;
+function aqStart() {
+  $('aqbox').hidden = false; $('aqsub').textContent = 'Memuat antrean…';
+  aqTimer = setTimeout(() => { $('aqsub').textContent = 'Antrean belum bisa dimuat. Coba buka ulang nanti.'; }, 10000);
+  DB.collection('antrean').orderBy('at').onSnapshot((snap) => {
+    if (!snap.metadata.fromCache) clearTimeout(aqTimer);
+    AQ = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    aqRender();
+  }, (err) => { clearTimeout(aqTimer); $('aqsub').textContent = 'Antrean tidak bisa dimuat di tampilan ini.'; });
+}
+async function aqRender() {
+  $('aqn').textContent = AQ.length ? `(${AQ.length})` : '';
+  $('aqsub').textContent = !AQ.length ? 'Tidak ada isian yang menunggu.' : MODE === 'direct' ? 'Periksa isian dari anggota tim, lalu kirim ke Google Sheet atau hapus.' : 'Isian ini menunggu dikirim admin ke Google Sheet. Anda bisa menghapus isian Anda sendiri.';
+  $('aqall').hidden = !(MODE === 'direct' && AQ.some(validQ));
+  $('aqall').disabled = aqBusy;
+  if (!AQ.length) { $('aq').innerHTML = ''; return; }
+  let ps = {}; try { const ids = [...new Set(AQ.map((a) => a.by).filter(Boolean))]; if (U0 && ids.length) ps = (await U0.profiles(ids)) || {}; } catch (e) { ps = {}; }
+  const who = (id) => id === MYID ? 'Anda' : (ps[id] && ps[id].name) || 'Anggota tim';
+  const when = (s) => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+  $('aq').innerHTML = `<table class="stack"><thead><tr><th>Pengajar</th><th>Data</th><th>Diisi oleh</th><th>Waktu</th><th></th></tr></thead><tbody>${AQ.map((a) => {
+    const ok = validQ(a);
+    const canDel = MODE === 'direct' || a.by === MYID;
+    const btns = (MODE === 'direct' && ok ? `<button type="button" class="btn" data-aq="send" data-id="${esc(a.id)}" ${aqBusy ? 'disabled' : ''}>Kirim ke Sheet</button> ` : '') + (canDel ? `<button type="button" class="btn" style="background:var(--panel);color:var(--ink);border:1px solid var(--line)" data-aq="del" data-id="${esc(a.id)}" ${aqBusy ? 'disabled' : ''}>Hapus</button>` : '');
+    return `<tr><td><b>${esc(a.n)}</b></td><td>${ok ? esc(qText(a)) : '<span style="color:#b42318">Isian tidak lengkap</span>'}</td><td>${esc(who(a.by))}</td><td>${esc(when(a.at))}</td><td style="white-space:nowrap">${btns}</td></tr>`;
+  }).join('')}</tbody></table>`;
+}
+async function aqSend(a) {
+  try { const { id, ...rest } = a; const r = await writeEntry(a, rest); await DB.collection('antrean').doc(a.id).delete(); return { ok: true, msg: `${a.n}: sel ${r.cell}` }; }
+  catch (err) {
+    if (err && err.dup) { try { await DB.collection('antrean').doc(a.id).delete(); } catch (e) {} return { ok: true, msg: `${a.n}: sudah ada di sheet, dihapus dari antrean` }; }
+    return { ok: false, msg: `${a.n}: ${err && err.plain ? err.message : errText(err).replace(/<[^>]+>/g, '')}` };
+  }
+}
+$('aq').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-aq]'); if (!b || aqBusy) return;
+  const a = AQ.find((x) => x.id === b.dataset.id); if (!a) return;
+  aqBusy = true; aqRender();
+  try {
+    if (b.dataset.aq === 'del') { await DB.collection('antrean').doc(a.id).delete(); aMsg('ok', `Isian ${esc(a.n)} dihapus dari antrean.`); }
+    else if (MCP) { aMsg('info', `Mengirim isian ${esc(a.n)} ke Sheet…`); const r = await aqSend(a); aMsg(r.ok ? 'ok' : 'err', (r.ok ? 'Terkirim ke Sheet. ' : 'Gagal mengirim. ') + esc(r.msg) + (r.ok ? '. Minta Claude "perbarui data" supaya terlihat untuk semua.' : '')); }
+  } catch (err) { aMsg('err', 'Gagal mengubah antrean. Coba lagi.'); }
+  finally { aqBusy = false; aqRender(); aUpd(); }
+});
+$('aqall').addEventListener('click', async () => {
+  if (!MCP || aqBusy) return;
+  const L = AQ.filter(validQ); if (!L.length) return;
+  aqBusy = true; aqRender(); const res = [];
+  for (let i = 0; i < L.length; i++) { aMsg('info', `Mengirim ${i + 1} dari ${L.length}…`); res.push(await aqSend(L[i])); }
+  const bad = res.filter((r) => !r.ok);
+  aMsg(bad.length ? 'err' : 'ok', `${res.length - bad.length} isian terkirim ke Sheet.` + (bad.length ? ' Gagal: ' + bad.map((r) => esc(r.msg)).join('; ') : ' Minta Claude "perbarui data" supaya terlihat untuk semua.'));
+  aqBusy = false; aqRender(); aUpd();
+});
+const markOn = () => setTimeout(() => document.querySelectorAll('.picker input, .picker select, .addf input, .addf select').forEach((el) => el.classList.toggle('on', String(el.value || '').trim() !== '')), 0);
+document.addEventListener('input', markOn); document.addEventListener('change', markOn); window.addEventListener('hashchange', markOn);
+// ---------- Data PD ----------
+const HARI7 = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const hariOf = (j) => { const m = String(j || '').match(/senin|selasa|rabu|kamis|jumat|jum'at|sabtu|minggu/i); return m ? HARI7.find((x) => x.toLowerCase() === m[0].toLowerCase().replace("'", '')) || '' : ''; };
+const normP = (s) => String(s || '').toLowerCase().replace(/^tg\.?\s*/, 'tanjung ').replace(/[^a-z0-9]/g, '');
+const normN2 = (s) => String(s || '').toLowerCase().replace(/\bsel\b/g, 'selatan').replace(/\bchap\b/g, 'chapter').replace(/\b(pd|pdpkk|pdkk|st|santo|santa|sta)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+$('pa2').insertAdjacentHTML('beforeend', AREAS.slice().sort((x, y) => x.localeCompare(y, 'id', { sensitivity: 'base', numeric: true })).map((a) => opt(a)).join(''));
+$('ph2').insertAdjacentHTML('beforeend', HARI7.filter((d) => KO.pd.some((x) => hariOf(x.j) === d)).map((d) => opt(d)).join(''));
+const waBtn = (hp) => hp ? hpParts(hp).map((x) => { const n = waNum(x); return n.length >= 9 ? `<a class="wa" href="https://wa.me/${n}" target="_blank" rel="noopener" title="Chat WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z"/><path fill="#fff" d="M9.1 7.2c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.8 5.9 5.2 2.9 1.1 3.5.9 4.1.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4l-2.1-1c-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.6z"/></svg>${esc(x)}</a>` : esc(x); }).join('') : '<span class="sub">No. WA belum ada</span>';
+const PAL = { mbk: 'maria bunda karmel', bhk: 'bunda hati kudus', smi: 'maria imakulata', mkk: 'maria kusuma karmel', sedes: 'sedes sapientiae', sathora: 'thomas rasul', emanual: 'emanuel', bethlehen: 'bethlehem', layola: 'loyola', kristoforis: 'kristoforus', immakulata: 'imakulata', yoh: 'yohanes', sel: 'selatan', chap: 'chapter', fransiscus: 'fransiskus', sorga: 'surga', chapterpusat: 'chapter pusat', project37: 'project 37' };
+const PSTOP = new Set(['st', 'santo', 'santa', 'sta', 'pd', 'pdpkk', 'pdkk', 'paroki', 'dan', 'ke', 'di', 'pk']);
+const PTIME = new Set(['pagi', 'malam', 'lansia']);
+const ptoks = (s) => { const out = []; String(s || '').toLowerCase().replace(/[.\-()]/g, ' ').match(/[a-z0-9]+/g)?.forEach((w) => (PAL[w] || w).split(' ').forEach((v) => { if (!PSTOP.has(v)) out.push(v); })); return new Set(out); };
+const sub = (a, b) => [...a].every((x) => b.has(x));
+const SP2PD = new Map();
+{
+  const PDT = KO.pd.map((x) => ({ x, t: ptoks(x.pd) }));
+  SPL.forEach((s) => {
+    const st = ptoks(s.pd); if (s.dk === 'Perduki' || s.dk === 'Komunitas') ptoks(s.pa).forEach((w) => { if (w !== 'perduki' && w !== 'komunitas') st.add(w); });
+    const stT = [...st].filter((w) => PTIME.has(w)), stN = new Set([...st].filter((w) => !PTIME.has(w)));
+    if (!stN.size) return;
+    const ok = (o) => { const tN = new Set([...o.t].filter((w) => !PTIME.has(w))); if (!tN.size) return false; if (stT.length && !stT.every((w) => o.t.has(w))) return false; return sub(stN, tN) || sub(tN, stN); };
+    const dist = (o) => { const tN = new Set([...o.t].filter((w) => !PTIME.has(w))); return [...tN].filter((w) => !stN.has(w)).length + [...stN].filter((w) => !tN.has(w)).length; };
+    let C = PDT.filter((o) => o.x.a === s.dk && ok(o));
+    if (!C.length) C = PDT.filter(ok);
+    if (!C.length) return;
+    const m = Math.min(...C.map(dist)); C = C.filter((o) => dist(o) === m);
+    if (C.length > 3) return;
+    C.forEach((o) => { if (!SP2PD.has(o.x)) SP2PD.set(o.x, []); SP2PD.get(o.x).push(s); });
+  });
+}
+function semAt(x, Y) {
+  const S = SP2PD.get(x) || [];
+  return S.map((s) => { const T = []; R.forEach((p) => (p.t || []).forEach((t) => { if (t.y === Y && t.sp.slice(0, 3) === s.no && t.sem === s.sem) T.push(t); })); T.sort((a, b) => a.m - b.m || a.d - b.d); return { s, T }; }).filter((o) => o.T.length).sort((a, b) => a.T[0].m - b.T[0].m || a.T[0].d - b.T[0].d);
+}
+function renderP() {
+  const a = $('pa2').value, q = $('pq').value.trim().toLowerCase(), hd = $('ph2').value, Y = yr();
+  const pp2 = $('pp2'), prev = pp2.value;
+  const parokis = [...new Set(KO.pd.filter((x) => !a || x.a === a).map((x) => x.pa).filter(Boolean))].sort((x, y) => x.localeCompare(y));
+  pp2.innerHTML = opt('', 'Semua paroki') + parokis.map((x) => opt(x)).join(''); pp2.value = parokis.includes(prev) ? prev : '';
+  const pa = pp2.value;
+  const L = KO.pd.filter((x) => (!a || x.a === a) && (!pa || x.pa === pa) && (!hd || hariOf(x.j) === hd) && (!q || [x.pd, x.pa, x.ko, x.a].join(' ').toLowerCase().includes(q)));
+  const noSem = L.filter((x) => !semAt(x, Y).length);
+  const SPU = new Map(); L.forEach((x) => semAt(x, Y).forEach(({ s }) => SPU.set(s.no, s.sem)));
+  const bySem = {}; SPU.forEach((k) => { bySem[k] = (bySem[k] || 0) + 1; });
+  const semTip = Object.keys(bySem).sort(semSort).map((k) => `${k} ${bySem[k]}`).join(', ');
+  $('yrnote').innerHTML = $('pcount').innerHTML = `${L.length} PD <small>${a ? esc(a) : 'semua dekenat'}${pa ? ' · ' + esc(pa) : ''}${hd ? ' · PD hari ' + esc(hd) : ''}</small> - <span title="${esc(semTip)}">${SPU.size} seminar</span> <small>tahun ${Y}</small> · <span title="${esc(noSem.map((x) => x.pd).join(', '))}">${noSem.length} PD belum mengadakan seminar</span>`;
+  const groups = AREAS.filter((d) => L.some((x) => x.a === d)).sort((x, y) => x.localeCompare(y, 'id', { sensitivity: 'base', numeric: true }));
+  $('plist').innerHTML = groups.map((d) => {
+    const K = KO.area.filter((k) => k.a === d);
+    const P = L.filter((x) => x.a === d).sort((x, y) => x.pd.localeCompare(y.pd, 'id', { sensitivity: 'base' }));
+    return `<section class="dek"><div class="dek-h"><b>${esc(d)}</b><span>${P.length} PD</span></div>`
+      + (K.length ? `<div class="dek-k">${K.map((k) => `<div><small>${esc(k.r)}</small><b>${esc(k.n)}</b><br>${waBtn(k.hp)}</div>`).join('')}</div>` : '')
+      + `<div class="pdl">${P.map((x) => { const S = semAt(x, Y); return `<article class="pdc"><h4>${esc(x.pd)}<small>${esc(x.pa ? 'Paroki ' + x.pa : (x.a || ''))}</small></h4>`
+        + `<div class="row"><small>Koordinator PD</small>${x.ko ? `<b>${esc(x.ko)}</b><br>${waBtn(x.hp)}` : '<span class="sub">Belum ada data</span>'}</div>`
+        + `<div class="row"><small>Jadwal PD</small>${esc(x.j || '—')}</div>`
+        + `<div class="row"><small>Jadwal seminar ${Y}</small>${S.length ? `<ul class="semlist">${S.map(({ s, T }) => `<li><b>${esc(s.sem)}</b> · SP ${esc(s.no)} · ${esc(s.pd)} · ${fmtD(T[0])}${T.length > 1 && (T[T.length - 1].m !== T[0].m || T[T.length - 1].d !== T[0].d) ? ' – ' + fmtD(T[T.length - 1]) : ''}</li>`).join('')}</ul>` : '<span class="sub">Belum ada</span>'}</div>`
+        + (x.w && /^https?:\/\//i.test(x.w) ? `<div class="row"><small>Website</small>${webCell(x.w)}</div>` : '')
+        + `</article>`; }).join('')}</div></section>`;
+  }).join('') || '<p class="empty">Tidak ada PD yang cocok.</p>';
+}
+['pa2', 'pp2', 'ph2'].forEach((id) => $(id).addEventListener('change', renderP));
+$('pq').addEventListener('input', renderP);
+const FCFG = {
+  komp: { tab: 't-komp', ids: ['kq', 'kn', 'kd', 'kp', 'kpd', 'kst', 'kjs'] },
+  profil: { tab: 't-profil', ids: ['q', 'pick'] },
+  jml: { tab: 't-jml', ids: ['wd', 'wk', 'wq'] },
+  sem: { tab: 't-sem', ids: ['mc', 'ms'] },
+  dpd: { tab: 't-dpd', ids: ['pq', 'pa2', 'pp2', 'ph2'] },
+};
+Object.values(FCFG).forEach((c) => { c.labels = c.ids.map((id) => $(id).closest('label')); c.home = c.labels[0].parentElement; c.open = false; });
+const KMQ = window.matchMedia('(min-width: 901px)');
+let KV = '';
+function placeKF() {
+  const side = KMQ.matches;
+  let any = false;
+  Object.entries(FCFG).forEach(([v, c]) => {
+    const box = $('fp-' + v);
+    if (side) c.labels.forEach((l) => box.appendChild(l)); else c.labels.forEach((l) => c.home.appendChild(l));
+    c.home.hidden = side && ![...c.home.children].some((x) => !x.hidden && x.tagName !== 'SPAN');
+    const act = side && KV === v, on = act && c.open;
+    $('fb-' + v).hidden = !on; any = any || on;
+    const tk = $(c.tab);
+    if (act) { tk.dataset.f = c.open ? 'open' : 'closed'; tk.title = c.open ? 'Klik untuk menyembunyikan saringan' : 'Klik untuk menampilkan saringan'; }
+    else { delete tk.dataset.f; tk.removeAttribute('title'); }
+  });
+  document.querySelector('.side').classList.toggle('has-f', any);
+}
+KMQ.addEventListener('change', placeKF);
+Object.entries(FCFG).forEach(([v, c]) => $(c.tab).addEventListener('click', (e) => { if (KMQ.matches && KV === v) { e.preventDefault(); c.open = !c.open; placeKF(); } else c.open = true; }));
+function route() {
+  const H = location.hash;
+  const v = (H === '#data-pd' || H === '#koordinator-pd' || H === '#koordinator' || H === '#koordinator-dekenat') ? 'dpd' : H === '#tambah' ? 'add' : H === '#seminar' ? 'sem' : H === '#jumlah' ? 'jml' : H === '#jadwal' ? 'jdw' : H === '#statistik' ? 'stat' : H === '#kompetensi' ? 'komp' : (H === '#koordinator-pd' || H === '#koordinator') ? 'koor' : H === '#koordinator-dekenat' ? 'kdek' : H === '#profil' ? 'profil' : 'komp';
+  $('v-komp').hidden = v !== 'komp'; $('v-profil').hidden = v !== 'profil'; $('v-koor').hidden = v !== 'koor'; $('v-kdek').hidden = v !== 'kdek'; $('v-stat').hidden = v !== 'stat'; $('v-jdw').hidden = v !== 'jdw'; $('v-jml').hidden = v !== 'jml'; $('v-sem').hidden = v !== 'sem'; $('v-add').hidden = v !== 'add'; $('v-dpd').hidden = v !== 'dpd';
+  $('t-dpd').setAttribute('aria-current', v === 'dpd' ? 'page' : 'false');
+  $('t-add').setAttribute('aria-current', v === 'add' ? 'page' : 'false');
+  $('t-sem').setAttribute('aria-current', v === 'sem' ? 'page' : 'false');
+  $('t-jml').setAttribute('aria-current', v === 'jml' ? 'page' : 'false');
+  $('t-jdw').setAttribute('aria-current', v === 'jdw' ? 'page' : 'false');
+  $('t-stat').setAttribute('aria-current', v === 'stat' ? 'page' : 'false');
+  $('t-kdek').setAttribute('aria-current', v === 'kdek' ? 'page' : 'false');
+  $('t-komp').setAttribute('aria-current', v === 'komp' ? 'page' : 'false');
+  $('t-profil').setAttribute('aria-current', v === 'profil' ? 'page' : 'false');
+  $('t-koor').setAttribute('aria-current', v === 'koor' ? 'page' : 'false');
+  $('yr').closest('label').style.display = (v === 'koor' || v === 'kdek' || v === 'jdw' || v === 'jml' || v === 'add') ? 'none' : '';
+  KV = v; placeKF();
+  $('yrnote').hidden = v !== 'dpd'; $('pcount').hidden = v === 'dpd';
+  if (v === 'komp') renderK(); else if (v === 'koor') renderO(); else if (v === 'kdek') renderD(); else if (v === 'stat') renderS(); else if (v === 'jdw') renderJ(); else if (v === 'jml') renderW(); else if (v === 'sem') renderM(); else if (v === 'dpd') renderP(); else render();
+}
+$('yr').addEventListener('change', route);
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+$('q').addEventListener('input', () => { render(); });
+$('pick').addEventListener('change', (e) => go(e.target.value || null));
+const step = (d) => { const L = list(); const i = L.findIndex((p) => p.n === cur); if (i < 0) { if (d > 0 && L[0]) go(L[0].n); return; } const j = Math.min(L.length - 1, Math.max(0, i + d)); if (L[j]) go(L[j].n); };
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(1));
+route();
+}
+</script>
+<script src="../nav.js?v=202612151346" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../config.js?v=202612151346"></script>
+<script src="../akses.js?v=202612151346"></script>
+<script>
+// Fitur "Tambah perutusan" (menulis ke Google Sheet lewat Claude) tidak tersedia di situs ini.
+window.claude = { use: async function () { return null; } };
+BPKMember.mulai({
+  hal: 'fkpp',
+  judul: 'Tim FKPP',
+  akar: '../../',
+  siap: async function () {
+    var d = await BPKMember.ambilData('fkpp');
+    var D = JSON.parse(d.isi);
+    if (!D.updated && d.label) D.updated = d.label;
+    document.getElementById('data').textContent = JSON.stringify(D);
+    var a = document.getElementById('bpk-app'), s = document.createElement('script');
+    s.textContent = a.textContent;
+    a.after(s);
+  }
+});
+</script>
+</body></html>

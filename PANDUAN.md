@@ -18,6 +18,7 @@ Repo: https://github.com/infobpk/Info-BPK (publik, jadi siapa pun bisa membaca i
 | Pewarta & Pengajar | `/pewarta/` | data di dalam `pewarta/index.html` (tanpa umur & HP) | semua orang |
 | Versi Koordinator | `/member/koordinator/` | Supabase `data_halaman` id `koordinator` | member dengan akses **koordinator** |
 | Versi Harian | `/member/harian/` | Supabase `data_halaman` id `harian` | member dengan akses **harian** |
+| Tim FKPP | `/member/fkpp/` | Supabase `data_halaman` id `fkpp` (file RAHASIA `data-fkpp.json`) | member dengan akses **fkpp** (dan admin) |
 | Unggah Data | `/member/admin/` | Supabase | **admin** (dan member yang diberi hak **unggah_harian**, bila fiturnya diaktifkan) |
 
 Semua sumber data berasal dari **Google Sheet**:
@@ -38,12 +39,14 @@ pewarta/index.html         Pewarta & Pengajar umum (data tertanam di <script id=
 pewarta/foto/, logo/       Foto pengajar dan logo
 member/config.js           Alamat Supabase + kunci publik + pola email ID
 member/akses.js            Layar login, login dengan ID, giliran satu perangkat, menu member
-member/nav.js              Menu member: belum login = tarik-turun "Halaman Khusus"; koordinator = Versi Koordinator; Harian/admin = keduanya
+member/nav.js              Menu member: belum login = tarik-turun "Halaman Khusus"; koordinator = Versi Koordinator; Harian = Koordinator + Harian; fkpp = Tim FKPP; admin = semuanya
 member/koordinator/        DIBUAT OTOMATIS dari pewarta/index.html (jangan disunting langsung)
 member/harian/             DIBUAT OTOMATIS dari member/sumber/harian-artifact.html
 member/admin/index.html    Halaman Unggah Data
 member/buat_halaman_member.py   Skrip pembuat halaman member (lihat bagian 5)
-member/sumber/             Sumber halaman Versi Harian (tanpa data)
+member/sumber/             Sumber halaman Versi Harian dan Tim FKPP (tanpa data)
+member/fkpp/               Halaman Tim FKPP (foto tambahan di member/fkpp/foto/)
+member/tambah-fkpp.sql     SQL akses Tim FKPP (kolom member.fkpp)
 member/*.sql               SQL Supabase (lihat bagian 6)
 ```
 
@@ -81,6 +84,7 @@ Jalankan skrip ini setelah tampilan halaman umum diubah:
 ```
 python3 member/buat_halaman_member.py                      # Versi Koordinator + menu/banner di halaman umum
 python3 member/buat_halaman_member.py --harian member/sumber/harian-artifact.html   # Versi Harian
+python3 member/buat_halaman_member.py --fkpp member/sumber/fkpp-artifact.html       # Tim FKPP
 ```
 Skrip ini:
 - membuat ulang `member/koordinator/index.html` dari `pewarta/index.html`;
@@ -133,3 +137,10 @@ Member yang mendaftar dengan email biasa tetap login memakai emailnya.
 - Jangan pernah memasukkan **service_role/secret key** Supabase ke repo atau ke chat. Yang dipakai hanya kunci *publishable* di `config.js`, dan kunci itu aman karena RLS aktif.
 - File RAHASIA, seperti data-*.json, daftar akun, dan SQL yang berisi kata sandi, disimpan di laptop saja.
 - Artifact lama yang berisi data pribadi di akun Claude tidak boleh dibagikan lagi. Jadikan artifact itu Private.
+
+## Tim FKPP (`/member/fkpp/`)
+
+- Hanya akun dengan kolom **fkpp** dicentang (Table Editor > member) dan admin yang bisa membuka halaman ini. Akses koordinator/harian tidak otomatis ikut.
+- Datanya (termasuk nomor HP) tidak ada di repo: unggah `data-fkpp.json` (RAHASIA) di halaman Unggah Data, bagian Tim FKPP.
+- Form "Tambah perutusan" dari artifact tidak tersedia di situs ini (tab-nya tersembunyi).
+- Foto diambil dari `pewarta/foto/`; foto yang tidak ada di sana disimpan di `member/fkpp/foto/`.

@@ -12,6 +12,9 @@ Jalankan setelah pewarta/index.html atau kalender/index.html diganti
 
 Halaman Harian dibuat dari index.html Dashboard Harian:
     python3 member/buat_halaman_member.py --harian path/ke/index.html
+
+Halaman Tim FKPP dibuat dari index.html artifact "Tim FKPP" (data tidak ikut):
+    python3 member/buat_halaman_member.py --fkpp member/sumber/fkpp-artifact.html
 """
 import os
 import re
@@ -308,8 +311,101 @@ def harian(sumber):
     print('ditulis:', os.path.relpath(TUJUAN_HARIAN, AKAR), len(s), 'byte')
 
 
+# ---------------------------------------------------------------------------
+# Halaman Tim FKPP: dibuat dari artifact "Tim FKPP" (index.html).
+#     python3 member/buat_halaman_member.py --fkpp path/ke/index.html
+# Data (blok id="data") TIDAK ikut: diunggah terpisah sebagai data-fkpp.json di Unggah Data.
+# Foto: dipakai dari pewarta/foto bila ada; foto tambahan di member/fkpp/foto/.
+# Sumber tanpa data disimpan di member/sumber/fkpp-artifact.html.
+# ---------------------------------------------------------------------------
+TUJUAN_FKPP = os.path.join(AKAR, 'member', 'fkpp', 'index.html')
+SUMBER_FKPP = os.path.join(AKAR, 'member', 'sumber', 'fkpp-artifact.html')
+
+NAV_FKPP = NAV_HARIAN.replace(
+    '<a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a>',
+    '<a href="./" aria-current="page"><span class="sn-l">Tim FKPP</span><span class="sn-s">FKPP</span></a>')
+
+LOADER_FKPP = r"""<script src="../nav.js?v=VERSI" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../config.js?v=VERSI"></script>
+<script src="../akses.js?v=VERSI"></script>
+<script>
+// Fitur "Tambah perutusan" (menulis ke Google Sheet lewat Claude) tidak tersedia di situs ini.
+window.claude = { use: async function () { return null; } };
+BPKMember.mulai({
+  hal: 'fkpp',
+  judul: 'Tim FKPP',
+  akar: '../../',
+  siap: async function () {
+    var d = await BPKMember.ambilData('fkpp');
+    var D = JSON.parse(d.isi);
+    if (!D.updated && d.label) D.updated = d.label;
+    document.getElementById('data').textContent = JSON.stringify(D);
+    var a = document.getElementById('bpk-app'), s = document.createElement('script');
+    s.textContent = a.textContent;
+    a.after(s);
+  }
+});
+</script>
+"""
+
+
+def fkpp(sumber):
+    import json
+    s = open(sumber, encoding='utf-8').read()
+    # 1. Buang data pribadi; simpan sumber tanpa data di repo.
+    s, n = re.subn(r'(<script id="data" type="application/json">).*?(</script>)', r'\1{}\2', s, count=1, flags=re.S)
+    assert n == 1, 'blok data tidak ditemukan'
+    os.makedirs(os.path.dirname(SUMBER_FKPP), exist_ok=True)
+    if os.path.abspath(sumber) != os.path.abspath(SUMBER_FKPP):
+        open(SUMBER_FKPP, 'w', encoding='utf-8').write(s)
+    # 2. Foto: pakai pewarta/foto bila ada, selain itu member/fkpp/foto.
+    m = re.search(r'(<script id="foto" type="application/json">)(.*?)(</script>)', s, re.S)
+    F = json.loads(m.group(2))
+    ada = set(os.listdir(os.path.join(AKAR, 'pewarta', 'foto')))
+    sendiri = set(os.listdir(os.path.join(AKAR, 'member', 'fkpp', 'foto'))) if os.path.isdir(os.path.join(AKAR, 'member', 'fkpp', 'foto')) else set()
+    for k, v in list(F.items()):
+        b = os.path.basename(v)
+        if b in ada: F[k] = '../../pewarta/foto/' + b
+        elif b in sendiri: F[k] = 'foto/' + b
+        else: del F[k]
+    # foto halaman umum untuk nama yang belum ada di peta (mis. foto baru)
+    P = re.search(r'<script id="data" type="application/json">(.*?)</script>',
+                  open(os.path.join(AKAR, 'pewarta', 'index.html'), encoding='utf-8').read(), re.S).group(1)
+    P = json.loads(P)
+    for r in (P.get('rows') or []) + (P.get('pewarta') or []):
+        if r.get('ph') and r['n'] not in F and os.path.basename(r['ph']) in ada:
+            F[r['n']] = '../../pewarta/foto/' + os.path.basename(r['ph'])
+    s = s[:m.start()] + m.group(1) + json.dumps(F, ensure_ascii=False) + m.group(3) + s[m.end():]
+    lama = r"!/^fotob?\/[a-z0-9-]+\.jpg$/.test(o[k])"
+    assert s.count(lama) == 1, 'penyaring foto tidak ditemukan'
+    s = s.replace(lama, r"!/^(\.\.\/\.\.\/pewarta\/)?foto[b]?\/[a-z0-9-]+\.jpg$/.test(o[k])")
+    # 3. Skrip utama ditunda sampai data siap.
+    i = s.index('<script id="data"')
+    j = s.index('<script>', i)
+    s = s[:j] + '<script type="text/x-bpk-app" id="bpk-app">' + s[j + len('<script>'):]
+    # 4. Menu situs, ikon, judul, login.
+    s = s.replace('<body>', '<body>\n' + NAV_FKPP, 1)
+    if 'rel="icon"' not in s:
+        s = s.replace('</head>', '<link rel="icon" type="image/png" sizes="64x64" href="../../favicon.png">\n'
+                      '<link rel="icon" type="image/png" sizes="512x512" href="../../favicon-512.png">\n'
+                      '<link rel="apple-touch-icon" href="../../apple-touch-icon.png">\n</head>', 1)
+    s = sisip_sticky(s)
+    s = re.sub(r'<title>([^<]*)</title>', r'<title>Tim FKPP</title><meta name="robots" content="noindex,nofollow">', s, count=1)
+    s = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', s, count=1)
+    s = s.replace('</body>', LOADER_FKPP.replace('VERSI', VERSI) + '</body>', 1)
+    data = re.search(r'<script id="data" type="application/json">(.*?)</script>', s, re.S).group(1)
+    assert data == '{}', 'data masih terbawa'
+    assert not re.search(r'\+62[ \d-]{8,}', s), 'nomor HP terbawa'
+    os.makedirs(os.path.dirname(TUJUAN_FKPP), exist_ok=True)
+    open(TUJUAN_FKPP, 'w', encoding='utf-8').write(s)
+    print('ditulis:', os.path.relpath(TUJUAN_FKPP, AKAR), len(s), 'byte;', len(F), 'foto')
+
+
 if __name__ == '__main__':
     if len(sys.argv) == 3 and sys.argv[1] == '--harian':
         harian(sys.argv[2])
+    elif len(sys.argv) == 3 and sys.argv[1] == '--fkpp':
+        fkpp(sys.argv[2])
     else:
         main()
