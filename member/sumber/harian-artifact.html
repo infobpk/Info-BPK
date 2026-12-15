@@ -573,12 +573,14 @@ $('back').addEventListener('click',()=>{bulan=-1;pilih=null;render()});
 const thnAda=()=>[...$('thn').options].map(o=>+o.value);
 function geser(n){if(bulan<0||rk||tb||cek)return;let m=bulan+n,y=TH;if(m<0){m=11;y--}if(m>11){m=0;y++}
   if(y!==TH){if(!thnAda().includes(y))return;TH=y;isiBulan()}bulan=m;pilih=null;render()}
-/* Geser kiri/kanan (HP) di kalender bulan untuk pindah bulan */
-(function(){const el=$('cal').closest('section')||$('cal');let x0=null,y0=0,t0=0;
-el.addEventListener('touchstart',e=>{if(e.touches.length!==1){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
-el.addEventListener('touchend',e=>{if(x0===null||bulan<0)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
-  if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy)&&Date.now()-t0<800){const c=$('cal');c.classList.remove('sw-l','sw-r');void c.offsetWidth;geser(dx<0?1:-1);c.classList.add(dx<0?'sw-l':'sw-r')}},{passive:true});
-el.addEventListener('touchcancel',()=>{x0=null},{passive:true})})();
+/* Geser kiri/kanan (HP) di kalender bulan untuk pindah bulan: ke kiri = bulan sebelumnya, ke kanan = bulan berikutnya */
+(function(){const el=$('cal').closest('section')||$('cal');el.style.touchAction='pan-y';let x0=null,y0=0,x1=0,y1=0,t0=0;
+const selesai=()=>{if(x0===null)return;const dx=x1-x0,dy=y1-y0;x0=null;if(bulan<0)return;
+  if(Math.abs(dx)>45&&Math.abs(dx)>1.2*Math.abs(dy)&&Date.now()-t0<1500){const c=$('cal');c.classList.remove('sw-l','sw-r');void c.offsetWidth;geser(dx<0?-1:1);c.classList.add(dx<0?'sw-r':'sw-l')}};
+el.addEventListener('touchstart',e=>{if(e.touches.length!==1){x0=null;return}x0=x1=e.touches[0].clientX;y0=y1=e.touches[0].clientY;t0=Date.now()},{passive:true});
+el.addEventListener('touchmove',e=>{if(x0===null)return;x1=e.touches[0].clientX;y1=e.touches[0].clientY},{passive:true});
+el.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0];if(t){x1=t.clientX;y1=t.clientY}selesai()},{passive:true});
+el.addEventListener('touchcancel',selesai,{passive:true})})();
 $('cal').addEventListener('click',e=>{const b=e.target.closest('button.d');if(!b)return;pilih=pilih===b.dataset.d?null:b.dataset.d;render()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));$('chips').classList.toggle('aktif',sel.size>0);isiSeksi();render()});
 ['q','seksi','tempat'].forEach(id=>$(id).addEventListener('input',render));
