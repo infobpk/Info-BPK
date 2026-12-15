@@ -32,6 +32,8 @@ Tidak ada data yang berubah otomatis. Data di situs hanya berubah lewat **push k
 index.html                 Halaman Utama
 kalender/index.html        Kalender umum (teks "Data diperbarui ..." ada di file ini)
 kalender/kegiatan.json     Data kegiatan umum (tanpa data pribadi)
+kalender/sembunyikan.json  Daftar (sidik) kegiatan yang tidak tampil di Kalender umum
+kalender/saring_umum.py    Skrip penyaring daftar di atas (jalankan sesudah kegiatan.json dibuat ulang)
 pewarta/index.html         Pewarta & Pengajar umum (data tertanam di <script id="data">)
 pewarta/foto/, logo/       Foto pengajar dan logo
 member/config.js           Alamat Supabase + kunci publik + pola email ID
@@ -57,6 +59,12 @@ Claude menyiapkan dua jenis file:
 
 Saat mengunggah di Unggah Data, isi kotak **"Data per"** dengan waktu data diambil dari Sheet,
 misalnya `14 Des 2026, 13.05 WIB`.
+
+**Kegiatan yang tidak boleh tampil di Kalender umum** (tetap tampil di Versi Harian) dicatat di
+`kalender/sembunyikan.json`. Setiap kali `kalender/kegiatan.json` dibuat ulang, jalankan
+`python3 kalender/saring_umum.py`. Untuk menambah atau menghapus dari daftar:
+`python3 kalender/saring_umum.py --tambah 2027-01-07 "Evaluasi SHDR"` (atau `--hapus`).
+Daftar ini hanya berisi sidik tanggal+nama, jadi nama kegiatannya tidak terbaca di repo publik.
 
 **Versi Harian tanpa Claude:** buka Sheet kegiatan, pilih File, Download, lalu CSV. Unggah file CSV itu di bagian Data Harian di halaman Unggah Data.
 

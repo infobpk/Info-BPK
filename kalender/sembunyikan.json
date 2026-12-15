@@ -1,0 +1,9 @@
+{
+ "keterangan": "Kegiatan yang tidak ditampilkan di Kalender umum (tetap ada di Versi Harian). Isinya sidik tanggal+nama; kelola dengan kalender/saring_umum.py.",
+ "sidik": [
+  "8c84dfb373af77cbce00",
+  "8d49c16e0555b5e9be75",
+  "ae90be0b1d75ae70390f",
+  "dbdf982bc46af621488e"
+ ]
+}
