@@ -56,6 +56,11 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .chip.on{background:var(--fire);border-color:var(--fire);color:var(--fire-ink)}
 .empty{color:var(--mute);padding:20px 0}
 .tabs{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.gsrch{display:flex;flex-direction:column;gap:5px;margin-top:22px;font-size:13px;color:var(--mute);font-weight:500}
+.gsrch+.tabs{margin-top:12px}
+.gsrch input{font-size:16px}
+.tabs .tsep{flex-basis:100%;height:0;border:0;border-top:1px solid var(--line);margin:6px 0}
+label[data-gq][hidden]{display:none!important}
 .tabs a{padding:10px 20px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;text-decoration:none}
 .tabs a:hover{border-color:var(--blue)}
 .tabs a[aria-current=page]{color:#fff;background:var(--blue);border-color:var(--blue)}
@@ -136,6 +141,8 @@ html.pub .tabs a[aria-current=page]{background:#cca006;border-color:#b38c00;colo
   .wrap>.hdr,.wrap>.lede,.wrap>.stamp{grid-column:1/-1}
   .wrap>.side{grid-column:1;grid-row:3/span 20;margin-top:28px;padding-right:24px;border-right:1px solid var(--line);position:sticky;top:16px;align-self:start;min-height:60vh;max-height:calc(100vh - 32px);overflow-y:auto}
   .side .tabs{flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:0}
+  .side .gsrch{margin-top:0;margin-bottom:14px}
+  .side .tabs .tsep{margin:10px 0}
   .side .tabs a{border-radius:12px;padding:12px 16px;white-space:normal;line-height:1.3}
   .side .tabs a.hasf::after{content:'▸';margin-left:auto;padding-left:10px;font-size:13px;opacity:.8}
   .side .tabs a.hasf.fopen::after{content:'▾'}
@@ -256,7 +263,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 <div class="wrap">
   <header class="hdr"><div class="logos"><img src="../../pewarta/logo/fkpm.png" alt="Logo FKPM BPK PKK KAJ"><img src="../../pewarta/logo/fkpp.png" alt="Logo FKPP BPK PKK KAJ"></div><h1>Data Pewarta &amp; Pengajar <span class="lengkap">(Versi Koordinator)</span></h1></header>
   <div class="stamp" id="stamp"></div>
-  <aside class="side" id="side"><nav class="tabs" aria-label="Tampilan"><a href="#pewarta" id="t-pw">Daftar pewarta &amp; pengajar</a><a href="#profil-pewarta" id="t-pwp">Profil pewarta &amp; pengajar</a><a href="#kompetensi" id="t-komp">Kompetensi pengajar</a><a href="#koordinator" id="t-kd">Data PD/Komkat/Perduki</a><a href="#hubungi" id="t-hub">Hubungi Kami</a></nav><div id="sidef"></div></aside>
+  <aside class="side" id="side"><label class="gsrch"><span class="gsl">Cari</span><input id="gq" type="search" placeholder="Nama, perutusan, dekenat, paroki…" autocomplete="off"></label><nav class="tabs" aria-label="Tampilan"><a href="#pewarta" id="t-pw">Daftar pewarta &amp; pengajar</a><a href="#profil-pewarta" id="t-pwp">Profil pewarta &amp; pengajar</a><a href="#kompetensi" id="t-komp">Kompetensi pengajar</a><hr class="tsep" aria-hidden="true"><a href="#koordinator" id="t-kd">Data PD/Komkat/Perduki</a><a href="#hubungi" id="t-hub">Hubungi Kami</a></nav><div id="sidef"></div></aside>
 
   <section id="v-profil">
   <div class="picker">
@@ -276,7 +283,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     <div class="sems" id="sems" role="group" aria-label="Pilih seminar"></div>
     <div class="sesiwrap" style="font-size:13px;color:var(--mute);font-weight:500;margin-top:18px">Sesi yang dikuasai<div class="sesis" id="sesis" role="group" aria-label="Pilih sesi"></div></div>
     <div class="picker">
-      <label>Cari nama<input id="kq" type="search" placeholder="Ketik nama…" autocomplete="off"></label>
+      <label hidden data-gq>Cari nama<input id="kq" type="search" placeholder="Ketik nama…" autocomplete="off"></label>
       <label>Dekenat domisili<select id="kd"><option value="">Semua dekenat</option></select></label>
       <label>Paroki domisili<select id="kp"><option value="">Semua paroki</option></select></label>
       <label>Perutusan<select id="kpd"><option value="">Semua perutusan</option></select></label>
@@ -287,7 +294,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 
   <section id="v-pwp" hidden>
   <div class="picker">
-    <label class="wide">Cari nama<input id="pq" type="search" placeholder="Ketik nama…" autocomplete="off"></label>
+    <label hidden data-gq class="wide">Cari nama<input id="pq" type="search" placeholder="Ketik nama…" autocomplete="off"></label>
     <label class="wide">Nama<select id="ppick"></select></label>
   </div>
   <div class="nav"><button id="pprev" type="button">‹ Sebelumnya</button><button id="pnext" type="button">Berikutnya ›</button><span class="pos" id="ppos"></span></div>
@@ -314,7 +321,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 
   <section id="v-pw" hidden>
     <div class="picker">
-      <label class="wide">Cari<input id="wq" type="search" placeholder="Nama, perutusan, dekenat, paroki…" autocomplete="off"></label>
+      <label hidden data-gq class="wide">Cari<input id="wq" type="search" placeholder="Nama, perutusan, dekenat, paroki…" autocomplete="off"></label>
       <label>Keanggotaan<select id="wt"><option value="">Semua</option><option value="pw">Pewarta saja</option><option value="pg">Pengajar saja</option><option value="both">Pengajar dan Pewarta</option></select></label>
       <label>PD/Komkat/Perduki<select id="wc"><option value="">Semua</option></select></label>
       <label>Dekenat domisili<select id="wd"><option value="">Semua dekenat</option></select></label>
@@ -410,7 +417,7 @@ function renderK() {
   const ses = sesiResmi(ksem, [...seen]);
   if (ksesi && !ses.includes(ksesi)) ksesi = '';
   $('sesis').innerHTML = [`<button type="button" data-t="" aria-pressed="${!ksesi}">Semua</button>`, ...ses.map((t) => { const nm = (SESN[ksem] || {})[t]; return `<button type="button" data-t="${esc(t)}" aria-pressed="${t === ksesi}"${nm ? ` data-tip="${esc(nm)}" aria-label="Sesi ${esc(t)} – ${esc(nm)}"` : ''}>${esc(t)}</button>`; })].join('') + (ksesi && (SESN[ksem] || {})[ksesi] ? `<span class="sesnm">${ksesi === 'PT' || ksesi === 'P' ? '' : 'Sesi ' + esc(ksesi) + ' · '}${esc(SESN[ksem][ksesi])}</span>` : '');
-  const rows = R.map((p) => ({ p, c: p.c.find((c) => c[0] === ksem) })).filter(({ p, c }) => c && base(p) && (!q || p.n.toLowerCase().includes(q)) && (!ksesi || c[1].includes(ksesi)));
+  const rows = R.map((p) => ({ p, c: p.c.find((c) => c[0] === ksem) })).filter(({ p, c }) => c && base(p) && (!q || p.n.toLowerCase().includes(q)) && (!SELW || SELW.has(p.n)) && (!ksesi || c[1].includes(ksesi)));
   $('kcount').textContent = `TOTAL ${rows.length} pengajar`;
   $('klist').innerHTML = rows.length ? rows.map(({ p, c }) => `<tr><td><button type="button" class="nm" data-n="${esc(p.n)}">${esc(p.n)}</button><span class="kt">${p.pw ? 'Pengajar dan Pewarta' : 'Pengajar'}</span></td><td class="age">${p.age ? p.age + ' thn' : '—'}</td><td>${esc(p.pd || '—')}</td><td>${esc(p.d)}</td><td>${esc(p.pa || '—')}</td><td><div class="chips">${c[1].map((t) => `<span class="chip on">${esc(t)}</span>`).join('')}</div></td></tr>`).join('') : '<tr><td colspan="6" class="empty">Tidak ada pengajar yang cocok.</td></tr>';
 }
@@ -431,6 +438,7 @@ const uniq = (a) => [...new Set(a.filter(Boolean))].sort((x, y) => x.localeCompa
 
 const TL = {pw: 'Pewarta', pg: 'Pengajar', both: 'Pengajar dan Pewarta'};
 const WA = W.map((w) => Object.assign({t: w.m && w.f ? 'both' : w.m ? 'pw' : 'pg'}, w));
+let SELW = null;   // nama-nama hasil Daftar (kotak Cari + pilihan Daftar)
 $('wd').insertAdjacentHTML('beforeend', uniq(WA.map((w) => w.d)).map((x) => opt(x)).join(''));
 // pilihan usia: 20–34, 35–49, 50–64, 65 ke atas (hanya versi koordinator; di versi publik tersembunyi)
 const USIA = [['a', '20–34 tahun', (a) => a < 35], ['b', '35–49 tahun', (a) => a >= 35 && a < 50], ['c', '50–64 tahun', (a) => a >= 50 && a < 65], ['d', '65 tahun ke atas', (a) => a >= 65]];
@@ -460,12 +468,14 @@ function renderW() {
   const pd = wk.value;
   const frasa = !q || B.some((w) => cocokW(w, q, true));
   const rows = B.filter((w) => (!q || cocokW(w, q, frasa)) && (!d || w.d === d) && (!pa || w.pa === pa) && (!pd || w.pd === pd));
+  SELW = new Set(rows.map((w) => w.n));   // Profil & Kompetensi mengikuti hasil Daftar
   const cnt = (k) => rows.filter((w) => w.t === k).length;
   $('wcount').innerHTML = `TOTAL ${rows.length} ${tp ? esc(TL[tp].toLowerCase()) : 'orang'}${kc ? ' · ' + esc(kc) : ''}${u ? ' · ' + esc($('wu').selectedOptions[0].textContent.toLowerCase()) : ''}${tp ? '' : ` <small>${cnt('both')} pengajar dan pewarta · ${cnt('pw')} pewarta saja · ${cnt('pg')} pengajar saja</small>`}`;
   $('wlist').innerHTML = rows.length ? rows.map((w) => `<tr><td><div class="nmw">${w.ph ? `<img class="av zoomable" src="${esc(w.ph)}" alt="Foto ${esc(w.n)}" data-nm="${esc(w.n)}" title="Klik untuk memperbesar" loading="lazy" decoding="async">` : `<span class="av av0" aria-hidden="true">${esc(initials(w.n))}</span>`}<div><button type="button" class="nm" data-n="${esc(w.n)}" data-t="${w.t}">${esc(w.n)}</button><span class="kt">${TL[w.t]}</span></div></div></td><td class="age">${w.age ? w.age + ' thn' : '—'}</td><td>${fv('wk', w.pd)}</td><td>${fv('wd', w.d)}</td><td>${fv('wp', w.pa)}</td><td class="hp">${waLink(w.hp)}</td></tr>`).join('') : '<tr><td colspan="6" class="empty">Tidak ada data yang cocok.</td></tr>';
 }
 ['wt', 'wc', 'wk', 'wd', 'wp', 'wu'].forEach((id) => $(id).addEventListener('change', renderW));
 $('wq').addEventListener('input', renderW);
+['wd', 'wt', 'wu', 'wc', 'wp', 'wk'].forEach((id) => $(id).addEventListener('change', () => { renderP(); renderK(); }));
 // klik Perutusan / Dekenat / Paroki di daftar -> tampilkan semua dari pilihan itu
 function fv(id, v) { return v ? `<button type="button" class="fv" data-f="${id}" data-v="${esc(v)}" title="Tampilkan semua dari ${esc(v)}">${esc(v)}</button>` : '—'; }
 function pilihW(id, v) {
@@ -486,7 +496,7 @@ $('wlist').addEventListener('click', (e) => {
 let curW = null;
 try { curW = localStorage.getItem('fkpp-pewarta'); } catch (e) {}
 const keang = (w) => w.m && w.f ? 'Pengajar dan Pewarta' : w.m ? 'Pewarta' : 'Pengajar';
-function listW() { const q = $('pq').value.trim().toLowerCase(); return WA.filter((w) => !q || w.n.toLowerCase().includes(q)); }
+function listW() { return WA.filter((w) => !SELW || SELW.has(w.n)); }
 function renderP() {
   const L = listW();
   if (!WA.some((w) => w.n === curW) && !R.some((r) => r.n === curW)) curW = WA[0] && WA[0].n;
@@ -508,6 +518,12 @@ function renderP() {
   try { localStorage.setItem('fkpp-pewarta', curW); } catch (e) {}
 }
 $('pq').addEventListener('input', renderP);
+// Kotak "Cari nama" di atas menggerakkan Daftar, Profil, dan Kompetensi sekaligus.
+$('gq').addEventListener('input', () => {
+  const v = $('gq').value;
+  ['wq', 'pq', 'kq'].forEach((id) => { $(id).value = v; });
+  renderW(); renderP(); renderK(); markF();
+});
 $('ppick').addEventListener('change', (e) => { if (e.target.value) { curW = e.target.value; renderP(); } });
 const stepW = (d) => { const L = listW(); const i = L.findIndex((w) => w.n === curW); const j = Math.min(L.length - 1, Math.max(0, i + d)); if (L[j]) { curW = L[j].n; renderP(); } };
 $('pprev').addEventListener('click', () => stepW(-1));
@@ -587,7 +603,7 @@ $('dq').addEventListener('input', renderD);
 ['dd', 'dp', 'dh'].forEach((id) => $(id).addEventListener('change', renderD));
 
 const MQ = matchMedia('(min-width:900px)');
-const FILT = ['v-komp', 'v-pwp', 'v-kd', 'v-pw', 'v-hub'].map((id) => { const sec = $(id); const els = [...sec.children].filter((x) => x.matches('.picker, .nav')); return { id, sec, els: els.map((el) => { const ph = document.createComment('f'); el.before(ph); return { el, ph }; }) }; });
+const FILT = ['v-komp', 'v-pwp', 'v-kd', 'v-pw', 'v-hub'].map((id) => { const sec = $(id); const els = [...sec.children].filter((x) => x.matches('.picker, .nav') && !(id === 'v-pwp' && x.matches('.nav'))); return { id, sec, els: els.map((el) => { const ph = document.createComment('f'); el.before(ph); return { el, ph }; }) }; });
 const TABOF = {'v-pw': 't-pw', 'v-pwp': 't-pwp', 'v-komp': 't-komp', 'v-kd': 't-kd', 'v-hub': 't-hub'};
 let fOpen = false;   // saat halaman baru dibuka, filter tertutup
 function placeF() {
@@ -649,7 +665,7 @@ function route(first) {
 }
 // tandai pilihan yang sedang dipakai + jumlahnya di tab
 const markF = () => {
-  document.querySelectorAll('select, input[type=search]').forEach((el) => { if (el.id !== 'pick' && el.id !== 'ppick') el.classList.toggle('f-on', !!el.value.trim()); });
+  document.querySelectorAll('select, input[type=search]').forEach((el) => { if (el.id !== 'pick' && el.id !== 'ppick') el.classList.toggle('f-on', !!el.value.trim() && !el.closest('[data-gq]')); });
   FILT.forEach((f) => {
     const n = f.els.reduce((a, { el }) => a + el.querySelectorAll('.f-on').length, 0);
     const tab = $(TABOF[f.id]); let b = tab.querySelector('.fn');
@@ -678,10 +694,10 @@ if (location.hash && location.hash !== '#pewarta') { try { history.replaceState(
 route(true);
 }
 </script>
-<script src="../nav.js?v=202612151248" defer></script>
+<script src="../nav.js?v=202612151324" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../config.js?v=202612151248"></script>
-<script src="../akses.js?v=202612151248"></script>
+<script src="../config.js?v=202612151324"></script>
+<script src="../akses.js?v=202612151324"></script>
 <script>
 BPKMember.mulai({
   hal: 'koordinator',
