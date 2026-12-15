@@ -14,5 +14,5 @@ window.BPK_SUPABASE = {
   ID_EMAIL: 'info.bpkpkk.kaj+{id}@gmail.com',
   // Alamat Web app Apps Script untuk "Tambah perutusan" di halaman Tim FKPP (member/fkpp-tulis.gs).
   // Kosong = form tidak aktif.
-  FKPP_TULIS_URL: ''
+  FKPP_TULIS_URL: 'https://script.google.com/macros/s/AKfycbwV5ADEuZk-0hUMlu7dKyWPVi37y57Ew8v32S_dYIJxSfNV3iFo_pkktqhnRBmtpeeaRg/exec'
 };
