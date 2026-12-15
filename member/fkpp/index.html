@@ -836,7 +836,7 @@ const aMsg = (cls, html) => { $('amsg').className = 'msg ' + cls; $('amsg').inne
   if (!ALLOW && myId) { const f = $('acode'); f.hidden = false; f.querySelector('code').textContent = myId; }
   $('t-add').hidden = !ALLOW;
   if (!ALLOW) {
-    $('amode').className = 'msg err'; $('amode').textContent = 'Tab ini hanya untuk pemilik artifact dan orang yang diberi akses edit.';
+    $('amode').className = 'msg err'; $('amode').textContent = 'Tab ini hanya untuk akun yang diberi hak menambah data perutusan.';
     $('aform').hidden = true; if (location.hash === '#tambah') location.hash = 'profil';
     return;
   }
@@ -846,13 +846,13 @@ const aMsg = (cls, html) => { $('amsg').className = 'msg ' + cls; $('amsg').inne
   MODE = MCP ? 'direct' : DB ? 'queue' : 'none';
   $('amode').className = 'msg ' + (MODE === 'none' ? 'err' : 'ok');
   if (MODE === 'direct') {
-    $('amode').textContent = 'Terhubung. Data ditulis memakai akun Google Anda. Isian dari anggota tim yang masuk antrean bisa Anda kirim ke Sheet di bagian bawah.';
+    $('amode').textContent = 'Terhubung. Data langsung ditulis ke Google Sheet (tab 7. Data Perutusan).';
   } else if (MODE === 'queue') {
     $('amode').textContent = 'Isian Anda masuk ke antrean dulu. Admin akan memeriksa dan mengirimnya ke Google Sheet.';
     $('asub').textContent = 'Isian disimpan di antrean artifact ini, lalu admin mengirimnya ke tab "7. Data Perutusan" di Google Sheet.';
     $('abtn').textContent = 'Kirim ke antrean'; $('afit').hidden = true; $('aundo').hidden = true;
   } else {
-    $('amode').textContent = 'Form ini belum bisa dipakai di tampilan ini. Buka artifact di claude.ai dengan akun yang diundang sebagai Editor.';
+    $('amode').textContent = 'Form ini belum aktif: alamat skrip Google Sheet belum diisi di member/config.js.';
   }
   aUpd(); if (DB) aqStart();
 })();
@@ -874,7 +874,7 @@ async function fitCols(V) {
   return `B, D\u2013${colL(Math.max(maxC, 4) - 1)}`;
 }
 async function gs(tool, input) { const r = await MCP.callTool(GS, tool, input); return r && r.payload !== undefined ? r.payload : r; }
-const errText = (e) => { const c = e && (e.code || e.name) || ''; const m = String(e && (e.message || e) || ''); if (/permission|403|forbidden|denied|insufficient/i.test(m + c)) return 'Akun Google Anda belum punya akses EDIT ke sheet ini. Minta pemilik sheet (fkppbpk@gmail.com) memberi akses Editor.'; if (/not_connected|server_not_connected/i.test(m + c)) return 'Konektor Google Sheets belum terhubung di akun Claude Anda.'; return 'Gagal menyimpan: ' + esc(m || c || 'kesalahan tidak dikenal'); };
+const errText = (e) => { const c = e && (e.code || e.name) || ''; const m = String(e && (e.message || e) || ''); if (/permission|403|forbidden|denied|insufficient/i.test(m + c)) return 'Akun ini belum diberi hak menambah data perutusan. Minta admin mencentang kolom fkpp_tulis.'; if (/not_connected|server_not_connected/i.test(m + c)) return 'Konektor Google Sheets belum terhubung di akun Claude Anda.'; return 'Gagal menyimpan: ' + esc(m || c || 'kesalahan tidak dikenal'); };
 $('afit').addEventListener('click', async () => {
   if (!MCP || aBusy) return;
   aBusy = true; aUpd(); aMsg('info', 'Menyesuaikan lebar kolom…');
@@ -929,7 +929,7 @@ $('aform').addEventListener('submit', async (e) => {
     if (MODE === 'direct') {
       aMsg('info', 'Menulis ke tab 7. Data Perutusan…');
       const r = await writeEntry(q);
-      aMsg('ok', `Tersimpan di sheet, sel <b>${esc(r.cell)}</b>: ${esc(r.t)}.${esc(r.fNote)} Supaya terlihat permanen untuk semua yang membuka, minta Claude "perbarui data".`);
+      aMsg('ok', `Tersimpan di sheet, sel <b>${esc(r.cell)}</b>: ${esc(r.t)}.${esc(r.fNote)} Tabel di halaman ini untuk semua orang ikut berubah setelah data Tim FKPP diperbarui.`);
     } else {
       const t = qText(q);
       if (AQ.some((a) => normN(a.n) === normN(n) && normN(qText(a)) === normN(t))) throw { message: 'Data yang sama sudah ada di antrean.', plain: true };
@@ -1145,18 +1145,42 @@ $('next').addEventListener('click', () => step(1));
 route();
 }
 </script>
-<script src="../nav.js?v=202612151346" defer></script>
+<script src="../nav.js?v=202612151408" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../config.js?v=202612151346"></script>
-<script src="../akses.js?v=202612151346"></script>
+<script src="../config.js?v=202612151408"></script>
+<script src="../akses.js?v=202612151408"></script>
 <script>
-// Fitur "Tambah perutusan" (menulis ke Google Sheet lewat Claude) tidak tersedia di situs ini.
-window.claude = { use: async function () { return null; } };
+// "Tambah perutusan": ditulis ke Google Sheet lewat Apps Script (member/fkpp-tulis.gs).
+// Hanya akun dengan hak fkpp_tulis (atau admin); hak itu diperiksa lagi oleh skripnya.
+(function () {
+  var M = {};
+  var URL = (window.BPK_SUPABASE || {}).FKPP_TULIS_URL || '';
+  var boleh = function () { return !!(M.fkpp_tulis || M.admin); };
+  var USER = {
+    id: async function () { return null; },
+    isOwner: async function () { return !!M.admin; },
+    canEdit: async function () { return boleh(); },
+    profiles: async function () { return {}; }
+  };
+  var MCP = {
+    callTool: async function (srv, tool, input) {
+      var ses = await BPKMember.client().auth.getSession();
+      var token = ses && ses.data && ses.data.session ? ses.data.session.access_token : '';
+      var r = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: token, tool: tool, input: input }) });
+      var j = await r.json();
+      if (!j.ok) throw new Error(j.pesan || 'Gagal');
+      return j.hasil;
+    }
+  };
+  window.claude = { use: async function (n) { return n === 'user' ? USER : (n === 'mcp' && URL && boleh()) ? MCP : null; } };
+  window.BPKFkppMember = function (m) { M = m || {}; };
+})();
 BPKMember.mulai({
   hal: 'fkpp',
   judul: 'Tim FKPP',
   akar: '../../',
-  siap: async function () {
+  siap: async function (x) {
+    window.BPKFkppMember(x.member);
     var d = await BPKMember.ambilData('fkpp');
     var D = JSON.parse(d.isi);
     if (!D.updated && d.label) D.updated = d.label;

@@ -121,14 +121,14 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     <h2 id="h-m">Daftar member</h2>
     <p class="now">Untuk menambah member atau mengubah aksesnya, buka dashboard Supabase: <b>Authentication &gt; Users &gt; Add user</b> untuk akun baru, lalu centang aksesnya di <b>Table Editor &gt; member</b>.</p>
     <div class="f"><label for="q" style="margin:0">Cari</label><input id="q" type="search" placeholder="ID, email, atau nama"><span id="cnt"></span></div>
-    <div class="tbl"><table><thead><tr><th>ID / Email</th><th>Nama</th><th class="c">Koordinator</th><th class="c">Harian</th><th class="c">Penyetuju</th><th class="c">Unggah Harian</th><th class="c">Tim FKPP</th><th class="c">Admin</th></tr></thead><tbody id="tm"><tr><td colspan="8">Memuat…</td></tr></tbody></table></div>
+    <div class="tbl"><table><thead><tr><th>ID / Email</th><th>Nama</th><th class="c">Koordinator</th><th class="c">Harian</th><th class="c">Penyetuju</th><th class="c">Unggah Harian</th><th class="c">Tim FKPP</th><th class="c">Tulis FKPP</th><th class="c">Admin</th></tr></thead><tbody id="tm"><tr><td colspan="9">Memuat…</td></tr></tbody></table></div>
   </section>
 </main>
 
-<script src="../nav.js?v=202612151346" defer></script>
+<script src="../nav.js?v=202612151408" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../config.js?v=202612151346"></script>
-<script src="../akses.js?v=202612151346"></script>
+<script src="../config.js?v=202612151408"></script>
+<script src="../akses.js?v=202612151408"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -274,8 +274,8 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     var L = MEM.filter(function (m) { return !q || (m.email || '').toLowerCase().indexOf(q) >= 0 || (m.nama || '').toLowerCase().indexOf(q) >= 0; });
     var yn = function (b) { return b ? '<span class="y">Ya</span>' : '<span class="n">-</span>'; };
     $('tm').innerHTML = L.length ? L.map(function (m) {
-      return '<tr><td title="' + esc(m.email) + '">' + esc(BPKMember.namaTampil(m.email)) + '</td><td>' + esc(m.nama || '') + '</td><td class="c">' + yn(m.koordinator) + '</td><td class="c">' + yn(m.harian) + '</td><td class="c">' + yn(m.penyetuju) + '</td><td class="c">' + yn(m.unggah_harian) + '</td><td class="c">' + yn(m.fkpp) + '</td><td class="c">' + yn(m.admin) + '</td></tr>';
-    }).join('') : '<tr><td colspan="8">Tidak ada member yang cocok.</td></tr>';
+      return '<tr><td title="' + esc(m.email) + '">' + esc(BPKMember.namaTampil(m.email)) + '</td><td>' + esc(m.nama || '') + '</td><td class="c">' + yn(m.koordinator) + '</td><td class="c">' + yn(m.harian) + '</td><td class="c">' + yn(m.penyetuju) + '</td><td class="c">' + yn(m.unggah_harian) + '</td><td class="c">' + yn(m.fkpp) + '</td><td class="c">' + yn(m.fkpp_tulis) + '</td><td class="c">' + yn(m.admin) + '</td></tr>';
+    }).join('') : '<tr><td colspan="9">Tidak ada member yang cocok.</td></tr>';
     var k = MEM.filter(function (m) { return m.koordinator; }).length, h = MEM.filter(function (m) { return m.harian; }).length;
     $('cnt').textContent = MEM.length + ' akun · ' + k + ' akses koordinator · ' + h + ' akses harian · ' + MEM.filter(function (m) { return m.fkpp; }).length + ' akses FKPP';
   }

@@ -47,6 +47,8 @@ member/buat_halaman_member.py   Skrip pembuat halaman member (lihat bagian 5)
 member/sumber/             Sumber halaman Versi Harian dan Tim FKPP (tanpa data)
 member/fkpp/               Halaman Tim FKPP (foto tambahan di member/fkpp/foto/)
 member/tambah-fkpp.sql     SQL akses Tim FKPP (kolom member.fkpp)
+member/tambah-fkpp-tulis.sql  SQL hak Tambah perutusan (kolom member.fkpp_tulis)
+member/fkpp-tulis.gs       Apps Script untuk Google Sheet (Tambah perutusan)
 member/*.sql               SQL Supabase (lihat bagian 6)
 ```
 
@@ -142,5 +144,6 @@ Member yang mendaftar dengan email biasa tetap login memakai emailnya.
 
 - Hanya akun dengan kolom **fkpp** dicentang (Table Editor > member) dan admin yang bisa membuka halaman ini. Akses koordinator/harian tidak otomatis ikut.
 - Datanya (termasuk nomor HP) tidak ada di repo: unggah `data-fkpp.json` (RAHASIA) di halaman Unggah Data, bagian Tim FKPP.
-- Form "Tambah perutusan" dari artifact tidak tersedia di situs ini (tab-nya tersembunyi).
+- **Tambah perutusan** (tab di halaman Tim FKPP): hanya untuk akun dengan kolom **fkpp_tulis** dicentang (dan admin). Isian langsung ditulis ke Google Sheet tab "7. Data Perutusan" lewat Apps Script `member/fkpp-tulis.gs` yang dipasang di Sheet itu (Ekstensi > Apps Script, Deploy sebagai Web app: Execute as Me, Who has access Anyone). Alamat Web app-nya diisi di `member/config.js` (`FKPP_TULIS_URL`). Skrip memeriksa token login ke Supabase (`punya_akses('fkpp_tulis')`) dan hanya boleh menulis ke tab itu; setiap sel yang ditambah diberi catatan siapa pengisinya. SQL: `member/tambah-fkpp-tulis.sql`.
+- Tabel di halaman Tim FKPP baru ikut berubah untuk semua orang setelah data Tim FKPP diperbarui (data-fkpp.json diunggah ulang).
 - Foto diambil dari `pewarta/foto/`; foto yang tidak ada di sana disimpan di `member/fkpp/foto/`.

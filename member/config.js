@@ -11,5 +11,8 @@ window.BPK_SUPABASE = {
   SUPABASE_KEY: 'sb_publishable_YQb-C1Ezb-kvWicfa_Nj-w_JJix6NOX',
   // Login dengan ID: member mengetik ID (tanpa @), lalu {id} diganti dengan ID itu.
   // Contoh: ID "budi.s" -> akun Supabase "info.bpkpkk.kaj+budi.s@gmail.com".
-  ID_EMAIL: 'info.bpkpkk.kaj+{id}@gmail.com'
+  ID_EMAIL: 'info.bpkpkk.kaj+{id}@gmail.com',
+  // Alamat Web app Apps Script untuk "Tambah perutusan" di halaman Tim FKPP (member/fkpp-tulis.gs).
+  // Kosong = form tidak aktif.
+  FKPP_TULIS_URL: ''
 };

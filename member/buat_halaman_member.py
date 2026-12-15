@@ -316,6 +316,7 @@ def harian(sumber):
 #     python3 member/buat_halaman_member.py --fkpp path/ke/index.html
 # Data (blok id="data") TIDAK ikut: diunggah terpisah sebagai data-fkpp.json di Unggah Data.
 # Foto: dipakai dari pewarta/foto bila ada; foto tambahan di member/fkpp/foto/.
+# Tambah perutusan: lewat Apps Script member/fkpp-tulis.gs (alamatnya di config.js FKPP_TULIS_URL).
 # Sumber tanpa data disimpan di member/sumber/fkpp-artifact.html.
 # ---------------------------------------------------------------------------
 TUJUAN_FKPP = os.path.join(AKAR, 'member', 'fkpp', 'index.html')
@@ -330,13 +331,37 @@ LOADER_FKPP = r"""<script src="../nav.js?v=VERSI" defer></script>
 <script src="../config.js?v=VERSI"></script>
 <script src="../akses.js?v=VERSI"></script>
 <script>
-// Fitur "Tambah perutusan" (menulis ke Google Sheet lewat Claude) tidak tersedia di situs ini.
-window.claude = { use: async function () { return null; } };
+// "Tambah perutusan": ditulis ke Google Sheet lewat Apps Script (member/fkpp-tulis.gs).
+// Hanya akun dengan hak fkpp_tulis (atau admin); hak itu diperiksa lagi oleh skripnya.
+(function () {
+  var M = {};
+  var URL = (window.BPK_SUPABASE || {}).FKPP_TULIS_URL || '';
+  var boleh = function () { return !!(M.fkpp_tulis || M.admin); };
+  var USER = {
+    id: async function () { return null; },
+    isOwner: async function () { return !!M.admin; },
+    canEdit: async function () { return boleh(); },
+    profiles: async function () { return {}; }
+  };
+  var MCP = {
+    callTool: async function (srv, tool, input) {
+      var ses = await BPKMember.client().auth.getSession();
+      var token = ses && ses.data && ses.data.session ? ses.data.session.access_token : '';
+      var r = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: token, tool: tool, input: input }) });
+      var j = await r.json();
+      if (!j.ok) throw new Error(j.pesan || 'Gagal');
+      return j.hasil;
+    }
+  };
+  window.claude = { use: async function (n) { return n === 'user' ? USER : (n === 'mcp' && URL && boleh()) ? MCP : null; } };
+  window.BPKFkppMember = function (m) { M = m || {}; };
+})();
 BPKMember.mulai({
   hal: 'fkpp',
   judul: 'Tim FKPP',
   akar: '../../',
-  siap: async function () {
+  siap: async function (x) {
+    window.BPKFkppMember(x.member);
     var d = await BPKMember.ambilData('fkpp');
     var D = JSON.parse(d.isi);
     if (!D.updated && d.label) D.updated = d.label;
@@ -393,6 +418,19 @@ def fkpp(sumber):
     s = sisip_sticky(s)
     s = re.sub(r'<title>([^<]*)</title>', r'<title>Tim FKPP</title><meta name="robots" content="noindex,nofollow">', s, count=1)
     s = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', s, count=1)
+    # Teks form Tambah perutusan disesuaikan untuk situs.
+    for a, b in [("'Terhubung. Data ditulis memakai akun Google Anda. Isian dari anggota tim yang masuk antrean bisa Anda kirim ke Sheet di bagian bawah.'",
+                  "'Terhubung. Data langsung ditulis ke Google Sheet (tab 7. Data Perutusan).'"),
+                 ('Supaya terlihat permanen untuk semua yang membuka, minta Claude "perbarui data".',
+                  'Tabel di halaman ini untuk semua orang ikut berubah setelah data Tim FKPP diperbarui.'),
+                 ("'Form ini belum bisa dipakai di tampilan ini. Buka artifact di claude.ai dengan akun yang diundang sebagai Editor.'",
+                  "'Form ini belum aktif: alamat skrip Google Sheet belum diisi di member/config.js.'"),
+                 ("'Tab ini hanya untuk pemilik artifact dan orang yang diberi akses edit.'",
+                  "'Tab ini hanya untuk akun yang diberi hak menambah data perutusan.'"),
+                 ("'Akun Google Anda belum punya akses EDIT ke sheet ini. Minta pemilik sheet (fkppbpk@gmail.com) memberi akses Editor.'",
+                  "'Akun ini belum diberi hak menambah data perutusan. Minta admin mencentang kolom fkpp_tulis.'")]:
+        assert s.count(a) == 1, a
+        s = s.replace(a, b)
     s = s.replace('</body>', LOADER_FKPP.replace('VERSI', VERSI) + '</body>', 1)
     data = re.search(r'<script id="data" type="application/json">(.*?)</script>', s, re.S).group(1)
     assert data == '{}', 'data masih terbawa'
