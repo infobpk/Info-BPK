@@ -141,6 +141,15 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 .calhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .calhead h2{margin:0;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
 .back{border:0;background:none;color:var(--red);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:15px;font-weight:600}
+.mnav{display:flex;align-items:center;gap:10px}
+.mnav h2{min-width:0}
+.nb{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.nb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nb:hover:not(:disabled){border-color:var(--band);background:var(--soft)}
+.nb:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.nb:disabled{opacity:.35;cursor:default}
+.calhead{align-items:center}
+.cal.ys .d[data-d]:hover{background:var(--soft);box-shadow:inset 0 0 0 2px var(--band)}
 </style>
 
 <section class="filters" id="filtersec" aria-label="Saring kegiatan"><h2 class="sl">Saring kegiatan</h2>
@@ -204,7 +213,7 @@ table.kg{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
 </style>
 <main class="main" id="mainsec" hidden>
 <section aria-label="Kalender bulan">
-<div class="calhead"><h2 id="calTitle"></h2><button class="back" id="back">Lihat 12 bulan</button></div>
+<div class="calhead"><div class="mnav"><button type="button" class="nb" id="prevM" aria-label="Bulan sebelumnya" title="Bulan sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="calTitle"></h2><button type="button" class="nb" id="nextM" aria-label="Bulan berikutnya" title="Bulan berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="back" id="back">Lihat 12 bulan</button></div>
 <div class="cal" id="cal"></div>
 <div class="legend" id="legend"></div>
 </section>
@@ -271,7 +280,7 @@ function renderTahun(){
     const st=new Date(TH,m,1).getDay(),n=new Date(TH,m+1,0).getDate();
     let g=HARI.map(d=>`<span class="dn">${d.slice(0,3)}</span>`).join('')+'<span class="d out"></span>'.repeat(st);
     for(let d=1;d<=n;d++){const iso=`${TH}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,lb=LIBUR[iso],ev=byDay[iso]||[],sun=(st+d-1)%7===0;
-      g+=`<span class="d${sun?' sun':''}${lb?(lb[1]?' cb':' lib'):''}"${lb?` title="${esc(lb[0])}"`:''}><span class="n">${d}</span><span class="dots">${ev.slice(0,6).map(e=>`<i style="background:${warna(e.bidang)}"></i>`).join('')}</span></span>`}
+      g+=`<span class="d${sun?' sun':''}${lb?(lb[1]?' cb':' lib'):''}" data-d="${iso}"${lb?` title="${esc(lb[0])}"`:''}><span class="n">${d}</span><span class="dots">${ev.slice(0,6).map(e=>`<i style="background:${warna(e.bidang)}"></i>`).join('')}</span></span>`}
     g+='<span class="d out"></span>'.repeat((7-(st+n)%7)%7);
     return `<button class="mini" data-m="${m}" aria-label="${nm} ${TH}, ${Object.keys(byDay).filter(k=>k.startsWith(`${TH}-${String(m+1).padStart(2,'0')}`)).reduce((a,k)=>a+byDay[k].length,0)} kegiatan"><h3>${nm} ${TH}</h3><span class="cal ys">${g}</span></button>`}).join('');
 }
@@ -284,7 +293,7 @@ function render(){
   if(tb){$('tahun').hidden=true;$('mainsec').hidden=true;renderTb();return}
   $('tahun').hidden=!th;$('mainsec').hidden=th;
   if(th){renderTahun();return}
-  $('calTitle').textContent=`${BLN[m]} ${y}`;
+  $('calTitle').textContent=`${BLN[m]} ${y}`;{const a=thnAda();$('prevM').disabled=m===0&&!a.includes(y-1);$('nextM').disabled=m===11&&!a.includes(y+1);}
   const list=DATA.filter(e=>e.tgl&&cocok(e));
   const byDay={};list.forEach(e=>{(byDay[e.tgl]=byDay[e.tgl]||[]).push(e)});
   const first=new Date(y,m,1),start=first.getDay(),days=new Date(y,m+1,0).getDate();
@@ -351,8 +360,13 @@ $('tbBtn').addEventListener('click',()=>{tb=!tb;render();atas()});
 $('tbBln').addEventListener('change',()=>{TBB=+$('tbBln').value;render();atas()});
 $('tbBack').addEventListener('click',()=>{tb=false;render();atas()});
 $('tbBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(+g.slice(0,4)!==TH){TH=+g.slice(0,4);isiBulan()}bulan=+g.slice(5,7)-1;pilih=g;tb=false;render();atas()});
-$('tahun').addEventListener('click',e=>{const b=e.target.closest('button.mini');if(!b)return;bulan=+b.dataset.m;pilih=null;render();scrollTo(0,0);document.querySelector('.isi').scrollTo(0,0)});
+$('tahun').addEventListener('click',e=>{const b=e.target.closest('button.mini');if(!b)return;const d=e.target.closest('[data-d]');bulan=+b.dataset.m;pilih=d?d.dataset.d:null;render();atas()});
 $('back').addEventListener('click',()=>{bulan=-1;pilih=null;render()});
+const thnAda=()=>[...$('thn').options].map(o=>+o.value);
+function geser(n){if(bulan<0)return;let m=bulan+n,y=TH;if(m<0){m=11;y--}if(m>11){m=0;y++}
+  if(y!==TH){if(!thnAda().includes(y))return;TH=y;isiBulan()}bulan=m;pilih=null;render()}
+$('prevM').addEventListener('click',()=>geser(-1));
+$('nextM').addEventListener('click',()=>geser(1));
 $('cal').addEventListener('click',e=>{const b=e.target.closest('button.d');if(!b)return;pilih=pilih===b.dataset.d?null:b.dataset.d;render()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));$('chips').classList.toggle('aktif',sel.size>0);isiSeksi();render()});
 ['q','seksi','tempat'].forEach(id=>$(id).addEventListener('input',render));
