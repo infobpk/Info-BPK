@@ -112,7 +112,7 @@ button,input,select{font:inherit;color:inherit}
 .mini{border:0;padding:0;background:none;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;width:100%}
 .mini:focus-visible{outline:3px solid var(--flame);outline-offset:4px}
 .mini h3{margin:0 0 8px;font-size:20px;font-weight:800;letter-spacing:-.01em}.mini:hover h3{color:var(--red)}
-.ys{width:100%}.cal.ys .d{min-height:50px;padding:4px 5px;cursor:pointer}.cal.ys .dn{font-size:12px;padding:4px 5px}.cal.ys .d .n{font-size:13px}
+.ys{width:100%}.cal.ys .d{min-height:50px;padding:4px 5px;cursor:pointer}.cal.ys .d[data-d]:hover{outline:2px solid var(--flame);outline-offset:-2px;border-radius:6px}.cal.ys .dn{font-size:12px;padding:4px 5px}.cal.ys .d .n{font-size:13px}
 .ys .hl,.ys .cnt{display:none}.ys .dots{gap:2px}.ys .dots i{width:6px;height:6px}
 .calhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .calhead h2{margin:0;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
@@ -445,7 +445,7 @@ function renderTahun(){
     const st=new Date(TH,m,1).getDay(),n=new Date(TH,m+1,0).getDate();
     let g=HARI.map(d=>`<span class="dn">${d.slice(0,3)}</span>`).join('')+'<span class="d out"></span>'.repeat(st);
     for(let d=1;d<=n;d++){const iso=`${TH}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,lb=LIBUR[iso],ev=byDay[iso]||[],sun=(st+d-1)%7===0;
-      g+=`<span class="d${sun?' sun':''}${lb?(lb[1]?' cb':' lib'):''}"${lb?` title="${esc(lb[0])}"`:''}><span class="n">${d}</span>${CEKD[iso]&&CEKD[iso].items.some(cocok)?`<span class="wr${CEKD[iso].kind.has('ruang')?' r':''}" title="Perlu dicek">!</span>`:''}<span class="dots">${ev.slice(0,6).map(e=>`<i style="background:${warna(e.bidang)}"></i>`).join('')}</span></span>`}
+      g+=`<span class="d${sun?' sun':''}${lb?(lb[1]?' cb':' lib'):''}" data-d="${iso}"${lb?` title="${esc(lb[0])}"`:''}><span class="n">${d}</span>${CEKD[iso]&&CEKD[iso].items.some(cocok)?`<span class="wr${CEKD[iso].kind.has('ruang')?' r':''}" title="Perlu dicek">!</span>`:''}<span class="dots">${ev.slice(0,6).map(e=>`<i style="background:${warna(e.bidang)}"></i>`).join('')}</span></span>`}
     g+='<span class="d out"></span>'.repeat((7-(st+n)%7)%7);
     return `<button class="mini" data-m="${m}" aria-label="${nm} ${TH}, ${Object.keys(byDay).filter(k=>k.startsWith(`${TH}-${String(m+1).padStart(2,'0')}`)).reduce((a,k)=>a+byDay[k].length,0)} kegiatan"><h3>${nm} ${TH}</h3><span class="cal ys">${g}</span></button>`}).join('');
 }
@@ -565,7 +565,7 @@ $('rkBln').addEventListener('click',e=>{const d=e.target.closest('button[data-d]
 $('cekBack').addEventListener('click',()=>{cek=false;render()});
 $('cekf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cekF=b.dataset.f;renderCek()});
 $('cekList').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(+g.slice(0,4)!==TH){TH=+g.slice(0,4);isiBulan()}bulan=+g.slice(5,7)-1;pilih=g;cek=false;rk=false;tb=false;render();atas()});
-$('tahun').addEventListener('click',e=>{const b=e.target.closest('button.mini');if(!b)return;bulan=+b.dataset.m;pilih=null;render();atas()});
+$('tahun').addEventListener('click',e=>{const b=e.target.closest('button.mini');if(!b)return;const d=e.target.closest('[data-d]');bulan=+b.dataset.m;pilih=d?d.dataset.d:null;render();atas()});
 $('back').addEventListener('click',()=>{bulan=-1;pilih=null;render()});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('button.d');if(!b)return;pilih=pilih===b.dataset.d?null:b.dataset.d;render()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));$('chips').classList.toggle('aktif',sel.size>0);isiSeksi();render()});
