@@ -78,9 +78,10 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 
 
 def sisip_sticky(s):
-    # label menu kiri: "Halaman Utama" (di HP: "Utama")
-    s = s.replace('<span class="sn-l">BPK PKK KAJ</span><span class="sn-s">BPK</span>',
-                  '<span class="sn-l">Halaman Utama</span><span class="sn-s">Utama</span>')
+    # label menu kiri: "Beranda"
+    for lama in ('<span class="sn-l">BPK PKK KAJ</span><span class="sn-s">BPK</span>',
+                 '<span class="sn-l">Halaman Utama</span><span class="sn-s">Utama</span>'):
+        s = s.replace(lama, '<span class="sn-l">Beranda</span><span class="sn-s">Beranda</span>')
     s = re.sub(r'<style id="bpk-sticky">.*?</style>\n?', '', s, flags=re.S)
     return s.replace('<body>', '<body>\n' + STICKY, 1)
 
@@ -164,7 +165,7 @@ NAV_HARIAN = """<style>
 @media(max-width:480px){.sitenav .sn-l{display:none}.sitenav .sn-s{display:inline}.sitenav a{padding:0 12px}}
 .sitenav{--sn-aktif-teks:#fff}
 </style>
-<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">Halaman Utama</span><span class="sn-s">Utama</span></a><a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a></div></nav>
+<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">Beranda</span><span class="sn-s">Beranda</span></a><a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a></div></nav>
 """
 
 SHIM_HARIAN = r"""<script src="../nav.js?v=VERSI" defer></script>

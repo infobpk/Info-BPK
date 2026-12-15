@@ -13,7 +13,7 @@ Repo: https://github.com/infobpk/Info-BPK (publik, jadi siapa pun bisa membaca i
 
 | Halaman | Alamat | Sumber data | Siapa yang bisa membuka |
 |---|---|---|---|
-| Halaman Utama | `/` | `kalender/kegiatan.json` | semua orang |
+| Beranda (Halaman Utama) | `/` | `kalender/kegiatan.json` | semua orang |
 | Kalender Kegiatan | `/kalender/` | `kalender/kegiatan.json` | semua orang |
 | Pewarta & Pengajar | `/pewarta/` | data di dalam `pewarta/index.html` (tanpa umur & HP) | semua orang |
 | Versi Koordinator | `/member/koordinator/` | Supabase `data_halaman` id `koordinator` | member dengan akses **koordinator** |
@@ -76,7 +76,7 @@ python3 member/buat_halaman_member.py --harian member/sumber/harian-artifact.htm
 ```
 Skrip ini:
 - membuat ulang `member/koordinator/index.html` dari `pewarta/index.html`;
-- memasang `member/nav.js?v=...`, label "Halaman Utama", dan banner yang menempel di semua halaman;
+- memasang `member/nav.js?v=...`, label "Beranda", dan banner yang menempel di semua halaman;
 - membuat `member/harian/index.html` dari sumbernya. Datanya kemudian dibaca dari Supabase, tombol Import CSV hanya muncul untuk admin dan pengunggah harian, dan persetujuan diperiksa tiap 30 detik saat tab terlihat.
 
 Untuk pembaruan **data saja**, skrip ini tidak perlu dijalankan.
