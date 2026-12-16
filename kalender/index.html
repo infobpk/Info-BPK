@@ -106,7 +106,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 .months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:0}
 .months button{padding:8px 6px}
 .side .filters{flex-direction:column;align-items:stretch;padding:16px;border-bottom:0}
-.side .filters input,.side .filters select{flex:none;width:100%}
+.side .filters input,.side .filters select,.side .filters .msel{flex:none;width:100%}
 .side .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .side .chip{padding:6px 10px;font-size:13px}.side .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.side .chip i{flex:none}
 }
@@ -118,13 +118,23 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 <style>
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--soft)}
 .filters input,.filters select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+.msel{position:relative}.msb{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px 0 12px;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;text-align:left}
+.msb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.msb.on{border-color:var(--red);color:var(--red);font-weight:700}
+.msb svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.msb[aria-expanded=true] svg{transform:rotate(180deg)}
+.msb:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.msp{position:absolute;left:0;top:calc(100% + 4px);z-index:60;width:max(100%,260px);max-width:min(340px,92vw);background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:6px}
+.msh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 6px 6px;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line)}
+.msh button{border:0;background:none;color:var(--red);text-decoration:underline;cursor:pointer;font-size:13px;padding:2px}
+.msl{max-height:min(50vh,320px);overflow:auto;overscroll-behavior:contain;padding-top:4px}
+.msl label{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:8px;cursor:pointer;font-size:15px}.msl label:hover{background:var(--soft)}
+.filters .msl input,.side .filters .msl input{width:18px;height:18px;min-height:0;padding:0;border:0;flex:none;accent-color:var(--red);margin:0}.msl span{flex:1;min-width:0}.msl small{margin-left:auto;color:var(--mute);font-size:12px}
 .filters input{flex:1 1 220px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px}
 .chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
 .chips.aktif .chip[aria-pressed=false]{opacity:.45}
-@media(max-width:600px){.filters{gap:8px}.filters input{flex:1 1 100%}.filters select{flex:1 1 0;width:0;padding:0 8px}.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.chip{padding:6px 8px;font-size:13px;gap:5px;justify-content:center}.chip i{flex:none;width:8px;height:8px}.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip .x{display:none}}
+@media(max-width:600px){.filters{gap:8px}.filters input{flex:1 1 100%}.filters select{flex:1 1 0;width:0;padding:0 8px}.filters .msel{flex:1 1 0;min-width:0}.msb{padding:0 6px 0 8px}.msp{width:min(320px,92vw)}.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.chip{padding:6px 8px;font-size:13px;gap:5px;justify-content:center}.chip i{flex:none;width:8px;height:8px}.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip .x{display:none}}
 .filters button:focus-visible,.filters input:focus-visible,.filters select:focus-visible,.months button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 </style>
 <style>
@@ -156,7 +166,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 <div class="chips" id="chips" role="group" aria-label="Bidang"></div>
 
 <input id="q" type="search" placeholder="Cari nama kegiatan, seksi, ruang…" aria-label="Cari">
-<select id="seksi" aria-label="Seksi"><option value="">Semua seksi</option></select>
+<div class="msel" id="seksiW"><button type="button" id="seksi" class="msb" aria-haspopup="true" aria-expanded="false" aria-controls="seksiP"><span id="seksiT">Semua seksi</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="msp" id="seksiP" hidden role="group" aria-label="Pilih seksi (boleh lebih dari satu)"><div class="msh"><span>Pilih satu atau lebih</span><button type="button" id="seksiX">Kosongkan</button></div><div class="msl" id="seksiL"></div></div></div>
 <select id="tempat" aria-label="Tempat"><option value="">Semua tempat</option></select>
 </section>
 </aside>
@@ -267,14 +277,14 @@ const WARNA={'EVANGELISASI':'#b3121f','PEMBINAAN':'#f4a417','PELAYANAN':'#1f7a4d
 const LIBUR={'2027-01-01':['Tahun Baru 2027 Masehi',0],'2027-01-05':['Isra Mikraj Nabi Muhammad SAW',0],'2027-02-05':['Tahun Baru Imlek',1],'2027-02-06':['Tahun Baru Imlek 2578 Kongzili',0],'2027-03-08':['Hari Suci Nyepi',0],'2027-03-09':['Idul Fitri',1],'2027-03-10':['Idul Fitri 1448 H',0],'2027-03-11':['Idul Fitri 1448 H',0],'2027-03-12':['Idul Fitri',1],'2027-03-15':['Idul Fitri',1],'2027-03-25':['Wafat Yesus Kristus',1],'2027-03-26':['Wafat Yesus Kristus',0],'2027-03-28':['Paskah',0],'2027-05-01':['Hari Buruh',0],'2027-05-06':['Kenaikan Yesus Kristus',0],'2027-05-17':['Idul Adha 1448 H',0],'2027-05-18':['Idul Adha',1],'2027-05-19':['Hari Raya Waisak',1],'2027-05-20':['Hari Raya Waisak 2571 BE',0],'2027-06-01':['Hari Lahir Pancasila',0],'2027-06-06':['Tahun Baru Islam 1449 H',0],'2027-08-15':['Maulid Nabi Muhammad SAW',0],'2027-08-17':['Hari Kemerdekaan RI',0],'2027-12-24':['Kelahiran Yesus Kristus',1],'2027-12-25':['Hari Raya Natal',0],'2027-12-26':['Isra Mikraj Nabi Muhammad SAW',0]};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-let DATA=[],bulan=-1,pilih=null,TH=2027,tb=false,TBB=-1,TBL=[];const sel=new Set(),PIL=new Set();
+let DATA=[],bulan=-1,pilih=null,TH=2027,tb=false,TBB=-1,TBL=[];const sel=new Set(),PIL=new Set(),SEK=new Set();
 const now=new Date();const todayISO=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 const bids=e=>String(e.bidang||'—').split(/\s*&\s*/);
 const warna=b=>WARNA[b]||WARNA[String(b||'').split(/\s*&\s*/)[0]]||'#8a7a7b';
 const label=b=>b==='SEKRETARIAT BPK'?'Sekretariat<span class="x"> BPK</span>':b==='YCCR'?'YCCR':esc(b.charAt(0)+b.slice(1).toLowerCase());
 function cocok(e){
   if(sel.size&&!bids(e).some(b=>sel.has(b)))return false;
-  if($('seksi').value&&e.seksi!==$('seksi').value)return false;
+  if(SEK.size&&!SEK.has(e.seksi))return false;
   if($('tempat').value&&e.tempat!==$('tempat').value)return false;
   const q=$('q').value.trim().toLowerCase();
   if(q&&!(`${e.nama} ${e.seksi} ${e.bidang} ${e.ruang} ${e.tempat}`.toLowerCase().includes(q)))return false;
@@ -333,7 +343,7 @@ function renderTb(){
   const pm=Array(12).fill(0);DATA.forEach(e=>{if(e.tgl&&e.tgl.startsWith(TH+'-')&&cocok(e))pm[+e.tgl.slice(5,7)-1]++});
   $('tbBln').innerHTML=`<option value="-1">Semua bulan (${pm.reduce((a,b)=>a+b,0)})</option>`+BLN.map((b,i)=>`<option value="${i}">${b} (${pm[i]})</option>`).join('');$('tbBln').value=String(TBB);
   const L=DATA.filter(e=>(e.tgl?e.tgl.startsWith(pre):TBB<0)&&cocok(e)).sort((a,b)=>a.tgl&&b.tgl?(a.tgl<b.tgl?-1:a.tgl>b.tgl?1:(a.m??9999)-(b.m??9999)):a.tgl?-1:b.tgl?1:0);
-  const fil=sel.size||$('seksi').value||$('tempat').value||$('q').value.trim(),tanpa=L.filter(e=>!e.tgl).length;
+  const fil=sel.size||SEK.size||$('tempat').value||$('q').value.trim(),tanpa=L.filter(e=>!e.tgl).length;
   $('tbTitle').textContent=TBB<0?`Tabel kegiatan ${TH}`:`Tabel kegiatan ${BLN[TBB]} ${TH}`;
   $('tbHint').textContent=`${L.length.toLocaleString('id-ID')} kegiatan${fil?' yang cocok dengan saringan':''}${tanpa?`, termasuk ${tanpa} tanpa tanggal pasti di bagian akhir`:''}. Klik tanggal untuk membukanya di kalender. Centang kegiatan untuk mengunduh PDF hanya kegiatan itu.`;
   TBL=L;queueMicrotask(pdfInfo);
@@ -355,7 +365,7 @@ async function unduhPdf(){
     if(!window.jspdf.jsPDF.API.autoTable)await muatJs('lib/jspdf.plugin.autotable.min.js');
     const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
     const judul=$('tbTitle').textContent,now=new Date();
-    const sar=[...[...sel].map(nm1),$('seksi').value&&'Seksi '+$('seksi').value,$('tempat').value&&'Tempat '+$('tempat').value,$('q').value.trim()&&`Kata "${$('q').value.trim()}"`].filter(Boolean);
+    const sar=[...[...sel].map(nm1),SEK.size&&'Seksi '+[...SEK].join(', '),$('tempat').value&&'Tempat '+$('tempat').value,$('q').value.trim()&&`Kata "${$('q').value.trim()}"`].filter(Boolean);
     const sub=`${L.length} kegiatan${pilihan.length?' (dipilih)':''}${sar.length?' · Saringan: '+sar.join(', '):''}`;
     const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
     doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(judul,14,16);
@@ -376,6 +386,7 @@ async function unduhPdf(){
   }catch(err){alert('PDF gagal dibuat. Periksa koneksi internet lalu coba lagi.')}
   finally{b.disabled=false;$('tbPdfT').textContent=t;pdfInfo()}
 }
+function seksiLabel(){const a=[...SEK];$('seksiT').textContent=!a.length?'Semua seksi':a.length===1?a[0]:`${a.length} seksi`;$('seksi').classList.toggle('on',a.length>0);$('seksi').title=a.length?'Seksi: '+a.join(', '):'';$('seksiX').hidden=!a.length}
 function isiBulan(){
   const per={};DATA.forEach(e=>{if(e.tgl){const y=+e.tgl.slice(0,4);per[y]=(per[y]||0)+1}});
   const th=[...new Set([2027,...Object.keys(per).map(Number)])].sort((a,b)=>a-b);if(!th.includes(TH))TH=2027;
@@ -386,10 +397,11 @@ function isiBulan(){
 }
 function atas(){scrollTo(0,0);const s=document.querySelector('.isi');if(s)s.scrollTo(0,0)}
 function isiSeksi(){
-  const v=$('seksi').value;
   const ss=[...new Set(DATA.filter(e=>!sel.size||bids(e).some(b=>sel.has(b))).map(e=>e.seksi).filter(Boolean))].sort();
-  $('seksi').innerHTML='<option value="">Semua seksi</option>'+ss.map(s=>`<option>${esc(s)}</option>`).join('');
-  $('seksi').value=ss.includes(v)?v:'';
+  [...SEK].forEach(x=>{if(!ss.includes(x))SEK.delete(x)});
+  const n={};DATA.forEach(e=>{if(e.seksi&&(!sel.size||bids(e).some(b=>sel.has(b))))n[e.seksi]=(n[e.seksi]||0)+1});
+  $('seksiL').innerHTML=ss.map(x=>`<label><input type="checkbox" value="${esc(x)}"${SEK.has(x)?' checked':''}><span>${esc(x)}</span><small>${n[x]||0}</small></label>`).join('')||'<p style="padding:8px;color:var(--mute);margin:0">Tidak ada seksi.</p>';
+  seksiLabel();
 }
 function bangunFilter(){
   isiBulan();
@@ -428,8 +440,15 @@ el.addEventListener('touchcancel',selesai,{passive:true})})();
 $('nextM').addEventListener('click',()=>geser(1));
 $('cal').addEventListener('click',e=>{const b=e.target.closest('button.d');if(!b)return;pilih=pilih===b.dataset.d?null:b.dataset.d;render()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));$('chips').classList.toggle('aktif',sel.size>0);isiSeksi();render()});
-['q','seksi','tempat'].forEach(id=>$(id).addEventListener('input',render));
-document.addEventListener('click',e=>{if(e.target.id==='semua'){pilih=null;render()}if(e.target.id==='hapus'){sel.clear();$('chips').classList.remove('aktif');isiSeksi();$('q').value='';$('seksi').value='';$('tempat').value='';[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed','false'));render()}});
+['q','tempat'].forEach(id=>$(id).addEventListener('input',render));
+{const B=$('seksi'),P=$('seksiP');
+ const buka=on=>{P.hidden=!on;B.setAttribute('aria-expanded',on)};
+ B.addEventListener('click',()=>buka(P.hidden));
+ $('seksiL').addEventListener('change',e=>{const c=e.target;if(c.type!=='checkbox')return;c.checked?SEK.add(c.value):SEK.delete(c.value);seksiLabel();render()});
+ $('seksiX').addEventListener('click',()=>{SEK.clear();$('seksiL').querySelectorAll('input').forEach(c=>c.checked=false);seksiLabel();render()});
+ document.addEventListener('click',e=>{if(!P.hidden&&!e.target.closest('#seksiW'))buka(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.hidden){buka(false);B.focus()}});}
+document.addEventListener('click',e=>{if(e.target.id==='semua'){pilih=null;render()}if(e.target.id==='hapus'){sel.clear();$('chips').classList.remove('aktif');isiSeksi();$('q').value='';SEK.clear();isiSeksi();$('tempat').value='';[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed','false'));render()}});
 fetch('kegiatan.json').then(r=>r.json()).then(d=>{
   DATA=d;DATA.forEach((e,i)=>e._i=i);bangunFilter();
   bulan=-1;
