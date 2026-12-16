@@ -154,3 +154,8 @@ Member yang mendaftar dengan email biasa tetap login memakai emailnya.
 - Beranda, Kalender, dan Pewarta memuat `member/kunjungan.js` (dipasang otomatis oleh `buat_halaman_member.py`). Satu browser dihitung sekali per hari. Tidak ada data pribadi yang disimpan, hanya angka per halaman per tanggal (tabel `kunjungan`).
 - Angka tampil di kaki Beranda: hari ini, bulan ini, total. Arahkan kursor ke angka untuk melihat jumlah per halaman.
 - SQL: `member/kunjungan.sql`.
+
+## Unduh PDF (Kalender, tab Tabel)
+
+- Tombol "Unduh PDF" membuat PDF dari tabel yang sedang tampil (bulan + saringan), atau hanya kegiatan yang dicentang.
+- Pembuat PDF (jsPDF + AutoTable, lisensi MIT) disimpan di `kalender/lib/` dan baru dimuat saat tombol diklik.
