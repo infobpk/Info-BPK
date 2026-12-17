@@ -123,6 +123,14 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       <button class="go" id="b-p" type="button" disabled>…</button>
       <div class="msg" id="m-p" role="status"></div>
     </section>
+    <section class="card" aria-labelledby="h-d">
+      <h2 id="h-d">Formulir Pendaftaran Acara</h2>
+      <p class="now" id="now-d">Memeriksa status formulir…</p>
+      <p class="now" id="acara-d" style="margin-top:-8px"></p>
+      <p class="now" style="margin:0"><a href="https://infobpk.github.io/Pendaftaran-BPK/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
+      <a class="go" href="https://infobpk.github.io/Pendaftaran-BPK/presensi/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Buka / tutup di halaman Presensi ↗</a>
+      <p class="now" style="margin:8px 0 0">Formulir pendaftaran memakai akun panitia sendiri. Masuk sebagai admin panitia, lalu klik tombol <b>Tutup pendaftaran</b> / <b>Buka pendaftaran</b>.</p>
+    </section>
   </div>
 
   <section class="mem" aria-labelledby="h-m">
@@ -194,6 +202,18 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     msg('m-p', mau ? 'Formulir sudah DIBUKA.' : 'Formulir sudah DITUTUP.', 'ok');
     await statusPersetujuan();
   });
+
+  // --- Formulir Pendaftaran (status saja; buka/tutup di halaman Presensi) ---
+  async function statusPendaftaran() {
+    var U = 'https://jryqiolpuaaujwrgddjk.supabase.co', K = 'sb_publishable_AqpWUMU71upWwc1IK1VInQ_J05ZnS6S';
+    try {
+      var r = await fetch(U + '/rest/v1/rpc/info_acara', { method: 'POST', headers: { apikey: K, 'Content-Type': 'application/json' }, body: '{}' });
+      if (!r.ok) throw new Error(r.status);
+      var a = await r.json();
+      $('now-d').innerHTML = a.buka ? 'Status: <b style="color:var(--ok)">TERBUKA</b>, menerima pendaftaran.' : 'Status: <b style="color:var(--red)">DITUTUP</b>, tidak menerima pendaftaran.';
+      $('acara-d').textContent = a.nama ? 'Acara: ' + a.nama : '';
+    } catch (e) { $('now-d').textContent = 'Status belum bisa dibaca.'; }
+  }
 
   // --- Koordinator ---
   function ambilJSON(text) {
@@ -322,6 +342,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
         $('h-k').closest('section').remove();
         $('h-f').closest('section').remove();
         $('h-p').closest('section').remove();
+        $('h-d').closest('section').remove();
         document.querySelector('section.mem').remove();
         document.querySelector('main h1').textContent = 'Unggah data Kalender Harian';
         document.querySelector('.grid').style.gridTemplateColumns = 'minmax(0,1fr)';
@@ -330,6 +351,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       }
       await status();
       statusPersetujuan();
+      statusPendaftaran();
       var r = await sb.from('member').select('*').order('email');
       MEM = r.data || [];
       tabel();
