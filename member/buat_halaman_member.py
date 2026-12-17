@@ -183,7 +183,7 @@ NAV_HARIAN = """<style>
 @media(max-width:480px){.sitenav .sn-l{display:none}.sitenav .sn-s{display:inline}.sitenav a{padding:0 12px}}
 .sitenav{--sn-aktif-teks:#fff}
 </style>
-<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">Beranda</span><span class="sn-s">Beranda</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a></div></nav>
+<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">Beranda</span><span class="sn-s">Beranda</span></a><a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a></div></nav>
 """
 
 SHIM_HARIAN = r"""<script src="../nav.js?v=VERSI" defer></script>
@@ -337,11 +337,13 @@ def harian(sumber):
 TUJUAN_FKPP = os.path.join(AKAR, 'member', 'fkpp', 'index.html')
 SUMBER_FKPP = os.path.join(AKAR, 'member', 'sumber', 'fkpp-artifact.html')
 
-# Versi Harian tidak menampilkan tab Kalender umum; Versi Koordinator dan Tim FKPP tidak menampilkan tab Pewarta umum.
+# Tab Pewarta umum tidak ditampilkan di halaman member; Versi Harian juga tidak menampilkan tab Kalender umum.
+# (Di halaman umum, member/nav.js yang menyembunyikannya setelah login.)
 TAB_KALENDER = '<a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a>'
 TAB_PEWARTA = '<a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a>'
-assert NAV_HARIAN.count(TAB_PEWARTA) == 1
-NAV_FKPP = NAV_HARIAN.replace(TAB_PEWARTA, TAB_KALENDER).replace(
+TAB_HARIAN = '<a href="./" aria-current="page"><span class="sn-l">Versi Harian</span>'
+assert NAV_HARIAN.count(TAB_HARIAN) == 1
+NAV_FKPP = NAV_HARIAN.replace(TAB_HARIAN, TAB_KALENDER + TAB_HARIAN).replace(
     '<a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a>',
     '<a href="./" aria-current="page"><span class="sn-l">Tim FKPP</span><span class="sn-s">FKPP</span></a>')
 

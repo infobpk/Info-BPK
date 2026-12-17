@@ -39,7 +39,7 @@ pewarta/index.html         Pewarta & Pengajar umum (data tertanam di <script id=
 pewarta/foto/, logo/       Foto pengajar dan logo
 member/config.js           Alamat Supabase + kunci publik + pola email ID
 member/akses.js            Layar login, login dengan ID, giliran satu perangkat, menu member
-member/nav.js              Menu member: belum login = tarik-turun "Halaman Khusus"; koordinator = Versi Koordinator; Harian = Koordinator + Harian; fkpp/fkpp_tulis = Tim FKPP + Koordinator; Admin (Unggah Data) = admin & pengunggah harian; admin = semuanya. Di HP, bila lebih dari satu halaman, tetap dalam tarik-turun "Khusus" Tab umum yang disembunyikan (diatur di buat_halaman_member.py): Pewarta di Versi Koordinator dan Tim FKPP, Kalender di Versi Harian.
+member/nav.js              Menu member: belum login = tarik-turun "Halaman Khusus"; koordinator = Versi Koordinator; Harian = Koordinator + Harian; fkpp/fkpp_tulis = Tim FKPP + Koordinator; Admin (Unggah Data) = admin & pengunggah harian; admin = semuanya. Di HP, bila lebih dari satu halaman, tetap dalam tarik-turun "Khusus" Setelah login, tab Pewarta umum disembunyikan di semua halaman. Setelah masuk Tim FKPP, tab Versi Koordinator juga disembunyikan sampai halaman member lain dibuka. Tab Kalender umum disembunyikan di Versi Harian.
 member/koordinator/        DIBUAT OTOMATIS dari pewarta/index.html (jangan disunting langsung)
 member/harian/             DIBUAT OTOMATIS dari member/sumber/harian-artifact.html
 member/admin/index.html    Halaman Unggah Data

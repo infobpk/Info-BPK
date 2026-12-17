@@ -6,6 +6,9 @@
      koordinator melihat "Versi Koordinator"; akses Harian dan admin melihat keduanya;
      Tim FKPP hanya untuk akun berakses FKPP (dan admin);
      Admin (Unggah Data) hanya untuk admin dan pengunggah harian.
+   - Sudah login: tab Pewarta & Pengajar (umum) disembunyikan di semua halaman.
+   - Sesudah masuk Tim FKPP: tab Versi Koordinator juga disembunyikan di semua halaman,
+     sampai halaman member lain (Koordinator, Harian, Admin) dibuka atau keluar.
    Dipasang di semua halaman: <script src=".../member/nav.js" defer></script>
    Tidak menghubungi server: hanya membaca tanda login yang disimpan akses.js. */
 (function () {
@@ -89,6 +92,24 @@
       var ok = L.khusus ? (akses[L.hak] || akses.admin) : (akses[L.hak] || akses.admin || akses.harian);
       return ok || sini === jalur(akar + L.path);
     });
+    // Ingat halaman member terakhir yang dibuka (hanya bila akun ini memang berhak).
+    var modus = null;
+    try {
+      if (!masuk) localStorage.removeItem('bpk-member-hal');
+      else {
+        LINKS.forEach(function (L) {
+          var ok = akses[L.hak] || akses.admin || (!L.khusus && akses.harian);
+          if (ok && sini === jalur(akar + L.path) && localStorage.getItem('bpk-member-hal') !== L.hak) localStorage.setItem('bpk-member-hal', L.hak);
+        });
+        modus = localStorage.getItem('bpk-member-hal');
+      }
+    } catch (e) {}
+    // Mode Tim FKPP: Versi Koordinator tidak ditampilkan.
+    if (modus === 'fkpp') boleh = boleh.filter(function (L) { return L.hak !== 'koordinator' || sini === jalur(akar + L.path); });
+    // Sudah login: tab Pewarta umum tidak ditampilkan di halaman mana pun.
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+      if (jalur(a.getAttribute('href')) === jalur(akar + 'pewarta/')) a.style.display = masuk ? 'none' : '';
+    });
     // Layar sempit dan lebih dari satu halaman member: tetap pakai tarik-turun supaya menu muat.
     var sempit = window.innerWidth <= 480;
     var langsung = masuk && !(sempit && boleh.length > 1);
@@ -154,7 +175,7 @@
       });
     }
 
-    var banyak = nav.querySelectorAll('a').length > 3;
+    var banyak = Array.prototype.filter.call(nav.querySelectorAll('a'), function (a) { return a.style.display !== 'none'; }).length > 3;
     nav.classList.toggle('sn-penuh', banyak);
     if (banyak && !document.getElementById('sn-penuh-css')) {
       var st = document.createElement('style');
@@ -163,7 +184,7 @@
       document.head.appendChild(st);
     }
     var cur = nav.querySelector('[aria-current="page"]');
-    if (cur && nav.scrollWidth > nav.clientWidth) {
+    if (cur && cur.style.display !== 'none' && nav.scrollWidth > nav.clientWidth) {
       var x = cur.offsetLeft - nav.offsetLeft;
       if (x + cur.offsetWidth > nav.clientWidth) nav.scrollLeft = x - 16;
     }
