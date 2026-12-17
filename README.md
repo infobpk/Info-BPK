@@ -7,7 +7,6 @@
 | Beranda (Halaman Utama) | https://infobpk.github.io/Info-BPK/ |
 | Kalender Kegiatan | https://infobpk.github.io/Info-BPK/kalender/ |
 | Pewarta & Pengajar | https://infobpk.github.io/Info-BPK/pewarta/ |
-| **Formulir Persetujuan Data Pewarta & Pengajar** | **https://infobpk.github.io/Info-BPK/persetujuan/** |
 
 **Area Member** (perlu login):
 
@@ -17,8 +16,6 @@
 | Versi Harian | https://infobpk.github.io/Info-BPK/member/harian/ |
 | Tim FKPP | https://infobpk.github.io/Info-BPK/member/fkpp/ |
 | Admin (unggah data) | https://infobpk.github.io/Info-BPK/member/admin/ |
-
-Jawaban Formulir Persetujuan tersimpan di Supabase (proyek InfoBPKPKKKAJ): Table Editor → `persetujuan_pewarta_terbaru`.
 
 ---
 
