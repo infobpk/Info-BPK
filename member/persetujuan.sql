@@ -84,3 +84,23 @@ from public.persetujuan_pewarta
 order by lower(btrim(nama)), dikirim desc;
 
 revoke all on public.persetujuan_pewarta_terbaru from anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Versi 3 (17 Des 2026): buka/tutup formulir lewat pengaturan.persetujuan_buka (ya/tidak).
+-- Sudah dijalankan, tidak perlu diulang.
+insert into public.pengaturan (kunci, nilai, keterangan)
+values ('persetujuan_buka', 'ya', 'Formulir Persetujuan Data Pewarta & Pengajar: ya = menerima isian; tidak = ditutup')
+on conflict (kunci) do nothing;
+
+create or replace function public.persetujuan_buka()
+returns boolean language sql stable security definer set search_path = ''
+as $$
+  select coalesce((select lower(btrim(nilai)) from public.pengaturan where kunci = 'persetujuan_buka'), 'ya') = 'ya'
+$$;
+revoke all on function public.persetujuan_buka() from public;
+grant execute on function public.persetujuan_buka() to anon, authenticated;
+
+drop policy if exists "kirim formulir" on public.persetujuan_pewarta;
+create policy "kirim formulir" on public.persetujuan_pewarta
+  for insert to anon, authenticated
+  with check (public.persetujuan_buka());
