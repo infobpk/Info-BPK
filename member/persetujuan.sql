@@ -140,3 +140,45 @@ end
 $$;
 revoke all on function public.jumlah_persetujuan() from public, anon;
 grant execute on function public.jumlah_persetujuan() to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Versi 5 (17 Des 2026): no. 3 mencakup foto; no. 7 = unggah foto (muncul & wajib bila no. 3 = Ya).
+-- Foto disimpan di Storage bucket PRIVAT "foto-persetujuan" (pengunjung hanya boleh mengunggah,
+-- tidak bisa melihat/menimpa). Nama file = kolom foto (<uuid>.jpg). Admin melihatnya di
+-- Supabase > Storage > foto-persetujuan.
+alter table public.persetujuan_pewarta
+  add column if not exists foto text check (foto is null or foto ~ '^[0-9a-f-]{36}\.jpg$');
+
+alter table public.persetujuan_pewarta drop constraint if exists foto_hanya_jika_izin_publik;
+alter table public.persetujuan_pewarta add constraint foto_hanya_jika_izin_publik
+  check (izin_publik or foto is null);
+
+-- "not valid": jawaban lama (sebelum ada pertanyaan foto) tidak ikut diperiksa.
+alter table public.persetujuan_pewarta drop constraint if exists foto_wajib_jika_izin_publik;
+alter table public.persetujuan_pewarta add constraint foto_wajib_jika_izin_publik
+  check (not izin_publik or foto is not null) not valid;
+
+grant insert (foto) on public.persetujuan_pewarta to anon, authenticated;
+
+create or replace view public.persetujuan_pewarta_terbaru
+with (security_invoker = true) as
+select distinct on (lower(btrim(nama)))
+  nama, pd, izin_publik, izin_koordinator, sosmed, email,
+  whatsapp, tanggal_lahir,
+  extract(year from age(current_date, tanggal_lahir))::int as usia,
+  dikirim, ada_perubahan, perubahan, foto
+from public.persetujuan_pewarta
+order by lower(btrim(nama)), dikirim desc;
+
+revoke all on public.persetujuan_pewarta_terbaru from anon, authenticated;
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('foto-persetujuan', 'foto-persetujuan', false, 2097152, array['image/jpeg'])
+on conflict (id) do nothing;
+
+drop policy if exists "unggah foto persetujuan" on storage.objects;
+create policy "unggah foto persetujuan" on storage.objects
+  for insert to anon, authenticated
+  with check (bucket_id = 'foto-persetujuan'
+              and name ~ '^[0-9a-f-]{36}\.jpg$'
+              and public.persetujuan_buka());
