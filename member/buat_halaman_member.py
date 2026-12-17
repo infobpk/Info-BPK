@@ -145,6 +145,9 @@ def main():
     s = re.sub(r'(<nav class="sitenav"[^>]*><div class="sn-in">.*?)(</div></nav>)',
                lambda m: m.group(1) + '<a href="./" aria-current="page"><span class="sn-l">Versi Koordinator</span><span class="sn-s">Koordinator</span></a>' + m.group(2),
                s, count=1, flags=re.S)
+    # Tab Pewarta umum tidak ditampilkan di Versi Koordinator (isinya sudah versi lengkap).
+    assert s.count(TAB_PEWARTA) == 1, 'tab Pewarta tidak ditemukan'
+    s = s.replace(TAB_PEWARTA, '')
     # 5. Judul.
     s = s.replace('<title>Pewarta &amp; Pengajar FKPM FKPP</title>',
                   '<title>Pewarta &amp; Pengajar FKPM FKPP (Versi Koordinator)</title>\n<meta name="robots" content="noindex,nofollow">')
@@ -180,7 +183,7 @@ NAV_HARIAN = """<style>
 @media(max-width:480px){.sitenav .sn-l{display:none}.sitenav .sn-s{display:inline}.sitenav a{padding:0 12px}}
 .sitenav{--sn-aktif-teks:#fff}
 </style>
-<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">Beranda</span><span class="sn-s">Beranda</span></a><a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a></div></nav>
+<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../../"><span class="sn-l">Beranda</span><span class="sn-s">Beranda</span></a><a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a></div></nav>
 """
 
 SHIM_HARIAN = r"""<script src="../nav.js?v=VERSI" defer></script>
@@ -334,7 +337,11 @@ def harian(sumber):
 TUJUAN_FKPP = os.path.join(AKAR, 'member', 'fkpp', 'index.html')
 SUMBER_FKPP = os.path.join(AKAR, 'member', 'sumber', 'fkpp-artifact.html')
 
-NAV_FKPP = NAV_HARIAN.replace(
+# Versi Harian tidak menampilkan tab Kalender umum; Versi Koordinator dan Tim FKPP tidak menampilkan tab Pewarta umum.
+TAB_KALENDER = '<a href="../../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a>'
+TAB_PEWARTA = '<a href="../../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a>'
+assert NAV_HARIAN.count(TAB_PEWARTA) == 1
+NAV_FKPP = NAV_HARIAN.replace(TAB_PEWARTA, TAB_KALENDER).replace(
     '<a href="./" aria-current="page"><span class="sn-l">Versi Harian</span><span class="sn-s">Harian</span></a>',
     '<a href="./" aria-current="page"><span class="sn-l">Tim FKPP</span><span class="sn-s">FKPP</span></a>')
 
