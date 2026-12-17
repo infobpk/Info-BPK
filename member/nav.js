@@ -5,8 +5,9 @@
        Koordinator : Beranda, Kalender Kegiatan (umum), Pewarta (Koordinator)
        Harian      : Beranda, Pewarta (Koordinator), Kalender (Harian)
        Tim FKPP    : Beranda, Kalender Kegiatan (umum), Pewarta (Tim)
-       Admin       : Beranda, Kalender (Harian), Pewarta (Tim), Koordinator
-     Unggah Data dibuka lewat tombol nama akun di kiri bawah halaman member.
+       Admin       : Beranda, Kalender (Harian), Pewarta (Tim), Koordinator, Unggah Data
+     Semua akun: tombol "Keluar" di ujung kanan.
+     Pengunggah harian membuka Unggah Data lewat tombol nama akun di kiri bawah halaman member.
    Dipasang di semua halaman: <script src=".../member/nav.js" defer></script>
    Tidak menghubungi server: hanya membaca tanda login yang disimpan akses.js. */
 (function () {
@@ -69,15 +70,39 @@
   var PEW_KOOR = { path: 'member/koordinator/', l: 'Pewarta (Koordinator)', s: 'Pewarta' };
   var PEW_TIM = { path: 'member/fkpp/', l: 'Pewarta (Tim)', s: 'Pewarta' };
   var KOORDINATOR = { path: 'member/koordinator/', l: 'Koordinator', s: 'Koordinator' };
+  var UNGGAH = { path: 'member/admin/', l: 'Unggah Data', s: 'Unggah' };
   function susunMenu(akses) {
-    if (akses.admin) return [KAL_HARIAN, PEW_TIM, KOORDINATOR];
+    if (akses.admin) return [KAL_HARIAN, PEW_TIM, KOORDINATOR, UNGGAH];
     if (akses.harian && akses.fkpp) return [PEW_TIM, KAL_HARIAN];
     if (akses.harian) return [PEW_KOOR, KAL_HARIAN];
     if (akses.fkpp) return [KAL_UMUM, PEW_TIM];
     return [KAL_UMUM, PEW_KOOR];
   }
 
+  // Tombol "Keluar": lepaskan giliran ID, akhiri login di server, hapus tanda login, lalu ke Beranda versi umum.
+  var sedangKeluar = false;
+  function keluar() {
+    if (sedangKeluar) return;
+    sedangKeluar = true;
+    var C = window.BPK_SUPABASE || {}, t = baca('bpk-member-auth'), token = t && t.access_token, alat = '';
+    try {
+      alat = localStorage.getItem('bpk-perangkat') || '';
+      localStorage.removeItem('bpk-member-auth');
+      localStorage.removeItem('bpk-member-akses');
+    } catch (e) {}
+    var pergi = function () { if (pergi.sudah) return; pergi.sudah = true; location.href = akar; if (sini() === jalur(akar)) location.reload(); };
+    if (!token || !C.SUPABASE_URL || !window.fetch) { pergi(); return; }
+    var kirim = function (p, isi) {
+      return fetch(C.SUPABASE_URL + p, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: C.SUPABASE_KEY, Authorization: 'Bearer ' + token }, body: JSON.stringify(isi) }).catch(function () {});
+    };
+    setTimeout(pergi, 2500);   // jaringan lambat: tetap keluar
+    kirim('/rest/v1/rpc/lepas_sesi', { p_perangkat: alat })
+      .then(function () { return kirim('/auth/v1/logout?scope=local', {}); }).then(pergi, pergi);
+  }
+  function sini() { return jalur(location.href); }
+
   function pasang() {
+    if (sedangKeluar) return;
     var nav = document.querySelector('.sitenav .sn-in');
     if (!nav) return;
     var akses = baca('bpk-member-akses');
@@ -109,6 +134,21 @@
         a.innerHTML = '<span class="sn-l">' + L.l + '</span><span class="sn-s">' + L.s + '</span>';
         if (akhir) nav.insertBefore(a, akhir); else nav.appendChild(a);
       });
+      if (!document.getElementById('sn-keluar-css')) {
+        var gk = document.createElement('style');
+        gk.id = 'sn-keluar-css';
+        gk.textContent = 'html body .sitenav a.sn-keluar{margin-left:auto;position:sticky;right:0;background:#1d1012;color:#f1d27a;cursor:pointer}html body .sitenav a.sn-keluar:hover{background:#3a2427;color:#fff}';
+        document.head.appendChild(gk);
+      }
+      var k = document.createElement('a');
+      k.href = '#';
+      k.className = 'sn-keluar';
+      k.setAttribute('role', 'button');
+      k.setAttribute('data-sn-mbr', '');
+      k.textContent = 'Keluar';
+      k.addEventListener('click', function (e) { e.preventDefault(); k.textContent = 'Keluar…'; keluar(); });
+      k.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); k.click(); } });
+      nav.appendChild(k);
     }
     // Belum login: satu menu tarik-turun "Halaman Khusus" berisi semua halaman member (meminta login).
     var isi = masuk ? [] : LINKS;

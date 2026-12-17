@@ -39,7 +39,7 @@ pewarta/index.html         Pewarta & Pengajar umum (data tertanam di <script id=
 pewarta/foto/, logo/       Foto pengajar dan logo
 member/config.js           Alamat Supabase + kunci publik + pola email ID
 member/akses.js            Layar login, login dengan ID, giliran satu perangkat, menu member
-member/nav.js              Menu atas. Umum: Beranda, Kalender, Pewarta, "Halaman Khusus". Setelah login, menu tetap sesuai akun: Koordinator = Kalender umum + Pewarta (Koordinator); Harian = Pewarta (Koordinator) + Kalender (Harian); Tim = Kalender umum + Pewarta (Tim); Admin = Kalender (Harian) + Pewarta (Tim) + Koordinator. Unggah Data: lewat tombol nama akun di kiri bawah halaman member
+member/nav.js              Menu atas. Umum: Beranda, Kalender, Pewarta, "Halaman Khusus". Setelah login, menu tetap sesuai akun: Koordinator = Kalender umum + Pewarta (Koordinator); Harian = Pewarta (Koordinator) + Kalender (Harian); Tim = Kalender umum + Pewarta (Tim); Admin = Kalender (Harian) + Pewarta (Tim) + Koordinator + Unggah Data. Semua akun: tombol Keluar di ujung kanan. Pengunggah harian: Unggah Data lewat tombol nama akun di kiri bawah halaman member
 member/koordinator/        DIBUAT OTOMATIS dari pewarta/index.html (jangan disunting langsung)
 member/harian/             DIBUAT OTOMATIS dari member/sumber/harian-artifact.html
 member/admin/index.html    Halaman Unggah Data
