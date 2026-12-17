@@ -159,3 +159,4 @@ Member yang mendaftar dengan email biasa tetap login memakai emailnya.
 
 - Tombol "Unduh PDF" membuat PDF dari tabel yang sedang tampil (bulan + saringan), atau hanya kegiatan yang dicentang.
 - Pembuat PDF (jsPDF + AutoTable, lisensi MIT) disimpan di `kalender/lib/` dan baru dimuat saat tombol diklik.
+- Versi Harian, tab Tabel: tombol "Cetak PDF" mengunduh tabel yang sedang tampil (bulan + saringan), memakai pustaka yang sama. Nomor WA tidak ikut di PDF.

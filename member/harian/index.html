@@ -251,6 +251,10 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 .tbh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .tbs select{min-height:40px;border:1px solid var(--band);border-radius:10px;background:var(--bg);color:var(--band);font-weight:700;font-size:15px;padding:0 10px;cursor:pointer}
 .tbs select:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.tbakt{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pdf{display:inline-flex;align-items:center;gap:8px;min-height:40px;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700;font-size:15px;padding:0 14px;cursor:pointer}
+.pdf:hover{filter:brightness(1.12)}.pdf:disabled{opacity:.6;cursor:default}.pdf:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.pdf svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .tb .hint{color:var(--mute);margin:0 0 12px;font-size:14px}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table.kg{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
@@ -272,7 +276,7 @@ table.kg{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
 .kg td{display:flow-root;border:0;padding:3px 0 3px 6.5em;text-align:left!important}.kg td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--mute);font-size:12px;font-weight:600}.kg td:empty{display:none}.kg td.no{padding-left:0}.kg td.no::before{display:none}.kg tbody tr:hover td{background:none}.kg tfoot tr{background:var(--soft)}.kg tfoot td{background:none}.kg tfoot td:first-child{display:none}.kg tr.pc{background:light-dark(#f5b8bc,#5a1a20);border-color:#c01622;border-left-width:6px}.kg tr.pc td,.kg tr.pc td:first-child,.kg tbody tr.pc:hover td{background:none;box-shadow:none}}
 </style>
 <section class="tb" id="tbsec" hidden aria-label="Tabel kegiatan">
-<div class="calhead"><div class="tbh"><h2 id="tbTitle">Tabel kegiatan</h2><label class="tbs"><span class="sr">Pilih bulan</span><select id="tbBln" aria-label="Pilih bulan"></select></label></div><button class="back" id="tbBack">Kembali ke kalender</button></div>
+<div class="calhead"><div class="tbh"><h2 id="tbTitle">Tabel kegiatan</h2><label class="tbs"><span class="sr">Pilih bulan</span><select id="tbBln" aria-label="Pilih bulan"></select></label></div><div class="tbakt"><button type="button" class="pdf" id="tbPdf" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span id="tbPdfT">Cetak PDF</span></button><button class="back" id="tbBack">Kembali ke kalender</button></div></div>
 <p class="hint" id="tbHint"></p>
 <div class="tw"><table class="kg"><thead><tr><th>No</th><th>Tanggal</th><th>Jam</th><th>Bidang</th><th>Seksi</th><th>Kegiatan</th><th>Tempat</th><th>Ruang</th><th>Dibuat oleh</th><th class="r">Biaya</th></tr></thead><tbody id="tbBody"></tbody><tfoot id="tbFoot"></tfoot></table></div>
 </section>
@@ -534,6 +538,39 @@ function renderTb(){
   $('tbBody').innerHTML=L.length?L.map((e,i)=>{const dt=e.tgl?new Date(e.tgl+'T00:00'):null;
     return `<tr${PC.has(e)?' class="pc"':''}><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${esc(e.jam||'–')}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan"><b>${esc(e.nama||'–')}</b></td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td><td data-l="Dibuat oleh">${siapa(e)||'–'}</td><td class="r" data-l="Biaya">${e.c?rp(e.c):'–'}</td></tr>`}).join(''):'<tr><td colspan="10" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
   $('tbFoot').innerHTML=L.length?`<tr><td colspan="9" data-l="">Total biaya</td><td class="r" data-l="Total biaya">${rp(tot)}</td></tr>`:'';
+  TBC={L,tot,PC,nmB};$('tbPdf').disabled=!L.length;
+}
+// Cetak PDF: isi tabel yang sedang tampil (bulan + saringan). Pustaka ada di kalender/lib/, dimuat saat tombol diklik.
+let TBC=null;
+function muatJs(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function cetakPdf(){
+  if(!TBC||!TBC.L.length)return;
+  const {L,tot,PC,nmB}=TBC,judul=$('tbTitle').textContent,b=$('tbPdf');b.disabled=true;$('tbPdfT').textContent='Menyiapkan PDF…';
+  try{
+    if(!window.jspdf)await muatJs('../../kalender/lib/jspdf.umd.min.js');
+    if(!window.jspdf.jsPDF.API.autoTable)await muatJs('../../kalender/lib/jspdf.plugin.autotable.min.js');
+    const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),now=new Date(),uangT=n=>rp(n).replace(/\u00a0/g,' ');
+    const npc=L.filter(e=>PC.has(e)).length,sar=[...[...sel].map(x=>nmB(x)),$('seksi').value&&'Seksi '+$('seksi').value,$('tempat').value&&'Tempat '+$('tempat').value,$('q').value.trim()&&`Kata "${$('q').value.trim()}"`].filter(Boolean);
+    const sub=doc.setFontSize(10).splitTextToSize(`${L.length} kegiatan · Total biaya ${uangT(tot)}${sar.length?' · Saringan: '+sar.join(', '):''}${npc?` · ${npc} baris merah muda perlu dicek`:''}`,269);
+    const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+    doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(judul+' (versi Harian)',14,16);
+    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(110);doc.text(sub,14,22);doc.setTextColor(0);
+    const rows=L.map((e,i)=>{const dt=e.tgl?new Date(e.tgl+'T00:00'):null;
+      return [i+1,dt?`${HARI[dt.getDay()]}, ${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}`:(e.tglTeks||'-'),e.jam||'-',e.bidang?nmB(e.bidang):'-',e.seksi||'-',e.nama||'-',e.tempat||'-',e.ruang||'-',e.a||'-',e.c?uangT(e.c):'-']});
+    doc.autoTable({startY:23+sub.length*4.2,head:[['No','Tanggal','Jam','Bidang','Seksi','Kegiatan','Tempat','Ruang','Dibuat oleh',{content:'Biaya',styles:{halign:'right'}}]],body:rows,
+      foot:[[{content:'Total biaya',colSpan:9},{content:uangT(tot),styles:{halign:'right'}}]],showFoot:'lastPage',theme:'grid',rowPageBreak:'avoid',
+      styles:{font:'helvetica',fontSize:8,cellPadding:1.6,valign:'top',lineColor:[220,222,230],lineWidth:.2,overflow:'linebreak',textColor:[29,16,18]},
+      headStyles:{fillColor:[29,79,156],textColor:255,fontStyle:'bold'},footStyles:{fillColor:[238,241,247],textColor:[29,16,18],fontStyle:'bold'},
+      columnStyles:{0:{cellWidth:9,halign:'right'},1:{cellWidth:31},2:{cellWidth:20},3:{cellWidth:25},4:{cellWidth:24},5:{cellWidth:'auto',fontStyle:'bold'},6:{cellWidth:27},7:{cellWidth:25},8:{cellWidth:26},9:{cellWidth:25,halign:'right'}},
+      didParseCell:d=>{if(d.section==='body'&&PC.has(L[d.row.index]))d.cell.styles.fillColor=[251,221,223]},
+      didDrawCell:d=>{if(d.section==='body'&&d.column.index===3){const e=L[d.row.index];if(e&&e.bidang){doc.setFillColor(...hex(warna(e.bidang)));doc.rect(d.cell.x,d.cell.y,1.2,d.cell.height,'F')}}},
+      didDrawPage:()=>{const h=doc.internal.pageSize.getHeight();doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(130);
+        doc.text(`Kalender Kegiatan BPK PKK KAJ, versi Harian · dicetak ${now.getDate()} ${BLN[now.getMonth()]} ${now.getFullYear()}`,14,h-7);
+        doc.text(`Halaman ${doc.internal.getNumberOfPages()}`,283,h-7,{align:'right'});doc.setTextColor(0)},
+      margin:{left:14,right:14,top:14,bottom:14}});
+    doc.save((judul+' Harian').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-')+'.pdf');
+  }catch(err){alert('PDF gagal dibuat. Periksa koneksi internet lalu coba lagi.')}
+  finally{$('tbPdfT').textContent='Cetak PDF';b.disabled=!TBC.L.length}
 }
 function render(){
   const y=TH,m=bulan,th=m<0;$('thnL').classList.toggle('on',(th&&!cek&&!rk&&!tb)||(tb&&TBB<0)||(rk&&RKB<0));$('tahun').setAttribute('aria-label',`Kalender 12 bulan ${TH}`);
@@ -598,6 +635,7 @@ $('cekBtn').addEventListener('click',()=>{cek=!cek;rk=false;tb=false;render();at
 $('tbBtn').addEventListener('click',()=>{tb=!tb;cek=false;rk=false;render();atas()});
 $('rkSel').addEventListener('change',()=>{RKB=+$('rkSel').value;render();atas()});
 $('tbBln').addEventListener('change',()=>{TBB=+$('tbBln').value;render();atas()});
+$('tbPdf').addEventListener('click',cetakPdf);
 $('tbBack').addEventListener('click',()=>{tb=false;render()});
 $('tbBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(+g.slice(0,4)!==TH){TH=+g.slice(0,4);isiBulan()}bulan=+g.slice(5,7)-1;pilih=g;tb=false;render();atas()});
 $('rkBtn').addEventListener('click',()=>{rk=!rk;cek=false;tb=false;render();atas()});
@@ -686,10 +724,10 @@ $('ceksec').addEventListener('click',ev=>{const t=ev.target;
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&APOPEN){APOPEN=false;renderApr()}});
 }
 </script>
-<script src="../nav.js?v=202612172300" defer></script>
+<script src="../nav.js?v=202612172315" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../config.js?v=202612151657"></script>
-<script src="../akses.js?v=202612151657"></script>
+<script src="../config.js?v=202612172315"></script>
+<script src="../akses.js?v=202612172315"></script>
 <script>
 (function () {
   var sb = null, M = {}, UID = null, ISI = [];
