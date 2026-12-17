@@ -1,14 +1,12 @@
-/* Menu atas situs untuk halaman member.
-   - Belum login: menu tarik-turun "Halaman Khusus" berisi Versi Koordinator dan Versi Harian
-     (membukanya akan meminta login).
-   - Sudah login: halaman yang boleh dibuka akun itu tampil langsung sebagai menu sendiri
-     (di layar HP, bila lebih dari satu, tetap dalam tarik-turun 'Khusus'),
-     koordinator melihat "Versi Koordinator"; akses Harian dan admin melihat keduanya;
-     Tim FKPP hanya untuk akun berakses FKPP (dan admin);
-     Admin (Unggah Data) hanya untuk admin dan pengunggah harian.
-   - Sudah login: tab Pewarta & Pengajar (umum) disembunyikan di semua halaman.
-   - Sesudah masuk Tim FKPP: tab Versi Koordinator juga disembunyikan di semua halaman,
-     sampai halaman member lain (Koordinator, Harian, Admin) dibuka atau keluar.
+/* Menu atas situs, sama di semua halaman.
+   - Belum login (umum): Beranda, Kalender Kegiatan, Pewarta & Pengajar, dan tarik-turun "Halaman Khusus"
+     (Koordinator, Harian, Tim FKPP, Admin; membukanya akan meminta login).
+   - Sudah login, sesuai akses akun:
+       Koordinator : Beranda, Kalender Kegiatan (umum), Pewarta (Koordinator)
+       Harian      : Beranda, Pewarta (Koordinator), Kalender (Harian)
+       Tim FKPP    : Beranda, Kalender Kegiatan (umum), Pewarta (Tim)
+       Admin       : Beranda, Kalender (Harian), Pewarta (Tim), Koordinator
+     Unggah Data dibuka lewat tombol nama akun di kiri bawah halaman member.
    Dipasang di semua halaman: <script src=".../member/nav.js" defer></script>
    Tidak menghubungi server: hanya membaca tanda login yang disimpan akses.js. */
 (function () {
@@ -66,6 +64,19 @@
     letak();
   }
 
+  var KAL_UMUM = { path: 'kalender/', l: 'Kalender Kegiatan', s: 'Kalender' };
+  var KAL_HARIAN = { path: 'member/harian/', l: 'Kalender (Harian)', s: 'Kalender' };
+  var PEW_KOOR = { path: 'member/koordinator/', l: 'Pewarta (Koordinator)', s: 'Pewarta' };
+  var PEW_TIM = { path: 'member/fkpp/', l: 'Pewarta (Tim)', s: 'Pewarta' };
+  var KOORDINATOR = { path: 'member/koordinator/', l: 'Koordinator', s: 'Koordinator' };
+  function susunMenu(akses) {
+    if (akses.admin) return [KAL_HARIAN, PEW_TIM, KOORDINATOR];
+    if (akses.harian && akses.fkpp) return [PEW_TIM, KAL_HARIAN];
+    if (akses.harian) return [PEW_KOOR, KAL_HARIAN];
+    if (akses.fkpp) return [KAL_UMUM, PEW_TIM];
+    return [KAL_UMUM, PEW_KOOR];
+  }
+
   function pasang() {
     var nav = document.querySelector('.sitenav .sn-in');
     if (!nav) return;
@@ -85,49 +96,22 @@
     var akhir = nav.querySelector('[data-sn-end]');
 
     var masuk = login && akses;
-    // Halaman member yang boleh dibuka akun ini.
-    // Akses Harian dan admin melihat Koordinator & Harian; koordinator hanya Versi Koordinator.
-    // Tim FKPP hanya untuk akun berakses FKPP (dan admin); Admin untuk admin & pengunggah harian.
-    var boleh = !masuk ? [] : LINKS.filter(function (L) {
-      var ok = L.khusus ? (akses[L.hak] || akses.admin) : (akses[L.hak] || akses.admin || akses.harian);
-      return ok || sini === jalur(akar + L.path);
-    });
-    // Ingat halaman member terakhir yang dibuka (hanya bila akun ini memang berhak).
-    var modus = null;
-    try {
-      if (!masuk) localStorage.removeItem('bpk-member-hal');
-      else {
-        LINKS.forEach(function (L) {
-          var ok = akses[L.hak] || akses.admin || (!L.khusus && akses.harian);
-          if (ok && sini === jalur(akar + L.path) && localStorage.getItem('bpk-member-hal') !== L.hak) localStorage.setItem('bpk-member-hal', L.hak);
-        });
-        modus = localStorage.getItem('bpk-member-hal');
-      }
-    } catch (e) {}
-    // Mode Tim FKPP: Versi Koordinator tidak ditampilkan.
-    if (modus === 'fkpp') boleh = boleh.filter(function (L) { return L.hak !== 'koordinator' || sini === jalur(akar + L.path); });
-    // Sudah login: tab Pewarta umum tidak ditampilkan di halaman mana pun.
-    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
-      if (jalur(a.getAttribute('href')) === jalur(akar + 'pewarta/')) a.style.display = masuk ? 'none' : '';
-    });
-    // Layar sempit dan lebih dari satu halaman member: tetap pakai tarik-turun supaya menu muat.
-    var sempit = window.innerWidth <= 480;
-    var langsung = masuk && !(sempit && boleh.length > 1);
-    if (langsung) {
-      // Sudah login: halaman yang boleh dibuka tampil langsung sebagai menu sendiri.
-      boleh.forEach(function (L) {
-        var tuju = jalur(akar + L.path);
+    // Sudah login: menu tetap per akun, sama di semua halaman (lihat susunMenu).
+    try { localStorage.removeItem('bpk-member-hal'); } catch (e) {}
+    Array.prototype.forEach.call(nav.querySelectorAll('a[data-sn-mbr]'), function (a) { a.remove(); });
+    Array.prototype.forEach.call(nav.querySelectorAll('a:not(.sn-home)'), function (a) { a.style.display = masuk ? 'none' : ''; });
+    if (masuk) {
+      susunMenu(akses).forEach(function (L) {
         var a = document.createElement('a');
         a.href = akar + L.path;
         a.setAttribute('data-sn-mbr', '');
-        if (sini === tuju) a.setAttribute('aria-current', 'page');
+        if (sini === jalur(akar + L.path)) a.setAttribute('aria-current', 'page');
         a.innerHTML = '<span class="sn-l">' + L.l + '</span><span class="sn-s">' + L.s + '</span>';
         if (akhir) nav.insertBefore(a, akhir); else nav.appendChild(a);
       });
     }
     // Belum login: satu menu tarik-turun "Halaman Khusus" berisi semua halaman member (meminta login).
-    // Sudah login di layar HP: tarik-turun berisi halaman yang boleh dibuka saja.
-    var isi = langsung ? [] : masuk ? boleh : LINKS;
+    var isi = masuk ? [] : LINKS;
     if (isi.length) {
       gaya();
       var diSini = isi.some(function (L) { return sini === jalur(akar + L.path); });
