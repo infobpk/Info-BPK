@@ -1,0 +1,46 @@
+# CLAUDE.md – Situs Info BPK PKK KAJ
+
+Baca file ini dan **`PANDUAN.md`** sebelum mengubah apa pun. Balas pengguna dalam **Bahasa Indonesia**, langkah jelas dan
+bertahap (pengguna memakai Mac, GitHub Desktop, Finder).
+
+Kondisi per **17 Des 2026** (data kalender & pewarta terakhir diperbarui 17 Des 2026, 11.30 WIB).
+
+## Aturan utama
+
+1. **Repo publik: data pribadi tidak boleh masuk repo** (nomor HP/WA, umur, nama pengisi formulir, biaya, timestamp formulir).
+   Data pribadi hanya di Supabase proyek **InfoBPKPKKKAJ** (ref `tzkwrtjqnqgaowxfomvb`), tabel `data_halaman`
+   (id `harian`, `koordinator`, `fkpp`).
+2. Jangan pakai/minta `service_role`/secret key. Jangan minta kata sandi di chat.
+3. Pembaruan **data** (kalender umum & pewarta umum) boleh langsung di-push ke `main` setelah diuji.
+   Perubahan tampilan/skrip perlu konfirmasi pengguna dulu.
+4. Setiap kali pengguna minta "perbarui data kalender & pewarta", **lima** hal wajib diperbarui sekaligus, termasuk stempel
+   waktunya meski isi tidak berubah: kalender umum (GitHub), Versi Harian (`harian`), pewarta umum (GitHub),
+   Versi Koordinator (`koordinator`), Tim FKPP (`fkpp`). Untuk Supabase: kirim tambalan dengan pemeriksaan md5;
+   kalau isi sama, tetap perbarui `label` & `diperbarui`.
+5. Setelah mengubah `pewarta/index.html` atau `kalender/index.html`, jalankan `python3 member/buat_halaman_member.py`.
+   Lalu kembalikan file yang hanya berubah nomor versi `?v=` (jangan commit perubahan versi yang tidak perlu).
+6. Setelah memperbarui kalender, wajib jalankan `python3 kalender/saring_umum.py` (menyembunyikan kegiatan internal di
+   `kalender/sembunyikan.json` dari kalender umum).
+
+## Sumber data (Google Sheet)
+
+- Kalender: Sheet "Tambah Kegiatan (Responses)" id `1J213XuIA5Gpwu8T5Onc4o4nvEkiv7BiTaXbgg1i6LcI`, tab "Form responses 1".
+- Pewarta, Koordinator, Tim FKPP: Sheet "Tim FKPP_Data 2026_061" id `19GEszf5R7Sh7UygCusHJHq6zex44Cf_UrpMkVmHd_F0`
+  (tab 0, 1, 4, 6, 7, 8). Hasil besar dari `get_values` disimpan ke file; untuk tab yang datang inline, ambil ulang
+  dengan `get_spreadsheet includeGridData` + `fields` agar tersimpan ke file, lalu ubah dengan `griddata2values.py`.
+  Gambar PNG ber-alpha: tempel ke latar putih sebelum dipotong (kalau tidak, bagian transparan jadi hitam).
+
+## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
+
+- **Formulir Persetujuan Data Pewarta & Pengajar**: repo `infobpk/Persetujuan-FKPMFKPP`,
+  https://infobpk.github.io/Persetujuan-FKPMFKPP/. Jawabannya di proyek InfoBPKPKKKAJ, tabel `persetujuan_pewarta`
+  dan view `persetujuan_pewarta_terbaru`. Riwayat SQL: `member/persetujuan.sql`. Lihat `CLAUDE.md` di repo itu.
+- **Pendaftaran & Presensi acara**: repo `infobpk/Pendaftaran-BPK`, Supabase proyek **Pendaftaran BPK**
+  (ref `jryqiolpuaaujwrgddjk`, terpisah). Lihat `CLAUDE.md` di repo itu.
+- `member/admin/` punya kartu **Formulir Persetujuan Data** (status, jumlah jawaban, tombol Tutup/Buka formulir lewat
+  `atur_persetujuan`, khusus `member.admin`) dan kartu **Formulir Pendaftaran Acara** (status via `info_acara` anon proyek
+  Pendaftaran + tombol pintas ke halaman Presensi). Kedua kartu dihapus untuk pengguna non-admin.
+
+## Link
+
+README berisi tabel "🔗 Link halaman" (Beranda, Kalender, Pewarta, Area Member). Formulir Persetujuan tidak dicantumkan di sana.
