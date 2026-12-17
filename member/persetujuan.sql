@@ -54,3 +54,33 @@ from public.persetujuan_pewarta
 order by lower(btrim(nama)), dikirim desc;
 
 revoke all on public.persetujuan_pewarta_terbaru from anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Versi 2 (17 Des 2026): no. 5–6 wajib bila no. 3 = Ya; no. 9–10 (perubahan data).
+-- Sudah dijalankan, tidak perlu diulang.
+alter table public.persetujuan_pewarta
+  add column if not exists ada_perubahan boolean not null default false,
+  add column if not exists perubahan text check (perubahan is null or char_length(perubahan) <= 3000);
+
+alter table public.persetujuan_pewarta drop constraint if exists wajib_publik_jika_izin;
+alter table public.persetujuan_pewarta add constraint wajib_publik_jika_izin
+  check (not izin_publik or (sosmed is not null and cardinality(sosmed) >= 1 and email is not null));
+
+alter table public.persetujuan_pewarta drop constraint if exists perubahan_sesuai_jawaban;
+alter table public.persetujuan_pewarta add constraint perubahan_sesuai_jawaban
+  check ((ada_perubahan and perubahan is not null and char_length(btrim(perubahan)) >= 2)
+      or (not ada_perubahan and perubahan is null));
+
+grant insert (ada_perubahan, perubahan) on public.persetujuan_pewarta to anon, authenticated;
+
+create or replace view public.persetujuan_pewarta_terbaru
+with (security_invoker = true) as
+select distinct on (lower(btrim(nama)))
+  nama, pd, izin_publik, izin_koordinator, sosmed, email,
+  whatsapp, tanggal_lahir,
+  extract(year from age(current_date, tanggal_lahir))::int as usia,
+  dikirim, ada_perubahan, perubahan
+from public.persetujuan_pewarta
+order by lower(btrim(nama)), dikirim desc;
+
+revoke all on public.persetujuan_pewarta_terbaru from anon, authenticated;
