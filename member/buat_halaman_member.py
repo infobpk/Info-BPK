@@ -89,8 +89,8 @@ def sisip_sticky(s):
     return s.replace('<body>', '<body>\n' + STICKY, 1)
 
 
-KUNJUNGAN = {'index.html': 'beranda', 'kalender/index.html': 'kalender', 'pewarta/index.html': 'pewarta', 'persetujuan/index.html': 'persetujuan'}
-HALAMAN_UMUM = {'index.html': 'member/nav.js', 'kalender/index.html': '../member/nav.js', 'pewarta/index.html': '../member/nav.js', 'persetujuan/index.html': '../member/nav.js'}
+KUNJUNGAN = {'index.html': 'beranda', 'kalender/index.html': 'kalender', 'pewarta/index.html': 'pewarta'}
+HALAMAN_UMUM = {'index.html': 'member/nav.js', 'kalender/index.html': '../member/nav.js', 'pewarta/index.html': '../member/nav.js'}
 
 
 def pasang_nav():
