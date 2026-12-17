@@ -115,6 +115,14 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       <button class="go" id="b-f" type="button" disabled>Unggah data Tim FKPP</button>
       <div class="msg" id="m-f" role="status"></div>
     </section>
+    <section class="card" aria-labelledby="h-p">
+      <h2 id="h-p">Formulir Persetujuan Data</h2>
+      <p class="now" id="now-p">Memeriksa status formulir…</p>
+      <p class="now" id="jml-p" style="margin-top:-8px"></p>
+      <p class="now" style="margin:0"><a href="https://infobpk.github.io/Persetujuan-FKPMFKPP/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
+      <button class="go" id="b-p" type="button" disabled>…</button>
+      <div class="msg" id="m-p" role="status"></div>
+    </section>
   </div>
 
   <section class="mem" aria-labelledby="h-m">
@@ -164,6 +172,28 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       $(a[1]).innerHTML = x ? 'Data saat ini: <b>' + esc(x.label || '-') + '</b> (diunggah ' + esc(waktu(x.diperbarui)) + ')' : 'Belum ada data. Unggah file pertama di bawah.';
     });
   }
+
+  // --- Formulir Persetujuan (buka/tutup) ---
+  var P_BUKA = null;
+  async function statusPersetujuan() {
+    var r = await sb.rpc('persetujuan_buka');
+    if (r.error) { $('now-p').textContent = 'Status belum bisa dibaca: ' + r.error.message; return; }
+    P_BUKA = !!r.data;
+    $('now-p').innerHTML = P_BUKA ? 'Status: <b style="color:var(--ok)">TERBUKA</b>, menerima jawaban.' : 'Status: <b style="color:var(--red)">DITUTUP</b>, tidak menerima jawaban.';
+    var b = $('b-p'); b.disabled = false; b.textContent = P_BUKA ? 'Tutup formulir' : 'Buka formulir';
+    var j = await sb.rpc('jumlah_persetujuan');
+    if (!j.error && j.data) $('jml-p').textContent = 'Jawaban masuk: ' + j.data.jawaban + ' (dari ' + j.data.orang + ' nama)' + (j.data.terakhir ? ', terakhir ' + waktu(j.data.terakhir) : '') + '.';
+  }
+  $('b-p').addEventListener('click', async function () {
+    if (P_BUKA === null) return;
+    var mau = !P_BUKA;
+    if (!confirm(mau ? 'Buka Formulir Persetujuan? Pengunjung bisa mengirim jawaban lagi.' : 'Tutup Formulir Persetujuan? Pengunjung tidak bisa mengirim jawaban sampai dibuka lagi.')) return;
+    var b = $('b-p'); b.disabled = true; msg('m-p', 'Menyimpan…');
+    var r = await sb.rpc('atur_persetujuan', { p_buka: mau });
+    if (r.error) { msg('m-p', 'Gagal: ' + r.error.message, 'err'); b.disabled = false; return; }
+    msg('m-p', mau ? 'Formulir sudah DIBUKA.' : 'Formulir sudah DITUTUP.', 'ok');
+    await statusPersetujuan();
+  });
 
   // --- Koordinator ---
   function ambilJSON(text) {
@@ -291,6 +321,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
         // Pengunggah harian: hanya bagian Kalender Kegiatan (Versi Harian).
         $('h-k').closest('section').remove();
         $('h-f').closest('section').remove();
+        $('h-p').closest('section').remove();
         document.querySelector('section.mem').remove();
         document.querySelector('main h1').textContent = 'Unggah data Kalender Harian';
         document.querySelector('.grid').style.gridTemplateColumns = 'minmax(0,1fr)';
@@ -298,6 +329,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
         return;
       }
       await status();
+      statusPersetujuan();
       var r = await sb.from('member').select('*').order('email');
       MEM = r.data || [];
       tabel();

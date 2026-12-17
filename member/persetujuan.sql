@@ -104,3 +104,39 @@ drop policy if exists "kirim formulir" on public.persetujuan_pewarta;
 create policy "kirim formulir" on public.persetujuan_pewarta
   for insert to anon, authenticated
   with check (public.persetujuan_buka());
+
+-- ---------------------------------------------------------------------------
+-- Versi 4 (17 Des 2026): tombol buka/tutup di member/admin/ (khusus admin).
+-- Sudah dijalankan, tidak perlu diulang.
+create or replace function public.atur_persetujuan(p_buka boolean)
+returns boolean language plpgsql security definer set search_path = ''
+as $$
+begin
+  if not exists (select 1 from public.member m where m.user_id = auth.uid() and m.admin) then
+    raise exception 'Hanya admin yang boleh membuka/menutup formulir' using errcode = '42501';
+  end if;
+  insert into public.pengaturan (kunci, nilai, keterangan)
+  values ('persetujuan_buka', case when p_buka then 'ya' else 'tidak' end,
+          'Formulir Persetujuan Data Pewarta & Pengajar: ya = menerima isian; tidak = ditutup')
+  on conflict (kunci) do update set nilai = excluded.nilai;
+  return p_buka;
+end
+$$;
+revoke all on function public.atur_persetujuan(boolean) from public, anon;
+grant execute on function public.atur_persetujuan(boolean) to authenticated;
+
+create or replace function public.jumlah_persetujuan()
+returns json language plpgsql stable security definer set search_path = ''
+as $$
+begin
+  if not exists (select 1 from public.member m where m.user_id = auth.uid() and m.admin) then
+    raise exception 'Hanya admin' using errcode = '42501';
+  end if;
+  return json_build_object(
+    'jawaban', (select count(*) from public.persetujuan_pewarta),
+    'orang',   (select count(distinct lower(btrim(nama))) from public.persetujuan_pewarta),
+    'terakhir',(select max(dikirim) from public.persetujuan_pewarta));
+end
+$$;
+revoke all on function public.jumlah_persetujuan() from public, anon;
+grant execute on function public.jumlah_persetujuan() to authenticated;
