@@ -67,6 +67,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 .big b{display:block;font-size:clamp(20px,2.4vw,24px);font-weight:800;line-height:1.15}
 .big span{display:block;color:var(--mute);font-size:15px;margin-top:3px}
 .big .ar{margin-left:auto;font-size:24px;color:var(--red);flex:none}
+.big a.lebar{grid-column:1/-1}.big a.lebar .ic{width:76px}
 @media(max-width:640px){.big{grid-template-columns:minmax(0,1fr)}.big a{padding:16px 18px;gap:14px}.big .ic{height:64px}.big .ic1{height:88px;width:74px}}
 </style>
 <style>
@@ -79,6 +80,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 <nav class="big" aria-label="Halaman utama">
   <a href="kalender/"><span class="ic ic1"><img src="emblem-bpk.png" alt="" width="239" height="360"></span><div><b>Kalender Kegiatan</b><span id="kcount">Kegiatan BPK di tahun 2027</span></div><span class="ar" aria-hidden="true">→</span></a>
   <a href="pewarta/"><span class="ic ic2"><img src="pewarta/logo/fkpm.png" alt="" width="227" height="320"><img src="pewarta/logo/fkpp.png" alt="" width="227" height="320"></span><div><b>Pewarta &amp; Pengajar</b><span>Data pewarta dan pengajar FKPM FKPP</span></div><span class="ar" aria-hidden="true">→</span></a>
+  <a href="persetujuan/" class="lebar"><span class="ic"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="#b3121f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m8.5 12.5 2.2 2.2 4.8-4.8"/></svg></span><div><b>Formulir Persetujuan Data</b><span>Untuk pewarta &amp; pengajar: izin pencantuman media sosial, email, usia &amp; nomor HP</span></div><span class="ar" aria-hidden="true">→</span></a>
 </nav>
 </div>
 
@@ -176,8 +178,8 @@ fetch('kalender/kegiatan.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then
 });
 }
 </script>
-<script src="member/nav.js?v=202612151657" defer></script>
-<script src="member/config.js?v=202612151657" defer></script>
-<script src="member/kunjungan.js?v=202612151657" data-hal="beranda" defer></script>
+<script src="member/nav.js?v=202612171539" defer></script>
+<script src="member/config.js?v=202612171539" defer></script>
+<script src="member/kunjungan.js?v=202612171539" data-hal="beranda" defer></script>
 </body>
 </html>
