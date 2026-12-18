@@ -5,7 +5,8 @@
        Koordinator : Beranda, Kalender Kegiatan (umum), Pewarta (Koordinator)
        Harian      : Beranda, Pewarta (Koordinator), Kalender (Harian)
        Tim FKPP    : Beranda, Kalender Kegiatan (umum), Pewarta (Tim)
-       Admin       : Beranda, Kalender (Harian), Pewarta (Tim), Koordinator, Unggah Data
+       Admin       : Beranda, Kalender (Harian), Pewarta (Tim), Struktur, Koordinator, Unggah Data
+     Semua akun member juga mendapat "Struktur" (member/struktur/, dengan nomor WA). Umum: struktur/ tanpa nomor WA.
      Semua akun: nama akun yang sedang login dan tombol "Keluar" di ujung kanan.
      Menekan "Keluar" memunculkan konfirmasi dulu (Batal / Keluar).
      Pengunggah harian membuka Unggah Data lewat tombol nama akun di kiri bawah halaman member.
@@ -72,12 +73,13 @@
   var PEW_TIM = { path: 'member/fkpp/', l: 'Pewarta (Tim)', s: 'Pewarta' };
   var KOORDINATOR = { path: 'member/koordinator/', l: 'Koordinator', s: 'Koordinator' };
   var UNGGAH = { path: 'member/admin/', l: 'Unggah Data', s: 'Unggah' };
+  var STRUKTUR = { path: 'member/struktur/', l: 'Struktur', s: 'Struktur' };   // versi member: dengan nomor WA
   function susunMenu(akses) {
-    if (akses.admin) return [KAL_HARIAN, PEW_TIM, KOORDINATOR, UNGGAH];
-    if (akses.harian && akses.fkpp) return [PEW_TIM, KAL_HARIAN];
-    if (akses.harian) return [PEW_KOOR, KAL_HARIAN];
-    if (akses.fkpp) return [KAL_UMUM, PEW_TIM];
-    return [KAL_UMUM, PEW_KOOR];
+    if (akses.admin) return [KAL_HARIAN, PEW_TIM, STRUKTUR, KOORDINATOR, UNGGAH];
+    if (akses.harian && akses.fkpp) return [PEW_TIM, KAL_HARIAN, STRUKTUR];
+    if (akses.harian) return [PEW_KOOR, KAL_HARIAN, STRUKTUR];
+    if (akses.fkpp) return [KAL_UMUM, PEW_TIM, STRUKTUR];
+    return [KAL_UMUM, PEW_KOOR, STRUKTUR];
   }
 
   // Tombol "Keluar": lepaskan giliran ID, akhiri login di server, hapus tanda login, lalu ke Beranda versi umum.

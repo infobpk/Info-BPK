@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Struktur Pengurus BPK PKK KAJ</title>
+<meta name="claude:search" content="Bagan struktur organisasi pengurus BPK PKK KAJ dan daftar pengurus Persekutuan Doa per dekenat, dengan foto setiap pengurus BPK. Pembaca berpindah antara tab Pengurus BPK dan Pengurus PD serta mencari nama, PD atau paroki. Tampil sebagai bagan organisasi bertingkat dengan kartu bidang dan tabel per dekenat. Disebut juga org chart atau susunan pengurus.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: an organisation's reference sheet, formal and calm
+   IDEA   the printed bagan struktur hung in a parish secretariat, Pentecost red
+   PICTURE the org chart itself: tiers joined by lines, six bidang columns below
+   COLOUR white ground, deep crimson band, warm greys
+   TYPE   Figtree 800 for titles, Figtree for text
+   LAYOUT red band with title, tabs and search; chart beneath; PD view as one section per dekenat */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100f);--ink:light-dark(#1b1414,#f3ecea);--mut:light-dark(#6d5f5d,#b9aaa7);--line:light-dark(#e6dcda,#3a2d2b);--card:light-dark(#fbf7f6,#211816);--red:#8a1a2c;--red2:light-dark(#8a1a2c,#e0727f);--gold:light-dark(#b37a12,#e8b04b);--goldbg:light-dark(#fff4dc,#3a2a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+.wa{color:var(--mut);font-size:14px;white-space:nowrap;text-decoration:none;font-variant-numeric:tabular-nums}
+.wa:hover{color:var(--red2);text-decoration:underline}
+.wa.bad{color:var(--red2)}.wa.bad em{font-style:normal;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--red);color:#fff;padding-bottom:0}
+.top h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.top p{margin:0;color:#f3d3d7;font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-top:24px}
+.tabs{display:flex;gap:4px}
+.tabs a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px 10px 0 0;text-decoration:none;font-weight:700;color:#fff;background:rgba(255,255,255,.12)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.srch{margin-bottom:10px;position:relative}
+.srch input{font:inherit;font-size:16px;width:min(320px,90vw);min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff}
+.srch input::placeholder{color:#f3d3d7}
+.srch input:focus{outline:2px solid #e8b04b;outline-offset:2px}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <h1>Struktur Pengurus BPK PKK KAJ</h1>
+    <p>Periode 2025–2028</p>
+    <div class="bar">
+      <nav class="tabs"><a href="#bpk" id="t-bpk">Pengurus BPK</a><a href="#pd" id="t-pd">Pengurus PD</a></nav>
+      <div class="srch"><input id="q" type="search" placeholder="Cari nama, PD, paroki…" aria-label="Cari"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.tier{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;position:relative}
+.node{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:200px;max-width:280px;text-align:center}
+.node .j{font-size:13px;color:var(--mut);font-weight:600}
+.node .n{font-weight:700;font-size:17px;line-height:1.25;margin:2px 0}
+.node.lead{background:var(--red);border-color:var(--red);color:#fff}
+.node.lead .j,.node.lead .wa{color:#f3d3d7}
+.vl{width:2px;height:22px;background:var(--line);margin:0 auto}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:0 auto}
+.grp{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.grp h3{margin:0 0 6px;font-size:14px;color:var(--mut);font-weight:700}
+.row{padding:7px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .j{font-size:13px;color:var(--mut);flex-basis:100%}
+.row .n{font-weight:600}
+.rail{height:2px;background:var(--line);margin:0 6%}
+.bid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:0}
+.bc{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);position:relative}
+.bc::before{content:"";position:absolute;top:-20px;left:50%;width:2px;height:20px;background:var(--line)}
+.bh{background:var(--card);padding:14px 16px;border-bottom:1px solid var(--line)}
+.bh .k{font-size:13px;color:var(--red2);font-weight:700}
+.bh h2{margin:2px 0 8px;font-size:22px;line-height:1.1;letter-spacing:-.01em}
+.bh .n{font-weight:700}
+.un{padding:10px 16px;border-top:1px solid var(--line)}
+.un:first-of-type{border-top:0}
+.un h4{margin:0 0 2px;font-size:15px}
+.un h4 small{font-weight:400;color:var(--mut);font-size:13px;display:block}
+.pp{padding:5px 0;font-size:15px}
+.pp .j{color:var(--mut);font-size:13px;flex-basis:100%}
+.av{display:block;flex:none;border-radius:50%;object-fit:cover;background:var(--line)}
+.ph{display:flex;gap:12px;align-items:center}
+.ph>.tx{flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px}
+.node .av{width:84px;height:84px;margin:0 auto 8px;box-shadow:0 0 0 3px var(--bg)}
+.node.lead .av{box-shadow:0 0 0 3px rgba(255,255,255,.4)}
+.row .av{width:46px;height:46px}
+.pp .av{width:42px;height:42px}
+.bh .av{width:64px;height:64px;box-shadow:0 0 0 2px var(--bg)}
+.bh .ph>.tx{display:block}
+.gap{height:20px}
+@media(max-width:980px){.bid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.bid,.pair{grid-template-columns:minmax(0,1fr)}.rail,.bc::before{display:none}.node{min-width:0;flex:1 1 100%;max-width:none}}
+.hide{display:none!important}
+mark{background:#ffe08a;color:#1b1414;border-radius:3px}
+</style>
+<main id="v-bpk" class="band"><div class="wrap" id="bpk"></div></main>
+
+<style>
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:28px}
+.sum div{border-top:3px solid var(--red2);padding-top:8px}
+.sum b{display:block;font-size:clamp(28px,4vw,40px);line-height:1;font-weight:800}
+.sum span{color:var(--mut);font-size:14px}
+.jump{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px}
+.jump a{flex:none;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}
+.jump a:hover{border-color:var(--red2)}
+@media(min-width:900px){.jump{position:sticky;top:var(--snh,52px);background:var(--bg);z-index:2;padding-top:10px}}
+.ar{margin-bottom:36px}
+.ah{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;border-bottom:2px solid var(--red2);padding-bottom:10px;margin-bottom:6px}
+.ah h2{margin:0;font-size:clamp(22px,3vw,28px);line-height:1.1;flex:1 1 220px}
+.ah .r{font-size:14px}
+.ah .r i{font-style:normal;color:var(--mut);display:block;font-size:13px}
+.ah .r b{font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.nm{font-weight:700}
+td .sub{display:block;color:var(--mut);font-size:13px}
+.no{color:var(--mut);font-variant-numeric:tabular-nums;width:2.5em}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 20px;padding:10px 0;margin:0;list-style:none}
+.chips li{padding:6px 0;border-bottom:1px solid var(--line)}
+.empty{color:var(--mut);font-style:italic}
+.note{color:var(--mut);font-size:14px;margin-top:24px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}.no{width:auto}}
+</style>
+<main id="v-pd" class="band hide"><div class="wrap" id="pd"></div></main>
+
+<script>
+{
+const D=window.BPK_STRUKTUR;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=n=>{if(!n)return'';const d=n.replace(/\D/g,'');
+ if(/^0\d{8,}$/.test(d))return`<span class="wa">${esc(n)} · telepon</span>`;
+ let g='';
+ if(/^628\d{8,11}$/.test(d)){const r=d.slice(2),k=r.length===9?6:7;g=`+62 ${r.slice(0,3)} ${r.slice(3,k)} ${r.slice(k)}`}
+ else if(/^614\d{8}$/.test(d)){const r=d.slice(2);g=`+61 ${r.slice(0,3)} ${r.slice(3,6)} ${r.slice(6)}`}
+ if(!g)return`<span class="wa bad" title="Nomor di sheet asli tidak lengkap atau formatnya tidak dikenal">${esc(n)} <em>perlu dicek</em></span>`;
+ return`<a class="wa" href="https://wa.me/${d}">${g}</a>`};
+const S=D.struct;
+const F={"Harry Sulistyo, Pr": "foto/harry-sulistyo-pr.webp", "Chandra Tjen": "foto/chandra-tjen.webp", "Juswanto Prananto": "foto/juswanto-prananto.webp", "Ferdie Soethiono": "foto/ferdie-soethiono.webp", "Lilik Krisiawati": "foto/lilik-krisiawati.webp", "Rachmat Hoesin": "foto/rachmat-hoesin.webp", "Greeny Savitri Dewayanti": "foto/greeny-savitri-dewayanti.webp", "Elis Asni": "foto/elis-asni.webp", "Lusia Tungadi": "foto/lusia-tungadi.webp", "Novalasa Bungakarna": "foto/novalasa-bungakarna.webp", "Patrick Moniaga": "foto/patrick-moniaga.webp", "Stanley Christianto Budihardja": "foto/stanley-christianto-budihardja.webp", "Then Fariati": "foto/then-fariati.webp", "Emmy Sriharjanti": "foto/emmy-sriharjanti.webp", "Luciana Widjaja": "foto/luciana-widjaja.webp", "Alacogue Yuni Astuti": "foto/alacogue-yuni-astuti.webp", "Cung Mu Liong": "foto/cung-mu-liong.webp", "Pinarwan Tenardi": "foto/pinarwan-tenardi.webp", "Hiu Kurniawan": "foto/hiu-kurniawan.webp", "Irma Hoesan": "foto/irma-hoesan.webp", "Lenny Setiawati": "foto/lenny-setiawati.webp", "Sri Wahyuni": "foto/sri-wahyuni.webp", "Ekahananta Dhanardaya": "foto/ekahananta-dhanardaya.webp", "Hariyanto Soetarso": "foto/hariyanto-soetarso.webp", "Victor Wei": "foto/victor-wei.webp", "Christian Muliadi": "foto/christian-muliadi.webp", "Prihandana Prasetiawan": "foto/prihandana-prasetiawan.webp", "John Purnomo Budihardjo": "foto/john-purnomo-budihardjo.webp", "Ignatius Susanto": "foto/ignatius-susanto.webp", "Susan Hartanto": "foto/susan-hartanto.webp", "Welly Rossall": "foto/welly-rossall.webp", "Ronald Suwandi": "foto/ronald-suwandi.webp", "Anne Theopelus": "foto/anne-theopelus.webp", "Denny Suliawan": "foto/denny-suliawan.webp", "Eleonora Rosa": "foto/eleonora-rosa.webp", "William Edgard": "foto/william-edgard.webp", "Arlianti Tedjakusuma": "foto/arlianti-tedjakusuma.webp", "Rita Wijaya": "foto/rita-wijaya.webp", "Mella": "foto/mella.webp", "Petrus Trirahardjo": "foto/petrus-trirahardjo.webp", "Marthadiyana": "foto/marthadiyana.webp", "Novia Fransiska Sesio": "foto/novia-fransiska-sesio.webp", "Septy Mellia (Sisca Susilo)": "foto/septy-mellia-sisca-susilo.webp", "Edi Susilo": "foto/edi-susilo.webp", "Astria Pririzka Gunawan (Atiek)": "foto/astria-pririzka-gunawan-atiek.webp", "Okie Imanto": "foto/okie-imanto.webp", "Siska Setiadarma": "foto/siska-setiadarma.webp", "Jequlin Rikoni": "foto/jequlin-rikoni.webp", "Paskalina PN Singara": "foto/paskalina-pn-singara.webp", "Budiyanto Delima": "foto/budiyanto-delima.webp", "Ninik Prajitno": "foto/ninik-prajitno.webp", "Tri Yudha Kasman": "foto/tri-yudha-kasman.webp", "Daniel Julius Wijaya": "foto/daniel-julius-wijaya.webp", "Hanny Saputri": "foto/hanny-saputri.webp", "Joseph Fransisco": "foto/joseph-fransisco.webp", "Augustine Jennifer Lie": "foto/augustine-jennifer-lie.webp", "Adrian Wijaya": "foto/adrian-wijaya.webp", "Reynaldi Tanjaya": "foto/reynaldi-tanjaya.webp", "Johanna Kaspar": "foto/johanna-kaspar.webp", "Ian Danarko": "foto/ian-danarko.webp", "Try Sulysto": "foto/try-sulysto.webp", "Claudia Valentina": "foto/claudia-valentina.webp", "Givy Gisela": "foto/givy-gisela.webp", "Steffin Angkarian": "foto/steffin-angkarian.webp", "Marshiani Jessica": "foto/marshiani-jessica.webp", "Ignasius Rian": "foto/ignasius-rian.webp", "Claudio Timotius Kambey": "foto/claudio-timotius-kambey.webp", "Calmness Felia Halim": "foto/calmness-felia-halim.webp", "Chintya Kusuma Dewi": "foto/chintya-kusuma-dewi.webp", "Krisnanda Andhika Svara": "foto/krisnanda-andhika-svara.webp", "Sherly Septiani Suryadi": "foto/sherly-septiani-suryadi.webp", "Bunjamin": "foto/bunjamin.webp", "Diana Setjadi": "foto/diana-setjadi.webp"};
+const av=n=>F[n]?`<img class="av" src="${(window.BPK_FOTO||'')+F[n]}?v=2" alt="Foto ${esc(n)}" loading="lazy" width="84" height="84">`:'<span class="av"></span>';
+const node=(p,cls='')=>`<div class="node ${cls}" data-s="${esc((p.nama+' '+p.jab).toLowerCase())}">${av(p.nama)}<div class="j">${esc(p.jab)}</div><div class="n">${esc(p.nama)}</div>${wa(p.wa)}</div>`;
+const rowp=p=>`<div class="pp ph" data-s="${esc((p.nama+' '+p.jab).toLowerCase())}">${av(p.nama)}<div class="tx"><span class="j">${esc(p.jab)}</span><span class="n">${esc(p.nama)}</span>${wa(p.wa)}</div></div>`;
+const grp=(t,ps)=>`<div class="grp"><h3>${t}</h3>${ps.map(p=>`<div class="row ph" data-s="${esc((p.nama+' '+p.jab).toLowerCase())}">${av(p.nama)}<div class="tx"><span class="j">${esc(p.jab)}</span><span class="n">${esc(p.nama)}</span>${wa(p.wa)}</div></div>`).join('')}</div>`;
+document.getElementById('bpk').innerHTML=
+ `<div class="tier">${node(S.pembina[0],'lead')}</div><div class="vl"></div>
+  <div class="tier">${S.pembina.slice(1).map(p=>node(p)).join('')}</div><div class="vl"></div>
+  <div class="tier">${S.inti.map((p,i)=>node(p,i?'':'lead')).join('')}</div><div class="vl"></div>
+  <div class="pair">${grp('Sekretariat',S.sekr)}${grp('Bendahara',S.bend)}</div>
+  <div class="vl"></div><div class="rail"></div><div class="gap"></div>
+  <div class="bid">${S.bidang.map((b,i)=>`<section class="bc"><div class="bh" data-s="${esc((b.ketua.nama+' '+b.nama).toLowerCase())}"><div class="k">Bidang ${i+1}</div><h2>${esc(b.nama)}</h2><div class="ph">${av(b.ketua.nama)}<div class="tx"><div class="j" style="font-size:13px;color:var(--mut)">${esc(b.ketua.jab)}</div><div class="n">${esc(b.ketua.nama)}</div>${wa(b.ketua.wa)}</div></div></div>
+   ${b.unit.map(u=>`<div class="un"><h4>${esc(u.u)}${u.full?`<small>${esc(u.full)}</small>`:''}</h4>${u.p.map(rowp).join('')}</div>`).join('')}</section>`).join('')}</div>`;
+
+const A=D.areas;
+const TT={'DEKENAT PUSAT':'Dekenat Pusat','DEKENAT UTARA':'Dekenat Utara','DEKENAT SELATAN':'Dekenat Selatan','DEKENAT TIMUR':'Dekenat Timur','DEKENAT BARAT I':'Dekenat Barat I','DEKENAT BARAT II':'Dekenat Barat II','BEKASI':'Dekenat Bekasi','DEKENAT TANGERANG-1':'Dekenat Tangerang 1','DEKENAT TANGERANG-2':'Dekenat Tangerang 2','KOMUNITAS':'Komunitas','Kategorial':'Kategorial','PERDUKI':'Perduki','OMPKK':'OMPKK','PD Kampus':'PD Kampus'};
+const title=a=>TT[a.area]||a.area;
+const slug=a=>'a-'+a.area.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const total=A.reduce((s,a)=>s+a.pd.length,0);
+const dek=A.filter(a=>/DEKENAT|BEKASI/.test(a.area));
+const pdDek=dek.reduce((s,a)=>s+a.pd.length,0);
+const per=(lbl,ps)=>ps&&ps.length?`<div class="r"><i>${lbl}</i>${ps.map(p=>`<b>${esc(p.n)}</b> ${wa(p.wa)}${p.extra?' <span class="wa">(dekenat tidak tertulis)</span>':''}`).join('<br>')}</div>`:'';
+document.getElementById('pd').innerHTML=
+ `<div class="sum"><div><b>${total}</b><span>PD, komunitas & kelompok</span></div><div><b>${dek.length}</b><span>dekenat</span></div><div><b>${pdDek}</b><span>PD parokial</span></div><div><b>${A.length-dek.length}</b><span>kelompok non-dekenat</span></div></div>
+  <nav class="jump">${A.map(a=>`<a href="#pd" data-go="${slug(a)}">${esc(title(a))}</a>`).join('')}</nav>`+
+ A.map(a=>{const rich=a.pd.some(p=>p.koord);return `<section class="ar" id="${slug(a)}"><div class="ah"><h2>${esc(title(a))} <span class="wa">· ${a.pd.length}</span></h2>
+   ${a.koord?per('Koordinator',[{n:a.koord,wa:a.koord_wa}]):''}${per('FKPPD',a.fk)}${per('FKPMD',a.fkm)}</div>
+   ${rich?`<div class="scroll"><table class="stack"><thead><tr><th>No</th><th>Nama PD</th><th>Koordinator</th><th>Jadwal</th><th>Moderator</th></tr></thead><tbody>
+   ${a.pd.map((p,i)=>`<tr data-s="${esc([p.nama,p.paroki,p.koord,p.mod].join(' ').toLowerCase())}"><td class="no" data-l="No">${i+1}</td><td class="nm" data-l="Nama PD">${esc(p.nama)}${p.paroki?`<span class="sub">Paroki ${esc(p.paroki)}</span>`:''}</td><td data-l="Koordinator">${p.koord?esc(p.koord)+'<br>'+wa(p.wa):'<span class="empty">Belum diisi</span>'}</td><td data-l="Jadwal">${esc(p.jadwal)}</td><td data-l="Moderator">${p.mod?esc(p.mod)+(p.mod_wa?'<br>'+wa(p.mod_wa):''):''}</td></tr>`).join('')}</tbody></table></div>`
+   :`<ul class="chips">${a.pd.map(p=>`<li data-s="${esc(p.nama.toLowerCase())}">${esc(p.nama)}</li>`).join('')}</ul>`}</section>`}).join('');
+
+document.getElementById('pd').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();document.getElementById(g.dataset.go)?.scrollIntoView({behavior:'smooth'})});
+
+const show=()=>{const v=location.hash==='#pd'?'pd':'bpk';for(const k of['bpk','pd']){document.getElementById('v-'+k).classList.toggle('hide',k!==v);document.getElementById('t-'+k).toggleAttribute('aria-current',k===v);if(k===v)document.getElementById('t-'+k).setAttribute('aria-current','page')}};
+addEventListener('hashchange',show);show();
+
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();
+ for(const el of document.querySelectorAll('[data-s]'))el.classList.toggle('hide',!!t&&!el.dataset.s.includes(t)&&!(el.classList.contains('bh')));
+ for(const s of document.querySelectorAll('.ar'))s.classList.toggle('hide',!!t&&!s.querySelector('[data-s]:not(.hide)')&&!s.querySelector('.ah').textContent.toLowerCase().includes(t));
+ for(const s of document.querySelectorAll('.ar')){if(t&&s.querySelector('.ah').textContent.toLowerCase().includes(t))s.querySelectorAll('[data-s]').forEach(x=>x.classList.remove('hide'))}
+ for(const u of document.querySelectorAll('.un'))u.classList.toggle('hide',!!t&&!u.querySelector('[data-s]:not(.hide)'));
+ for(const b of document.querySelectorAll('.bc'))b.classList.toggle('hide',!!t&&!b.querySelector('.un:not(.hide)')&&!b.querySelector('.bh').dataset.s.includes(t));
+});
+}
+</script>
+</body>
+</html>

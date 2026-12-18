@@ -8,7 +8,8 @@
     koordinator: 'Pewarta & Pengajar (Versi Koordinator)',
     harian: 'Kalender Kegiatan (Versi Harian)',
     fkpp: 'Tim FKPP',
-    admin: 'Unggah Data Member'
+    admin: 'Unggah Data Member',
+    struktur: 'Struktur Pengurus'
   };
   var sb = null, opsi = {}, gate = null;
 
@@ -301,7 +302,7 @@
       if (r.error) throw r.error;
       var m = r.data || {};
       simpanAkses(m, user.email);
-      var boleh = opsi.hal === 'admin' ? (m.admin || m.unggah_harian) : (m[opsi.hal] || m.admin || (opsi.hal === 'harian' && m.unggah_harian) || (opsi.hal === 'koordinator' && (m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis)) || (opsi.hal === 'fkpp' && m.fkpp_tulis));
+      var boleh = opsi.hal === 'admin' ? (m.admin || m.unggah_harian) : (m[opsi.hal] || m.admin || (opsi.hal === 'harian' && m.unggah_harian) || (opsi.hal === 'koordinator' && (m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis)) || (opsi.hal === 'fkpp' && m.fkpp_tulis) || (opsi.hal === 'struktur' && (m.koordinator || m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis)));
       if (!boleh) { layarTanpaAkses(user.email); return; }
       var cek = m.admin ? Promise.resolve({ ok: true }) : klaim();
       return cek.then(function (h) {

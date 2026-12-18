@@ -55,7 +55,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 @media(max-width:480px){.sitenav .sn-l{display:none}.sitenav .sn-s{display:inline}.sitenav a{padding:0 12px}}
 @media print{.sitenav{display:none}}
 </style>
-<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../"><span class="sn-l">Beranda</span><span class="sn-s">Beranda</span></a><a href="../kalender/" aria-current="page"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a></div></nav>
+<nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../"><span class="sn-l">Beranda</span><span class="sn-s">Beranda</span></a><a href="../kalender/" aria-current="page"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="../struktur/"><span class="sn-l">Struktur</span><span class="sn-s">Struktur</span></a></div></nav>
 
 <style>
 .top{background:var(--band);color:#1d1012;padding:22px max(5vw,16px) 14px}
@@ -463,8 +463,8 @@ fetch('kegiatan.json').then(r=>r.json()).then(d=>{
 }).catch(()=>{$('upd').textContent='Data kegiatan gagal dimuat. Muat ulang halaman.'});
 }
 </script>
-<script src="../member/nav.js?v=202612181124" defer></script>
-<script src="../member/config.js?v=202612181124" defer></script>
-<script src="../member/kunjungan.js?v=202612181124" data-hal="kalender" defer></script>
+<script src="../member/nav.js?v=202612181228" defer></script>
+<script src="../member/config.js?v=202612181227" defer></script>
+<script src="../member/kunjungan.js?v=202612181227" data-hal="kalender" defer></script>
 </body>
 </html>
