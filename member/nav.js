@@ -6,7 +6,8 @@
        Harian      : Beranda, Pewarta (Koordinator), Kalender (Harian)
        Tim FKPP    : Beranda, Kalender Kegiatan (umum), Pewarta (Tim)
        Admin       : Beranda, Kalender (Harian), Pewarta (Tim), Koordinator, Unggah Data
-     Semua akun: tombol "Keluar" di ujung kanan.
+     Semua akun: nama akun yang sedang login dan tombol "Keluar" di ujung kanan.
+     Menekan "Keluar" memunculkan konfirmasi dulu (Batal / Keluar).
      Pengunggah harian membuka Unggah Data lewat tombol nama akun di kiri bawah halaman member.
    Dipasang di semua halaman: <script src=".../member/nav.js" defer></script>
    Tidak menghubungi server: hanya membaca tanda login yang disimpan akses.js. */
@@ -101,6 +102,76 @@
   }
   function sini() { return jalur(location.href); }
 
+  // Nama akun yang ditampilkan di menu: nama member dari Supabase (disimpan akses.js),
+  // kalau belum ada pakai ID login (bagian {id} dari email), kalau tidak cocok pakai email.
+  function namaAkun(akses) {
+    var n = akses && akses.nama ? String(akses.nama).trim() : '';
+    if (n) return n;
+    var t = baca('bpk-member-auth'), email = t && t.user && t.user.email ? String(t.user.email) : '';
+    if (!email) return '';
+    var pola = (window.BPK_SUPABASE || {}).ID_EMAIL || 'info.bpkpkk.kaj+{id}@gmail.com';
+    var a = pola.split('{id}'), e = email.toLowerCase();
+    if (a.length === 2 && e.indexOf(a[0].toLowerCase()) === 0 && e.slice(-a[1].length) === a[1].toLowerCase() && e.length > a[0].length + a[1].length)
+      return email.slice(a[0].length, email.length - a[1].length);
+    return email;
+  }
+  function esc(x) {
+    return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+
+  // Kotak konfirmasi sebelum keluar. Dipakai juga oleh akses.js (tombol akun di kiri bawah).
+  function konfirmasiKeluar(nama, ya) {
+    if (document.getElementById('sn-konf')) return;
+    if (!document.getElementById('sn-konf-css')) {
+      var st = document.createElement('style');
+      st.id = 'sn-konf-css';
+      st.textContent =
+        '#sn-konf{position:fixed;inset:0;z-index:2147483100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,8,10,.55);color-scheme:light dark;font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}' +
+        '#sn-konf .kk{width:min(380px,100%);background:light-dark(#fff,#221315);color:light-dark(#1d1012,#f6eded);border-top:6px solid #c9a227;border-radius:16px;padding:22px 22px 18px;box-shadow:0 16px 40px rgba(0,0,0,.35)}' +
+        '#sn-konf h2{margin:0 0 8px;font-size:19px;line-height:1.25;font-weight:800}' +
+        '#sn-konf p{margin:0;font-size:15px;color:light-dark(#6d5a5c,#b9a5a7);overflow-wrap:anywhere}' +
+        '#sn-konf p b{color:light-dark(#1d1012,#f6eded)}' +
+        '#sn-konf .kt{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}' +
+        '#sn-konf button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;cursor:pointer}' +
+        '#sn-konf .kb{background:none;color:inherit;border:1px solid light-dark(#d9c9cb,#4a3033)}' +
+        '#sn-konf .ky{background:#b3121f;color:#fff;border:0}' +
+        '#sn-konf button:focus-visible{outline:3px solid #c9a227;outline-offset:2px}' +
+        '@media (max-width:400px){#sn-konf .kt{flex-direction:column-reverse}#sn-konf button{width:100%}}';
+      document.head.appendChild(st);
+    }
+    var asal = document.activeElement;
+    var d = document.createElement('div');
+    d.id = 'sn-konf';
+    d.setAttribute('role', 'alertdialog');
+    d.setAttribute('aria-modal', 'true');
+    d.setAttribute('aria-labelledby', 'sn-konf-j');
+    d.setAttribute('aria-describedby', 'sn-konf-t');
+    d.innerHTML = '<div class="kk"><h2 id="sn-konf-j">Keluar dari akun?</h2>' +
+      '<p id="sn-konf-t">' + (nama ? 'Anda sedang masuk sebagai <b>' + esc(nama) + '</b>. ' : '') +
+      'Setelah keluar, halaman khusus perlu login lagi.</p>' +
+      '<div class="kt"><button type="button" class="kb">Batal</button><button type="button" class="ky">Keluar</button></div></div>';
+    document.body.appendChild(d);
+    var batal = d.querySelector('.kb'), oke = d.querySelector('.ky');
+    var tutupK = function (lanjut) {
+      document.removeEventListener('keydown', kunci, true);
+      d.remove();
+      if (lanjut) ya(); else if (asal && asal.focus) asal.focus();
+    };
+    var kunci = function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); tutupK(false); }
+      else if (e.key === 'Tab') {   // fokus tetap di dalam kotak
+        e.preventDefault();
+        (document.activeElement === batal ? oke : batal).focus();
+      }
+    };
+    document.addEventListener('keydown', kunci, true);
+    batal.addEventListener('click', function () { tutupK(false); });
+    oke.addEventListener('click', function () { tutupK(true); });
+    d.addEventListener('click', function (e) { if (e.target === d) tutupK(false); });
+    batal.focus();
+  }
+  window.BPKKonfirmasiKeluar = konfirmasiKeluar;
+
   function pasang() {
     if (sedangKeluar) return;
     var nav = document.querySelector('.sitenav .sn-in');
@@ -123,7 +194,7 @@
     var masuk = login && akses;
     // Sudah login: menu tetap per akun, sama di semua halaman (lihat susunMenu).
     try { localStorage.removeItem('bpk-member-hal'); } catch (e) {}
-    Array.prototype.forEach.call(nav.querySelectorAll('a[data-sn-mbr]'), function (a) { a.remove(); });
+    Array.prototype.forEach.call(nav.querySelectorAll('[data-sn-mbr]'), function (a) { a.remove(); });
     Array.prototype.forEach.call(nav.querySelectorAll('a:not(.sn-home)'), function (a) { a.style.display = masuk ? 'none' : ''; });
     if (masuk) {
       susunMenu(akses).forEach(function (L) {
@@ -137,18 +208,39 @@
       if (!document.getElementById('sn-keluar-css')) {
         var gk = document.createElement('style');
         gk.id = 'sn-keluar-css';
-        gk.textContent = 'html body .sitenav a.sn-keluar{margin-left:auto;position:sticky;right:0;background:#1d1012;color:#f1d27a;cursor:pointer}html body .sitenav a.sn-keluar:hover{background:#3a2427;color:#fff}';
+        gk.textContent =
+          'html body .sitenav .sn-akun{flex:none;display:flex;align-items:center;margin-left:auto;position:sticky;right:0;background:#1d1012;padding-left:6px}' +
+          'html body .sitenav .sn-nama{display:inline-flex;align-items:center;gap:7px;max-width:220px;padding:0 4px 0 8px;color:#e9dcdd;font-weight:600;font-size:14px;white-space:nowrap}' +
+          'html body .sitenav .sn-nama span{overflow:hidden;text-overflow:ellipsis}' +
+          'html body .sitenav .sn-nama i{flex:none;width:8px;height:8px;border-radius:50%;background:#3ecf6e}' +
+          'html body .sitenav a.sn-keluar{background:#1d1012;color:#f1d27a;cursor:pointer}html body .sitenav a.sn-keluar:hover{background:#3a2427;color:#fff}' +
+          '@media(max-width:480px){html body .sitenav .sn-nama{max-width:96px;font-size:13px;padding:0 2px 0 4px;gap:5px}html body .sitenav .sn-akun{padding-left:2px}}';
         document.head.appendChild(gk);
+      }
+      var nama = namaAkun(akses);
+      var grup = document.createElement('span');
+      grup.className = 'sn-akun';
+      grup.setAttribute('data-sn-mbr', '');
+      if (nama) {
+        var nm = document.createElement('span');
+        nm.className = 'sn-nama';
+        nm.title = 'Masuk sebagai ' + nama;
+        nm.innerHTML = '<i aria-hidden="true"></i><span>' + esc(nama) + '</span>';
+        grup.appendChild(nm);
       }
       var k = document.createElement('a');
       k.href = '#';
       k.className = 'sn-keluar';
       k.setAttribute('role', 'button');
-      k.setAttribute('data-sn-mbr', '');
       k.textContent = 'Keluar';
-      k.addEventListener('click', function (e) { e.preventDefault(); k.textContent = 'Keluar…'; keluar(); });
+      if (nama) k.setAttribute('aria-label', 'Keluar (masuk sebagai ' + nama + ')');
+      k.addEventListener('click', function (e) {
+        e.preventDefault();
+        konfirmasiKeluar(nama, function () { k.textContent = 'Keluar…'; keluar(); });
+      });
       k.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); k.click(); } });
-      nav.appendChild(k);
+      grup.appendChild(k);
+      nav.appendChild(grup);
     }
     // Belum login: satu menu tarik-turun "Halaman Khusus" berisi semua halaman member (meminta login).
     var isi = masuk ? [] : LINKS;
