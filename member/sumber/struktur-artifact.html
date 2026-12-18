@@ -30,7 +30,8 @@ a{color:inherit}
 </head>
 <body>
 <style>
-.top{background:var(--red);color:#fff;padding-bottom:0}
+.top{background:var(--red);color:#fff;padding-bottom:0;position:sticky;top:var(--snh,52px);z-index:40}
+@media(max-width:900px){header.top{padding-top:14px}header.top h1{font-size:22px;margin:0}header.top p{display:none}header.top .bar{margin-top:10px}header.top .tabs a{min-height:42px;padding:0 16px}}
 .top h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
 .top p{margin:0;color:#f3d3d7;font-size:16px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-top:24px}
@@ -98,7 +99,7 @@ mark{background:#ffe08a;color:#1b1414;border-radius:3px}
 </style>
 <style>
 .lay{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;align-items:start}
-.side{position:sticky;top:calc(var(--snh,52px) + 16px);max-height:calc(100vh - var(--snh,52px) - 32px);overflow:auto;padding:2px 2px 12px;scrollbar-width:thin}
+.side{position:sticky;top:calc(var(--snh,52px) + var(--bh,0px) + 16px);max-height:calc(100vh - var(--snh,52px) - var(--bh,0px) - 32px);overflow:auto;padding:2px 2px 12px;scrollbar-width:thin}
 .side .sl{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 6px}
 .side input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .side input:focus{outline:2px solid var(--red2);outline-offset:1px}
@@ -118,11 +119,13 @@ mark{background:#ffe08a;color:#1b1414;border-radius:3px}
 .bid.satu .un.hide{display:none!important}
 .kosong{color:var(--mut);padding:24px 0}
 .bid.cari .bc::before{display:none}
+html body .lay>.side{top:calc(var(--snh,52px) + var(--bh,0px) + 16px);max-height:calc(100vh - var(--snh,52px) - var(--bh,0px) - 32px)}
 @media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr);gap:16px}
- .side{top:var(--snh,52px);z-index:5;max-height:none;overflow:visible;background:var(--bg);padding:10px 0;margin:0 -2px;border-bottom:1px solid var(--line)}
+ html body .lay>.side{top:calc(var(--snh,52px) + var(--bh,0px));max-height:none}
+ .side{top:calc(var(--snh,52px) + var(--bh,0px));z-index:5;max-height:none;overflow:visible;background:var(--bg);padding:10px 0;margin:0 -2px;border-bottom:1px solid var(--line)}
  .side .cnt{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px}.cnt div{border:0;padding:0}.cnt b{display:inline;font-size:15px}.cnt span{display:inline;margin:0 0 0 4px}
  .side .sl{display:none}.side .sl+select,.side .sl+input{margin-bottom:8px}.side select,.side input{min-height:40px}}
-.dek{margin:0 0 26px;border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:calc(var(--snh,52px) + 16px)}
+.dek{margin:0 0 26px;border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:calc(var(--snh,52px) + var(--bh,0px) + 16px)}
 .dek-h{background:var(--red);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
 .dek-h b{font-size:20px;font-weight:800}.dek-h span{font-size:13px;opacity:.9}
 .dek-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;padding:14px 18px;background:light-dark(#fbeef0,#2a1618);border-bottom:1px solid var(--line)}
@@ -133,8 +136,9 @@ mark{background:#ffe08a;color:#1b1414;border-radius:3px}
 .pdc h4{margin:0;font-size:16px;font-weight:800;line-height:1.25}.pdc h4 small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
 .pdc .r{font-size:14px}.pdc .r small{display:block;font-size:12px;color:var(--mut)}.pdc .r b{font-weight:600}
 .pdc .nb{color:var(--mut)}
+.pdc .r.kf{display:flex;gap:12px;align-items:center}.pdc .r.kf .av{width:56px;height:56px}
 .pdc .web{color:var(--red2);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-@media(max-width:900px){.dek{scroll-margin-top:250px}}
+@media(max-width:900px){.dek{scroll-margin-top:calc(var(--snh,52px) + var(--bh,0px) + 170px)}}
 @media(max-width:600px){.pdl,.dek-k{padding:12px}.dek-h{padding:12px 14px}}
 </style>
 <div class="band isi"><div class="wrap lay">
@@ -192,7 +196,7 @@ const wa=n=>{if(!n)return'';const d=n.replace(/\D/g,'');
  if(!g)return`<span class="wa bad" title="Nomor di sheet asli tidak lengkap atau formatnya tidak dikenal">${esc(n)} <em>perlu dicek</em></span>`;
  return`<a class="wa" href="https://wa.me/${d}">${g}</a>`};
 const S=D.struct;
-const F={"Harry Sulistyo, Pr": "foto/harry-sulistyo-pr.webp", "Vinsensius Chandra Tjen": "foto/chandra-tjen.webp", "Juswanto Prananto": "foto/juswanto-prananto.webp", "Ferdie Soethiono": "foto/ferdie-soethiono.webp", "Lilik Krisiawati": "foto/lilik-krisiawati.webp", "Rachmat Hoesin": "foto/rachmat-hoesin.webp", "Greeny Savitri Dewayanti": "foto/greeny-savitri-dewayanti.webp", "Elis Asni": "foto/elis-asni.webp", "Lusia Tungadi": "foto/lusia-tungadi.webp", "Novalasa Bungakarna": "foto/novalasa-bungakarna.webp", "Patrick Moniaga": "foto/patrick-moniaga.webp", "Stanley Christianto Budihardja": "foto/stanley-christianto-budihardja.webp", "Then Fariati": "foto/then-fariati.webp", "Emmy Sriharjanti": "foto/emmy-sriharjanti.webp", "Luciana Widjaja": "foto/luciana-widjaja.webp", "Alacogue Yuni Astuti": "foto/alacogue-yuni-astuti.webp", "Cung Mu Liong": "foto/cung-mu-liong.webp", "Pinarwan Tenardi": "foto/pinarwan-tenardi.webp", "Hiu Kurniawan": "foto/hiu-kurniawan.webp", "Irma Hoesan": "foto/irma-hoesan.webp", "Lenny Setiawati": "foto/lenny-setiawati.webp", "Sri Wahyuni": "foto/sri-wahyuni.webp", "Ekahananta Dhanardaya": "foto/ekahananta-dhanardaya.webp", "Hariyanto Soetarso": "foto/hariyanto-soetarso.webp", "Victor Wei": "foto/victor-wei.webp", "Christian Muliadi": "foto/christian-muliadi.webp", "Prihandana Prasetiawan": "foto/prihandana-prasetiawan.webp", "John Purnomo Budihardjo": "foto/john-purnomo-budihardjo.webp", "Ignatius Susanto": "foto/ignatius-susanto.webp", "Susan Hartanto": "foto/susan-hartanto.webp", "Welly Rossall": "foto/welly-rossall.webp", "Ronald Suwandi": "foto/ronald-suwandi.webp", "Anne Theopelus": "foto/anne-theopelus.webp", "Denny Suliawan": "foto/denny-suliawan.webp", "Eleonora Rosa": "foto/eleonora-rosa.webp", "William Edgard": "foto/william-edgard.webp", "Arlianti Tedjakusuma": "foto/arlianti-tedjakusuma.webp", "Rita Wijaya": "foto/rita-wijaya.webp", "Mella": "foto/mella.webp", "Petrus Trirahardjo": "foto/petrus-trirahardjo.webp", "Marthadiyana": "foto/marthadiyana.webp", "Novia Fransiska Sesio": "foto/novia-fransiska-sesio.webp", "Septy Mellia (Sisca Susilo)": "foto/septy-mellia-sisca-susilo.webp", "Edi Susilo": "foto/edi-susilo.webp", "Astria Pririzka Gunawan (Atiek)": "foto/astria-pririzka-gunawan-atiek.webp", "Okie Imanto": "foto/okie-imanto.webp", "Siska Setiadarma": "foto/siska-setiadarma.webp", "Jequlin Rikoni": "foto/jequlin-rikoni.webp", "Paskalina PN Singara": "foto/paskalina-pn-singara.webp", "Budiyanto Delima": "foto/budiyanto-delima.webp", "Ninik Prajitno": "foto/ninik-prajitno.webp", "Tri Yudha Kasman": "foto/tri-yudha-kasman.webp", "Daniel Julius Wijaya": "foto/daniel-julius-wijaya.webp", "Hanny Saputri": "foto/hanny-saputri.webp", "Joseph Fransisco": "foto/joseph-fransisco.webp", "Augustine Jennifer Lie": "foto/augustine-jennifer-lie.webp", "Adrian Wijaya": "foto/adrian-wijaya.webp", "Reynaldi Tanjaya": "foto/reynaldi-tanjaya.webp", "Johanna Kaspar": "foto/johanna-kaspar.webp", "Ian Danarko": "foto/ian-danarko.webp", "Try Sulysto": "foto/try-sulysto.webp", "Claudia Valentina": "foto/claudia-valentina.webp", "Givy Gisela": "foto/givy-gisela.webp", "Steffin Angkarian": "foto/steffin-angkarian.webp", "Marshiani Jessica": "foto/marshiani-jessica.webp", "Ignasius Rian": "foto/ignasius-rian.webp", "Claudio Timotius Kambey": "foto/claudio-timotius-kambey.webp", "Calmness Felia Halim": "foto/calmness-felia-halim.webp", "Chintya Kusuma Dewi": "foto/chintya-kusuma-dewi.webp", "Krisnanda Andhika Svara": "foto/krisnanda-andhika-svara.webp", "Sherly Septiani Suryadi": "foto/sherly-septiani-suryadi.webp", "Bunjamin": "foto/bunjamin.webp", "Diana Setjadi": "foto/diana-setjadi.webp"};
+const F={"Harry Sulistyo, Pr": "foto/harry-sulistyo-pr.webp", "Vinsensius Chandra Tjen": "foto/chandra-tjen.webp", "Gregorius Stefan Effendi": "foto/pd/gregorius-stefan-effendi.webp", "Mady Widodo": "foto/pd/mady-widodo.webp", "Helena Yuliana": "foto/pd/helena-yuliana.webp", "Irawaty Aloysia Tantry": "foto/pd/irawaty-aloysia-tantry.webp", "Denni Ganaldy": "foto/pd/denni-ganaldy.webp", "Juswanto Prananto": "foto/juswanto-prananto.webp", "Ferdie Soethiono": "foto/ferdie-soethiono.webp", "Lilik Krisiawati": "foto/lilik-krisiawati.webp", "Rachmat Hoesin": "foto/rachmat-hoesin.webp", "Greeny Savitri Dewayanti": "foto/greeny-savitri-dewayanti.webp", "Elis Asni": "foto/elis-asni.webp", "Lusia Tungadi": "foto/lusia-tungadi.webp", "Novalasa Bungakarna": "foto/novalasa-bungakarna.webp", "Patrick Moniaga": "foto/patrick-moniaga.webp", "Stanley Christianto Budihardja": "foto/stanley-christianto-budihardja.webp", "Then Fariati": "foto/then-fariati.webp", "Emmy Sriharjanti": "foto/emmy-sriharjanti.webp", "Luciana Widjaja": "foto/luciana-widjaja.webp", "Alacogue Yuni Astuti": "foto/alacogue-yuni-astuti.webp", "Cung Mu Liong": "foto/cung-mu-liong.webp", "Pinarwan Tenardi": "foto/pinarwan-tenardi.webp", "Hiu Kurniawan": "foto/hiu-kurniawan.webp", "Irma Hoesan": "foto/irma-hoesan.webp", "Lenny Setiawati": "foto/lenny-setiawati.webp", "Sri Wahyuni": "foto/sri-wahyuni.webp", "Ekahananta Dhanardaya": "foto/ekahananta-dhanardaya.webp", "Hariyanto Soetarso": "foto/hariyanto-soetarso.webp", "Victor Wei": "foto/victor-wei.webp", "Christian Muliadi": "foto/christian-muliadi.webp", "Prihandana Prasetiawan": "foto/prihandana-prasetiawan.webp", "John Purnomo Budihardjo": "foto/john-purnomo-budihardjo.webp", "Ignatius Susanto": "foto/ignatius-susanto.webp", "Susan Hartanto": "foto/susan-hartanto.webp", "Welly Rossall": "foto/welly-rossall.webp", "Ronald Suwandi": "foto/ronald-suwandi.webp", "Anne Theopelus": "foto/anne-theopelus.webp", "Denny Suliawan": "foto/denny-suliawan.webp", "Eleonora Rosa": "foto/eleonora-rosa.webp", "William Edgard": "foto/william-edgard.webp", "Arlianti Tedjakusuma": "foto/arlianti-tedjakusuma.webp", "Rita Wijaya": "foto/rita-wijaya.webp", "Mella": "foto/mella.webp", "Petrus Trirahardjo": "foto/petrus-trirahardjo.webp", "Marthadiyana": "foto/marthadiyana.webp", "Novia Fransiska Sesio": "foto/novia-fransiska-sesio.webp", "Septy Mellia (Sisca Susilo)": "foto/septy-mellia-sisca-susilo.webp", "Edi Susilo": "foto/edi-susilo.webp", "Astria Pririzka Gunawan (Atiek)": "foto/astria-pririzka-gunawan-atiek.webp", "Okie Imanto": "foto/okie-imanto.webp", "Siska Setiadarma": "foto/siska-setiadarma.webp", "Jequlin Rikoni": "foto/jequlin-rikoni.webp", "Paskalina PN Singara": "foto/paskalina-pn-singara.webp", "Budiyanto Delima": "foto/budiyanto-delima.webp", "Ninik Prajitno": "foto/ninik-prajitno.webp", "Tri Yudha Kasman": "foto/tri-yudha-kasman.webp", "Daniel Julius Wijaya": "foto/daniel-julius-wijaya.webp", "Hanny Saputri": "foto/hanny-saputri.webp", "Joseph Fransisco": "foto/joseph-fransisco.webp", "Augustine Jennifer Lie": "foto/augustine-jennifer-lie.webp", "Adrian Wijaya": "foto/adrian-wijaya.webp", "Reynaldi Tanjaya": "foto/reynaldi-tanjaya.webp", "Johanna Kaspar": "foto/johanna-kaspar.webp", "Ian Danarko": "foto/ian-danarko.webp", "Try Sulysto": "foto/try-sulysto.webp", "Claudia Valentina": "foto/claudia-valentina.webp", "Givy Gisela": "foto/givy-gisela.webp", "Steffin Angkarian": "foto/steffin-angkarian.webp", "Marshiani Jessica": "foto/marshiani-jessica.webp", "Ignasius Rian": "foto/ignasius-rian.webp", "Claudio Timotius Kambey": "foto/claudio-timotius-kambey.webp", "Calmness Felia Halim": "foto/calmness-felia-halim.webp", "Chintya Kusuma Dewi": "foto/chintya-kusuma-dewi.webp", "Krisnanda Andhika Svara": "foto/krisnanda-andhika-svara.webp", "Sherly Septiani Suryadi": "foto/sherly-septiani-suryadi.webp", "Bunjamin": "foto/bunjamin.webp", "Diana Setjadi": "foto/diana-setjadi.webp"};
 const av=n=>F[n]?`<img class="av" src="${(window.BPK_FOTO||'')+F[n]}?v=2" alt="Foto ${esc(n)}" loading="lazy" width="84" height="84">`:'<span class="av"></span>';
 const nz=x=>String(x??'').toLowerCase().replace(/\s+/g,' ').trim();
 const HR=['senin','selasa','rabu','kamis','jumat','sabtu','minggu'];
@@ -223,13 +227,14 @@ $('pd').innerHTML=A.map((a,ai)=>{const rich=a.pd.some(p=>p.koord);const hn=[a.ko
   return `<section class="ar dek" id="a-${ai}" data-a="${ai}" data-h="${esc(nz(hn))}"><div class="dek-h"><b>${esc(title(a))}</b><span class="ca">${a.pd.length} PD</span></div>`
    +(K.length?`<div class="dek-k">${K.map(([r,n,w])=>`<div><small>${esc(r)}</small>${orang(n,w)}</div>`).join('')}</div>`:'')
    +`<div class="pdl">${a.pd.map(p=>`<article class="pdc" data-n="${esc(nz([p.nama,p.koord,p.mod,hari(p.jadwal)].join(' ')))}"><h4>${esc(p.nama)}<small>${esc(p.paroki?'Paroki '+p.paroki:title(a))}</small></h4>`
-     +(rich?`<div class="r"><small>Koordinator PD</small>${p.koord?orang(p.koord,p.wa):'<span class="nb">Belum ada data</span>'}</div>`
+     +(rich?`<div class="r${F[p.koord]?' kf':''}">${F[p.koord]?av(p.koord):''}<div><small>Koordinator PD</small>${p.koord?orang(p.koord,p.wa):'<span class="nb">Belum ada data</span>'}</div></div>`
      +`<div class="r"><small>Jadwal PD</small>${esc(p.jadwal||'—')}</div>`
      +(p.mod?`<div class="r"><small>Moderator</small>${orang(p.mod,p.mod_wa)}</div>`:'')
      +(p.web?`<div class="r"><small>Website</small>${webL(p.web)}</div>`:''):'')
      +`</article>`).join('')}</div></section>`}).join('')+'<p class="kosong hide" id="p-kosong">Tidak ada PD yang cocok.</p>';
 
 /* ---- cari, pilihan & jumlah (kolom kiri) ---- */
+const BAND=document.querySelector('.top'),setBH=()=>document.documentElement.style.setProperty('--bh',BAND.offsetHeight+'px');setBH();if(window.ResizeObserver)new ResizeObserver(setBH).observe(BAND);
 const q=$('q'),V={bpk:{q:'',pil:'all'},pd:{q:'',pil:'all'}};let tab='bpk';
 const PH={bpk:'Cari nama, bidang, atau seksi…',pd:'Cari nama, PD, atau hari…'},PL={bpk:'Bidang',pd:'Dekenat'};
 const cocok=(s,t)=>!t||s.includes(t);
@@ -262,7 +267,7 @@ function cariPD(){const t=nz(V.pd.q),sel=V.pd.pil;let nPD=0,nDek=0,nPar=0,nNon=0
 function segar(){const L=tab==='pd'?cariPD():cariBPK(),sel=V[tab].pil,tot=L.reduce((x,y)=>x+y[2],0);
   $('pil').innerHTML=[['all',tab==='pd'?'Semua dekenat':'Semua bidang',tot],...L].map(([k,l,n])=>`<option value="${k}"${sel===k?' selected':''}${n||k===sel?'':' disabled'}>${esc(l)} (${n})</option>`).join('')}
 $('pil').addEventListener('change',()=>{V[tab].pil=$('pil').value;segar();
-  const top=document.querySelector('.isi').getBoundingClientRect().top+scrollY-(innerWidth<=900?0:70);if(scrollY>top)scrollTo({top,behavior:'smooth'})});
+  const top=document.querySelector('.isi').getBoundingClientRect().top+scrollY-(innerWidth<=900?0:16)-52-BAND.offsetHeight;if(scrollY>top)scrollTo({top,behavior:'smooth'})});
 q.addEventListener('input',()=>{V[tab].q=q.value;segar()});
 const show=()=>{tab=location.hash==='#pd'?'pd':'bpk';for(const k of['bpk','pd']){$('v-'+k).classList.toggle('hide',k!==tab);const a=$('t-'+k);if(k===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   q.placeholder=PH[tab];$('pilL').textContent=PL[tab];$('pil').setAttribute('aria-label',PL[tab]);q.setAttribute('aria-label',PH[tab].replace('…',''));q.value=V[tab].q;segar()};
