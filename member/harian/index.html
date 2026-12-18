@@ -479,7 +479,19 @@ function renderCek(){
     return `<div class="day grp${f.kind.has('ruang')?' bentrok':''}"><div>${dt?`<div class="big">${dt.getDate()}</div><div class="wd">${HARI[dt.getDay()]}</div><div class="wd">${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}</div>`:`<div class="wd">${esc(f.items[0].tglTeks||'Tanpa tanggal')}</div>`}</div><div><p class="note">${esc(f.note)}</p>${f.items.map(e=>evHTML(e,f)+(multi?igbtn(pKey(e,f.ps.get(e)),'Setujui kegiatan ini','Yakin setujui kegiatan ini? Kegiatan ini tidak lagi dicek bentrok di tanggal, jam atau ruangannya.'):'')).join('')}<div class="gact">${f.manual?tdbtn(f.items[0]):igbtn(f.k,multi?'Setujui kelompok':'Setujui',multi?'Yakin setujui semua kegiatan di kelompok ini? Kegiatan-kegiatan ini baru muncul lagi kalau ada kegiatan baru yang bentrok, atau tanggal/jamnya berubah.':'Yakin setujui kegiatan ini? Kegiatan ini tidak lagi dicek bentrok di tanggal, jam atau ruangannya.')}${f.tgl?`<button class="reset lihat" data-go="${f.tgl}">Lihat di kalender</button>`:''}</div></div></div>`}).join(''):`<div class="empty">${ALL.length&&!CEK.length?'Semua kegiatan yang perlu dicek sudah disetujui.':'Tidak ada yang perlu dicek untuk saringan ini.<br><button class="reset" id="hapus">Hapus semua saringan</button>'}</div>`)+ft;
 }
 const now=new Date();const todayISO=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-const bids=e=>String(e.bidang||'').split(/\s*&\s*/).map(x=>x.trim()).filter(Boolean);
+const bids=e=>e._b||String(e.bidang||'').split(/\s*&\s*/).map(x=>x.trim()).filter(Boolean);
+/* Seksi gabungan ("FKP3 & KITE YCCR") dipecah per seksi; tiap seksi ikut bidang asalnya, jadi kegiatan tampil dari bidang mana pun. */
+const nk=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const pecah=s=>String(s||'').split(/\s*&\s*/).map(x=>x.trim()).filter(Boolean);
+const skp=e=>e._sk||(e.seksi?[e.seksi]:[]);
+function siapSeksi(D){
+  const nm={},bd={},top=o=>o?Object.entries(o).sort((a,b)=>b[1]-a[1])[0][0]:null;
+  D.forEach(e=>{const p=pecah(e.seksi),b=pecah(e.bidang);if(p.length!==1)return;const k=nk(p[0]);(nm[k]=nm[k]||{})[p[0]]=(nm[k][p[0]]||0)+1;if(b.length===1)(bd[k]=bd[k]||{})[b[0]]=(bd[k][b[0]]||0)+1});
+  D.forEach(e=>{const sb={};pecah(e.seksi).forEach(x=>{const k=nk(x);sb[top(nm[k])||x]=top(bd[k])});
+    e._sk=Object.keys(sb);e._sb=sb;const b=[...new Set([...pecah(e.bidang),...Object.values(sb).filter(Boolean)])];if(b.length)e._b=b});
+}
+const pasB=(e,x)=>!sel.size||(e._sb&&e._sb[x]?sel.has(e._sb[x]):bids(e).some(b=>sel.has(b)));
+
 const warna=b=>WARNA[b]||WARNA[bids({bidang:b})[0]]||'#8a7a7b';
 const label=b=>b==='SEKRETARIAT BPK'?'Sekretariat<span class="x"> BPK</span>':b==='YCCR'?'YCCR':esc(b.charAt(0)+b.slice(1).toLowerCase());
 /* Pencarian tanggal: "17", "17 jan", "17 januari 2027", "17/1", "17-01-2027", "2027-01-17", "januari", "senin". */
@@ -488,7 +500,7 @@ function tglCari(e){if(!e.tgl)return String(e.tglTeks||'').toLowerCase();const y
 function cocokTgl(e,q){const s=tglCari(e);let i=s.indexOf(q);while(i>=0){const a=s[i-1],z=s[i+q.length];if((i===0||!/[0-9a-z]/.test(a))&&!(/\d$/.test(q)&&z&&/\d/.test(z)))return true;i=s.indexOf(q,i+1)}return false}
 function cocok(e){
   if(sel.size&&!bids(e).some(b=>sel.has(b))&&!sel.has(e.bidang||'—'))return false;
-  if($('seksi').value&&e.seksi!==$('seksi').value)return false;
+  if($('seksi').value&&!skp(e).includes($('seksi').value))return false;
   if($('tempat').value&&e.tempat!==$('tempat').value)return false;
   const q=$('q').value.trim().toLowerCase().replace(/\s+/g,' ');
   if(q&&!(`${e.nama} ${e.seksi} ${e.bidang} ${e.ruang} ${e.tempat}`.toLowerCase().includes(q))&&!cocokTgl(e,q))return false;
@@ -621,7 +633,7 @@ function render(){
 }
 function isiSeksi(){
   const v=$('seksi').value;
-  const ss=[...new Set(DATA.filter(e=>!sel.size||bids(e).some(b=>sel.has(b))).map(e=>e.seksi).filter(Boolean))].sort();
+  const ss=[...new Set(DATA.flatMap(e=>skp(e).filter(x=>pasB(e,x))))].sort();
   $('seksi').innerHTML='<option value="">Semua seksi</option>'+ss.map(s=>`<option>${esc(s)}</option>`).join('');
   $('seksi').value=ss.includes(v)?v:'';
 }
@@ -685,7 +697,7 @@ document.addEventListener('click',e=>{if(e.target.id==='semua'){pilih=null;rende
 const SNAP_AT=window.BPK_SNAP_AT||+new Date(2026,11,13,9,14);let DB=null,DARIDB=false,MCP=null;
 function waktu(at){const d=new Date(at);return `${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}, pukul ${String(d.getHours()).padStart(2,'0')}.${String(d.getMinutes()).padStart(2,'0')} WIB`}
 function muat(v,at){VER=String(at);let d;try{d=bacaSheet(v)}catch(e){lapor('Kolom di Google Sheet tidak dikenali, jadi data tidak bisa dibaca.');return false}
-  DATA=d;hitungCek();bangunFilter();render();$('upd').textContent='Data diperbarui '+waktu(at);return true}
+  DATA=d;siapSeksi(DATA);hitungCek();bangunFilter();render();$('upd').textContent='Data diperbarui '+waktu(at);return true}
 function lapor(x){$('live').hidden=!x;$('liveT').textContent=x||''}
 let MCPSIAP=false;
 function tombol(){$('liveB').hidden=true;$('csvB').hidden=!window.BPK_UNGGAH}

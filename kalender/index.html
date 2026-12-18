@@ -279,7 +279,19 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 let DATA=[],bulan=-1,pilih=null,TH=2027,tb=false,TBB=-1,TBL=[];const sel=new Set(),PIL=new Set(),SEK=new Set();
 const now=new Date();const todayISO=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-const bids=e=>String(e.bidang||'—').split(/\s*&\s*/);
+const bids=e=>e._b||String(e.bidang||'—').split(/\s*&\s*/);
+/* Seksi gabungan ("FKP3 & KITE YCCR") dipecah per seksi; tiap seksi ikut bidang asalnya, jadi kegiatan tampil dari bidang mana pun. */
+const nk=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const pecah=s=>String(s||'').split(/\s*&\s*/).map(x=>x.trim()).filter(Boolean);
+const skp=e=>e._sk||(e.seksi?[e.seksi]:[]);
+function siapSeksi(D){
+  const nm={},bd={},top=o=>o?Object.entries(o).sort((a,b)=>b[1]-a[1])[0][0]:null;
+  D.forEach(e=>{const p=pecah(e.seksi),b=pecah(e.bidang);if(p.length!==1)return;const k=nk(p[0]);(nm[k]=nm[k]||{})[p[0]]=(nm[k][p[0]]||0)+1;if(b.length===1)(bd[k]=bd[k]||{})[b[0]]=(bd[k][b[0]]||0)+1});
+  D.forEach(e=>{const sb={};pecah(e.seksi).forEach(x=>{const k=nk(x);sb[top(nm[k])||x]=top(bd[k])});
+    e._sk=Object.keys(sb);e._sb=sb;const b=[...new Set([...pecah(e.bidang),...Object.values(sb).filter(Boolean)])];if(b.length)e._b=b});
+}
+const pasB=(e,x)=>!sel.size||(e._sb&&e._sb[x]?sel.has(e._sb[x]):bids(e).some(b=>sel.has(b)));
+
 const warna=b=>WARNA[b]||WARNA[String(b||'').split(/\s*&\s*/)[0]]||'#8a7a7b';
 const label=b=>b==='SEKRETARIAT BPK'?'Sekretariat<span class="x"> BPK</span>':b==='YCCR'?'YCCR':esc(b.charAt(0)+b.slice(1).toLowerCase());
 /* Pencarian tanggal: "17", "17 jan", "17 januari 2027", "17/1", "17-01-2027", "2027-01-17", "januari", "senin". */
@@ -288,7 +300,7 @@ function tglCari(e){if(!e.tgl)return String(e.tglTeks||'').toLowerCase();const y
 function cocokTgl(e,q){const s=tglCari(e);let i=s.indexOf(q);while(i>=0){const a=s[i-1],z=s[i+q.length];if((i===0||!/[0-9a-z]/.test(a))&&!(/\d$/.test(q)&&z&&/\d/.test(z)))return true;i=s.indexOf(q,i+1)}return false}
 function cocok(e){
   if(sel.size&&!bids(e).some(b=>sel.has(b)))return false;
-  if(SEK.size&&!SEK.has(e.seksi))return false;
+  if(SEK.size&&!skp(e).some(x=>SEK.has(x)))return false;
   if($('tempat').value&&e.tempat!==$('tempat').value)return false;
   const q=$('q').value.trim().toLowerCase().replace(/\s+/g,' ');
   if(q&&!(`${e.nama} ${e.seksi} ${e.bidang} ${e.ruang} ${e.tempat}`.toLowerCase().includes(q))&&!cocokTgl(e,q))return false;
@@ -401,9 +413,9 @@ function isiBulan(){
 }
 function atas(){scrollTo(0,0);const s=document.querySelector('.isi');if(s)s.scrollTo(0,0)}
 function isiSeksi(){
-  const ss=[...new Set(DATA.filter(e=>!sel.size||bids(e).some(b=>sel.has(b))).map(e=>e.seksi).filter(Boolean))].sort();
+  const n={};DATA.forEach(e=>skp(e).forEach(x=>{if(pasB(e,x))n[x]=(n[x]||0)+1}));
+  const ss=Object.keys(n).sort();
   [...SEK].forEach(x=>{if(!ss.includes(x))SEK.delete(x)});
-  const n={};DATA.forEach(e=>{if(e.seksi&&(!sel.size||bids(e).some(b=>sel.has(b))))n[e.seksi]=(n[e.seksi]||0)+1});
   $('seksiL').innerHTML=ss.map(x=>`<label><input type="checkbox" value="${esc(x)}"${SEK.has(x)?' checked':''}><span>${esc(x)}</span><small>${n[x]||0}</small></label>`).join('')||'<p style="padding:8px;color:var(--mute);margin:0">Tidak ada seksi.</p>';
   seksiLabel();
 }
@@ -454,7 +466,7 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.hidden){buka(false);B.focus()}});}
 document.addEventListener('click',e=>{if(e.target.id==='semua'){pilih=null;render()}if(e.target.id==='hapus'){sel.clear();$('chips').classList.remove('aktif');isiSeksi();$('q').value='';SEK.clear();isiSeksi();$('tempat').value='';[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed','false'));render()}});
 fetch('kegiatan.json').then(r=>r.json()).then(d=>{
-  DATA=d;DATA.forEach((e,i)=>e._i=i);bangunFilter();
+  DATA=d;DATA.forEach((e,i)=>e._i=i);siapSeksi(DATA);bangunFilter();
   bulan=-1;
   const q=new URLSearchParams(location.search).get('tgl');
   if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)&&thnAda().includes(+q.slice(0,4))){TH=+q.slice(0,4);isiBulan();bulan=+q.slice(5,7)-1;pilih=q}
