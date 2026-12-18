@@ -264,7 +264,7 @@ $('pd').innerHTML=A.map((a,ai)=>{const rich=a.pd.some(p=>p.koord);const hn=[a.ko
   const K=[...(a.koord?[['Koordinator dekenat',a.koord,a.koord_wa]]:[]),...(a.fk||[]).map(x=>['FKPPD'+(x.extra?' (dekenat tidak tertulis)':''),x.n,x.wa]),...(a.fkm||[]).map(x=>['FKPMD',x.n,x.wa])];
   return `<section class="ar dek" id="a-${ai}" data-a="${ai}" data-h="${esc(nz(hn))}"><div class="dek-h"><b>${esc(title(a))}</b><span class="ca">${a.pd.length} PD</span></div>`
    +(K.length?`<div class="dek-k">${K.map(([r,n,w])=>`<div${F[n]?' class="kf"':''}>${F[n]?av(n):''}<div><small>${esc(r)}</small>${orang(n,w)}</div></div>`).join('')}</div>`:'')
-   +`<div class="pdl">${a.pd.map(p=>`<article class="pdc" data-n="${esc(nz([p.nama,p.koord,p.mod,hari(p.jadwal)].join(' ')))}"><h4>${esc(p.nama)}<small>${esc(p.paroki?'Paroki '+p.paroki:title(a))}</small></h4>`
+   +`<div class="pdl">${a.pd.map(p=>`<article class="pdc" data-n="${esc(nz([p.nama,p.paroki,p.koord,p.mod,hari(p.jadwal)].join(' ')))}"><h4>${esc(p.nama)}<small>${esc(p.paroki?'Paroki '+p.paroki:title(a))}</small></h4>`
      +(rich?`<div class="r${F[p.koord]?' kf':''}">${F[p.koord]?av(p.koord):''}<div><small>Koordinator PD</small>${p.koord?orang(p.koord,p.wa):'<span class="nb">Belum ada data</span>'}</div></div>`
      +`<div class="r"><small>Jadwal PD</small>${esc(p.jadwal||'—')}</div>`
      +(p.mod?`<div class="r"><small>Moderator</small>${orang(p.mod,p.mod_wa)}</div>`:'')
@@ -274,7 +274,7 @@ $('pd').innerHTML=A.map((a,ai)=>{const rich=a.pd.some(p=>p.koord);const hn=[a.ko
 /* ---- cari, pilihan & jumlah (kolom kiri) ---- */
 const BAND=document.querySelector('.top'),setBH=()=>document.documentElement.style.setProperty('--bh',BAND.offsetHeight+'px');setBH();if(window.ResizeObserver)new ResizeObserver(setBH).observe(BAND);
 const q=$('q'),V={bpk:{q:'',pil:'all'},pd:{q:'',pil:'all'}};let tab='bpk';
-const PH={bpk:'Cari nama, bidang, atau seksi…',pd:'Cari nama, PD, atau hari…'},PL={bpk:'Bidang',pd:'Dekenat'};
+const PH={bpk:'Cari nama, bidang, atau seksi…',pd:'Cari nama, PD, paroki, atau hari…'},PL={bpk:'Bidang',pd:'Dekenat'};
 const cocok=(s,t)=>!t||s.includes(t);
 function cariBPK(){const t=nz(V.bpk.q),sel=V.bpk.pil;let np=0,nb=0;const L=[];
   const inti=$('b-inti'),intiOn=sel==='all'||sel==='inti';let ni=0;
@@ -312,8 +312,8 @@ const show=()=>{tab=location.hash==='#pd'?'pd':'bpk';for(const k of['bpk','pd'])
 addEventListener('hashchange',show);show();
 }
 </script>
-<script src="../member/nav.js?v=202612181758" defer></script>
-<script src="../member/config.js?v=202612181758" defer></script>
-<script src="../member/kunjungan.js?v=202612181758" data-hal="struktur" defer></script>
+<script src="../member/nav.js?v=202612181810" defer></script>
+<script src="../member/config.js?v=202612181810" defer></script>
+<script src="../member/kunjungan.js?v=202612181810" data-hal="struktur" defer></script>
 </body>
 </html>
