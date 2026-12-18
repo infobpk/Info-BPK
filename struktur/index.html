@@ -150,6 +150,20 @@ mark{background:#ffe08a;color:#1b1414;border-radius:3px}
  .side{top:var(--snh,52px);z-index:5;max-height:none;overflow:visible;background:var(--bg);padding:10px 0;margin:0 -2px;border-bottom:1px solid var(--line)}
  .side .sl{display:none}.cnt{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0}.cnt div{border:0;padding:0}.cnt b{display:inline;font-size:15px}.cnt span{display:inline;margin:0 0 0 4px}
  .pil{flex-direction:row;overflow-x:auto;border:0;padding:0;gap:6px;scrollbar-width:none}.pil button{flex:none;width:auto;min-height:36px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}}
+.dek{margin:0 0 26px;border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:calc(var(--snh,52px) + 16px)}
+.dek-h{background:var(--red);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.dek-h b{font-size:20px;font-weight:800}.dek-h span{font-size:13px;opacity:.9}
+.dek-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;padding:14px 18px;background:light-dark(#fbeef0,#2a1618);border-bottom:1px solid var(--line)}
+.dek-k div{font-size:14px}.dek-k small{display:block;font-size:12px;font-weight:700;color:var(--red2)}
+.dek-k .wa,.pdc .wa{display:block}
+.pdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;padding:14px 18px;background:var(--card)}
+.pdc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.pdc h4{margin:0;font-size:16px;font-weight:800;line-height:1.25}.pdc h4 small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.pdc .r{font-size:14px}.pdc .r small{display:block;font-size:12px;color:var(--mut)}.pdc .r b{font-weight:600}
+.pdc .nb{color:var(--mut)}
+.pdc .web{color:var(--red2);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+@media(max-width:900px){.dek{scroll-margin-top:250px}}
+@media(max-width:600px){.pdl,.dek-k{padding:12px}.dek-h{padding:12px 14px}}
 </style>
 <div class="band isi"><div class="wrap lay">
 <aside class="side" aria-label="Cari dan jumlah">
@@ -229,12 +243,18 @@ const TT={'DEKENAT PUSAT':'Dekenat Pusat','DEKENAT UTARA':'Dekenat Utara','DEKEN
 const title=a=>TT[a.area]||a.area;
 const isDek=a=>/DEKENAT|BEKASI/.test(a.area);
 const per=(lbl,ps)=>ps&&ps.length?`<div class="r"><i>${lbl}</i>${ps.map(p=>`<b>${esc(p.n)}</b> ${wa(p.wa)}${p.extra?' <span class="wa">(dekenat tidak tertulis)</span>':''}`).join('<br>')}</div>`:'';
+const webL=u=>{if(!u)return'';const h=/^https?:/i.test(u)?u:'https://'+u;return`<a class="web" href="${esc(h)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,''))}</a>`};
+const orang=(n,w)=>`<b>${esc(n)}</b>${w?' '+wa(w):''}`;
 $('pd').innerHTML=A.map((a,ai)=>{const rich=a.pd.some(p=>p.koord);const hn=[a.koord,...(a.fk||[]).map(x=>x.n),...(a.fkm||[]).map(x=>x.n)].join(' ');
-  return `<section class="ar" id="a-${ai}" data-a="${ai}" data-h="${esc(nz(hn))}"><div class="ah"><h2>${esc(title(a))} <span class="wa ca">· ${a.pd.length}</span></h2>
-   ${a.koord?per('Koordinator',[{n:a.koord,wa:a.koord_wa}]):''}${per('FKPPD',a.fk)}${per('FKPMD',a.fkm)}</div>
-   ${rich?`<div class="scroll"><table class="stack"><thead><tr><th>No</th><th>Nama PD</th><th>Koordinator</th><th>Jadwal</th><th>Moderator</th></tr></thead><tbody>
-   ${a.pd.map((p,i)=>`<tr data-n="${esc(nz([p.nama,p.koord,p.mod,hari(p.jadwal)].join(' ')))}"><td class="no" data-l="No">${i+1}</td><td class="nm" data-l="Nama PD">${esc(p.nama)}${p.paroki?`<span class="sub">Paroki ${esc(p.paroki)}</span>`:''}</td><td data-l="Koordinator">${p.koord?esc(p.koord)+'<br>'+wa(p.wa):'<span class="empty">Belum diisi</span>'}</td><td data-l="Jadwal">${esc(p.jadwal)}</td><td data-l="Moderator">${p.mod?esc(p.mod)+(p.mod_wa?'<br>'+wa(p.mod_wa):''):''}</td></tr>`).join('')}</tbody></table></div>`
-   :`<ul class="chips">${a.pd.map(p=>`<li data-n="${esc(nz(p.nama))}">${esc(p.nama)}</li>`).join('')}</ul>`}</section>`}).join('')+'<p class="kosong hide" id="p-kosong">Tidak ada PD yang cocok.</p>';
+  const K=[...(a.koord?[['Koordinator dekenat',a.koord,a.koord_wa]]:[]),...(a.fk||[]).map(x=>['FKPPD'+(x.extra?' (dekenat tidak tertulis)':''),x.n,x.wa]),...(a.fkm||[]).map(x=>['FKPMD',x.n,x.wa])];
+  return `<section class="ar dek" id="a-${ai}" data-a="${ai}" data-h="${esc(nz(hn))}"><div class="dek-h"><b>${esc(title(a))}</b><span class="ca">${a.pd.length} PD</span></div>`
+   +(K.length?`<div class="dek-k">${K.map(([r,n,w])=>`<div><small>${esc(r)}</small>${orang(n,w)}</div>`).join('')}</div>`:'')
+   +`<div class="pdl">${a.pd.map(p=>`<article class="pdc" data-n="${esc(nz([p.nama,p.koord,p.mod,hari(p.jadwal)].join(' ')))}"><h4>${esc(p.nama)}<small>${esc(p.paroki?'Paroki '+p.paroki:title(a))}</small></h4>`
+     +(rich?`<div class="r"><small>Koordinator PD</small>${p.koord?orang(p.koord,p.wa):'<span class="nb">Belum ada data</span>'}</div>`
+     +`<div class="r"><small>Jadwal PD</small>${esc(p.jadwal||'—')}</div>`
+     +(p.mod?`<div class="r"><small>Moderator</small>${orang(p.mod,p.mod_wa)}</div>`:'')
+     +(p.web?`<div class="r"><small>Website</small>${webL(p.web)}</div>`:''):'')
+     +`</article>`).join('')}</div></section>`}).join('')+'<p class="kosong hide" id="p-kosong">Tidak ada PD yang cocok.</p>';
 
 /* ---- cari, pilihan & jumlah (kolom kiri) ---- */
 const q=$('q'),V={bpk:{q:'',pil:'all'},pd:{q:'',pil:'all'}};let tab='bpk';
@@ -259,7 +279,7 @@ function cariBPK(){const t=nz(V.bpk.q),sel=V.bpk.pil;let np=0,nb=0;const L=[];
 function cariPD(){const t=nz(V.pd.q),sel=V.pd.pil;let nPD=0,nDek=0,nPar=0,nNon=0;const L=[];
   document.querySelectorAll('.ar').forEach(s=>{const i=+s.dataset.a,a=A[i],hm=!!t&&s.dataset.h.includes(t);let n=0;
     s.querySelectorAll('[data-n]').forEach(r=>{const ok=!t||hm||r.dataset.n.includes(t);r.classList.toggle('hide',!ok);if(ok)n++});
-    s.querySelector('.ca').textContent='· '+n;L.push([String(i),title(a),n]);
+    s.querySelector('.ca').textContent=n+' PD';L.push([String(i),title(a),n]);
     const vis=(sel==='all'||sel===String(i))&&n>0;s.classList.toggle('hide',!vis);
     if(vis){nPD+=n;if(isDek(a)){nDek++;nPar+=n}else nNon++}});
   $('p-kosong').classList.toggle('hide',nPD>0);
@@ -275,8 +295,8 @@ const show=()=>{tab=location.hash==='#pd'?'pd':'bpk';for(const k of['bpk','pd'])
 addEventListener('hashchange',show);show();
 }
 </script>
-<script src="../member/nav.js?v=202612181254" defer></script>
-<script src="../member/config.js?v=202612181254" defer></script>
-<script src="../member/kunjungan.js?v=202612181254" data-hal="struktur" defer></script>
+<script src="../member/nav.js?v=202612181303" defer></script>
+<script src="../member/config.js?v=202612181303" defer></script>
+<script src="../member/kunjungan.js?v=202612181303" data-hal="struktur" defer></script>
 </body>
 </html>
