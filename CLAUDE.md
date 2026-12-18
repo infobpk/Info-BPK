@@ -3,7 +3,7 @@
 Baca file ini dan **`PANDUAN.md`** sebelum mengubah apa pun. Balas pengguna dalam **Bahasa Indonesia**, langkah jelas dan
 bertahap (pengguna memakai Mac, GitHub Desktop, Finder).
 
-Kondisi per **17 Des 2026** (data kalender & pewarta terakhir diperbarui 17 Des 2026, 11.30 WIB).
+Kondisi per **18 Des 2026** (data kalender, pewarta, Harian, Koordinator & Tim FKPP terakhir diperbarui 18 Des 2026, 17.38 WIB).
 
 ## Aturan utama
 
@@ -21,6 +21,21 @@ Kondisi per **17 Des 2026** (data kalender & pewarta terakhir diperbarui 17 Des 
    Lalu kembalikan file yang hanya berubah nomor versi `?v=` (jangan commit perubahan versi yang tidak perlu).
 6. Setelah memperbarui kalender, wajib jalankan `python3 kalender/saring_umum.py` (menyembunyikan kegiatan internal di
    `kalender/sembunyikan.json` dari kalender umum).
+
+## Data Tim FKPP (`fkpp`)
+
+Dibangun dengan `member/buat_data_fkpp.py` dari Sheet Tim FKPP (masukan sama dengan paket pewarta):
+`master.json` (tab 1, C2:N), `pew.json` (tab 0, dengan judul), `pd.json` (tab 6), `sem.json` (`{"sp": tab 8, "dp": tab 7}`,
+isinya daftar baris, bukan `{"values":..}`). Daftar seminar & sesi tetap: `member/fkpp-seminar.json`.
+
+```
+python3 member/buat_data_fkpp.py --master master.json --pewarta pew.json --pd pd.json --sem sem.json \
+    --waktu "18 Desember 2026, 17.38 WIB" --keluar ~/work/rahasia/data-fkpp.json
+```
+
+Hasilnya RAHASIA (berisi nomor HP). Sebelum dipasang, bandingkan dengan isi Supabase sekarang. Untuk tambalan md5:
+ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tambalan hanya berisi perubahan isi
+(perubahan urutan di Sheet membuat tambalan ratusan potongan dan rawan salah salin).
 
 ## Sumber data (Google Sheet)
 

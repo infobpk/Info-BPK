@@ -1,0 +1,375 @@
+[
+ {
+  "k": "SHDR",
+  "nm": "Seminar Hidup Dalam Roh",
+  "cat": "Pembinaan Dasar",
+  "s": [
+   {
+    "id": "PT",
+    "t": "Pembekalan Team & Menjadi Ketua Kelompok"
+   },
+   {
+    "id": "P",
+    "t": "Sesi Pendahuluan"
+   },
+   {
+    "id": "1",
+    "t": "Cinta Kasih Allah"
+   },
+   {
+    "id": "2",
+    "t": "Penyelamatan"
+   },
+   {
+    "id": "3",
+    "t": "Hidup Baru Dalam Roh"
+   },
+   {
+    "id": "4",
+    "t": "Menerima Karunia Allah"
+   },
+   {
+    "id": "5",
+    "t": "Pencurahan Roh Kudus"
+   },
+   {
+    "id": "6",
+    "t": "Pertumbuhan"
+   },
+   {
+    "id": "7",
+    "t": "Diubah Menjadi Serupa Dengan Kristus"
+   }
+  ]
+ },
+ {
+  "k": "PHDR",
+  "nm": "Pertumbuhan Hidup Dalam Roh",
+  "cat": "Pembinaan Dasar",
+  "s": [
+   {
+    "id": "1",
+    "t": "Hidup Kristiani Yang Bertumbuh"
+   },
+   {
+    "id": "2",
+    "t": "Bertumbuh Dalam Doa"
+   },
+   {
+    "id": "3",
+    "t": "Bertumbuh Dalam Firman"
+   },
+   {
+    "id": "4",
+    "t": "Bertumbuh Dalam Komunitas"
+   },
+   {
+    "id": "5",
+    "t": "Bertumbuh Dalam Pelayanan"
+   }
+  ]
+ },
+ {
+  "k": "DKK",
+  "nm": "Dasar Kedewasaan Kristiani",
+  "cat": "Pembinaan Dasar",
+  "s": [
+   {
+    "id": "1",
+    "t": "Mencintai Allah"
+   },
+   {
+    "id": "2",
+    "t": "Mencintai Sesama"
+   },
+   {
+    "id": "3",
+    "t": "Iman"
+   },
+   {
+    "id": "4",
+    "t": "Bimbingan Allah"
+   },
+   {
+    "id": "5",
+    "t": "Dunia & Persekutuan Kristiani"
+   },
+   {
+    "id": "6",
+    "t": "Mengatasi Kedagingan"
+   },
+   {
+    "id": "7",
+    "t": "Memperbaiki Perbuatan Salah"
+   },
+   {
+    "id": "8",
+    "t": "Mengatasi Karya Roh Jahat"
+   }
+  ]
+ },
+ {
+  "k": "MYS",
+  "nm": "Murid Yang Sejati",
+  "cat": "Pembinaan Dasar",
+  "s": [
+   {
+    "id": "1",
+    "t": "Panggilan Seorang Murid"
+   },
+   {
+    "id": "2",
+    "t": "Relasi & Persaudaraan seorang Murid"
+   },
+   {
+    "id": "3",
+    "t": "Hidup & Teladan seorang Murid"
+   },
+   {
+    "id": "4",
+    "t": "Ujian Seorang Murid"
+   },
+   {
+    "id": "5",
+    "t": "Bimbingan Seorang Murid"
+   },
+   {
+    "id": "6",
+    "t": "Komitmen & Tanggung Jawab Seorang Murid"
+   },
+   {
+    "id": "7",
+    "t": "Buah & Belas Kasih Seorang Murid"
+   }
+  ]
+ },
+ {
+  "k": "GDK",
+  "nm": "Gambar Diri Kristiani",
+  "cat": "Pembinaan Lanjut",
+  "s": [
+   {
+    "id": "1",
+    "t": "Gambar Diri"
+   },
+   {
+    "id": "2",
+    "t": "Gambar Diri Kristiani"
+   },
+   {
+    "id": "3",
+    "t": "Gambar Fisik"
+   },
+   {
+    "id": "4",
+    "t": "Gambar Diri Negatif"
+   },
+   {
+    "id": "5",
+    "t": "Mekanisme Penyesuaian & Pertahanan Diri"
+   },
+   {
+    "id": "6",
+    "t": "Talenta"
+   },
+   {
+    "id": "7",
+    "t": "Pemulihan Gambar Diri"
+   },
+   {
+    "id": "8",
+    "t": "Gambar Diri Yang Baru"
+   }
+  ]
+ },
+ {
+  "k": "DKR",
+  "nm": "Dasar-dasar Kepemimpinan Rohani dalam PKK (d/h SLWTL)",
+  "cat": "Pembinaan Lanjut",
+  "s": [
+   {
+    "id": "1",
+    "t": "Membangun Persekutuan Doa"
+   },
+   {
+    "id": "2",
+    "t": "Persaudaraan Kristiani"
+   },
+   {
+    "id": "3",
+    "t": "Kepemimpinan Rohani"
+   },
+   {
+    "id": "4",
+    "t": "Pertumbuhan Rohani Pemimpin PKK"
+   },
+   {
+    "id": "5",
+    "t": "Relasi Pribadi di Antara Para Pemimpin PKK"
+   },
+   {
+    "id": "6",
+    "t": "Tertib Hidup Para Pemimpin PKK"
+   },
+   {
+    "id": "7",
+    "t": "Bekerja Sama Dengan Lebih Efektif"
+   },
+   {
+    "id": "8",
+    "t": "Memilih Pemimpin Dalam Komunitas"
+   }
+  ]
+ },
+ {
+  "k": "RR",
+  "nm": "Mengembangkan Kepemimpinan Persekutuan Doa Parokial (d/h RR)",
+  "cat": "Pembinaan Lanjut",
+  "s": [
+   {
+    "id": "1",
+    "t": "Dasar Teologis Pembaharuan Karismatik & Teologi Pencurahan"
+   },
+   {
+    "id": "2",
+    "t": "Peranan Kelompok Persekutuan Doa di dalam Paroki"
+   },
+   {
+    "id": "3",
+    "t": "Memimpin Persekutuan Doa"
+   },
+   {
+    "id": "4",
+    "t": "Pujian dan Penyembahan & Pelayanan Musik"
+   },
+   {
+    "id": "5",
+    "t": "Karunia2 Karismatik : Teologi dan Bagaimana Cara Mengembangkannya"
+   },
+   {
+    "id": "6",
+    "t": "Kepemimpinan & Mengatasi Masalah yang Timbul"
+   }
+  ]
+ },
+ {
+  "k": "KKRK",
+  "nm": "Mengenal Karunia & Karisma Roh Kudus",
+  "cat": "Pembinaan Lanjut",
+  "s": [
+   {
+    "id": "1",
+    "t": "Roh Kudus & Karunia-Karunia Roh Kudus"
+   },
+   {
+    "id": "2",
+    "t": "Sapta Karunia Roh Kudus"
+   },
+   {
+    "id": "3",
+    "t": "Bahasa Roh dan Mentafsirkan Bahasa Roh"
+   },
+   {
+    "id": "4",
+    "t": "Nubuat"
+   },
+   {
+    "id": "5",
+    "t": "Berkata-kata dengan Hikmat dan Sabda Pengetahuan"
+   },
+   {
+    "id": "6",
+    "t": "Membeda-bedakan Roh"
+   },
+   {
+    "id": "7",
+    "t": "Iman & Mujijat"
+   },
+   {
+    "id": "8",
+    "t": "Penyembuhan"
+   }
+  ]
+ },
+ {
+  "k": "KPP",
+  "nm": "Kursus Pelayanan Pribadi",
+  "cat": "Pembinaan Khusus",
+  "s": [
+   {
+    "id": "1",
+    "t": "Yesus Penyembuh"
+   },
+   {
+    "id": "2",
+    "t": "Penyembuhan Luka Batin"
+   },
+   {
+    "id": "3",
+    "t": "Penyembuhan Dari Kuasa Gelap"
+   },
+   {
+    "id": "4",
+    "t": "Penyembuhan Fisik"
+   }
+  ]
+ },
+ {
+  "k": "MOS",
+  "nm": "Mendoakan Orang Sakit",
+  "cat": "Pembinaan Khusus",
+  "s": [
+   {
+    "id": "1",
+    "t": "Perhatian Penderitaan Orang Sakit"
+   },
+   {
+    "id": "2",
+    "t": "Berdoa Berbicara Tentang Tuhan"
+   },
+   {
+    "id": "3",
+    "t": "Pedoman Kunjungan Orang Sakit"
+   },
+   {
+    "id": "4",
+    "t": "Pedoman Kunjungan Pasien di Rumah Sakit"
+   },
+   {
+    "id": "5",
+    "t": "Bacaan Rohani Selama Kunjungan"
+   },
+   {
+    "id": "6",
+    "t": "Kuasa Penumpangan Tangan"
+   },
+   {
+    "id": "7",
+    "t": "Healing The Dying"
+   }
+  ]
+ },
+ {
+  "k": "DISC",
+  "nm": "Karunia Discernment",
+  "cat": "Pembinaan Khusus",
+  "s": [
+   {
+    "id": "1",
+    "t": "Pengertian Umum"
+   },
+   {
+    "id": "2",
+    "t": "Dasar BIBLIS : Kehidupan Yesus"
+   },
+   {
+    "id": "3",
+    "t": "Langkah Untuk Mengadakan"
+   },
+   {
+    "id": "4",
+    "t": "Desolasi, Konsolasi dan After Glow"
+   }
+  ]
+ }
+]
