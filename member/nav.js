@@ -216,7 +216,7 @@
           'html body .sitenav .sn-nama span{overflow:hidden;text-overflow:ellipsis}' +
           'html body .sitenav .sn-nama i{flex:none;width:8px;height:8px;border-radius:50%;background:#3ecf6e}' +
           'html body .sitenav a.sn-keluar{background:#1d1012;color:#f1d27a;cursor:pointer}html body .sitenav a.sn-keluar:hover{background:#3a2427;color:#fff}' +
-          '@media(max-width:480px){html body .sitenav .sn-nama{max-width:96px;font-size:13px;padding:0 2px 0 4px;gap:5px}html body .sitenav .sn-akun{padding-left:2px}}';
+          '@media(max-width:600px){html body .sitenav .sn-nama{display:none}html body .sitenav .sn-akun{padding-left:2px}}';
         document.head.appendChild(gk);
       }
       var nama = namaAkun(akses);

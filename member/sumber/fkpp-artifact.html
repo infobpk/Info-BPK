@@ -186,6 +186,7 @@ a[href^="https://wa.me/"],a[href^="https://wa.me/"].tel,a[href^="https://wa.me/"
 @media(min-width:901px){
 .wrap{max-width:1480px}.lay{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 32px;margin-top:22px;align-items:start}
 .side{align-self:stretch;border-right:1px solid var(--line);padding-right:22px}
+.side .sstick{position:sticky;top:calc(var(--snh,0px) + 16px)}.side .sstick .tabs{position:static}
 .side .tabs{flex-direction:column;flex-wrap:nowrap;margin-top:0;gap:6px;overflow:visible;position:sticky;top:16px}
 .side .tabs a{border-radius:12px;justify-content:flex-start;padding:10px 14px;line-height:1.3}
 .main{min-width:0}.main>.yrrow{margin-top:0}.main table.stack{display:block;overflow-x:auto}
@@ -197,7 +198,10 @@ a[href^="https://wa.me/"],a[href^="https://wa.me/"].tel,a[href^="https://wa.me/"
 h1.ttl{display:flex;align-items:center;gap:16px}.ttl .logo{flex:none;display:block;height:clamp(60px,9vw,84px)}.ttl .logo img{height:100%;width:auto;max-width:none;display:block}@media(prefers-color-scheme:dark){.ttl .logo img{filter:invert(1)}}
 .hdr{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px}.hdr .stamp{margin:0;padding-top:.5em}
 .pfoto{object-fit:cover;padding:0;border:3px solid rgba(255,255,255,.85);background:#fff;width:120px;height:120px}.card-top{flex-wrap:nowrap}.card-top>.who{min-width:0;flex:1}@media(max-width:600px){.card-top{gap:14px;align-items:flex-start}.pfoto{width:84px;height:84px}.card-top .mono:not(.pfoto){width:60px;height:60px;font-size:22px}}
-</style></head><body>
+</style><style>.gsrch{margin:0 0 14px}.gsrch label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 6px}.gsrch input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.gsrch input:focus{outline:2px solid var(--tg,#1f7a4d);outline-offset:1px}
+html body label.gq-asal,html body .gq-asal{display:none!important}
+@media(max-width:900px){.side .sstick{position:static}.gsrch label{display:none}.gsrch{margin:0 0 10px}}</style>
+</head><body>
 <div class="dlg" id="fdlg" hidden><div class="dlg-box fbox" role="dialog" aria-modal="true" aria-labelledby="fdlg-h"><img id="fdlg-i" alt=""><h4 id="fdlg-h"></h4><button type="button" class="dlg-x" id="fdlg-x">Tutup</button></div></div>
 <div class="dlg" id="stdlg" hidden><div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="stdlg-h"><h4 id="stdlg-h"></h4><div id="stdlg-b"></div><button type="button" class="dlg-x" id="stdlg-x">Tutup</button></div></div>
 <div class="wrap">
@@ -207,6 +211,7 @@ h1.ttl{display:flex;align-items:center;gap:16px}.ttl .logo{flex:none;display:blo
   </div>
   <div class="lay">
   <aside class="side">
+  <div class="sstick"><div class="gsrch"><label for="gq">Cari</label><input id="gq" type="search" autocomplete="off" placeholder="Cari…"></div>
   <nav class="tabs" aria-label="Tampilan"><a href="#kompetensi" id="t-komp">Daftar pengajar</a><div class="kside" id="fb-komp" hidden><div class="picker" id="fp-komp"></div></div><a href="#profil" id="t-profil">Profil pengajar</a><div class="kside" id="fb-profil" hidden><div class="picker" id="fp-profil"></div></div><a href="#koordinator-dekenat" id="t-kdek" hidden>Koordinator Dekenat</a><a href="#koordinator-pd" id="t-koor" hidden>Koordinator PD</a><a href="#statistik" id="t-stat">Statistik</a><a href="#jumlah" id="t-jml">Pewarta &amp; pengajar</a><div class="kside" id="fb-jml" hidden><div class="picker" id="fp-jml"></div></div><a href="#seminar" id="t-sem">Seminar</a><div class="kside" id="fb-sem" hidden><div class="picker" id="fp-sem"></div></div><a href="#data-pd" id="t-dpd">Data PD</a><div class="kside" id="fb-dpd" hidden><div class="picker" id="fp-dpd"></div></div><a href="#jadwal" id="t-jdw">Jadwal hari ini</a><a href="#tambah" id="t-add" hidden>Tambah perutusan</a></nav>
   </aside>
   <div class="main">
@@ -1101,10 +1106,15 @@ function route() {
   $('t-profil').setAttribute('aria-current', v === 'profil' ? 'page' : 'false');
   $('t-koor').setAttribute('aria-current', v === 'koor' ? 'page' : 'false');
   $('yr').closest('label').style.display = (v === 'koor' || v === 'kdek' || v === 'jdw' || v === 'jml' || v === 'add') ? 'none' : '';
-  KV = v; placeKF();
+  KV = v; placeKF(); if (typeof gqSync === 'function') gqSync();
   $('yrnote').hidden = v !== 'dpd'; $('pcount').hidden = v === 'dpd';
   if (v === 'komp') renderK(); else if (v === 'koor') renderO(); else if (v === 'kdek') renderD(); else if (v === 'stat') renderS(); else if (v === 'jdw') renderJ(); else if (v === 'jml') renderW(); else if (v === 'sem') renderM(); else if (v === 'dpd') renderP(); else render();
 }
+/* Kotak cari kiri atas: mencari di tab yang sedang dibuka (kotak cari per tab disembunyikan). */
+var GQ = { komp: 'kq', profil: 'q', stat: 'sq', jml: 'wq', dpd: 'pq', koor: 'oq', kdek: 'dq' };
+Object.values(GQ).forEach((id) => { const l = $(id) && $(id).closest('label'); if (l) l.classList.add('gq-asal'); });
+function gqSync() { const id = GQ[KV], g = $('gq'); g.placeholder = id ? $(id).placeholder : 'Cari nama pengajar…'; if (document.activeElement !== g || id) g.value = id ? $(id).value : ''; g.setAttribute('aria-label', 'Cari: ' + g.placeholder.replace('…', '')); }
+$('gq').addEventListener('input', () => { const g = $('gq'), id = GQ[KV]; if (!id) { $('kq').value = g.value; location.hash = 'kompetensi'; return; } const el = $(id); el.value = g.value; el.dispatchEvent(new Event('input', { bubbles: true })); });
 $('yr').addEventListener('change', route);
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
 $('q').addEventListener('input', () => { render(); });
