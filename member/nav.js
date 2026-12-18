@@ -2,10 +2,10 @@
    - Belum login (umum): Beranda, Kalender Kegiatan, Pewarta & Pengajar, dan tarik-turun "Halaman Khusus"
      (Koordinator, Harian, Tim FKPP, Admin; membukanya akan meminta login).
    - Sudah login, sesuai akses akun:
-       Koordinator : Beranda, Kalender Kegiatan (umum), Pewarta (Koordinator)
-       Harian      : Beranda, Pewarta (Koordinator), Kalender (Harian)
-       Tim FKPP    : Beranda, Kalender Kegiatan (umum), Pewarta (Tim)
-       Admin       : Beranda, Kalender (Harian), Pewarta (Tim), Struktur, Koordinator, Unggah Data
+       Koordinator : Beranda, Kalender Kegiatan (umum), Koordinator
+       Harian      : Beranda, Koordinator, Harian
+       Tim FKPP    : Beranda, Kalender Kegiatan (umum), Tim FKPP
+       Admin       : Beranda, Harian, Tim FKPP, Struktur, Koordinator, Unggah Data
      Semua akun member juga mendapat "Struktur" (member/struktur/, dengan nomor WA). Umum: struktur/ tanpa nomor WA.
      Semua akun: nama akun yang sedang login dan tombol "Keluar" di ujung kanan.
      Menekan "Keluar" memunculkan konfirmasi dulu (Batal / Keluar).
@@ -68,9 +68,9 @@
   }
 
   var KAL_UMUM = { path: 'kalender/', l: 'Kalender Kegiatan', s: 'Kalender' };
-  var KAL_HARIAN = { path: 'member/harian/', l: 'Kalender (Harian)', s: 'Kalender' };
-  var PEW_KOOR = { path: 'member/koordinator/', l: 'Pewarta (Koordinator)', s: 'Pewarta' };
-  var PEW_TIM = { path: 'member/fkpp/', l: 'Pewarta (Tim)', s: 'Pewarta' };
+  var KAL_HARIAN = { path: 'member/harian/', l: 'Harian', s: 'Harian' };
+  var PEW_KOOR = { path: 'member/koordinator/', l: 'Koordinator', s: 'Koordinator' };
+  var PEW_TIM = { path: 'member/fkpp/', l: 'Tim FKPP', s: 'Tim FKPP' };
   var KOORDINATOR = { path: 'member/koordinator/', l: 'Koordinator', s: 'Koordinator' };
   var UNGGAH = { path: 'member/admin/', l: 'Unggah Data', s: 'Unggah' };
   var STRUKTUR = { path: 'member/struktur/', l: 'Struktur', s: 'Struktur' };   // versi member: dengan nomor WA
