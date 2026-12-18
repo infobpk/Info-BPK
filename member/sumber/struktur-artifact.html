@@ -48,7 +48,6 @@ a{color:inherit}
     <p>Periode 2025–2028</p>
     <div class="bar">
       <nav class="tabs"><a href="#bpk" id="t-bpk">Pengurus BPK</a><a href="#pd" id="t-pd">Pengurus PD</a></nav>
-      <div class="srch"><input id="q" type="search" placeholder="Cari nama, PD, paroki…" aria-label="Cari"></div>
     </div>
   </div>
 </header>
@@ -97,7 +96,37 @@ a{color:inherit}
 .hide{display:none!important}
 mark{background:#ffe08a;color:#1b1414;border-radius:3px}
 </style>
-<main id="v-bpk" class="band"><div class="wrap" id="bpk"></div></main>
+<style>
+.lay{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;align-items:start}
+.side{position:sticky;top:calc(var(--snh,52px) + 16px);max-height:calc(100vh - var(--snh,52px) - 32px);overflow:auto;padding:2px 2px 12px;scrollbar-width:thin}
+.side .sl{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 6px}
+.side input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.side input:focus{outline:2px solid var(--red2);outline-offset:1px}
+.cnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.cnt div{border-top:3px solid var(--red2);padding-top:6px}
+.cnt b{display:block;font-size:28px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.cnt span{color:var(--mut);font-size:13px;line-height:1.25;display:block;margin-top:3px}
+.pil{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:10px}
+.pil button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.pil button small{color:var(--mut);font-variant-numeric:tabular-nums}
+.pil button:hover{background:var(--card)}
+.pil button[aria-pressed=true]{background:var(--red);color:#fff}.pil button[aria-pressed=true] small{color:#f3d3d7}
+.kosong{color:var(--mut);padding:24px 0}
+.bid.cari .bc::before{display:none}
+@media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr);gap:16px}
+ .side{top:var(--snh,52px);z-index:5;max-height:none;overflow:visible;background:var(--bg);padding:10px 0;margin:0 -2px;border-bottom:1px solid var(--line)}
+ .side .sl{display:none}.cnt{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0}.cnt div{border:0;padding:0}.cnt b{display:inline;font-size:15px}.cnt span{display:inline;margin:0 0 0 4px}
+ .pil{flex-direction:row;overflow-x:auto;border:0;padding:0;gap:6px;scrollbar-width:none}.pil button{flex:none;width:auto;min-height:36px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}}
+</style>
+<div class="band isi"><div class="wrap lay">
+<aside class="side" aria-label="Cari dan jumlah">
+  <label class="sl" for="q">Cari</label>
+  <input id="q" type="search" autocomplete="off" aria-label="Cari">
+  <div class="cnt" id="cnt" aria-live="polite"></div>
+  <div class="pil" id="pil" role="group" aria-label="Pilihan"></div>
+</aside>
+<div>
+<div id="v-bpk"><div id="bpk"></div></div>
 
 <style>
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:28px}
@@ -127,7 +156,9 @@ td .sub{display:block;color:var(--mut);font-size:13px}
 .note{color:var(--mut);font-size:14px;margin-top:24px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}.no{width:auto}}
 </style>
-<main id="v-pd" class="band hide"><div class="wrap" id="pd"></div></main>
+<div id="v-pd" class="hide"><div id="pd"></div></div>
+</div>
+</div></div>
 
 <script>
 {
@@ -141,50 +172,74 @@ const wa=n=>{if(!n)return'';const d=n.replace(/\D/g,'');
  if(!g)return`<span class="wa bad" title="Nomor di sheet asli tidak lengkap atau formatnya tidak dikenal">${esc(n)} <em>perlu dicek</em></span>`;
  return`<a class="wa" href="https://wa.me/${d}">${g}</a>`};
 const S=D.struct;
-const F={"Harry Sulistyo, Pr": "foto/harry-sulistyo-pr.webp", "Chandra Tjen": "foto/chandra-tjen.webp", "Juswanto Prananto": "foto/juswanto-prananto.webp", "Ferdie Soethiono": "foto/ferdie-soethiono.webp", "Lilik Krisiawati": "foto/lilik-krisiawati.webp", "Rachmat Hoesin": "foto/rachmat-hoesin.webp", "Greeny Savitri Dewayanti": "foto/greeny-savitri-dewayanti.webp", "Elis Asni": "foto/elis-asni.webp", "Lusia Tungadi": "foto/lusia-tungadi.webp", "Novalasa Bungakarna": "foto/novalasa-bungakarna.webp", "Patrick Moniaga": "foto/patrick-moniaga.webp", "Stanley Christianto Budihardja": "foto/stanley-christianto-budihardja.webp", "Then Fariati": "foto/then-fariati.webp", "Emmy Sriharjanti": "foto/emmy-sriharjanti.webp", "Luciana Widjaja": "foto/luciana-widjaja.webp", "Alacogue Yuni Astuti": "foto/alacogue-yuni-astuti.webp", "Cung Mu Liong": "foto/cung-mu-liong.webp", "Pinarwan Tenardi": "foto/pinarwan-tenardi.webp", "Hiu Kurniawan": "foto/hiu-kurniawan.webp", "Irma Hoesan": "foto/irma-hoesan.webp", "Lenny Setiawati": "foto/lenny-setiawati.webp", "Sri Wahyuni": "foto/sri-wahyuni.webp", "Ekahananta Dhanardaya": "foto/ekahananta-dhanardaya.webp", "Hariyanto Soetarso": "foto/hariyanto-soetarso.webp", "Victor Wei": "foto/victor-wei.webp", "Christian Muliadi": "foto/christian-muliadi.webp", "Prihandana Prasetiawan": "foto/prihandana-prasetiawan.webp", "John Purnomo Budihardjo": "foto/john-purnomo-budihardjo.webp", "Ignatius Susanto": "foto/ignatius-susanto.webp", "Susan Hartanto": "foto/susan-hartanto.webp", "Welly Rossall": "foto/welly-rossall.webp", "Ronald Suwandi": "foto/ronald-suwandi.webp", "Anne Theopelus": "foto/anne-theopelus.webp", "Denny Suliawan": "foto/denny-suliawan.webp", "Eleonora Rosa": "foto/eleonora-rosa.webp", "William Edgard": "foto/william-edgard.webp", "Arlianti Tedjakusuma": "foto/arlianti-tedjakusuma.webp", "Rita Wijaya": "foto/rita-wijaya.webp", "Mella": "foto/mella.webp", "Petrus Trirahardjo": "foto/petrus-trirahardjo.webp", "Marthadiyana": "foto/marthadiyana.webp", "Novia Fransiska Sesio": "foto/novia-fransiska-sesio.webp", "Septy Mellia (Sisca Susilo)": "foto/septy-mellia-sisca-susilo.webp", "Edi Susilo": "foto/edi-susilo.webp", "Astria Pririzka Gunawan (Atiek)": "foto/astria-pririzka-gunawan-atiek.webp", "Okie Imanto": "foto/okie-imanto.webp", "Siska Setiadarma": "foto/siska-setiadarma.webp", "Jequlin Rikoni": "foto/jequlin-rikoni.webp", "Paskalina PN Singara": "foto/paskalina-pn-singara.webp", "Budiyanto Delima": "foto/budiyanto-delima.webp", "Ninik Prajitno": "foto/ninik-prajitno.webp", "Tri Yudha Kasman": "foto/tri-yudha-kasman.webp", "Daniel Julius Wijaya": "foto/daniel-julius-wijaya.webp", "Hanny Saputri": "foto/hanny-saputri.webp", "Joseph Fransisco": "foto/joseph-fransisco.webp", "Augustine Jennifer Lie": "foto/augustine-jennifer-lie.webp", "Adrian Wijaya": "foto/adrian-wijaya.webp", "Reynaldi Tanjaya": "foto/reynaldi-tanjaya.webp", "Johanna Kaspar": "foto/johanna-kaspar.webp", "Ian Danarko": "foto/ian-danarko.webp", "Try Sulysto": "foto/try-sulysto.webp", "Claudia Valentina": "foto/claudia-valentina.webp", "Givy Gisela": "foto/givy-gisela.webp", "Steffin Angkarian": "foto/steffin-angkarian.webp", "Marshiani Jessica": "foto/marshiani-jessica.webp", "Ignasius Rian": "foto/ignasius-rian.webp", "Claudio Timotius Kambey": "foto/claudio-timotius-kambey.webp", "Calmness Felia Halim": "foto/calmness-felia-halim.webp", "Chintya Kusuma Dewi": "foto/chintya-kusuma-dewi.webp", "Krisnanda Andhika Svara": "foto/krisnanda-andhika-svara.webp", "Sherly Septiani Suryadi": "foto/sherly-septiani-suryadi.webp", "Bunjamin": "foto/bunjamin.webp", "Diana Setjadi": "foto/diana-setjadi.webp"};
+const F={"Harry Sulistyo, Pr": "foto/harry-sulistyo-pr.webp", "Vinsensius Chandra Tjen": "foto/chandra-tjen.webp", "Juswanto Prananto": "foto/juswanto-prananto.webp", "Ferdie Soethiono": "foto/ferdie-soethiono.webp", "Lilik Krisiawati": "foto/lilik-krisiawati.webp", "Rachmat Hoesin": "foto/rachmat-hoesin.webp", "Greeny Savitri Dewayanti": "foto/greeny-savitri-dewayanti.webp", "Elis Asni": "foto/elis-asni.webp", "Lusia Tungadi": "foto/lusia-tungadi.webp", "Novalasa Bungakarna": "foto/novalasa-bungakarna.webp", "Patrick Moniaga": "foto/patrick-moniaga.webp", "Stanley Christianto Budihardja": "foto/stanley-christianto-budihardja.webp", "Then Fariati": "foto/then-fariati.webp", "Emmy Sriharjanti": "foto/emmy-sriharjanti.webp", "Luciana Widjaja": "foto/luciana-widjaja.webp", "Alacogue Yuni Astuti": "foto/alacogue-yuni-astuti.webp", "Cung Mu Liong": "foto/cung-mu-liong.webp", "Pinarwan Tenardi": "foto/pinarwan-tenardi.webp", "Hiu Kurniawan": "foto/hiu-kurniawan.webp", "Irma Hoesan": "foto/irma-hoesan.webp", "Lenny Setiawati": "foto/lenny-setiawati.webp", "Sri Wahyuni": "foto/sri-wahyuni.webp", "Ekahananta Dhanardaya": "foto/ekahananta-dhanardaya.webp", "Hariyanto Soetarso": "foto/hariyanto-soetarso.webp", "Victor Wei": "foto/victor-wei.webp", "Christian Muliadi": "foto/christian-muliadi.webp", "Prihandana Prasetiawan": "foto/prihandana-prasetiawan.webp", "John Purnomo Budihardjo": "foto/john-purnomo-budihardjo.webp", "Ignatius Susanto": "foto/ignatius-susanto.webp", "Susan Hartanto": "foto/susan-hartanto.webp", "Welly Rossall": "foto/welly-rossall.webp", "Ronald Suwandi": "foto/ronald-suwandi.webp", "Anne Theopelus": "foto/anne-theopelus.webp", "Denny Suliawan": "foto/denny-suliawan.webp", "Eleonora Rosa": "foto/eleonora-rosa.webp", "William Edgard": "foto/william-edgard.webp", "Arlianti Tedjakusuma": "foto/arlianti-tedjakusuma.webp", "Rita Wijaya": "foto/rita-wijaya.webp", "Mella": "foto/mella.webp", "Petrus Trirahardjo": "foto/petrus-trirahardjo.webp", "Marthadiyana": "foto/marthadiyana.webp", "Novia Fransiska Sesio": "foto/novia-fransiska-sesio.webp", "Septy Mellia (Sisca Susilo)": "foto/septy-mellia-sisca-susilo.webp", "Edi Susilo": "foto/edi-susilo.webp", "Astria Pririzka Gunawan (Atiek)": "foto/astria-pririzka-gunawan-atiek.webp", "Okie Imanto": "foto/okie-imanto.webp", "Siska Setiadarma": "foto/siska-setiadarma.webp", "Jequlin Rikoni": "foto/jequlin-rikoni.webp", "Paskalina PN Singara": "foto/paskalina-pn-singara.webp", "Budiyanto Delima": "foto/budiyanto-delima.webp", "Ninik Prajitno": "foto/ninik-prajitno.webp", "Tri Yudha Kasman": "foto/tri-yudha-kasman.webp", "Daniel Julius Wijaya": "foto/daniel-julius-wijaya.webp", "Hanny Saputri": "foto/hanny-saputri.webp", "Joseph Fransisco": "foto/joseph-fransisco.webp", "Augustine Jennifer Lie": "foto/augustine-jennifer-lie.webp", "Adrian Wijaya": "foto/adrian-wijaya.webp", "Reynaldi Tanjaya": "foto/reynaldi-tanjaya.webp", "Johanna Kaspar": "foto/johanna-kaspar.webp", "Ian Danarko": "foto/ian-danarko.webp", "Try Sulysto": "foto/try-sulysto.webp", "Claudia Valentina": "foto/claudia-valentina.webp", "Givy Gisela": "foto/givy-gisela.webp", "Steffin Angkarian": "foto/steffin-angkarian.webp", "Marshiani Jessica": "foto/marshiani-jessica.webp", "Ignasius Rian": "foto/ignasius-rian.webp", "Claudio Timotius Kambey": "foto/claudio-timotius-kambey.webp", "Calmness Felia Halim": "foto/calmness-felia-halim.webp", "Chintya Kusuma Dewi": "foto/chintya-kusuma-dewi.webp", "Krisnanda Andhika Svara": "foto/krisnanda-andhika-svara.webp", "Sherly Septiani Suryadi": "foto/sherly-septiani-suryadi.webp", "Bunjamin": "foto/bunjamin.webp", "Diana Setjadi": "foto/diana-setjadi.webp"};
 const av=n=>F[n]?`<img class="av" src="${(window.BPK_FOTO||'')+F[n]}?v=2" alt="Foto ${esc(n)}" loading="lazy" width="84" height="84">`:'<span class="av"></span>';
-const node=(p,cls='')=>`<div class="node ${cls}" data-s="${esc((p.nama+' '+p.jab).toLowerCase())}">${av(p.nama)}<div class="j">${esc(p.jab)}</div><div class="n">${esc(p.nama)}</div>${wa(p.wa)}</div>`;
-const rowp=p=>`<div class="pp ph" data-s="${esc((p.nama+' '+p.jab).toLowerCase())}">${av(p.nama)}<div class="tx"><span class="j">${esc(p.jab)}</span><span class="n">${esc(p.nama)}</span>${wa(p.wa)}</div></div>`;
-const grp=(t,ps)=>`<div class="grp"><h3>${t}</h3>${ps.map(p=>`<div class="row ph" data-s="${esc((p.nama+' '+p.jab).toLowerCase())}">${av(p.nama)}<div class="tx"><span class="j">${esc(p.jab)}</span><span class="n">${esc(p.nama)}</span>${wa(p.wa)}</div></div>`).join('')}</div>`;
-document.getElementById('bpk').innerHTML=
- `<div class="tier">${node(S.pembina[0],'lead')}</div><div class="vl"></div>
+const nz=x=>String(x??'').toLowerCase().replace(/\s+/g,' ').trim();
+const HR=['senin','selasa','rabu','kamis','jumat','sabtu','minggu'];
+const hari=j=>HR.filter(h=>nz(j).includes(h)).join(' ');
+const $=id=>document.getElementById(id);
+const node=(p,cls='')=>`<div class="node org ${cls}" data-n="${esc(nz(p.nama))}">${av(p.nama)}<div class="j">${esc(p.jab)}</div><div class="n">${esc(p.nama)}</div>${wa(p.wa)}</div>`;
+const rowp=p=>`<div class="pp ph org" data-n="${esc(nz(p.nama))}">${av(p.nama)}<div class="tx"><span class="j">${esc(p.jab)}</span><span class="n">${esc(p.nama)}</span>${wa(p.wa)}</div></div>`;
+const grp=(t,ps)=>`<div class="grp" data-u="${esc(nz(t))}"><h3>${t}</h3>${ps.map(p=>`<div class="row ph org" data-n="${esc(nz(p.nama))}">${av(p.nama)}<div class="tx"><span class="j">${esc(p.jab)}</span><span class="n">${esc(p.nama)}</span>${wa(p.wa)}</div></div>`).join('')}</div>`;
+$('bpk').innerHTML=
+ `<section id="b-inti"><div class="tier">${node(S.pembina[0],'lead')}</div><div class="vl"></div>
   <div class="tier">${S.pembina.slice(1).map(p=>node(p)).join('')}</div><div class="vl"></div>
   <div class="tier">${S.inti.map((p,i)=>node(p,i?'':'lead')).join('')}</div><div class="vl"></div>
   <div class="pair">${grp('Sekretariat',S.sekr)}${grp('Bendahara',S.bend)}</div>
-  <div class="vl"></div><div class="rail"></div><div class="gap"></div>
-  <div class="bid">${S.bidang.map((b,i)=>`<section class="bc"><div class="bh" data-s="${esc((b.ketua.nama+' '+b.nama).toLowerCase())}"><div class="k">Bidang ${i+1}</div><h2>${esc(b.nama)}</h2><div class="ph">${av(b.ketua.nama)}<div class="tx"><div class="j" style="font-size:13px;color:var(--mut)">${esc(b.ketua.jab)}</div><div class="n">${esc(b.ketua.nama)}</div>${wa(b.ketua.wa)}</div></div></div>
-   ${b.unit.map(u=>`<div class="un"><h4>${esc(u.u)}${u.full?`<small>${esc(u.full)}</small>`:''}</h4>${u.p.map(rowp).join('')}</div>`).join('')}</section>`).join('')}</div>`;
+  <div class="vl lj"></div><div class="rail lj"></div><div class="gap lj"></div></section>
+  <div class="bid">${S.bidang.map((b,i)=>`<section class="bc" id="b-${i}" data-b="${esc(nz(b.nama+' '+(b.sub||'')))}"><div class="bh" data-n="${esc(nz(b.ketua.nama))}"><div class="k">Bidang ${i+1}</div><h2>${esc(b.nama)}</h2><div class="ph">${av(b.ketua.nama)}<div class="tx"><div class="j" style="font-size:13px;color:var(--mut)">${esc(b.ketua.jab)}</div><div class="n">${esc(b.ketua.nama)}</div>${wa(b.ketua.wa)}</div></div></div>
+   ${b.unit.map(u=>`<div class="un" data-u="${esc(nz(u.u+' '+(u.full||'')))}"><h4>${esc(u.u)}${u.full?`<small>${esc(u.full)}</small>`:''}</h4>${u.p.map(rowp).join('')}</div>`).join('')}</section>`).join('')}</div>
+  <p class="kosong hide" id="b-kosong">Tidak ada pengurus yang cocok.</p>`;
 
 const A=D.areas;
 const TT={'DEKENAT PUSAT':'Dekenat Pusat','DEKENAT UTARA':'Dekenat Utara','DEKENAT SELATAN':'Dekenat Selatan','DEKENAT TIMUR':'Dekenat Timur','DEKENAT BARAT I':'Dekenat Barat I','DEKENAT BARAT II':'Dekenat Barat II','BEKASI':'Dekenat Bekasi','DEKENAT TANGERANG-1':'Dekenat Tangerang 1','DEKENAT TANGERANG-2':'Dekenat Tangerang 2','KOMUNITAS':'Komunitas','Kategorial':'Kategorial','PERDUKI':'Perduki','OMPKK':'OMPKK','PD Kampus':'PD Kampus'};
 const title=a=>TT[a.area]||a.area;
-const slug=a=>'a-'+a.area.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const total=A.reduce((s,a)=>s+a.pd.length,0);
-const dek=A.filter(a=>/DEKENAT|BEKASI/.test(a.area));
-const pdDek=dek.reduce((s,a)=>s+a.pd.length,0);
+const isDek=a=>/DEKENAT|BEKASI/.test(a.area);
 const per=(lbl,ps)=>ps&&ps.length?`<div class="r"><i>${lbl}</i>${ps.map(p=>`<b>${esc(p.n)}</b> ${wa(p.wa)}${p.extra?' <span class="wa">(dekenat tidak tertulis)</span>':''}`).join('<br>')}</div>`:'';
-document.getElementById('pd').innerHTML=
- `<div class="sum"><div><b>${total}</b><span>PD, komunitas & kelompok</span></div><div><b>${dek.length}</b><span>dekenat</span></div><div><b>${pdDek}</b><span>PD parokial</span></div><div><b>${A.length-dek.length}</b><span>kelompok non-dekenat</span></div></div>
-  <nav class="jump">${A.map(a=>`<a href="#pd" data-go="${slug(a)}">${esc(title(a))}</a>`).join('')}</nav>`+
- A.map(a=>{const rich=a.pd.some(p=>p.koord);return `<section class="ar" id="${slug(a)}"><div class="ah"><h2>${esc(title(a))} <span class="wa">· ${a.pd.length}</span></h2>
+$('pd').innerHTML=A.map((a,ai)=>{const rich=a.pd.some(p=>p.koord);const hn=[a.koord,...(a.fk||[]).map(x=>x.n),...(a.fkm||[]).map(x=>x.n)].join(' ');
+  return `<section class="ar" id="a-${ai}" data-a="${ai}" data-h="${esc(nz(hn))}"><div class="ah"><h2>${esc(title(a))} <span class="wa ca">· ${a.pd.length}</span></h2>
    ${a.koord?per('Koordinator',[{n:a.koord,wa:a.koord_wa}]):''}${per('FKPPD',a.fk)}${per('FKPMD',a.fkm)}</div>
    ${rich?`<div class="scroll"><table class="stack"><thead><tr><th>No</th><th>Nama PD</th><th>Koordinator</th><th>Jadwal</th><th>Moderator</th></tr></thead><tbody>
-   ${a.pd.map((p,i)=>`<tr data-s="${esc([p.nama,p.paroki,p.koord,p.mod].join(' ').toLowerCase())}"><td class="no" data-l="No">${i+1}</td><td class="nm" data-l="Nama PD">${esc(p.nama)}${p.paroki?`<span class="sub">Paroki ${esc(p.paroki)}</span>`:''}</td><td data-l="Koordinator">${p.koord?esc(p.koord)+'<br>'+wa(p.wa):'<span class="empty">Belum diisi</span>'}</td><td data-l="Jadwal">${esc(p.jadwal)}</td><td data-l="Moderator">${p.mod?esc(p.mod)+(p.mod_wa?'<br>'+wa(p.mod_wa):''):''}</td></tr>`).join('')}</tbody></table></div>`
-   :`<ul class="chips">${a.pd.map(p=>`<li data-s="${esc(p.nama.toLowerCase())}">${esc(p.nama)}</li>`).join('')}</ul>`}</section>`}).join('');
+   ${a.pd.map((p,i)=>`<tr data-n="${esc(nz([p.nama,p.koord,p.mod,hari(p.jadwal)].join(' ')))}"><td class="no" data-l="No">${i+1}</td><td class="nm" data-l="Nama PD">${esc(p.nama)}${p.paroki?`<span class="sub">Paroki ${esc(p.paroki)}</span>`:''}</td><td data-l="Koordinator">${p.koord?esc(p.koord)+'<br>'+wa(p.wa):'<span class="empty">Belum diisi</span>'}</td><td data-l="Jadwal">${esc(p.jadwal)}</td><td data-l="Moderator">${p.mod?esc(p.mod)+(p.mod_wa?'<br>'+wa(p.mod_wa):''):''}</td></tr>`).join('')}</tbody></table></div>`
+   :`<ul class="chips">${a.pd.map(p=>`<li data-n="${esc(nz(p.nama))}">${esc(p.nama)}</li>`).join('')}</ul>`}</section>`}).join('')+'<p class="kosong hide" id="p-kosong">Tidak ada PD yang cocok.</p>';
 
-document.getElementById('pd').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();document.getElementById(g.dataset.go)?.scrollIntoView({behavior:'smooth'})});
-
-const show=()=>{const v=location.hash==='#pd'?'pd':'bpk';for(const k of['bpk','pd']){document.getElementById('v-'+k).classList.toggle('hide',k!==v);document.getElementById('t-'+k).toggleAttribute('aria-current',k===v);if(k===v)document.getElementById('t-'+k).setAttribute('aria-current','page')}};
+/* ---- cari, pilihan & jumlah (kolom kiri) ---- */
+const q=$('q'),V={bpk:{q:'',pil:'all'},pd:{q:'',pil:'all'}};let tab='bpk';
+const PH={bpk:'Cari nama, bidang, atau seksi…',pd:'Cari nama, PD, atau hari…'};
+const cocok=(s,t)=>!t||s.includes(t);
+function cariBPK(){const t=nz(V.bpk.q),sel=V.bpk.pil;let np=0,nb=0;const L=[];
+  const inti=$('b-inti'),intiOn=sel==='all'||sel==='inti';let ni=0;
+  inti.querySelectorAll('.org').forEach(el=>{const g=el.closest('.grp'),ok=intiOn&&(cocok(el.dataset.n,t)||(g&&cocok(g.dataset.u,t)&&!!t));el.classList.toggle('hide',!ok);if(ok)ni++});
+  inti.querySelectorAll('.grp,.tier,.pair').forEach(x=>x.classList.toggle('hide',!x.querySelector('.org:not(.hide)')));
+  inti.querySelectorAll('.vl').forEach(x=>x.classList.toggle('hide',!!t));
+  inti.querySelectorAll('.lj').forEach(x=>x.classList.toggle('hide',!!t||sel!=='all'));
+  inti.classList.toggle('hide',!ni);np+=ni;L.push(['inti','Pengurus inti',ni]);
+  document.querySelectorAll('.bc').forEach((bc,i)=>{const bm=!!t&&bc.dataset.b.includes(t);let n=0;
+    const k=bc.querySelector('.bh'),km=!t||bm||k.dataset.n.includes(t);k.querySelector('.ph').classList.toggle('hide',!km);if(km)n++;
+    bc.querySelectorAll('.un').forEach(u=>{const um=bm||(!!t&&u.dataset.u.includes(t));let a=0;u.querySelectorAll('.org').forEach(el=>{const ok=!t||um||el.dataset.n.includes(t);el.classList.toggle('hide',!ok);if(ok)a++});u.classList.toggle('hide',!a);n+=a});
+    const on=sel==='all'||sel==='b'+i,vis=on&&(n>0||bm);bc.classList.toggle('hide',!vis);if(vis){np+=n;nb++}
+    L.push(['b'+i,'Bidang '+(i+1)+' · '+S.bidang[i].nama,(n>0||bm)?n:0])});
+  document.querySelector('.bid').classList.toggle('cari',!!t||sel!=='all');
+  $('b-kosong').classList.toggle('hide',np>0);
+  $('cnt').innerHTML=`<div><b>${np}</b><span>pengurus</span></div><div><b>${nb}</b><span>bidang</span></div>`;
+  return L}
+function cariPD(){const t=nz(V.pd.q),sel=V.pd.pil;let nPD=0,nDek=0,nPar=0,nNon=0;const L=[];
+  document.querySelectorAll('.ar').forEach(s=>{const i=+s.dataset.a,a=A[i],hm=!!t&&s.dataset.h.includes(t);let n=0;
+    s.querySelectorAll('[data-n]').forEach(r=>{const ok=!t||hm||r.dataset.n.includes(t);r.classList.toggle('hide',!ok);if(ok)n++});
+    s.querySelector('.ca').textContent='· '+n;L.push([String(i),title(a),n]);
+    const vis=(sel==='all'||sel===String(i))&&n>0;s.classList.toggle('hide',!vis);
+    if(vis){nPD+=n;if(isDek(a)){nDek++;nPar+=n}else nNon++}});
+  $('p-kosong').classList.toggle('hide',nPD>0);
+  $('cnt').innerHTML=`<div><b>${nPD}</b><span>PD, komunitas &amp; kelompok</span></div><div><b>${nDek}</b><span>dekenat</span></div><div><b>${nPar}</b><span>PD parokial</span></div><div><b>${nNon}</b><span>kelompok non-dekenat</span></div>`;
+  return L}
+function segar(){const L=tab==='pd'?cariPD():cariBPK(),sel=V[tab].pil,tot=L.reduce((x,y)=>x+y[2],0);
+  $('pil').innerHTML=[['all','Semua',tot],...L].map(([k,l,n])=>`<button type="button" data-k="${k}" aria-pressed="${sel===k}"${n||k===sel?'':' disabled style="opacity:.45"'}><span>${esc(l)}</span><small>${n}</small></button>`).join('')}
+$('pil').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;const k=b.dataset.k;V[tab].pil=V[tab].pil===k&&k!=='all'?'all':k;segar();
+  const top=document.querySelector('.isi').getBoundingClientRect().top+scrollY-(innerWidth<=900?0:70);if(scrollY>top)scrollTo({top,behavior:'smooth'})});
+q.addEventListener('input',()=>{V[tab].q=q.value;segar()});
+const show=()=>{tab=location.hash==='#pd'?'pd':'bpk';for(const k of['bpk','pd']){$('v-'+k).classList.toggle('hide',k!==tab);const a=$('t-'+k);if(k===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  q.placeholder=PH[tab];q.setAttribute('aria-label',PH[tab].replace('…',''));q.value=V[tab].q;segar()};
 addEventListener('hashchange',show);show();
-
-const q=document.getElementById('q');
-q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();
- for(const el of document.querySelectorAll('[data-s]'))el.classList.toggle('hide',!!t&&!el.dataset.s.includes(t)&&!(el.classList.contains('bh')));
- for(const s of document.querySelectorAll('.ar'))s.classList.toggle('hide',!!t&&!s.querySelector('[data-s]:not(.hide)')&&!s.querySelector('.ah').textContent.toLowerCase().includes(t));
- for(const s of document.querySelectorAll('.ar')){if(t&&s.querySelector('.ah').textContent.toLowerCase().includes(t))s.querySelectorAll('[data-s]').forEach(x=>x.classList.remove('hide'))}
- for(const u of document.querySelectorAll('.un'))u.classList.toggle('hide',!!t&&!u.querySelector('[data-s]:not(.hide)'));
- for(const b of document.querySelectorAll('.bc'))b.classList.toggle('hide',!!t&&!b.querySelector('.un:not(.hide)')&&!b.querySelector('.bh').dataset.s.includes(t));
-});
 }
 </script>
 </body>
