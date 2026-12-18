@@ -99,7 +99,7 @@ def bangun(data_path):
     m = re.sub(r'<title>([^<]*)</title>', r'<title>\1 (Member)</title>', m, count=1)
     m = m.replace(body, body + '\n' + STICKY + '\n' + nav('../../', True), 1)
     loader = ('<script src="../nav.js?v=%(v)s" defer></script>\n'
-              '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n'
+              '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>\n'
               '<script src="../config.js?v=%(v)s"></script>\n'
               '<script src="../akses.js?v=%(v)s"></script>\n'
               '<script>\n'

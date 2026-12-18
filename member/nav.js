@@ -92,6 +92,7 @@
       alat = localStorage.getItem('bpk-perangkat') || '';
       localStorage.removeItem('bpk-member-auth');
       localStorage.removeItem('bpk-member-akses');
+      for (var i = sessionStorage.length - 1; i >= 0; i--) { var k = sessionStorage.key(i); if (k && k.indexOf('bpk-data-') === 0) sessionStorage.removeItem(k); }
     } catch (e) {}
     var pergi = function () { if (pergi.sudah) return; pergi.sudah = true; location.href = akar; if (sini() === jalur(akar)) location.reload(); };
     if (!token || !C.SUPABASE_URL || !window.fetch) { pergi(); return; }

@@ -188,8 +188,28 @@
     if (window.confirm('Keluar dari akun' + (nama ? ' ' + nama : '') + '?')) keluar();
   }
 
+  // --- Simpanan data sementara di tab ini (sessionStorage) ---
+  // Hilang saat tab ditutup atau saat Keluar. Sebelum dipakai, selalu dicek ke Supabase (kolom kecil "diperbarui"):
+  // kalau akun tidak berhak lagi, Supabase tidak memberi baris itu dan simpanan dibuang.
+  // Batas umur 30 menit: unggahan Harian memakai waktu dari label, jadi unggah ulang dengan label yang sama tidak
+  // mengubah "diperbarui". Setelah 30 menit simpanan diambil ulang penuh.
+  var AWALAN = 'bpk-data-', UMUR = 30 * 60 * 1000;
+  function hapusSimpanan() {
+    try {
+      for (var i = sessionStorage.length - 1; i >= 0; i--) { var k = sessionStorage.key(i); if (k && k.indexOf(AWALAN) === 0) sessionStorage.removeItem(k); }
+    } catch (x) {}
+  }
+  function bacaSimpanan(id, uid) {
+    try { var v = JSON.parse(sessionStorage.getItem(AWALAN + id) || 'null'); return v && v.uid === uid && Date.now() - (v.t || 0) < UMUR ? v : null; } catch (x) { return null; }
+  }
+  function tulisSimpanan(id, uid, d) {
+    try { sessionStorage.setItem(AWALAN + id, JSON.stringify({ uid: uid, t: Date.now(), isi: d.isi, label: d.label, diperbarui: d.diperbarui })); }
+    catch (x) { try { sessionStorage.removeItem(AWALAN + id); } catch (y) {} }
+  }
+
   function keluar() {
     simpanAkses(null);
+    hapusSimpanan();
     jaga.tutup = true;
     var done = function () { location.reload(); };
     var lepas = sb.rpc('lepas_sesi', { p_perangkat: idPerangkat() }).then(function () {}, function () {});
@@ -293,18 +313,24 @@
 
   var sudah = false;
   function lanjut(session) {
-    if (!session) { simpanAkses(null); layarMasuk(); return Promise.resolve(); }
+    if (!session) { simpanAkses(null); hapusSimpanan(); layarMasuk(); return Promise.resolve(); }
     TOKEN = session.access_token || TOKEN;
     if (sudah) return Promise.resolve();
     layarMuat('Memeriksa akses…');
     var user = session.user;
+    UID = user.id;
+    // Tiga permintaan dikirim bersamaan (dulu bergantian): data akun, giliran perangkat, dan data halaman.
+    // Data halaman tetap dijaga Supabase (punya_akses); di sini hanya diambil lebih awal, ditampilkan setelah lolos cek.
+    var giliran = klaim();
+    giliran.catch(function () {});
+    if (HAL_DATA[opsi.hal]) { DULUAN[opsi.hal] = ambilData(opsi.hal); DULUAN[opsi.hal].catch(function () {}); }
     return sb.from('member').select('*').eq('user_id', user.id).maybeSingle().then(function (r) {
       if (r.error) throw r.error;
       var m = r.data || {};
       simpanAkses(m, user.email);
       var boleh = opsi.hal === 'admin' ? (m.admin || m.unggah_harian) : (m[opsi.hal] || m.admin || (opsi.hal === 'harian' && m.unggah_harian) || (opsi.hal === 'koordinator' && (m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis)) || (opsi.hal === 'fkpp' && m.fkpp_tulis) || (opsi.hal === 'struktur' && (m.koordinator || m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis)));
       if (!boleh) { layarTanpaAkses(user.email); return; }
-      var cek = m.admin ? Promise.resolve({ ok: true }) : klaim();
+      var cek = m.admin ? Promise.resolve({ ok: true }) : giliran;
       return cek.then(function (h) {
         if (h && h.ok === false) { layarDipakai(user.email, h, false); return; }
         sudah = true;
@@ -321,11 +347,25 @@
     });
   }
 
-  function ambilData(id) {
+  var HAL_DATA = { harian: 1, koordinator: 1, fkpp: 1, struktur: 1 }, DULUAN = {}, UID = null;
+  function ambilPenuh(id) {
     return sb.from('data_halaman').select('isi,label,diperbarui').eq('id', id).maybeSingle().then(function (r) {
       if (r.error) throw r.error;
-      if (!r.data) throw new Error('Data belum diunggah oleh admin.');
+      if (!r.data) { try { sessionStorage.removeItem(AWALAN + id); } catch (x) {} throw new Error('Data belum diunggah oleh admin.'); }
+      if (UID) tulisSimpanan(id, UID, r.data);
       return r.data;
+    });
+  }
+  function ambilData(id) {
+    if (DULUAN[id]) { var p = DULUAN[id]; delete DULUAN[id]; return p; }
+    var lama = UID ? bacaSimpanan(id, UID) : null;
+    if (!lama) return ambilPenuh(id);
+    // Ada simpanan: cukup tanya waktu pembaruan (kecil). Sama -> pakai simpanan; beda -> ambil ulang.
+    return sb.from('data_halaman').select('label,diperbarui').eq('id', id).maybeSingle().then(function (r) {
+      if (r.error) throw r.error;
+      if (!r.data) { try { sessionStorage.removeItem(AWALAN + id); } catch (x) {} throw new Error('Data belum diunggah oleh admin.'); }
+      if (r.data.diperbarui === lama.diperbarui) return { isi: lama.isi, label: r.data.label, diperbarui: lama.diperbarui };
+      return ambilPenuh(id);
     });
   }
 
@@ -338,7 +378,7 @@
       if (!window.supabase || !window.supabase.createClient) { layarGalat('Pustaka login tidak bisa dimuat. Periksa koneksi internet lalu muat ulang halaman.'); return; }
       sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'bpk-member-auth' } });
       sb.auth.getSession().then(function (r) { return lanjut(r.data && r.data.session); }).catch(function () { layarMasuk(); });
-      sb.auth.onAuthStateChange(function (ev, ses) { TOKEN = ses ? ses.access_token : null; if (ev === 'SIGNED_OUT') { simpanAkses(null); if (sudah) location.reload(); } });
+      sb.auth.onAuthStateChange(function (ev, ses) { TOKEN = ses ? ses.access_token : null; if (ev === 'SIGNED_OUT') { simpanAkses(null); hapusSimpanan(); if (sudah) location.reload(); } });
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', jalan); else jalan();
   }

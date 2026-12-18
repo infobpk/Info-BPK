@@ -26,7 +26,7 @@ AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SUMBER = os.path.join(AKAR, 'pewarta', 'index.html')
 TUJUAN = os.path.join(AKAR, 'member', 'koordinator', 'index.html')
 
-LOADER = r'''<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+LOADER = r'''<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=VERSI"></script>
 <script src="../akses.js?v=VERSI"></script>
 <script>
@@ -187,7 +187,7 @@ NAV_HARIAN = """<style>
 """
 
 SHIM_HARIAN = r"""<script src="../nav.js?v=VERSI" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=VERSI"></script>
 <script src="../akses.js?v=VERSI"></script>
 <script>
@@ -348,7 +348,7 @@ NAV_FKPP = NAV_HARIAN.replace(TAB_HARIAN, TAB_KALENDER + TAB_HARIAN).replace(
     '<a href="./" aria-current="page"><span class="sn-l">Tim FKPP</span><span class="sn-s">FKPP</span></a>')
 
 LOADER_FKPP = r"""<script src="../nav.js?v=VERSI" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=VERSI"></script>
 <script src="../akses.js?v=VERSI"></script>
 <script>

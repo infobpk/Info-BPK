@@ -22,6 +22,17 @@ Kondisi per **18 Des 2026** (data kalender, pewarta, Harian, Koordinator & Tim F
 6. Setelah memperbarui kalender, wajib jalankan `python3 kalender/saring_umum.py` (menyembunyikan kegiatan internal di
    `kalender/sembunyikan.json` dari kalender umum).
 
+## Kecepatan Area Member (`member/akses.js`)
+
+- Cek akun (`member`), giliran perangkat (`klaim_sesi`) dan data halaman (`data_halaman`) dikirim bersamaan.
+- Data halaman disimpan sementara per tab di `sessionStorage` (kunci `bpk-data-<id>`, berisi user id). Sebelum dipakai,
+  halaman hanya meminta kolom `label,diperbarui`; kalau `diperbarui` beda, isi diambil ulang. Simpanan dihapus saat
+  Keluar (akses.js & nav.js) atau sesi habis. Jadi setiap pembaruan data WAJIB mengubah kolom `diperbarui` (`now()`).
+  Simpanan juga kedaluwarsa setelah 30 menit (unggahan Harian memakai waktu dari label).
+- Pustaka Supabase dikunci di `@supabase/supabase-js@2.120.1/dist/umd/supabase.js` dengan `integrity` (SRI). Untuk naik
+  versi: `npm pack @supabase/supabase-js@<versi>`, hitung `openssl dgst -sha384 -binary dist/umd/supabase.js | base64`,
+  lalu ganti di `member/*/index.html`, `member/buat_halaman_member.py`, `member/buat_struktur.py`.
+
 ## Data Tim FKPP (`fkpp`)
 
 Dibangun dengan `member/buat_data_fkpp.py` dari Sheet Tim FKPP (masukan sama dengan paket pewarta):
