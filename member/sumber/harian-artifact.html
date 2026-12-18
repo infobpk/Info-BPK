@@ -136,7 +136,7 @@ button,input,select{font:inherit;color:inherit}
 <section class="filters" id="filtersec" aria-label="Saring kegiatan">
 <h2 class="h-bln" style="margin:0">Cari & saring</h2>
 <div class="chips" id="chips" role="group" aria-label="Bidang"></div>
-<input id="q" type="search" placeholder="Cari nama kegiatan, seksi, ruang…" aria-label="Cari">
+<input id="q" type="search" placeholder="Cari kegiatan atau tanggal…" title="Cari nama kegiatan, seksi, ruang, atau tanggal (mis. 17 Jan, 17/1, Januari, Senin)" aria-label="Cari">
 <select id="seksi" aria-label="Seksi"><option value="">Semua seksi</option></select>
 <select id="tempat" aria-label="Tempat"><option value="">Semua tempat</option></select>
 </section>
@@ -240,8 +240,12 @@ table.kg{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
 .pcl{color:#d92d20;font-weight:700}
 .kg tr.pc td{background:light-dark(#f5b8bc,#5a1a20);border-bottom-color:light-dark(#eba0a5,#6e2229)}.kg tr.pc td:first-child{box-shadow:inset 6px 0 0 #c01622}.kg tbody tr.pc:hover td{background:light-dark(#efa3a8,#6a2027)}
 .kg tfoot td{font-weight:700;background:var(--soft);border-top:1px solid var(--line)}
+.kg tbody tr.klik{cursor:pointer}.kg tbody tr.tsel td{outline:2px solid #c9a227;outline-offset:-2px}
+.kg tr.tbact td{background:light-dark(#fff8e6,#2a2214);padding:10px}.kg tr.tbact .tdb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.kg .tdf{display:inline-block;margin:0 6px 2px 0;padding:1px 8px;border-radius:999px;background:#c01622;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+.tdy{border-radius:999px;padding:6px 14px;min-height:36px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid #c01622;background:#c01622;color:#fff}.tdy.hps{background:light-dark(#e8f4ed,#16281e);color:#1f7a4d;border-color:#1f7a4d}
 .kg .wa{color:#1f7a4d;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:700px){.tw{border:0;overflow:visible}table.kg{min-width:0}.kg thead{display:none}.kg,.kg tbody,.kg tfoot{display:block}.kg tr{display:block;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+@media(max-width:700px){.kg tr.tbact{margin-top:-6px}.kg tr.tbact td{padding:4px 0}.kg tr.tbact td::before{display:none}.kg tbody tr.tsel{outline:2px solid #c9a227}.kg tbody tr.tsel td{outline:0}.tw{border:0;overflow:visible}table.kg{min-width:0}.kg thead{display:none}.kg,.kg tbody,.kg tfoot{display:block}.kg tr{display:block;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}
 .kg td{display:flow-root;border:0;padding:3px 0 3px 6.5em;text-align:left!important}.kg td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--mute);font-size:12px;font-weight:600}.kg td:empty{display:none}.kg td.no{padding-left:0}.kg td.no::before{display:none}.kg tbody tr:hover td{background:none}.kg tfoot tr{background:var(--soft)}.kg tfoot td{background:none}.kg tfoot td:first-child{display:none}.kg tr.pc{background:light-dark(#f5b8bc,#5a1a20);border-color:#c01622;border-left-width:6px}.kg tr.pc td,.kg tr.pc td:first-child,.kg tbody tr.pc:hover td{background:none;box-shadow:none}}
 </style>
 <section class="tb" id="tbsec" hidden aria-label="Tabel kegiatan">
@@ -264,7 +268,7 @@ table.kg{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
 <section class="cek" id="ceksec" hidden aria-label="Kegiatan perlu dicek" aria-live="polite">
 <div class="calhead"><div class="cekbar"><h2 id="cekTitle">Perlu dicek</h2><button id="undo" class="ign2 undo" type="button" title="Batalkan persetujuan terakhir" hidden>↶ Undo</button><button id="aprb" class="ign2 aprb" type="button" aria-controls="aprm" hidden>✓ Sudah disetujui</button><button id="kos" class="ign2 kos" type="button" hidden>Kosongkan</button><span id="kosc" class="kosc" hidden>Kosongkan daftar Sudah disetujui? Persetujuannya tetap berlaku, hanya tidak tercantum lagi di daftar. <button type="button" class="igy" id="kosy">Ya, kosongkan</button> <button type="button" class="ign2" id="kosn">Batal</button></span></div><button class="back" id="cekBack">Kembali ke kalender</button></div>
 <p class="hint" id="cekHint"></p>
-<div class="cekf" id="cekf" role="group" aria-label="Jenis pengecekan"><button class="chip" data-f="all" aria-pressed="true">Semua <small></small></button><button class="chip" data-f="ruang" aria-pressed="false"><i style="background:var(--red)"></i>Ruang bentrok <small></small></button><button class="chip" data-f="jam" aria-pressed="false"><i style="background:var(--flame)"></i>Jam beririsan <small></small></button><button class="chip" data-f="kembar" aria-pressed="false">Isian kembar <small></small></button><button class="chip" data-f="tak" aria-pressed="false">Jam tidak terbaca <small></small></button><button class="chip" data-f="kosong" aria-pressed="false">Jam kosong <small></small></button><button class="chip" data-f="tgl" aria-pressed="false">Tanggal belum jelas <small></small></button></div>
+<div class="cekf" id="cekf" role="group" aria-label="Jenis pengecekan"><button class="chip" data-f="all" aria-pressed="true">Semua <small></small></button><button class="chip" data-f="manual" aria-pressed="false"><i style="background:#c01622"></i>Ditandai dari Tabel <small></small></button><button class="chip" data-f="ruang" aria-pressed="false"><i style="background:var(--red)"></i>Ruang bentrok <small></small></button><button class="chip" data-f="jam" aria-pressed="false"><i style="background:var(--flame)"></i>Jam beririsan <small></small></button><button class="chip" data-f="kembar" aria-pressed="false">Isian kembar <small></small></button><button class="chip" data-f="tak" aria-pressed="false">Jam tidak terbaca <small></small></button><button class="chip" data-f="kosong" aria-pressed="false">Jam kosong <small></small></button><button class="chip" data-f="tgl" aria-pressed="false">Tanggal belum jelas <small></small></button></div>
 <div id="cekList"></div>
 <div id="aprm" class="mdl" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="aprt"><div class="aprh"><b id="aprt">✓ Sudah disetujui</b><button type="button" class="ign2 aprx">✕ Tutup</button></div><div id="aprl"></div></div></div>
 </section>
@@ -377,6 +381,11 @@ function addIg(k){UNDO.push(k);if(REC.ver!==VER)REC={ver:VER,keys:[]};if(!REC.ke
 function unIg(k){const i=UNDO.indexOf(k);if(i>=0)UNDO.splice(i,1);REC.keys=REC.keys.filter(x=>x!==k);PEND=null;const ks=k.split('\n');if(MODE==='db'){ks.forEach(x=>SH.delete(x));push()}else{ks.forEach(x=>LOC.delete(x));saveLoc()}segar()}
 function undoIg(){const k=UNDO.pop();if(!k)return;REC.keys=REC.keys.filter(x=>x!==k);PEND=null;const ks=k.split('\n');if(MODE==='db'){ks.forEach(x=>SH.delete(x));push()}else{ks.forEach(x=>LOC.delete(x));saveLoc()}segar()}
 function segar(){if(!DATA.length)return;hitungCek();render()}
+/* Tanda "Perlu dicek" manual dari tab Tabel (hanya penyetuju). Disimpan bersama di cek/tandai: {keys:[idK kegiatan]}. */
+let TANDA=new Set(),TDR=null,TBSEL=null,TDBUSY=0;
+function simpanTanda(){if(!TDR){lapor('Tanda "Perlu dicek" hanya tampil di layar Anda, karena penyimpanan tidak tersedia.');return}TDBUSY++;TDR.set({keys:[...TANDA]}).then(()=>{},()=>{lapor('Tanda "Perlu dicek" gagal disimpan untuk semua orang. Coba lagi.')}).then(()=>{TDBUSY--})}
+function tandai(id,on){if(!CANAP)return;if(on)TANDA.add(id);else TANDA.delete(id);TBSEL=null;simpanTanda();segar()}
+function tdbtn(e){return CANAP?`<button class="tdy hps" type="button" data-td="${esc(idK(e))}" data-on="0">✓ Selesai dicek (hapus tanda)</button>`:''}
 function igbtn(k,lbl,msg){if(!CANAP)return'';return PEND===k?`<div class="igc">${msg}<br><button class="igy" type="button" data-k="${esc(k)}">Ya, setujui</button> <button class="ign2" type="button">Batal</button></div>`:`<button class="igb" type="button" data-k="${esc(k)}">${lbl}</button>`}
 function waLink(e){let n=String(e.w||'').replace(/\D/g,'');if(n[0]==='0')n='62'+n.slice(1);else if(n[0]==='8')n='62'+n;const l=esc(e.a||(n?'+'+n:''));if(!l)return'';return n.length>=10?`<span>oleh <a class="wa" href="https://wa.me/${n}" target="_blank" rel="noopener noreferrer" title="Chat WhatsApp +${n}">${l}</a></span>`:`<span>oleh ${l}</span>`}
 /* kunci persetujuan per kegiatan: identitas kegiatan + daftar kegiatan yang bentrok dengannya.
@@ -414,6 +423,7 @@ function hitungCek(){
     if(isIg(f.k)||PIDX.get(idK(e))?.includes('#tgl')||isIg(gk(f))){NII++;return}ALL.push(f)});
   DATA.filter(e=>e.tgl&&!adaJam(e)).forEach(e=>{const f={tgl:e.tgl,all:[e],items:[e],ps:new Map([[e,new Set()]]),ovs:new Set(),rooms:new Set(),kind:new Set(['kosong']),note:e.jam?`Jam tertulis “${e.jam}”, tidak terbaca sebagai jam`:'Jam belum diisi',k:pTag(e,'kosong')};
     if(isIg(f.k)||PIDX.get(idK(e))?.includes('#kosong')||isIg(gk(f))){NII++;return}ALL.push(f)});
+  DATA.filter(e=>TANDA.has(idK(e))).forEach(e=>ALL.push({tgl:e.tgl,all:[e],items:[e],ps:new Map([[e,new Set()]]),ovs:new Set(),rooms:new Set(),kind:new Set(['manual']),note:'Ditandai perlu dicek dari Tabel',k:'',manual:true}));
   ALL.sort((a,b)=>a.tgl&&b.tgl?(a.tgl<b.tgl?-1:a.tgl>b.tgl?1:(a.kind.has('kosong')-b.kind.has('kosong'))):a.tgl?-1:b.tgl?1:0);
   CEK=ALL;CEKD={};CEK.forEach(f=>{if(f.tgl&&(!CEKD[f.tgl]||CEKD[f.tgl].kind.has('kosong')))CEKD[f.tgl]=f});
   $('cekN').textContent=CEK.length;$('cekBtn').classList.toggle('nol',CEK.length===0);
@@ -426,27 +436,31 @@ function renderApr(){const b=$('aprb'),p=$('aprm');b.hidden=!CANAP;if(!CANAP){p.
   $('aprl').innerHTML=L.length?L.map(a=>{const dt=a.tgl?new Date(a.tgl+'T00:00'):null;return `<div class="aprr"><div><b>${a.t}</b><div class="wd">${dt?`${HARI[dt.getDay()]}, ${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}`:esc(a.items[0].tglTeks)}</div></div><div>${a.items.map(e=>esc((e.seksi?e.seksi+' – ':'')+(e.nama||'–'))).join('<br>')}</div><button type="button" class="unb" data-k="${esc(a.k)}">Batalkan</button></div>`}).join(''):'<div class="empty">Belum ada persetujuan sejak data terakhir diperbarui.</div>'}
 function renderCek(){
   const L=CEK.filter(f=>f.items.some(cocok));
-  const cnt={all:L.length,ruang:0,jam:0,kembar:0,tak:0,kosong:0,tgl:0};L.forEach(f=>f.kind.forEach(k=>cnt[k]++));
+  const cnt={all:L.length,manual:0,ruang:0,jam:0,kembar:0,tak:0,kosong:0,tgl:0};L.forEach(f=>f.kind.forEach(k=>cnt[k]++));
   [...$('cekf').children].forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===cekF);b.querySelector('small').textContent=cnt[b.dataset.f]});
   const S=cekF==='all'?L:L.filter(f=>f.kind.has(cekF));
   $('cekTitle').textContent=`Perlu dicek (${S.length})`;
   $('undo').hidden=!CANAP;$('undo').disabled=!UNDO.length;$('undo').textContent=UNDO.length?`↶ Undo (${UNDO.length})`:'↶ Undo';renderApr();
-  $('cekHint').textContent=`Kegiatan di tanggal yang sama dengan jam beririsan, ruang sama, isian kembar, atau jam yang tidak terbaca, ditambah kegiatan yang jamnya kosong atau tanggalnya belum jelas. Jam beririsan dan ruang bentrok ditulis merah.${CANAP?' Yang sudah disetujui tidak ditampilkan lagi.':''}`;
+  $('cekHint').textContent=`Kegiatan di tanggal yang sama dengan jam beririsan, ruang sama, isian kembar, atau jam yang tidak terbaca, ditambah kegiatan yang jamnya kosong atau tanggalnya belum jelas, serta kegiatan yang ditandai dari Tabel. Jam beririsan dan ruang bentrok ditulis merah.${CANAP?' Yang sudah disetujui tidak ditampilkan lagi.':''}`;
   const ni=NG,pp=[];if(ni)pp.push(ni+' kelompok');if(NII)pp.push(NII+' kegiatan');
   const ft=(pp.length?`<p class="hint" style="margin-top:14px">${pp.join(' dan ')} sudah disetujui dan tidak ditampilkan lagi.</p>`:'')+(IGN?`<p class="hint">${esc(IGN)}</p>`:'');
   $('cekList').innerHTML=(S.length?S.map(f=>{const dt=f.tgl?new Date(f.tgl+'T00:00'):null,multi=f.items.length>1;
-    return `<div class="day grp${f.kind.has('ruang')?' bentrok':''}"><div>${dt?`<div class="big">${dt.getDate()}</div><div class="wd">${HARI[dt.getDay()]}</div><div class="wd">${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}</div>`:`<div class="wd">${esc(f.items[0].tglTeks||'Tanpa tanggal')}</div>`}</div><div><p class="note">${esc(f.note)}</p>${f.items.map(e=>evHTML(e,f)+(multi?igbtn(pKey(e,f.ps.get(e)),'Setujui kegiatan ini','Yakin setujui kegiatan ini? Kegiatan ini tidak lagi dicek bentrok di tanggal, jam atau ruangannya.'):'')).join('')}<div class="gact">${igbtn(f.k,multi?'Setujui kelompok':'Setujui',multi?'Yakin setujui semua kegiatan di kelompok ini? Kegiatan-kegiatan ini baru muncul lagi kalau ada kegiatan baru yang bentrok, atau tanggal/jamnya berubah.':'Yakin setujui kegiatan ini? Kegiatan ini tidak lagi dicek bentrok di tanggal, jam atau ruangannya.')}${f.tgl?`<button class="reset lihat" data-go="${f.tgl}">Lihat di kalender</button>`:''}</div></div></div>`}).join(''):`<div class="empty">${ALL.length&&!CEK.length?'Semua kegiatan yang perlu dicek sudah disetujui.':'Tidak ada yang perlu dicek untuk saringan ini.<br><button class="reset" id="hapus">Hapus semua saringan</button>'}</div>`)+ft;
+    return `<div class="day grp${f.kind.has('ruang')?' bentrok':''}"><div>${dt?`<div class="big">${dt.getDate()}</div><div class="wd">${HARI[dt.getDay()]}</div><div class="wd">${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}</div>`:`<div class="wd">${esc(f.items[0].tglTeks||'Tanpa tanggal')}</div>`}</div><div><p class="note">${esc(f.note)}</p>${f.items.map(e=>evHTML(e,f)+(multi?igbtn(pKey(e,f.ps.get(e)),'Setujui kegiatan ini','Yakin setujui kegiatan ini? Kegiatan ini tidak lagi dicek bentrok di tanggal, jam atau ruangannya.'):'')).join('')}<div class="gact">${f.manual?tdbtn(f.items[0]):igbtn(f.k,multi?'Setujui kelompok':'Setujui',multi?'Yakin setujui semua kegiatan di kelompok ini? Kegiatan-kegiatan ini baru muncul lagi kalau ada kegiatan baru yang bentrok, atau tanggal/jamnya berubah.':'Yakin setujui kegiatan ini? Kegiatan ini tidak lagi dicek bentrok di tanggal, jam atau ruangannya.')}${f.tgl?`<button class="reset lihat" data-go="${f.tgl}">Lihat di kalender</button>`:''}</div></div></div>`}).join(''):`<div class="empty">${ALL.length&&!CEK.length?'Semua kegiatan yang perlu dicek sudah disetujui.':'Tidak ada yang perlu dicek untuk saringan ini.<br><button class="reset" id="hapus">Hapus semua saringan</button>'}</div>`)+ft;
 }
 const now=new Date();const todayISO=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 const bids=e=>String(e.bidang||'').split(/\s*&\s*/).map(x=>x.trim()).filter(Boolean);
 const warna=b=>WARNA[b]||WARNA[bids({bidang:b})[0]]||'#8a7a7b';
 const label=b=>b==='SEKRETARIAT BPK'?'Sekretariat<span class="x"> BPK</span>':b==='YCCR'?'YCCR':esc(b.charAt(0)+b.slice(1).toLowerCase());
+/* Pencarian tanggal: "17", "17 jan", "17 januari 2027", "17/1", "17-01-2027", "2027-01-17", "januari", "senin". */
+function tglCari(e){if(!e.tgl)return String(e.tglTeks||'').toLowerCase();const y=e.tgl.slice(0,4),mo=+e.tgl.slice(5,7),d=+e.tgl.slice(8,10),b=BLN[mo-1].toLowerCase(),h=HARI[new Date(e.tgl+'T00:00').getDay()].toLowerCase(),m2=String(mo).padStart(2,'0'),d2=String(d).padStart(2,'0');
+  return [`${h}, ${d} ${b} ${y}`,`${h} ${d} ${b} ${y}`,`${d} ${b.slice(0,3)} ${y}`,`${d2} ${b} ${y}`,`${d}/${mo}/${y}`,`${d2}/${m2}/${y}`,`${d}-${mo}-${y}`,`${d2}-${m2}-${y}`,`${d}.${mo}.${y}`,e.tgl].join(' | ')}
+function cocokTgl(e,q){const s=tglCari(e);let i=s.indexOf(q);while(i>=0){const a=s[i-1],z=s[i+q.length];if((i===0||!/[0-9a-z]/.test(a))&&!(/\d$/.test(q)&&z&&/\d/.test(z)))return true;i=s.indexOf(q,i+1)}return false}
 function cocok(e){
   if(sel.size&&!bids(e).some(b=>sel.has(b))&&!sel.has(e.bidang||'—'))return false;
   if($('seksi').value&&e.seksi!==$('seksi').value)return false;
   if($('tempat').value&&e.tempat!==$('tempat').value)return false;
-  const q=$('q').value.trim().toLowerCase();
-  if(q&&!(`${e.nama} ${e.seksi} ${e.bidang} ${e.ruang} ${e.tempat}`.toLowerCase().includes(q)))return false;
+  const q=$('q').value.trim().toLowerCase().replace(/\s+/g,' ');
+  if(q&&!(`${e.nama} ${e.seksi} ${e.bidang} ${e.ruang} ${e.tempat}`.toLowerCase().includes(q))&&!cocokTgl(e,q))return false;
   return true;
 }
 function evHTML(e,f){
@@ -502,10 +516,11 @@ function renderTb(){
   const L=DATA.filter(e=>(e.tgl?e.tgl.startsWith(pre):TBB<0)&&cocok(e)).sort((a,b)=>a.tgl&&b.tgl?(a.tgl<b.tgl?-1:a.tgl>b.tgl?1:(a.m??9999)-(b.m??9999)):a.tgl?-1:b.tgl?1:0);
   const fil=sel.size||$('seksi').value||$('tempat').value||$('q').value.trim(),tot=L.reduce((s,e)=>s+(e.c||0),0),tanpa=L.filter(e=>!e.tgl).length,PC=new Set(CEK.flatMap(f=>f.items)),npc=L.filter(e=>PC.has(e)).length;
   $('tbTitle').textContent=TBB<0?`Tabel kegiatan ${TH}`:`Tabel kegiatan ${BLN[TBB]} ${TH}`;
-  $('tbHint').innerHTML=`${L.length.toLocaleString('id-ID')} kegiatan${fil?' yang cocok dengan saringan':''}${tanpa?`, termasuk ${tanpa} tanpa tanggal pasti di bagian akhir`:''}. ${npc?`<span class="pcl">${npc} baris merah perlu dicek.</span> `:''}Klik tanggal untuk membukanya di kalender.`;
+  $('tbHint').innerHTML=`${L.length.toLocaleString('id-ID')} kegiatan${fil?' yang cocok dengan saringan':''}${tanpa?`, termasuk ${tanpa} tanpa tanggal pasti di bagian akhir`:''}. ${npc?`<span class="pcl">${npc} baris merah perlu dicek.</span> `:''}Klik tanggal untuk membukanya di kalender.${CANAP?' Klik bagian lain baris untuk menandainya “Perlu dicek”.':''}`;
   const nmB=b=>b?bids({bidang:b}).map(x=>x==='SEKRETARIAT BPK'?'Sekretariat BPK':x==='YCCR'?'YCCR':x.charAt(0)+x.slice(1).toLowerCase()).join(' & '):'–';
   $('tbBody').innerHTML=L.length?L.map((e,i)=>{const dt=e.tgl?new Date(e.tgl+'T00:00'):null;
-    return `<tr${PC.has(e)?' class="pc"':''}><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${esc(e.jam||'–')}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan"><b>${esc(e.nama||'–')}</b></td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td><td data-l="Dibuat oleh">${siapa(e)||'–'}</td><td class="r" data-l="Biaya">${e.c?rp(e.c):'–'}</td></tr>`}).join(''):'<tr><td colspan="10" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
+    const id=idK(e),td=TANDA.has(id),ks=[PC.has(e)&&'pc',CANAP&&'klik',TBSEL===id&&'tsel'].filter(Boolean).join(' ');
+    return `<tr data-id="${esc(id)}"${ks?` class="${ks}"`:''}${CANAP?' tabindex="0"':''}><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${esc(e.jam||'–')}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan">${td?'<span class="tdf">⚑ Perlu dicek</span>':''}<b>${esc(e.nama||'–')}</b></td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td><td data-l="Dibuat oleh">${siapa(e)||'–'}</td><td class="r" data-l="Biaya">${e.c?rp(e.c):'–'}</td></tr>`+(CANAP&&TBSEL===id?`<tr class="tbact"><td colspan="10" data-l=""><div class="tdb"><button class="tdy${td?' hps':''}" type="button" data-td="${esc(id)}" data-on="${td?0:1}">${td?'✓ Selesai dicek (hapus tanda)':'⚑ Tandai perlu dicek'}</button><button class="reset" type="button" data-tdx>Batal</button></div></td></tr>`:'')}).join(''):'<tr><td colspan="10" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
   $('tbFoot').innerHTML=L.length?`<tr><td colspan="9" data-l="">Total biaya</td><td class="r" data-l="Total biaya">${rp(tot)}</td></tr>`:'';
   TBC={L,tot,PC,nmB};$('tbPdf').disabled=!L.length;
 }
@@ -606,11 +621,15 @@ $('rkSel').addEventListener('change',()=>{RKB=+$('rkSel').value;render();atas()}
 $('tbBln').addEventListener('change',()=>{TBB=+$('tbBln').value;render();atas()});
 $('tbPdf').addEventListener('click',cetakPdf);
 $('tbBack').addEventListener('click',()=>{tb=false;render()});
-$('tbBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(+g.slice(0,4)!==TH){TH=+g.slice(0,4);isiBulan()}bulan=+g.slice(5,7)-1;pilih=g;tb=false;render();atas()});
+$('tbBody').addEventListener('click',e=>{const a=e.target.closest('[data-td]');if(a){tandai(a.dataset.td,a.dataset.on==='1');return}
+  if(e.target.closest('[data-tdx]')){TBSEL=null;renderTb();return}
+  const b=e.target.closest('[data-go]');if(!b){if(!CANAP||e.target.closest('a,button,input,select'))return;const tr=e.target.closest('tr[data-id]');if(!tr)return;if(String(window.getSelection&&getSelection()||'').length)return;
+    const id=tr.dataset.id;TBSEL=TBSEL===id?null:id;renderTb();if(TBSEL){const r=$('tbBody').querySelector('tr.tbact button');if(r)r.focus({preventScroll:true})}return}const g=b.dataset.go;if(+g.slice(0,4)!==TH){TH=+g.slice(0,4);isiBulan()}bulan=+g.slice(5,7)-1;pilih=g;tb=false;render();atas()});
 $('rkBtn').addEventListener('click',()=>{rk=!rk;cek=false;tb=false;render();atas()});
 $('rkBack').addEventListener('click',()=>{rk=false;tb=false;render()});
 $('rkBln').addEventListener('click',e=>{const d=e.target.closest('button[data-d]');if(d){const g=d.dataset.d;bulan=+g.slice(5,7)-1;pilih=g;rk=false;render();atas();return}const b=e.target.closest('button[data-m]');if(!b)return;rk=false;tb=false;bulan=+b.dataset.m;pilih=null;render();atas()});
 $('cekBack').addEventListener('click',()=>{cek=false;render()});
+$('tbBody').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('tr[data-id]')){e.preventDefault();e.target.click()}if(e.key==='Escape'&&TBSEL){TBSEL=null;renderTb()}});
 $('cekf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cekF=b.dataset.f;renderCek()});
 $('cekList').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(+g.slice(0,4)!==TH){TH=+g.slice(0,4);isiBulan()}bulan=+g.slice(5,7)-1;pilih=g;cek=false;rk=false;tb=false;render();atas()});
 $('tahun').addEventListener('click',e=>{const b=e.target.closest('button.mini');if(!b)return;const d=e.target.closest('[data-d]');bulan=+b.dataset.m;pilih=d?d.dataset.d:null;render();atas()});
@@ -680,7 +699,9 @@ const MCPP=(async()=>{try{MCP=window.claude&&claude.use?await claude.use('mcp'):
 /* ---- penyimpanan persetujuan ---- */
 (async()=>{try{const u=await claude.use('user');CANAP=!!(u&&await u.canEdit())}catch(e){CANAP=false}tombol();pindahLokal();impor();segar()})();
 (async()=>{try{const db=await claude.use('db');if(!db)return;IGR=db.doc('cek/setujui');MODE='db';IGR.onSnapshot(s=>{if(busy)return;const d=s.exists?s.data():null;SH=new Set((d&&Array.isArray(d.keys)?d.keys:[]).filter(x=>typeof x==='string'));if(d&&d.impor)IMP=true;const rc=d&&d.recent;if(rc&&typeof rc.ver==='string'&&Array.isArray(rc.keys))REC={ver:rc.ver,keys:rc.keys.filter(x=>typeof x==='string')};SNAPOK=true;pindahLokal();impor();segar()},()=>{MODE='local';segar()})}catch(e){MODE='local'}})();
+(async()=>{try{const db=window.claude&&claude.use?await claude.use('db'):null;if(!db)return;TDR=db.doc('cek/tandai');TDR.onSnapshot(x=>{if(TDBUSY)return;const d=x.exists?x.data():null;TANDA=new Set((d&&Array.isArray(d.keys)?d.keys:[]).filter(k=>typeof k==='string'));segar()},()=>{})}catch(e){}})();
 $('ceksec').addEventListener('click',ev=>{const t=ev.target;
+  if(t.closest('[data-td]')){const x=t.closest('[data-td]');tandai(x.dataset.td,x.dataset.on==='1');return}
   if(t.closest('#undo')){undoIg();return}
   if(t.closest('#aprb')){APOPEN=!APOPEN;renderApr();return}
   if(t.closest('#kos')){KOS=true;renderApr();return}

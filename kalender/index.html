@@ -165,7 +165,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 <section class="filters" id="filtersec" aria-label="Saring kegiatan"><h2 class="sl">Saring kegiatan</h2>
 <div class="chips" id="chips" role="group" aria-label="Bidang"></div>
 
-<input id="q" type="search" placeholder="Cari nama kegiatan, seksi, ruang…" aria-label="Cari">
+<input id="q" type="search" placeholder="Cari kegiatan atau tanggal…" title="Cari nama kegiatan, seksi, ruang, atau tanggal (mis. 17 Jan, 17/1, Januari, Senin)" aria-label="Cari">
 <div class="msel" id="seksiW"><button type="button" id="seksi" class="msb" aria-haspopup="true" aria-expanded="false" aria-controls="seksiP"><span id="seksiT">Semua seksi</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="msp" id="seksiP" hidden role="group" aria-label="Pilih seksi (boleh lebih dari satu)"><div class="msh"><span>Pilih satu atau lebih</span><button type="button" id="seksiX">Kosongkan</button></div><div class="msl" id="seksiL"></div></div></div>
 <select id="tempat" aria-label="Tempat"><option value="">Semua tempat</option></select>
 </section>
@@ -282,12 +282,16 @@ const now=new Date();const todayISO=`${now.getFullYear()}-${String(now.getMonth(
 const bids=e=>String(e.bidang||'—').split(/\s*&\s*/);
 const warna=b=>WARNA[b]||WARNA[String(b||'').split(/\s*&\s*/)[0]]||'#8a7a7b';
 const label=b=>b==='SEKRETARIAT BPK'?'Sekretariat<span class="x"> BPK</span>':b==='YCCR'?'YCCR':esc(b.charAt(0)+b.slice(1).toLowerCase());
+/* Pencarian tanggal: "17", "17 jan", "17 januari 2027", "17/1", "17-01-2027", "2027-01-17", "januari", "senin". */
+function tglCari(e){if(!e.tgl)return String(e.tglTeks||'').toLowerCase();const y=e.tgl.slice(0,4),mo=+e.tgl.slice(5,7),d=+e.tgl.slice(8,10),b=BLN[mo-1].toLowerCase(),h=HARI[new Date(e.tgl+'T00:00').getDay()].toLowerCase(),m2=String(mo).padStart(2,'0'),d2=String(d).padStart(2,'0');
+  return [`${h}, ${d} ${b} ${y}`,`${h} ${d} ${b} ${y}`,`${d} ${b.slice(0,3)} ${y}`,`${d2} ${b} ${y}`,`${d}/${mo}/${y}`,`${d2}/${m2}/${y}`,`${d}-${mo}-${y}`,`${d2}-${m2}-${y}`,`${d}.${mo}.${y}`,e.tgl].join(' | ')}
+function cocokTgl(e,q){const s=tglCari(e);let i=s.indexOf(q);while(i>=0){const a=s[i-1],z=s[i+q.length];if((i===0||!/[0-9a-z]/.test(a))&&!(/\d$/.test(q)&&z&&/\d/.test(z)))return true;i=s.indexOf(q,i+1)}return false}
 function cocok(e){
   if(sel.size&&!bids(e).some(b=>sel.has(b)))return false;
   if(SEK.size&&!SEK.has(e.seksi))return false;
   if($('tempat').value&&e.tempat!==$('tempat').value)return false;
-  const q=$('q').value.trim().toLowerCase();
-  if(q&&!(`${e.nama} ${e.seksi} ${e.bidang} ${e.ruang} ${e.tempat}`.toLowerCase().includes(q)))return false;
+  const q=$('q').value.trim().toLowerCase().replace(/\s+/g,' ');
+  if(q&&!(`${e.nama} ${e.seksi} ${e.bidang} ${e.ruang} ${e.tempat}`.toLowerCase().includes(q))&&!cocokTgl(e,q))return false;
   return true;
 }
 function evHTML(e){
@@ -459,8 +463,8 @@ fetch('kegiatan.json').then(r=>r.json()).then(d=>{
 }).catch(()=>{$('upd').textContent='Data kegiatan gagal dimuat. Muat ulang halaman.'});
 }
 </script>
-<script src="../member/nav.js?v=202612180945" defer></script>
-<script src="../member/config.js?v=202612151657" defer></script>
-<script src="../member/kunjungan.js?v=202612151657" data-hal="kalender" defer></script>
+<script src="../member/nav.js?v=202612181124" defer></script>
+<script src="../member/config.js?v=202612181124" defer></script>
+<script src="../member/kunjungan.js?v=202612181124" data-hal="kalender" defer></script>
 </body>
 </html>
