@@ -95,7 +95,8 @@ README berisi tabel "🔗 Link halaman" (Beranda, Kalender, Pewarta, Area Member
   bila isinya berubah; `.ar,.bid` memakai `content-visibility:auto`. Jangan kembali ke penghitungan per pilihan (lambat di HP).
 - Halaman berlatar putih (Pewarta, Versi Koordinator, Tim FKPP, Unggah data) memakai `<style id="nav-putih">` → tombol aktif menu atas putih.
 - Tab Pengurus PD punya pilihan Nama PD, Paroki, Hari PD (`FP`, `isiFP()`; angka di tiap pilihan ikut filter lain).
-- Foto koordinator PD dari folder Drive "Foto Koordinator" → `struktur/foto/pd/<nama>.webp` 200×200, lalu daftarkan di `const F`.
+- Foto koordinator PD dari folder Drive "Foto Koordinator" (id `1XlG0hqkqRx1z7hdG2OY_9oCfd5nqLepb`, ±80 file; hasil `search_files`
+  dibagi per halaman, WAJIB ikuti `nextPageToken` sampai habis) → `struktur/foto/pd/<nama>.webp` 200×200, lalu daftarkan di `const F`.
 - Foto bisa diklik untuk diperbesar (`#pzm`, sama seperti Pewarta).
 - Sejak 19 Des 2026 **nomor WA tidak ditampilkan** di kedua versi (`wa()` mengembalikan kosong).
 - Jumlah di tab Pengurus PD (ikut pilihan dekenat & pencarian): total PD, komunitas & kategorial; dekenat; PD parokial;
