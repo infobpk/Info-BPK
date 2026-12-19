@@ -58,12 +58,14 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
 
-- **Formulir Persetujuan Data Pewarta & Pengajar**: repo `infobpk/Persetujuan-FKPMFKPP`,
-  https://infobpk.github.io/Persetujuan-FKPMFKPP/. Jawabannya di proyek InfoBPKPKKKAJ, tabel `persetujuan_pewarta`
-  dan view `persetujuan_pewarta_terbaru`. Riwayat SQL: `member/persetujuan.sql`. Lihat `CLAUDE.md` di repo itu.
+- **Formulir Persetujuan Data Pewarta & Pengajar**: repo `infobpk/Persetujuan-FKPMFKPP` (sejak 19 Des 2026 ada dua):
+  Persetujuan-1 https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-1/ (tabel `persetujuan_pewarta1`) dan
+  Persetujuan-2 (formulir lama) https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-2/ (tabel `persetujuan_pewarta2`,
+  view `persetujuan_pewarta2_terbaru`). Link root tanpa nomor sudah dihapus. Riwayat SQL: `member/persetujuan.sql`.
+  Lihat `CLAUDE.md` di repo itu.
 - **Pendaftaran & Presensi acara**: repo `infobpk/Pendaftaran-BPK`, Supabase proyek **Pendaftaran BPK**
   (ref `jryqiolpuaaujwrgddjk`, terpisah). Lihat `CLAUDE.md` di repo itu.
-- `member/admin/` punya kartu **Formulir Persetujuan Data** (status, jumlah jawaban, tombol Tutup/Buka formulir lewat
+- `member/admin/` punya kartu **Formulir Persetujuan-2** (hanya untuk formulir lama; status, jumlah jawaban, tombol Tutup/Buka formulir lewat
   `atur_persetujuan`, khusus `member.admin`) dan kartu **Formulir Pendaftaran Acara** (status via `info_acara` anon proyek
   Pendaftaran + tombol pintas ke halaman Presensi). Kedua kartu dihapus untuk pengguna non-admin.
 

@@ -26,7 +26,7 @@ Situs statis BPK PKK KAJ, berisi halaman umum dan Area Member:
 
 - `kalender/` : Kalender Kegiatan BPK. Data kegiatan ada di `kalender/kegiatan.json`.
 - `pewarta/` : Data Pewarta & Pengajar FKPM FKPP (versi umum, tanpa nomor HP dan usia). Foto ada di `pewarta/foto/`.
-- Formulir Persetujuan Data Pewarta & Pengajar ada di repo terpisah: https://github.com/infobpk/Persetujuan-FKPMFKPP (jawabannya masuk ke tabel `persetujuan_pewarta` di Supabase, lihat `member/persetujuan.sql`).
+- Formulir Persetujuan Data Pewarta & Pengajar ada di repo terpisah: https://github.com/infobpk/Persetujuan-FKPMFKPP (Persetujuan-1 di `formulir-1/`, tabel `persetujuan_pewarta1`; Persetujuan-2 di `formulir-2/`, tabel `persetujuan_pewarta2`; lihat `member/persetujuan.sql`).
 - `member/` : Area Member (perlu login), datanya disimpan di Supabase, bukan di repositori ini.
   - `member/koordinator/` : Pewarta & Pengajar Versi Koordinator (dengan usia dan WhatsApp).
   - `member/harian/` : Kalender Kegiatan Versi Harian (dengan nama pengisi, biaya, nomor WA).

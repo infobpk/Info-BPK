@@ -182,3 +182,12 @@ create policy "unggah foto persetujuan" on storage.objects
   with check (bucket_id = 'foto-persetujuan'
               and name ~ '^[0-9a-f-]{36}\.jpg$'
               and public.persetujuan_buka());
+
+-- ---------------------------------------------------------------------------
+-- 19 Des 2026: nama disesuaikan dengan nomor formulir (sudah dijalankan; rincian di repo Persetujuan-FKPMFKPP,
+-- setup-supabase.sql Versi 6 dan formulir-1/setup-supabase.sql).
+--   Persetujuan-2 (formulir lama): persetujuan_pewarta -> persetujuan_pewarta2, persetujuan_pewarta_terbaru ->
+--     persetujuan_pewarta2_terbaru, pengaturan persetujuan_buka -> persetujuan2_buka.
+--     Fungsi persetujuan_buka(), atur_persetujuan(), jumlah_persetujuan() tetap bernama sama (dipakai kartu admin).
+--   Persetujuan-1 (baru): tabel persetujuan_pewarta1, view persetujuan_pewarta1_terbaru, pengaturan persetujuan1_buka,
+--     fungsi persetujuan1_buka().
