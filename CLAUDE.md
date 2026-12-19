@@ -33,6 +33,14 @@ Kondisi per **18 Des 2026** (data kalender, pewarta, Harian, Koordinator & Tim F
   versi: `npm pack @supabase/supabase-js@<versi>`, hitung `openssl dgst -sha384 -binary dist/umd/supabase.js | base64`,
   lalu ganti di `member/*/index.html`, `member/buat_halaman_member.py`, `member/buat_struktur.py`.
 
+## Pindah halaman cepat (`member/nav.js`, fungsi `percepat()`)
+
+- Chrome/Edge: Speculation Rules. Halaman umum di-*prerender* saat kursor diam di link menu / mulai ditekan (eagerness
+  `moderate`); halaman `member/*` hanya *prefetch* (jangan prerender: akses.js memanggil `klaim_sesi`). Safari: `<link rel=prefetch>`.
+- `member/kunjungan.js` menunggu `prerenderingchange` sebelum menghitung kunjungan (halaman yang disiapkan tapi tidak dibuka
+  tidak dihitung). Di Playwright prerender selalu gagal (`PrerenderingDisabledByDevTools`); itu normal.
+- Setelah mengubah `nav.js`, naikkan `?v=` di SEMUA halaman (termasuk member/admin, fkpp, harian yang tidak dibangun ulang otomatis).
+
 ## Data Tim FKPP (`fkpp`)
 
 Dibangun dengan `member/buat_data_fkpp.py` dari Sheet Tim FKPP (masukan sama dengan paket pewarta):

@@ -5,6 +5,12 @@
 (function () {
   'use strict';
   var me = document.currentScript;
+  /* Halaman yang disiapkan lebih dulu (prerender) baru dihitung saat benar-benar dibuka. */
+  if (document.prerendering) document.addEventListener('prerenderingchange', function () { bpkKunjunganMulai(me); }, { once: true });
+  else bpkKunjunganMulai(me);
+})();
+function bpkKunjunganMulai(me) {
+  'use strict';
   var hal = (me && me.getAttribute('data-hal')) || '';
   var C = window.BPK_SUPABASE || {};
   if (!C.SUPABASE_URL || !C.SUPABASE_KEY) return;
@@ -37,4 +43,4 @@
       ' (satu browser dihitung sekali per hari)';
     el.hidden = false;
   }).catch(function () {});
-})();
+}

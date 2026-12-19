@@ -320,6 +320,38 @@
   window.addEventListener('scroll', function () { if (menu && !menu.hidden) letak(); }, true);
 
   window.BPKNav = pasang;
+
+  /* Pindah halaman lebih cepat lewat menu atas.
+     - Chrome/Edge: Speculation Rules. Halaman umum disiapkan penuh (prerender) saat kursor diam di atas link
+       atau saat link mulai ditekan; halaman member hanya diambil HTML-nya (prefetch), supaya pemeriksaan
+       login & giliran perangkat (akses.js) tidak berjalan sebelum benar-benar dibuka.
+     - Browser lain (Safari): HTML halaman tujuan diambil lebih dulu saat kursor/jari menyentuh link. */
+  function percepat() {
+    try {
+      var dasar = new URL(akar, location.href).pathname;
+      if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+        if (document.getElementById('sn-spek')) return;
+        var s = document.createElement('script');
+        s.type = 'speculationrules'; s.id = 'sn-spek';
+        s.textContent = JSON.stringify({
+          prerender: [{ where: { and: [{ href_matches: dasar + '*' }, { not: { href_matches: dasar + 'member/*' } }] }, eagerness: 'moderate' }],
+          prefetch: [{ where: { href_matches: dasar + 'member/*' }, eagerness: 'moderate' }]
+        });
+        document.head.appendChild(s);
+        return;
+      }
+      var sudah = {};
+      var ambil = function (e) {
+        var a = e.target && e.target.closest && e.target.closest('a[href]');
+        if (!a || a.origin !== location.origin || a.pathname.indexOf(dasar) !== 0 || a.pathname === location.pathname) return;
+        if (sudah[a.pathname]) return; sudah[a.pathname] = 1;
+        var l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.pathname; document.head.appendChild(l);
+      };
+      document.addEventListener('pointerover', ambil, { passive: true });
+      document.addEventListener('touchstart', ambil, { passive: true });
+    } catch (e) {}
+  }
+  percepat();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pasang); else pasang();
   window.addEventListener('storage', function (e) { if (/^bpk-member-/.test(e.key || '')) pasang(); });
 })();
