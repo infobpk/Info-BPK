@@ -82,7 +82,9 @@ README berisi tabel "🔗 Link halaman" (Beranda, Kalender, Pewarta, Area Member
 - Kartu PD di tiap kelompok diurutkan abjad (nama PD). Keterangan jumlah (`#cnt`) ada di atas kartu (kolom kanan), bukan di kolom kiri.
 - "Rita" (koord. Maria Bunda Perantara) memakai `foto/pd/rita.webp` (BUKAN Rita Wijaya). Foto Drive "Prajogi Sadikin.jpg" = Laurentius
   Prajogi Sadikin (Koord. Dekenat Timur), dikonfirmasi pengguna 19 Des (keterangan file di Drive keliru).
-- Pilihan Dekenat di tab Pengurus PD diurutkan abjad.
+- Pilihan Dekenat di tab Pengurus PD diurutkan abjad. Keterangan jumlah hanya tampil di tab Pengurus PD.
+- Kecepatan: `isiFP()` memakai data kartu yang disimpan sekali (`pdsData()`) dan hitungan satu putaran; `<select>` hanya ditulis ulang
+  bila isinya berubah; `.ar,.bid` memakai `content-visibility:auto`. Jangan kembali ke penghitungan per pilihan (lambat di HP).
 - Halaman berlatar putih (Pewarta, Versi Koordinator, Tim FKPP, Unggah data) memakai `<style id="nav-putih">` → tombol aktif menu atas putih.
 - Tab Pengurus PD punya pilihan Nama PD, Paroki, Hari PD (`FP`, `isiFP()`; angka di tiap pilihan ikut filter lain).
 - Foto koordinator PD dari folder Drive "Foto Koordinator" → `struktur/foto/pd/<nama>.webp` 200×200, lalu daftarkan di `const F`.

@@ -165,6 +165,7 @@ html body .lay>.side{top:calc(var(--snh,52px) + var(--bh,0px) + 16px);max-height
 .pdf .sl{margin-top:14px}
 .pdf-x{margin-top:14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .pdf-x:hover{border-color:var(--red2)}
+.ar,.bid{content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media(min-width:901px){.cnt{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px 14px;margin:0 0 22px}.cnt>div:first-child{grid-column:span 2}}
 @media(max-width:900px){.pdf{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}.pdf .sl{margin-top:0}.pdf-x{margin-top:0}}
 </style>
@@ -287,28 +288,35 @@ function cariBPK(){const t=nz(V.bpk.q),sel=V.bpk.pil;let np=0,nb=0;const L=[];
   document.querySelector('.bid').classList.toggle('cari',!!t||sel!=='all');
   document.querySelector('.bid').classList.toggle('satu',/^b\d/.test(sel));
   $('b-kosong').classList.toggle('hide',np>0);
-  $('cnt').innerHTML=`<div><b>${np}</b><span>pengurus</span></div><div><b>${nb}</b><span>bidang</span></div>`;
+  
   return L}
 const isKom=a=>/^KOMUNITAS$/i.test(a.area),isKat=a=>/^KATEGORIAL$/i.test(a.area),isPer=a=>/^PERDUKI$/i.test(a.area),isOm=a=>/^OMPKK$/i.test(a.area),isKam=a=>/^PD KAMPUS$/i.test(a.area);
 /* ---- pilihan Nama PD, Paroki, Hari PD (tab Pengurus PD) ---- */
 const FP={nama:'',par:'',hari:''};
 const pasFP=r=>(!FP.nama||r.dataset.pn===FP.nama)&&(!FP.par||r.dataset.pp===FP.par)&&(!FP.hari||(r.dataset.ph||'').split(' ').includes(FP.hari));
 const HRL={senin:'Senin',selasa:'Selasa',rabu:'Rabu',kamis:'Kamis',jumat:'Jumat',sabtu:'Sabtu',minggu:'Minggu'};
-function isiFP(){const sel=V.pd.pil,t=nz(V.pd.q);const R=[];
-  document.querySelectorAll('.ar').forEach(s=>{if(sel!=='all'&&sel!==s.dataset.a)return;const hm=!!t&&s.dataset.h.includes(t);
-    s.querySelectorAll('article[data-pn]').forEach(r=>{if(!t||hm||r.dataset.n.includes(t))R.push(r)})});
-  const hit=(k,v)=>R.filter(r=>{const o={...FP,[k]:''};return(!o.nama||r.dataset.pn===o.nama)&&(!o.par||r.dataset.pp===o.par)&&(!o.hari||(r.dataset.ph||'').split(' ').includes(o.hari))&&(k==='hari'?(r.dataset.ph||'').split(' ').includes(v):r.dataset[k==='nama'?'pn':'pp']===v)}).length;
-  const isi=(id,k,semua,vals,lbl)=>{const el=$(id);el.innerHTML=`<option value="">${semua}</option>`+vals.map(v=>{const n=hit(k,v);return`<option value="${esc(v)}"${FP[k]===v?' selected':''}${n||FP[k]===v?'':' disabled'}>${esc(lbl?lbl(v):v)} (${n})</option>`}).join('')};
-  const semuaA=[...document.querySelectorAll('article[data-pn]')];
-  isi('fNama','nama','Semua nama PD',[...new Set(semuaA.map(r=>r.dataset.pn))].sort((a,b)=>a.localeCompare(b,'id')));
-  isi('fPar','par','Semua paroki',[...new Set(semuaA.map(r=>r.dataset.pp).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id')));
-  isi('fHari','hari','Semua hari',HR.filter(h=>semuaA.some(r=>(r.dataset.ph||'').split(' ').includes(h))),v=>HRL[v]);
+let PDS=null;
+const pdsData=()=>PDS||(PDS=[...document.querySelectorAll('article[data-pn]')].map(r=>({r,pn:r.dataset.pn,pp:r.dataset.pp,ph:(r.dataset.ph||'').split(' ').filter(Boolean),n:r.dataset.n,a:r.closest('.ar').dataset.a})));
+let FPL=null;
+function isiFP(){const sel=V.pd.pil,t=nz(V.pd.q),D=pdsData();
+  if(!FPL)FPL={nama:[...new Set(D.map(d=>d.pn))].sort((a,b)=>a.localeCompare(b,'id')),par:[...new Set(D.map(d=>d.pp).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id')),hari:HR.filter(h=>D.some(d=>d.ph.includes(h)))};
+  const hm={};document.querySelectorAll('.ar').forEach(s=>hm[s.dataset.a]=!!t&&s.dataset.h.includes(t));
+  const R=D.filter(d=>(sel==='all'||sel===d.a)&&(!t||hm[d.a]||d.n.includes(t)));
+  const okN=d=>!FP.nama||d.pn===FP.nama,okP=d=>!FP.par||d.pp===FP.par,okH=d=>!FP.hari||d.ph.includes(FP.hari);
+  const C={nama:{},par:{},hari:{}};
+  for(const d of R){const a=okN(d),b=okP(d),c=okH(d);
+    if(b&&c)C.nama[d.pn]=(C.nama[d.pn]||0)+1;
+    if(a&&c&&d.pp)C.par[d.pp]=(C.par[d.pp]||0)+1;
+    if(a&&b)for(const h of d.ph)C.hari[h]=(C.hari[h]||0)+1}
+  const isi=(id,k,semua,lbl)=>{const el=$(id),html=`<option value="">${semua}</option>`+FPL[k].map(v=>{const n=C[k][v]||0;return`<option value="${esc(v)}"${FP[k]===v?' selected':''}${n||FP[k]===v?'':' disabled'}>${esc(lbl?lbl(v):v)} (${n})</option>`}).join('');
+    if(el._h!==html){el.innerHTML=html;el._h=html}};
+  isi('fNama','nama','Semua nama PD');isi('fPar','par','Semua paroki');isi('fHari','hari','Semua hari',v=>HRL[v]);
   $('fReset').classList.toggle('hide',!(FP.nama||FP.par||FP.hari))}
 [['fNama','nama'],['fPar','par'],['fHari','hari']].forEach(([id,k])=>$(id).addEventListener('change',()=>{FP[k]=$(id).value;segar()}));
 $('fReset').addEventListener('click',()=>{FP.nama=FP.par=FP.hari='';segar()});
 function cariPD(){const t=nz(V.pd.q),sel=V.pd.pil;let nPD=0,nDek=0,nPar=0,nKom=0,nKat=0,nPer=0,nOm=0,nKam=0;const L=[];
   document.querySelectorAll('.ar').forEach(s=>{const i=+s.dataset.a,a=A[i],hm=!!t&&s.dataset.h.includes(t);let n=0;
-    s.querySelectorAll('[data-n]').forEach(r=>{const ok=(!t||hm||r.dataset.n.includes(t))&&pasFP(r);r.classList.toggle('hide',!ok);if(ok)n++});
+    s.querySelectorAll('[data-n]').forEach(r=>{const ok=(!t||hm||r.dataset.n.includes(t))&&pasFP(r);if(r.classList.contains('hide')===ok)r.classList.toggle('hide',!ok);if(ok)n++});
     s.querySelector('.ca').textContent=n+' PD';L.push([String(i),title(a),n]);
     const vis=(sel==='all'||sel===String(i))&&n>0;s.classList.toggle('hide',!vis);
     if(vis){nPD+=n;if(isDek(a)){nDek++;nPar+=n}else if(isKom(a))nKom+=n;else if(isKat(a))nKat+=n;else if(isPer(a))nPer+=n;else if(isOm(a))nOm+=n;else if(isKam(a))nKam+=n}});
@@ -322,7 +330,7 @@ $('pil').addEventListener('change',()=>{V[tab].pil=$('pil').value;segar();
   const top=document.querySelector('.isi').getBoundingClientRect().top+scrollY-(innerWidth<=900?0:16)-52-BAND.offsetHeight;if(scrollY>top)scrollTo({top,behavior:'smooth'})});
 q.addEventListener('input',()=>{V[tab].q=q.value;segar()});
 const show=()=>{tab=location.hash==='#pd'?'pd':'bpk';for(const k of['bpk','pd']){$('v-'+k).classList.toggle('hide',k!==tab);const a=$('t-'+k);if(k===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
-  $('pdf').classList.toggle('hide',tab!=='pd');q.placeholder=PH[tab];$('pilL').textContent=PL[tab];$('pil').setAttribute('aria-label',PL[tab]);q.setAttribute('aria-label',PH[tab].replace('…',''));q.value=V[tab].q;segar()};
+  $('pdf').classList.toggle('hide',tab!=='pd');$('cnt').classList.toggle('hide',tab!=='pd');q.placeholder=PH[tab];$('pilL').textContent=PL[tab];$('pil').setAttribute('aria-label',PL[tab]);q.setAttribute('aria-label',PH[tab].replace('…',''));q.value=V[tab].q;segar()};
 addEventListener('hashchange',show);show();
 
 /* ---- klik foto -> diperbesar (sama seperti halaman Pewarta) ---- */
@@ -332,7 +340,7 @@ addEventListener('hashchange',show);show();
  document.addEventListener('click',e=>{const img=e.target.closest('img.av');if(img&&!img.closest('#pzm')){e.preventDefault();e.stopPropagation();buka(img)}},true);
  document.addEventListener('keydown',e=>{const img=e.target.closest&&e.target.closest('img.av');if(img&&(e.key==='Enter'||e.key===' ')){e.preventDefault();buka(img)}if(e.key==='Escape'&&!pzm.hidden)tutup()});
  pzm.addEventListener('click',tutup);
- new MutationObserver(()=>document.querySelectorAll('img.av:not([tabindex])').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button')})).observe(document.body,{childList:true,subtree:true});
+
  document.querySelectorAll('img.av').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button')});}
 }
 </script>
