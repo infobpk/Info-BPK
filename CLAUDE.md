@@ -79,6 +79,9 @@ README berisi tabel "🔗 Link halaman" (Beranda, Kalender, Pewarta, Area Member
   Kalau hanya mengubah kode/tampilan, `data.json` boleh diambil dari data di `struktur/index.html` (versi umum, tanpa WA).
 - Tombol aktif di menu atas memakai warna banner judul (`--band:#8a1a2c`, teks putih; diatur di `buat_struktur.py`).
   Aturan umum situs: tombol aktif = `var(--band)` halaman itu (Kalender emas, Kalender member biru); halaman tanpa banner berwarna tetap emas.
+- Kartu PD di tiap kelompok diurutkan abjad (nama PD). Keterangan jumlah (`#cnt`) ada di atas kartu (kolom kanan), bukan di kolom kiri.
+- "Rita" (koord. Maria Bunda Perantara) memakai foto `foto/rita-wijaya.webp`. Foto Drive "Prajogi Sadikin.jpg" (keterangannya menyebut
+  Paulus Hery Thedy Datu) belum dipasang sampai pengguna memastikan orangnya (file: `foto/pd/laurentius-prajogi-sadikin-adisuwono.webp`).
 - Tab Pengurus PD punya pilihan Nama PD, Paroki, Hari PD (`FP`, `isiFP()`; angka di tiap pilihan ikut filter lain).
 - Foto koordinator PD dari folder Drive "Foto Koordinator" → `struktur/foto/pd/<nama>.webp` 200×200, lalu daftarkan di `const F`.
 - Foto bisa diklik untuk diperbesar (`#pzm`, sama seperti Pewarta).
