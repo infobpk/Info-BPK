@@ -37,6 +37,8 @@ NAV_CSS = """<style>
 .sitenav a.sn-home{font-weight:800;letter-spacing:.01em;padding-left:0;margin-right:8px;color:#c9a227}
 .sitenav a.sn-home:hover{background:none;color:#e3be4a}
 .sitenav a:focus-visible{outline:3px solid #c9a227;outline-offset:-3px}
+/* tombol aktif di menu atas = warna banner judul halaman Struktur */
+.sitenav{--band:#8a1a2c;--sn-aktif-teks:#fff}
 .sitenav .sn-s{display:none}
 @media(max-width:480px){.sitenav .sn-l{display:none}.sitenav .sn-s{display:inline}.sitenav a{padding:0 12px}}
 @media print{.sitenav{display:none}}

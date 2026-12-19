@@ -77,6 +77,8 @@ README berisi tabel "🔗 Link halaman" (Beranda, Kalender, Pewarta, Area Member
 
 - Dibangun dengan `python3 member/buat_struktur.py data.json` dari `member/sumber/struktur-artifact.html`.
   Kalau hanya mengubah kode/tampilan, `data.json` boleh diambil dari data di `struktur/index.html` (versi umum, tanpa WA).
+- Tombol aktif di menu atas memakai warna banner judul (`--band:#8a1a2c`, teks putih; diatur di `buat_struktur.py`).
+  Aturan umum situs: tombol aktif = `var(--band)` halaman itu (Kalender emas, Kalender member biru); halaman tanpa banner berwarna tetap emas.
 - Foto bisa diklik untuk diperbesar (`#pzm`, sama seperti Pewarta).
 - Sejak 19 Des 2026 **nomor WA tidak ditampilkan** di kedua versi (`wa()` mengembalikan kosong).
 - Jumlah di tab Pengurus PD (ikut pilihan dekenat & pencarian): total PD, komunitas & kategorial; dekenat; PD parokial;
