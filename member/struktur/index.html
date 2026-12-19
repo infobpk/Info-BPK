@@ -220,6 +220,18 @@ td .sub{display:block;color:var(--mut);font-size:13px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}.no{width:auto}}
 </style>
 <div id="v-pd" class="hide"><div id="pd"></div></div>
+<style>
+.zoomable{cursor:zoom-in}
+.pzm{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.78);cursor:zoom-out}
+.pzm[hidden]{display:none}
+.pzm figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%}
+.pzm img{width:min(86vw,440px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:18px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.pzm figcaption{color:#fff;font-weight:700;font-size:18px;text-align:center;text-wrap:balance}
+.pzm-x{min-height:44px;min-width:120px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.15);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.pzm-x:hover{background:rgba(255,255,255,.28)}.pzm-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.pzm:not([hidden]) img{animation:pz .18s ease-out}@keyframes pz{from{transform:scale(.85);opacity:.4}}}
+</style>
+<div class="pzm" id="pzm" hidden role="dialog" aria-modal="true" aria-label="Foto diperbesar"><figure><img id="pzm-img" alt=""><figcaption id="pzm-cap"></figcaption><button type="button" class="pzm-x" id="pzm-x">Tutup</button></figure></div>
+
 </div>
 </div></div>
 
@@ -238,7 +250,7 @@ const waLama=n=>{if(!n)return'';const d=n.replace(/\D/g,'');
  return`<a class="wa" href="https://wa.me/${d}">${g}</a>`};
 const S=D.struct;
 const F={"Harry Sulistyo, Pr": "foto/harry-sulistyo-pr.webp", "Vinsensius Chandra Tjen": "foto/chandra-tjen.webp", "Gregorius Stefan Effendi": "foto/pd/gregorius-stefan-effendi.webp", "Mady Widodo": "foto/pd/mady-widodo.webp", "Helena Yuliana": "foto/pd/helena-yuliana.webp", "Irawaty Aloysia Tantry": "foto/pd/irawaty-aloysia-tantry.webp", "Denni Ganaldy": "foto/pd/denni-ganaldy.webp", "Suhanti": "foto/pd/suhanti.webp", "Alexander Standy Setiadi": "../pewarta/foto/standy-setiadi.jpg", "Betty Berlian": "../pewarta/foto/berthalia-betty-berlian.jpg", "Ernest Abraham Surjadipradja": "../pewarta/foto/ernest-abraham-suryadipradja.jpg", "Henny Dwi Widyasari": "../pewarta/foto/fd-henny-dwi-widyasari.jpg", "Heribertus Eko Nuryanto": "../pewarta/foto/eko-nuryanto.jpg", "Maria Wiwien Pangalila": "../pewarta/foto/wiwien-pangalila.jpg", "Rika Wirja": "../pewarta/foto/hm-rika-wirja.jpg", "Sandra C. Wibowo": "../pewarta/foto/stefani-sandra-carolina-wibowo.jpg", "Wirawan Saputra": "foto/pd/wirawan-saputra.webp", "Marlina Chairul Tjhoea": "foto/pd/marlina-chairul-tjhoea.webp", "Henny Kristiady": "foto/pd/henny-kristiady.webp", "Antonius Handrianto": "foto/pd/antonius-handrianto.webp", "William Ernst Sommelling": "foto/pd/william-ernst-sommelling.webp", "Paulus Boediono": "foto/pd/paulus-boediono.webp", "Bernadeth Ladyana Oscar": "foto/pd/bernadeth-ladyana-oscar.webp", "Gabriella Aditya Teng Melian": "foto/pd/gabriella-aditya-teng-melian.webp", "Awi Chris Biantoro": "../pewarta/foto/awi-chris-biantoro.jpg", "Chara Matisse Po": "../pewarta/foto/chara-matisse-po.jpg", "Janny Muliana": "../pewarta/foto/janny-muliana.jpg", "Welly Alfons": "../pewarta/foto/welly-alfons-rossall.jpg", "Mirna Kartono": "../pewarta/foto/mirna-kartono.jpg", "Steven Hardiyanto Liem": "../pewarta/foto/steven-hardiyanto-liem.jpg", "Thomas Hanidjaja": "../pewarta/foto/thomas-hanidjaja.jpg", "Thomas Suraya": "../pewarta/foto/thomas-suraya.jpg", "Juswanto Prananto": "foto/juswanto-prananto.webp", "Ferdie Soethiono": "foto/ferdie-soethiono.webp", "Lilik Krisiawati": "foto/lilik-krisiawati.webp", "Rachmat Hoesin": "foto/rachmat-hoesin.webp", "Greeny Savitri Dewayanti": "foto/greeny-savitri-dewayanti.webp", "Elis Asni": "foto/elis-asni.webp", "Lusia Tungadi": "foto/lusia-tungadi.webp", "Novalasa Bungakarna": "foto/novalasa-bungakarna.webp", "Patrick Moniaga": "foto/patrick-moniaga.webp", "Stanley Christianto Budihardja": "foto/stanley-christianto-budihardja.webp", "Then Fariati": "foto/then-fariati.webp", "Emmy Sriharjanti": "foto/emmy-sriharjanti.webp", "Luciana Widjaja": "foto/luciana-widjaja.webp", "Alacogue Yuni Astuti": "foto/alacogue-yuni-astuti.webp", "Cung Mu Liong": "foto/cung-mu-liong.webp", "Pinarwan Tenardi": "foto/pinarwan-tenardi.webp", "Hiu Kurniawan": "foto/hiu-kurniawan.webp", "Irma Hoesan": "foto/irma-hoesan.webp", "Lenny Setiawati": "foto/lenny-setiawati.webp", "Sri Wahyuni": "foto/sri-wahyuni.webp", "Ekahananta Dhanardaya": "foto/ekahananta-dhanardaya.webp", "Hariyanto Soetarso": "foto/hariyanto-soetarso.webp", "Victor Wei": "foto/victor-wei.webp", "Christian Muliadi": "foto/christian-muliadi.webp", "Prihandana Prasetiawan": "foto/prihandana-prasetiawan.webp", "John Purnomo Budihardjo": "foto/john-purnomo-budihardjo.webp", "Ignatius Susanto": "foto/ignatius-susanto.webp", "Susan Hartanto": "foto/susan-hartanto.webp", "Welly Rossall": "foto/welly-rossall.webp", "Ronald Suwandi": "foto/ronald-suwandi.webp", "Anne Theopelus": "foto/anne-theopelus.webp", "Denny Suliawan": "foto/denny-suliawan.webp", "Eleonora Rosa": "foto/eleonora-rosa.webp", "William Edgard": "foto/william-edgard.webp", "Arlianti Tedjakusuma": "foto/arlianti-tedjakusuma.webp", "Rita Wijaya": "foto/rita-wijaya.webp", "Mella": "foto/mella.webp", "Petrus Trirahardjo": "foto/petrus-trirahardjo.webp", "Marthadiyana": "foto/marthadiyana.webp", "Novia Fransiska Sesio": "foto/novia-fransiska-sesio.webp", "Septy Mellia (Sisca Susilo)": "foto/septy-mellia-sisca-susilo.webp", "Edi Susilo": "foto/edi-susilo.webp", "Astria Pririzka Gunawan (Atiek)": "foto/astria-pririzka-gunawan-atiek.webp", "Okie Imanto": "foto/okie-imanto.webp", "Siska Setiadarma": "foto/siska-setiadarma.webp", "Jequlin Rikoni": "foto/jequlin-rikoni.webp", "Paskalina PN Singara": "foto/paskalina-pn-singara.webp", "Budiyanto Delima": "foto/budiyanto-delima.webp", "Ninik Prajitno": "foto/ninik-prajitno.webp", "Tri Yudha Kasman": "foto/tri-yudha-kasman.webp", "Daniel Julius Wijaya": "foto/daniel-julius-wijaya.webp", "Hanny Saputri": "foto/hanny-saputri.webp", "Joseph Fransisco": "foto/joseph-fransisco.webp", "Augustine Jennifer Lie": "foto/augustine-jennifer-lie.webp", "Adrian Wijaya": "foto/adrian-wijaya.webp", "Reynaldi Tanjaya": "foto/reynaldi-tanjaya.webp", "Johanna Kaspar": "foto/johanna-kaspar.webp", "Ian Danarko": "foto/ian-danarko.webp", "Try Sulysto": "foto/try-sulysto.webp", "Claudia Valentina": "foto/claudia-valentina.webp", "Givy Gisela": "foto/givy-gisela.webp", "Steffin Angkarian": "foto/steffin-angkarian.webp", "Marshiani Jessica": "foto/marshiani-jessica.webp", "Ignasius Rian": "foto/ignasius-rian.webp", "Claudio Timotius Kambey": "foto/claudio-timotius-kambey.webp", "Calmness Felia Halim": "foto/calmness-felia-halim.webp", "Chintya Kusuma Dewi": "foto/chintya-kusuma-dewi.webp", "Krisnanda Andhika Svara": "foto/krisnanda-andhika-svara.webp", "Sherly Septiani Suryadi": "foto/sherly-septiani-suryadi.webp", "Bunjamin": "foto/bunjamin.webp", "Diana Setjadi": "foto/diana-setjadi.webp"};
-const av=n=>F[n]?`<img class="av" src="${(window.BPK_FOTO||'')+F[n]}?v=2" alt="Foto ${esc(n)}" loading="lazy" width="84" height="84">`:'<span class="av"></span>';
+const av=n=>F[n]?`<img class="av zoomable" src="${(window.BPK_FOTO||'')+F[n]}?v=2" alt="Foto ${esc(n)}" data-nm="${esc(n)}" title="Klik untuk memperbesar" loading="lazy" width="84" height="84">`:'<span class="av"></span>';
 const nz=x=>String(x??'').toLowerCase().replace(/\s+/g,' ').trim();
 const HR=['senin','selasa','rabu','kamis','jumat','sabtu','minggu'];
 const hari=j=>HR.filter(h=>nz(j).includes(h)).join(' ');
@@ -314,12 +326,22 @@ q.addEventListener('input',()=>{V[tab].q=q.value;segar()});
 const show=()=>{tab=location.hash==='#pd'?'pd':'bpk';for(const k of['bpk','pd']){$('v-'+k).classList.toggle('hide',k!==tab);const a=$('t-'+k);if(k===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   q.placeholder=PH[tab];$('pilL').textContent=PL[tab];$('pil').setAttribute('aria-label',PL[tab]);q.setAttribute('aria-label',PH[tab].replace('…',''));q.value=V[tab].q;segar()};
 addEventListener('hashchange',show);show();
+
+/* ---- klik foto -> diperbesar (sama seperti halaman Pewarta) ---- */
+{const pzm=$('pzm');let asal=null;
+ const buka=img=>{asal=img;const nm=img.dataset.nm||'';$('pzm-img').src=(img.currentSrc||img.src).replace(/\?v=\d+$/,'')+'?v=2';$('pzm-img').alt='Foto '+nm;$('pzm-cap').textContent=nm;pzm.hidden=false;$('pzm-x').focus()};
+ const tutup=()=>{pzm.hidden=true;$('pzm-img').removeAttribute('src');if(asal&&asal.focus)asal.focus({preventScroll:true})};
+ document.addEventListener('click',e=>{const img=e.target.closest('img.av');if(img&&!img.closest('#pzm')){e.preventDefault();e.stopPropagation();buka(img)}},true);
+ document.addEventListener('keydown',e=>{const img=e.target.closest&&e.target.closest('img.av');if(img&&(e.key==='Enter'||e.key===' ')){e.preventDefault();buka(img)}if(e.key==='Escape'&&!pzm.hidden)tutup()});
+ pzm.addEventListener('click',tutup);
+ new MutationObserver(()=>document.querySelectorAll('img.av:not([tabindex])').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button')})).observe(document.body,{childList:true,subtree:true});
+ document.querySelectorAll('img.av').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button')});}
 }
 </script>
-<script src="../nav.js?v=202612191310" defer></script>
+<script src="../nav.js?v=202612191353" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
-<script src="../config.js?v=202612191310"></script>
-<script src="../akses.js?v=202612191310"></script>
+<script src="../config.js?v=202612191353"></script>
+<script src="../akses.js?v=202612191353"></script>
 <script>
 BPKMember.mulai({
   hal: 'struktur',
