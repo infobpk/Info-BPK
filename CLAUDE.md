@@ -79,6 +79,8 @@ README berisi tabel "🔗 Link halaman" (Beranda, Kalender, Pewarta, Area Member
   Kalau hanya mengubah kode/tampilan, `data.json` boleh diambil dari data di `struktur/index.html` (versi umum, tanpa WA).
 - Tombol aktif di menu atas memakai warna banner judul (`--band:#8a1a2c`, teks putih; diatur di `buat_struktur.py`).
   Aturan umum situs: tombol aktif = `var(--band)` halaman itu (Kalender emas, Kalender member biru); halaman tanpa banner berwarna tetap emas.
+- Tab Pengurus PD punya pilihan Nama PD, Paroki, Hari PD (`FP`, `isiFP()`; angka di tiap pilihan ikut filter lain).
+- Foto koordinator PD dari folder Drive "Foto Koordinator" → `struktur/foto/pd/<nama>.webp` 200×200, lalu daftarkan di `const F`.
 - Foto bisa diklik untuk diperbesar (`#pzm`, sama seperti Pewarta).
 - Sejak 19 Des 2026 **nomor WA tidak ditampilkan** di kedua versi (`wa()` mengembalikan kosong).
 - Jumlah di tab Pengurus PD (ikut pilihan dekenat & pencarian): total PD, komunitas & kategorial; dekenat; PD parokial;
