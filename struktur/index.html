@@ -292,7 +292,8 @@ const isDek=a=>/DEKENAT|BEKASI/.test(a.area);
 const per=(lbl,ps)=>ps&&ps.length?`<div class="r"><i>${lbl}</i>${ps.map(p=>`<b>${esc(p.n)}</b> ${wa(p.wa)}${p.extra?' <span class="wa">(dekenat tidak tertulis)</span>':''}`).join('<br>')}</div>`:'';
 const webL=u=>{if(!u)return'';const h=/^https?:/i.test(u)?u:'https://'+u;return`<a class="web" href="${esc(h)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,''))}</a>`};
 const orang=(n,w)=>`<b>${esc(n)}</b>${w?' '+wa(w):''}`;
-$('pd').innerHTML=A.map((a,ai)=>{const rich=a.pd.some(p=>p.koord);const hn=[a.koord,...(a.fk||[]).map(x=>x.n),...(a.fkm||[]).map(x=>x.n)].join(' ');
+const ORD=A.map((a,i)=>i).sort((x,y)=>!isDek(A[x])-!isDek(A[y])||(isDek(A[x])?title(A[x]).localeCompare(title(A[y]),'id',{sensitivity:'base',numeric:true}):x-y));
+$('pd').innerHTML=ORD.map(ai=>{const a=A[ai];const rich=a.pd.some(p=>p.koord);const hn=[a.koord,...(a.fk||[]).map(x=>x.n),...(a.fkm||[]).map(x=>x.n)].join(' ');
   const K=[...(a.koord?[['Koordinator dekenat',a.koord,a.koord_wa]]:[]),...(a.fk||[]).map(x=>['FKPPD'+(x.extra?' (dekenat tidak tertulis)':''),x.n,x.wa]),...(a.fkm||[]).map(x=>['FKPMD',x.n,x.wa])];
   return `<section class="ar dek" id="a-${ai}" data-a="${ai}" data-h="${esc(nz(hn))}"><div class="dek-h"><b>${esc(title(a))}</b><span class="ca">${a.pd.length} PD</span></div>`
    +(K.length?`<div class="dek-k">${K.map(([r,n,w])=>`<div${F[n]?' class="kf"':''}>${F[n]?av(n):''}<div><small>${esc(r)}</small>${orang(n,w)}</div></div>`).join('')}</div>`:'')
@@ -379,8 +380,8 @@ addEventListener('hashchange',show);show();
  document.querySelectorAll('img.av').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button')});}
 }
 </script>
-<script src="../member/nav.js?v=202612192123" defer></script>
-<script src="../member/config.js?v=202612192123" defer></script>
-<script src="../member/kunjungan.js?v=202612192123" data-hal="struktur" defer></script>
+<script src="../member/nav.js?v=202612192127" defer></script>
+<script src="../member/config.js?v=202612192127" defer></script>
+<script src="../member/kunjungan.js?v=202612192127" data-hal="struktur" defer></script>
 </body>
 </html>
