@@ -263,15 +263,15 @@ function cariBPK(){const t=nz(V.bpk.q),sel=V.bpk.pil;let np=0,nb=0;const L=[];
   $('b-kosong').classList.toggle('hide',np>0);
   $('cnt').innerHTML=`<div><b>${np}</b><span>pengurus</span></div><div><b>${nb}</b><span>bidang</span></div>`;
   return L}
-const isKom=a=>/^KOMUNITAS$/i.test(a.area),isKat=a=>/^KATEGORIAL$/i.test(a.area);
-function cariPD(){const t=nz(V.pd.q),sel=V.pd.pil;let nPD=0,nDek=0,nPar=0,nKom=0,nKat=0,nNon=0;const L=[];
+const isKom=a=>/^KOMUNITAS$/i.test(a.area),isKat=a=>/^KATEGORIAL$/i.test(a.area),isPer=a=>/^PERDUKI$/i.test(a.area);
+function cariPD(){const t=nz(V.pd.q),sel=V.pd.pil;let nPD=0,nDek=0,nPar=0,nKom=0,nKat=0,nPer=0;const L=[];
   document.querySelectorAll('.ar').forEach(s=>{const i=+s.dataset.a,a=A[i],hm=!!t&&s.dataset.h.includes(t);let n=0;
     s.querySelectorAll('[data-n]').forEach(r=>{const ok=!t||hm||r.dataset.n.includes(t);r.classList.toggle('hide',!ok);if(ok)n++});
     s.querySelector('.ca').textContent=n+' PD';L.push([String(i),title(a),n]);
     const vis=(sel==='all'||sel===String(i))&&n>0;s.classList.toggle('hide',!vis);
-    if(vis){nPD+=n;if(isDek(a)){nDek++;nPar+=n}else{nNon+=n;if(isKom(a))nKom+=n;if(isKat(a))nKat+=n}}});
+    if(vis){nPD+=n;if(isDek(a)){nDek++;nPar+=n}else{if(isKom(a))nKom+=n;if(isKat(a))nKat+=n;if(isPer(a))nPer+=n}}});
   $('p-kosong').classList.toggle('hide',nPD>0);
-  $('cnt').innerHTML=`<div class="lebar"><b>${nPD}</b><span>total PD, komunitas &amp; kategorial</span></div><div><b>${nDek}</b><span>dekenat</span></div><div><b>${nPar}</b><span>PD parokial</span></div><div><b>${nKom}</b><span>komunitas</span></div><div><b>${nKat}</b><span>kategorial</span></div><div class="lebar"><b>${nNon}</b><span>non-dekenat</span></div>`;
+  $('cnt').innerHTML=`<div class="lebar"><b>${nPD}</b><span>total PD, komunitas &amp; kategorial</span></div><div><b>${nDek}</b><span>dekenat</span></div><div><b>${nPar}</b><span>PD parokial</span></div><div><b>${nKom}</b><span>komunitas</span></div><div><b>${nKat}</b><span>kategorial</span></div><div class="lebar"><b>${nPer}</b><span>Perduki</span></div>`;
   return L}
 function segar(){const L=tab==='pd'?cariPD():cariBPK(),sel=V[tab].pil,tot=L.reduce((x,y)=>x+y[2],0);
   $('pil').innerHTML=[['all',tab==='pd'?'Semua dekenat':'Semua bidang',tot],...L].map(([k,l,n])=>`<option value="${k}"${sel===k?' selected':''}${n||k===sel?'':' disabled'}>${esc(l)} (${n})</option>`).join('')}
