@@ -79,6 +79,6 @@ README berisi tabel "🔗 Link halaman" (Beranda, Kalender, Pewarta, Area Member
   Kalau hanya mengubah kode/tampilan, `data.json` boleh diambil dari data di `struktur/index.html` (versi umum, tanpa WA).
 - Sejak 19 Des 2026 **nomor WA tidak ditampilkan** di kedua versi (`wa()` mengembalikan kosong).
 - Jumlah di tab Pengurus PD (ikut pilihan dekenat & pencarian): total PD, komunitas & kategorial; dekenat; PD parokial;
-  komunitas (area KOMUNITAS); kategorial (area Kategorial); Perduki (area PERDUKI).
+  komunitas (area KOMUNITAS); kategorial (area Kategorial); Perduki (area PERDUKI); non-dekenat (sisanya: OMPKK & PD Kampus).
 - Data struktur diperbarui dari tab "6. Data PD" (area, PD, koordinator, jadwal, moderator, website) dan tab "Pengurus BPK".
   Jadwal lama yang sudah dirapikan dipertahankan bila isinya sama. Data lengkap (dengan WA) di `data_halaman` id `struktur`.
