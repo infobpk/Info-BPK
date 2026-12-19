@@ -72,3 +72,12 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 ## Link
 
 README berisi tabel "🔗 Link halaman" (Beranda, Kalender, Pewarta, Area Member). Formulir Persetujuan tidak dicantumkan di sana.
+
+## Struktur (`struktur/`, `member/struktur/`)
+
+- Dibangun dengan `python3 member/buat_struktur.py data.json` dari `member/sumber/struktur-artifact.html`.
+  Kalau hanya mengubah kode/tampilan, `data.json` boleh diambil dari data di `struktur/index.html` (versi umum, tanpa WA).
+- Sejak 19 Des 2026 **nomor WA tidak ditampilkan** di kedua versi (`wa()` mengembalikan kosong).
+- Jumlah di tab Pengurus PD (ikut pilihan dekenat & pencarian): total PD, komunitas & kategorial; dekenat; PD parokial;
+  komunitas (area KOMUNITAS); kategorial (area Kategorial); non-dekenat (semua PD di luar dekenat, termasuk
+  komunitas, kategorial, Perduki, OMPKK, PD Kampus).
