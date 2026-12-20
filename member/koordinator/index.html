@@ -393,10 +393,10 @@ const medsos = (x) => {
 };
 const email = (x) => x.em ? `<div class="ms"><a class="em" href="mailto:${esc(x.em)}">${msIkon('M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z', 'Email')}${esc(x.em)}</a></div>` : '-';
 const kontak = (x) => `<div class="fx-w"><dt>Medsos</dt><dd>${medsos(x)}</dd></div><div class="fx-w"><dt>Email</dt><dd>${email(x)}</dd></div>`;
-const cardP = (p, wa) => {
+const cardP = (p, wa, tanpaKontak) => {
   const sesi = p.c.reduce((a, c) => a + c[1].length, 0);
   return `<article class="card"><div class="card-top">${p.ph ? `<img class="mono ph zoomable" src="${esc(p.ph)}" alt="Foto ${esc(p.n)}" data-nm="${esc(p.n)}" title="Klik untuk memperbesar">` : `<div class="mono" aria-hidden="true">${esc(initials(p.n))}</div>`}<div class="who"><h2>${esc(p.n)}${p.age ? `<span class="hage">${p.age} thn</span>` : ''}</h2><div class="pd">${esc(p.pd || p.k || '')}</div><span class="tag">${p.pw ? 'Pengajar dan Pewarta' : 'Pengajar'}</span></div>${wa ? waBtns(wa) : ''}</div>
-  <dl class="facts"><div><dt>Keanggotaan</dt><dd>${p.pw ? 'Pengajar dan Pewarta' : 'Pengajar'}</dd></div><div><dt>Kategori</dt><dd>${esc(p.k || '—')}</dd></div><div><dt>Paroki domisili</dt><dd>${esc(p.pa || '—')}</dd></div><div><dt>Dekenat domisili</dt><dd>${esc(p.d)}</dd></div><div><dt>Surat perutusan 2026</dt><dd>${esc(p.sp)}</dd></div><div><dt>Upgrading SHDR 2026</dt><dd>${esc(p.u)}</dd></div><div><dt>Upgrading PHDR 2026</dt><dd>${esc(p.u2 || 'Belum')}</dd></div>${kontak(p)}</dl>
+  <dl class="facts"><div><dt>Keanggotaan</dt><dd>${p.pw ? 'Pengajar dan Pewarta' : 'Pengajar'}</dd></div><div><dt>Kategori</dt><dd>${esc(p.k || '—')}</dd></div><div><dt>Paroki domisili</dt><dd>${esc(p.pa || '—')}</dd></div><div><dt>Dekenat domisili</dt><dd>${esc(p.d)}</dd></div><div><dt>Surat perutusan 2026</dt><dd>${esc(p.sp)}</dd></div><div><dt>Upgrading SHDR 2026</dt><dd>${esc(p.u)}</dd></div><div><dt>Upgrading PHDR 2026</dt><dd>${esc(p.u2 || 'Belum')}</dd></div>${tanpaKontak ? '' : kontak(p)}</dl>
   <div class="nums"><div><b>${p.c.length}</b><span>seminar dikuasai</span></div><div><b>${sesi}</b><span>sesi dikuasai</span></div></div></article>`;
 };
 const URUT_SEM = ['SHDR','PHDR','DKK','MYS','GDK','DKR','RR','KKRK','KPP','MOS','DISC'];
@@ -544,7 +544,7 @@ function renderP() {
   const tags = `<span class="tag">${keang(w)}</span>`;
   $('pcard').innerHTML = `<article class="card pw"><div class="card-top">${w.ph ? `<img class="mono ph zoomable" src="${esc(w.ph)}" alt="Foto ${esc(w.n)}" data-nm="${esc(w.n)}" title="Klik untuk memperbesar">` : `<div class="mono" aria-hidden="true">${esc(initials(w.n))}</div>`}<div class="who"><h2>${esc(w.n)}${w.age ? `<span class="hage">${w.age} thn</span>` : ''}</h2><div class="pd">${esc(w.pd || w.k || '')}</div><div class="tags">${tags}</div></div>${waBtns(w.hp)}</div>
   <dl class="facts"><div><dt>Keanggotaan</dt><dd>${keang(w)}</dd></div><div><dt>Kategori</dt><dd>${esc(w.k || '—')}</dd></div><div><dt>Paroki domisili</dt><dd>${esc(w.pa || '—')}</dd></div><div><dt>Dekenat domisili</dt><dd>${esc(w.d || '—')}</dd></div><div><dt>Surat perutusan 2026</dt><dd>${esc(w.sp || 'Belum ada data')}</dd></div>${kontak(w)}</dl>
-</article>${p ? `<h3>Profil sebagai pengajar</h3>${cardP(p)}${KOMP(p)}` : ''}`;
+</article>${p ? `<h3>Profil sebagai pengajar</h3>${cardP(p, null, 1)}${KOMP(p)}` : ''}`;
   try { localStorage.setItem('fkpp-pewarta', curW); } catch (e) {}
 }
 $('pq').addEventListener('input', renderP);
