@@ -1,5 +1,6 @@
 /* Menu atas situs, sama di semua halaman.
-   - Belum login (umum): Beranda, Kalender Kegiatan, Pewarta & Pengajar, dan tarik-turun "Halaman Khusus"
+   - Belum login (umum), sama di SEMUA halaman (juga halaman member yang meminta login): Beranda, Kalender Kegiatan,
+     Pewarta & Pengajar, Struktur (struktur/, tanpa password), dan tarik-turun "Halaman Khusus"
      (Koordinator, Harian, Tim FKPP, Admin; membukanya akan meminta login).
    - Sudah login, sesuai akses akun:
        Koordinator : Beranda, Kalender Kegiatan (umum), Pewarta & Pengajar
@@ -74,6 +75,8 @@
   var KOORDINATOR = { path: 'member/koordinator/', l: 'Pewarta & Pengajar', s: 'Pewarta' };
   var UNGGAH = { path: 'member/admin/', l: 'Unggah Data', s: 'Unggah' };
   var STRUKTUR = { path: 'member/struktur/', l: 'Struktur', s: 'Struktur' };   // versi member: dengan nomor WA
+  // Belum login: menu umum yang sama di semua halaman (termasuk halaman member yang sedang meminta login).
+  var UMUM = [KAL_UMUM, { path: 'pewarta/', l: 'Pewarta & Pengajar', s: 'Pewarta' }, { path: 'struktur/', l: 'Struktur', s: 'Struktur' }];
   function susunMenu(akses) {
     if (akses.admin) return [KAL_HARIAN, PEW_TIM, STRUKTUR, KOORDINATOR, UNGGAH];
     if (akses.harian && akses.fkpp) return [PEW_TIM, KAL_HARIAN, STRUKTUR];
@@ -198,9 +201,8 @@
     // Sudah login: menu tetap per akun, sama di semua halaman (lihat susunMenu).
     try { localStorage.removeItem('bpk-member-hal'); } catch (e) {}
     Array.prototype.forEach.call(nav.querySelectorAll('[data-sn-mbr]'), function (a) { a.remove(); });
-    Array.prototype.forEach.call(nav.querySelectorAll('a:not(.sn-home)'), function (a) { a.style.display = masuk ? 'none' : ''; });
-    if (masuk) {
-      susunMenu(akses).forEach(function (L) {
+    Array.prototype.forEach.call(nav.querySelectorAll('a:not(.sn-home)'), function (a) { a.style.display = 'none'; });
+    (masuk ? susunMenu(akses) : UMUM).forEach(function (L) {
         var a = document.createElement('a');
         a.href = akar + L.path;
         a.setAttribute('data-sn-mbr', '');
@@ -208,6 +210,7 @@
         a.innerHTML = '<span class="sn-l">' + L.l + '</span><span class="sn-s">' + L.s + '</span>';
         if (akhir) nav.insertBefore(a, akhir); else nav.appendChild(a);
       });
+    if (masuk) {
       if (!document.getElementById('sn-keluar-css')) {
         var gk = document.createElement('style');
         gk.id = 'sn-keluar-css';

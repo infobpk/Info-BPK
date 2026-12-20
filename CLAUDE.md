@@ -34,6 +34,13 @@ Kondisi per **20 Des 2026** (data kalender & Harian terakhir diperbarui 18 Des 2
   versi: `npm pack @supabase/supabase-js@<versi>`, hitung `openssl dgst -sha384 -binary dist/umd/supabase.js | base64`,
   lalu ganti di `member/*/index.html`, `member/buat_halaman_member.py`, `member/buat_struktur.py`.
 
+## Menu atas (`member/nav.js`, fungsi `pasang()`)
+
+- Belum login: menu SAMA di semua halaman, termasuk halaman member yang meminta login: Beranda, Kalender Kegiatan
+  (`kalender/`), Pewarta & Pengajar (`pewarta/`), **Struktur (`struktur/`, umum tanpa password)**, lalu tarik-turun Halaman Khusus.
+  Link bawaan di HTML disembunyikan dan diganti daftar `UMUM` (sejak 20 Des 2026).
+- Sudah login: `susunMenu()` per akses; semua akun mendapat Struktur versi member (`member/struktur/`).
+
 ## Pindah halaman cepat (`member/nav.js`, fungsi `percepat()`)
 
 - Chrome/Edge: Speculation Rules. Halaman umum di-*prerender* saat kursor diam di link menu / mulai ditekan (eagerness
