@@ -37,8 +37,16 @@ Kondisi per **20 Des 2026** (data kalender & Harian terakhir diperbarui 18 Des 2
 ## Menu atas (`member/nav.js`, fungsi `pasang()`)
 
 - Belum login: menu SAMA di semua halaman, termasuk halaman member yang meminta login: Beranda, Kalender Kegiatan
-  (`kalender/`), Pewarta & Pengajar (`pewarta/`), **Struktur (`struktur/`, umum tanpa password)**, lalu tarik-turun Halaman Khusus.
+  (`kalender/`), Pewarta & Pengajar (`pewarta/`), **Struktur (`struktur/`, umum tanpa password)**.
   Link bawaan di HTML disembunyikan dan diganti daftar `UMUM` (sejak 20 Des 2026).
+- Menu tarik-turun "Halaman Khusus" sudah DIHAPUS (20 Des 2026). Gantinya **kotak login di ujung kanan** (`pasangLogin()`):
+  kotak ID; setelah ID diisi muncul kotak kata sandi + tombol Masuk. Pustaka Supabase (URL + SRI sama dengan halaman member)
+  baru dimuat saat kotak ID disentuh. Login disimpan di kunci `bpk-member-auth` (sama dengan akses.js), akses ditulis ke
+  `bpk-member-akses`, lalu langsung pindah ke halaman sesuai akun (`halamanAwal()`): Admin → `member/admin/`,
+  Harian → `member/harian/`, Tim FKPP → `member/fkpp/`, lainnya → `member/koordinator/`. Giliran perangkat tetap diperiksa
+  akses.js di halaman tujuan. Kalau versi pustaka Supabase dinaikkan, ganti juga `PUSTAKA`/`PUSTAKA_SRI` di nav.js.
+- Layar ≤640 px: saat kotak login tampil, label menu dipendekkan (kelas `sn-ada-login`); di HP kotak login melebar menutupi menu
+  selama kotak kata sandi terbuka.
 - Sudah login: `susunMenu()` per akses; semua akun mendapat Struktur **versi umum** (`struktur/`), karena versi member
   menunggu login + data Supabase (jeda) padahal isinya sama. `member/struktur/` tetap ada tapi tidak ditautkan di menu.
 

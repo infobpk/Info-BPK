@@ -1,7 +1,8 @@
 /* Menu atas situs, sama di semua halaman.
    - Belum login (umum), sama di SEMUA halaman (juga halaman member yang meminta login): Beranda, Kalender Kegiatan,
-     Pewarta & Pengajar, Struktur (struktur/, tanpa password), dan tarik-turun "Halaman Khusus"
-     (Koordinator, Harian, Tim FKPP, Admin; membukanya akan meminta login).
+     Pewarta & Pengajar, Struktur (struktur/, tanpa password), dan di ujung kanan kotak login:
+     kotak ID; setelah ID diisi muncul kotak kata sandi. Setelah berhasil masuk, halaman dibuka sesuai akses akun
+     (Admin -> Unggah Data, Harian -> Kalender Versi Harian, Tim FKPP -> Tim FKPP, Koordinator -> Pewarta Versi Koordinator).
    - Sudah login, sesuai akses akun:
        Koordinator : Beranda, Kalender Kegiatan (umum), Pewarta & Pengajar
        Harian      : Beranda, Pewarta & Pengajar, Kalender Kegiatan
@@ -17,7 +18,6 @@
   'use strict';
   var me = document.currentScript;
   var akar = me ? me.src.replace(/member\/nav\.js(\?.*)?$/, '') : '/';
-  var JUDUL = { l: 'Halaman Khusus', s: 'Khusus' };
   var LINKS = [
     { path: 'member/koordinator/', l: 'Versi Koordinator', s: 'Koordinator', hak: 'koordinator' },
     { path: 'member/harian/', l: 'Versi Harian', s: 'Harian', hak: 'harian' },
@@ -27,47 +27,145 @@
   function baca(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function jalur(u) { try { return new URL(u, location.href).pathname.replace(/index\.html$/, ''); } catch (e) { return u; } }
 
-  function gaya() {
-    if (document.getElementById('sn-dd-css')) return;
+  // --- Kotak login di ujung kanan menu (belum login) ---
+  // Memakai pustaka Supabase yang sama dengan akses.js (dimuat hanya saat dibutuhkan) dan menyimpan login di
+  // kunci yang sama ('bpk-member-auth'), jadi halaman member yang dibuka sesudahnya langsung mengenali login ini.
+  var PUSTAKA = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';
+  var PUSTAKA_SRI = 'sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7';
+  var muatPustaka = null;
+  function pustaka() {
+    if (window.supabase && window.supabase.createClient) return Promise.resolve(window.supabase);
+    if (muatPustaka) return muatPustaka;
+    muatPustaka = new Promise(function (ok, gagal) {
+      var sc = document.createElement('script');
+      sc.src = PUSTAKA; sc.integrity = PUSTAKA_SRI; sc.crossOrigin = 'anonymous'; sc.async = true;
+      sc.onload = function () { window.supabase && window.supabase.createClient ? ok(window.supabase) : gagal(new Error('muat')); };
+      sc.onerror = function () { muatPustaka = null; sc.remove(); gagal(new Error('muat')); };
+      document.head.appendChild(sc);
+    });
+    return muatPustaka;
+  }
+  function keEmail(isi) {
+    isi = String(isi || '').trim();
+    var pola = (window.BPK_SUPABASE || {}).ID_EMAIL || '';
+    if (isi.indexOf('@') >= 0 || !pola) return isi;
+    return pola.replace('{id}', isi.toLowerCase());
+  }
+  // Halaman pertama sesudah login, sesuai akses akun.
+  function halamanAwal(a) {
+    if (a.admin) return 'member/admin/';
+    if (a.harian) return 'member/harian/';
+    if (a.fkpp) return 'member/fkpp/';
+    return 'member/koordinator/';
+  }
+  function gayaLogin() {
+    if (document.getElementById('sn-login-css')) return;
     var st = document.createElement('style');
-    st.id = 'sn-dd-css';
+    st.id = 'sn-login-css';
     st.textContent =
-      '.sitenav a.sn-dd{cursor:pointer;gap:6px}' +
-      '.sitenav a.sn-dd .sn-panah{display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor;margin-left:2px;transition:transform .15s}' +
-      '.sitenav a.sn-dd[aria-expanded="true"] .sn-panah{transform:rotate(180deg)}' +
-      '.sn-menu{position:fixed;z-index:1000;min-width:220px;background:#fff;color:#1d1012;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.28);padding:6px;font:600 15px/1.3 "Plus Jakarta Sans","Inter",system-ui,sans-serif}' +
-      '.sn-menu[hidden]{display:none}' +
-      '.sn-menu a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;color:#1d1012;text-decoration:none;white-space:nowrap}' +
-      '.sn-menu a:hover,.sn-menu a:focus-visible{background:#fbf3e0;outline:none}' +
-      '.sn-menu a[aria-current="page"]{background:#c9a227;color:#1d1012}' +
-      '.sn-menu a[aria-current="page"]::after{content:"\\2713";margin-left:auto;padding-left:16px}' +
-      '@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sn-menu{background:#231417;color:#f6eded}:root:not([data-theme=light]) .sn-menu a{color:#f6eded}:root:not([data-theme=light]) .sn-menu a:hover{background:#3a2427}}' +
-      ':root[data-theme=dark] .sn-menu{background:#231417;color:#f6eded}:root[data-theme=dark] .sn-menu a{color:#f6eded}:root[data-theme=dark] .sn-menu a:hover{background:#3a2427}' +
-      ':root .sn-menu a[aria-current="page"]{background:#c9a227;color:#1d1012}';
+      'html body .sitenav form.sn-login{flex:none;display:flex;align-items:center;gap:6px;margin:0 0 0 auto;padding:0 0 0 8px;position:sticky;right:0;background:#1d1012;min-height:44px}' +
+      'html body .sitenav .sn-login input{font:500 14px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;width:120px;height:32px;padding:0 10px;border-radius:8px;border:1px solid #5a3c40;background:#2a181b;color:#fff;color-scheme:dark;min-width:0}' +
+      'html body .sitenav .sn-login input::placeholder{color:#b9a5a7}' +
+      'html body .sitenav .sn-login input:focus{outline:2px solid #c9a227;outline-offset:0;border-color:#c9a227}' +
+      'html body .sitenav .sn-login [hidden]{display:none}' +
+      'html body .sitenav .sn-login button{flex:none;height:32px;padding:0 12px;border:0;border-radius:8px;background:#c9a227;color:#1d1012;font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}' +
+      'html body .sitenav .sn-login button:disabled{opacity:.65;cursor:default}' +
+      'html body .sitenav .sn-login button:focus-visible{outline:2px solid #fff;outline-offset:1px}' +
+      '.sn-login-pesan{position:fixed;z-index:1000;max-width:min(300px,calc(100vw - 16px));background:#fff;color:#8a0f19;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.28);padding:10px 12px;font:600 14px/1.35 "Plus Jakarta Sans",system-ui,sans-serif}' +
+      '.sn-login-pesan[hidden]{display:none}' +
+      '@media(max-width:600px){html body .sitenav form.sn-login{padding-left:4px}html body .sitenav .sn-login input{width:64px;padding:0 8px}' +
+      'html body .sitenav form.sn-login.sn-lebar{position:absolute;right:0;left:0;top:0;bottom:0;z-index:2;justify-content:flex-end;padding:0 max(5vw,12px)}' +
+      'html body .sitenav form.sn-login.sn-lebar input{width:auto;flex:1 1 0;max-width:180px}}' +
+      // Ada kotak login: label menu pendek dan jarak lebih rapat di layar sempit, supaya semua menu tetap terlihat.
+      '@media(max-width:640px){html body .sitenav .sn-in.sn-ada-login .sn-l{display:none}html body .sitenav .sn-in.sn-ada-login .sn-s{display:inline}}' +
+      '@media(max-width:480px){html body .sitenav:has(.sn-ada-login){padding-left:8px;padding-right:8px}html body .sitenav .sn-in.sn-ada-login{gap:0}' +
+      'html body .sitenav .sn-in.sn-ada-login a{padding:0 6px}html body .sitenav .sn-in.sn-ada-login a.sn-home{padding-left:4px;margin-right:0}}' +
+      '@media(max-width:370px){html body .sitenav .sn-in.sn-ada-login a{padding:0 4px;font-size:13px}html body .sitenav .sn-login input{width:52px}}';
     document.head.appendChild(st);
   }
-
-  var menu = null, tombol = null;
-  function tutup(fokus) {
-    if (!menu || menu.hidden) return;
-    menu.hidden = true;
-    if (tombol) { tombol.setAttribute('aria-expanded', 'false'); if (fokus) tombol.focus(); }
+  function pasangLogin(nav) {
+    gayaLogin();
+    var f = document.createElement('form');
+    f.className = 'sn-login';
+    f.setAttribute('aria-label', 'Masuk halaman khusus');
+    f.noValidate = true;
+    f.innerHTML =
+      '<input name="username" type="text" placeholder="ID" aria-label="ID" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">' +
+      '<input name="password" type="password" placeholder="Kata sandi" aria-label="Kata sandi" autocomplete="current-password" enterkeyhint="go" hidden>' +
+      '<button type="submit" hidden>Masuk</button>';
+    nav.appendChild(f);
+    var id = f.elements[0], pw = f.elements[1], tb = f.querySelector('button');
+    var pesan = document.getElementById('sn-login-pesan');
+    if (!pesan) {
+      pesan = document.createElement('div');
+      pesan.id = 'sn-login-pesan'; pesan.className = 'sn-login-pesan'; pesan.setAttribute('role', 'alert'); pesan.hidden = true;
+      document.body.appendChild(pesan);
+    }
+    var tunjuk = function (t) {
+      if (!t) { pesan.hidden = true; return; }
+      pesan.textContent = t; pesan.hidden = false;
+      var r = f.getBoundingClientRect();
+      pesan.style.top = (r.bottom + 6) + 'px';
+      pesan.style.left = Math.max(8, Math.min(r.right, window.innerWidth - 8) - pesan.offsetWidth) + 'px';
+    };
+    var lebar = function () { f.classList.toggle('sn-lebar', !pw.hidden); };
+    var atur = function () {
+      var ada = id.value.trim() !== '';
+      pw.hidden = !ada; tb.hidden = !ada; lebar();
+      if (!ada) tunjuk('');
+    };
+    id.addEventListener('input', atur);
+    id.addEventListener('change', atur);
+    id.addEventListener('focus', function () { pustaka().catch(function () {}); }, { once: true });   // siapkan pustaka lebih awal
+    id.addEventListener('keydown', function (e) { if (e.key === 'Enter' && id.value.trim()) { e.preventDefault(); atur(); pw.focus(); } });
+    pw.addEventListener('input', function () { tunjuk(''); });
+    // Kotak kata sandi kosong dan fokus pindah keluar: kembali ke kotak ID saja (supaya menu tidak tertutup di HP).
+    f.addEventListener('focusout', function () {
+      setTimeout(function () { if (!f.contains(document.activeElement) && !id.value.trim()) atur(); }, 0);
+    });
+    setTimeout(atur, 400);   // isian otomatis dari pengelola kata sandi
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!id.value.trim()) { id.focus(); return; }
+      if (pw.hidden) { atur(); pw.focus(); return; }
+      if (!pw.value) { pw.focus(); tunjuk('Isi kata sandi.'); return; }
+      var C = window.BPK_SUPABASE || {};
+      if (!C.SUPABASE_URL || !C.SUPABASE_KEY) { tunjuk('Login belum diatur.'); return; }
+      tb.disabled = true; tb.textContent = 'Memeriksa…'; f.classList.add('sn-sibuk'); tunjuk('');
+      var sb, user;
+      var gagal = function (t) {
+        tb.disabled = false; tb.textContent = 'Masuk'; f.classList.remove('sn-sibuk');
+        tunjuk(t); pw.select && pw.select(); pw.focus();
+      };
+      pustaka().then(function (lib) {
+        sb = lib.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: false, storageKey: 'bpk-member-auth' } });
+        return sb.auth.signInWithPassword({ email: keEmail(id.value), password: pw.value });
+      }).then(function (r) {
+        if (r.error) throw r.error;
+        user = r.data.user;
+        try { localStorage.setItem('bpk-email', id.value.trim()); } catch (x) {}
+        return sb.from('member').select('*').eq('user_id', user.id).maybeSingle();
+      }).then(function (r) {
+        if (r.error) throw r.error;
+        var m = r.data || {};
+        var a = { nama: (m.nama ? String(m.nama).trim() : '') || id.value.trim(),
+          koordinator: !!(m.koordinator || m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis), harian: !!(m.harian || m.unggah_harian),
+          fkpp: !!(m.fkpp || m.fkpp_tulis), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian) };
+        if (!a.koordinator && !a.admin) {
+          return sb.auth.signOut({ scope: 'local' }).then(function () { gagal('ID ini belum punya akses ke halaman khusus. Hubungi admin BPK.'); });
+        }
+        try { localStorage.setItem('bpk-member-akses', JSON.stringify(a)); } catch (x) {}
+        tb.textContent = 'Membuka…';
+        location.href = akar + halamanAwal(a);
+      }).catch(function (err) {
+        var m = String((err && (err.message || err.error_description)) || '');
+        if (/invalid login credentials/i.test(m)) gagal('ID atau kata sandi salah.');
+        else if (/muat|failed to fetch|network|load failed/i.test(m)) gagal('Tidak bisa terhubung. Periksa koneksi internet lalu coba lagi.');
+        else gagal('Gagal masuk: ' + (m || 'coba lagi.'));
+      });
+    });
+    window.addEventListener('resize', function () { if (!pesan.hidden) tunjuk(pesan.textContent); });
   }
-  function letak() {
-    if (!menu || !tombol) return;
-    var r = tombol.getBoundingClientRect();
-    var lebar = Math.max(menu.offsetWidth, 220);
-    var kiri = Math.min(r.left, window.innerWidth - lebar - 8);
-    menu.style.left = Math.max(8, kiri) + 'px';
-    menu.style.top = (r.bottom + 6) + 'px';
-  }
-  function buka() {
-    if (!menu || !tombol) return;
-    menu.hidden = false;
-    tombol.setAttribute('aria-expanded', 'true');
-    letak();
-  }
-
   var KAL_UMUM = { path: 'kalender/', l: 'Kalender Kegiatan', s: 'Kalender' };
   var KAL_HARIAN = { path: 'member/harian/', l: 'Kalender Kegiatan', s: 'Kalender' };
   var PEW_KOOR = { path: 'member/koordinator/', l: 'Pewarta & Pengajar', s: 'Pewarta' };
@@ -86,7 +184,6 @@
     if (akses.fkpp) return [KAL_UMUM, PEW_TIM, STRUKTUR];
     return [KAL_UMUM, PEW_KOOR, STRUKTUR];
   }
-
   // Tombol "Keluar": lepaskan giliran ID, akhiri login di server, hapus tanda login, lalu ke Beranda versi umum.
   var sedangKeluar = false;
   function keluar() {
@@ -195,8 +292,6 @@
         if (!a.classList.contains('sn-dd') && jalur(a.getAttribute('href')) === tuju) a.remove();
       });
     });
-    var lama = nav.querySelector('.sn-dd'); if (lama) lama.remove();
-    if (menu) { menu.remove(); menu = null; tombol = null; }
     var akhir = nav.querySelector('[data-sn-end]');
 
     var masuk = login && akses;
@@ -250,54 +345,11 @@
       grup.appendChild(k);
       nav.appendChild(grup);
     }
-    // Belum login: satu menu tarik-turun "Halaman Khusus" berisi semua halaman member (meminta login).
-    var isi = masuk ? [] : LINKS;
-    if (isi.length) {
-      gaya();
-      var diSini = isi.some(function (L) { return sini === jalur(akar + L.path); });
-      tombol = document.createElement('a');
-      tombol.href = '#';
-      tombol.className = 'sn-dd';
-      tombol.setAttribute('role', 'button');
-      tombol.setAttribute('aria-haspopup', 'menu');
-      tombol.setAttribute('aria-expanded', 'false');
-      tombol.setAttribute('aria-controls', 'sn-menu');
-      tombol.setAttribute('data-sn-mbr', '');
-      if (diSini) tombol.setAttribute('aria-current', 'page');
-      tombol.innerHTML = '<span class="sn-l">' + JUDUL.l + '</span><span class="sn-s">' + JUDUL.s + '</span><span class="sn-panah" aria-hidden="true"></span>';
-      if (akhir) nav.insertBefore(tombol, akhir); else nav.appendChild(tombol);
-
-      menu = document.createElement('div');
-      menu.className = 'sn-menu';
-      menu.id = 'sn-menu';
-      menu.setAttribute('role', 'menu');
-      menu.setAttribute('aria-label', JUDUL.l);
-      menu.hidden = true;
-      menu.innerHTML = isi.map(function (L) {
-        var cur = sini === jalur(akar + L.path) ? ' aria-current="page"' : '';
-        return '<a role="menuitem" href="' + akar + L.path + '"' + cur + '>' + L.l.replace(/^Versi /, '') + '</a>';
-      }).join('');
-      document.body.appendChild(menu);
-
-      tombol.addEventListener('click', function (e) {
-        e.preventDefault(); e.stopPropagation();
-        if (menu.hidden) buka(); else tutup(false);
-      });
-      tombol.addEventListener('keydown', function (e) {
-        if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowDown') {
-          e.preventDefault(); buka();
-          var a = menu.querySelector('a'); if (a) a.focus();
-        }
-      });
-      menu.addEventListener('keydown', function (e) {
-        var item = Array.prototype.slice.call(menu.querySelectorAll('a'));
-        var i = item.indexOf(document.activeElement);
-        if (e.key === 'ArrowDown') { e.preventDefault(); item[(i + 1) % item.length].focus(); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); item[(i - 1 + item.length) % item.length].focus(); }
-        else if (e.key === 'Escape') { e.preventDefault(); tutup(true); }
-        else if (e.key === 'Tab') { tutup(false); }
-      });
-    }
+    // Belum login: kotak login di ujung kanan (dipakai ulang kalau sudah ada, supaya isian tidak hilang).
+    var lama = nav.querySelector('.sn-login');
+    if (masuk) { if (lama) lama.remove(); }
+    else if (lama) nav.appendChild(lama); else pasangLogin(nav);
+    nav.classList.toggle('sn-ada-login', !masuk);
 
     var banyak = Array.prototype.filter.call(nav.querySelectorAll('a'), function (a) { return a.style.display !== 'none'; }).length > 3;
     nav.classList.toggle('sn-penuh', banyak);
@@ -314,15 +366,11 @@
     }
   }
 
-  document.addEventListener('click', function (e) { if (menu && !menu.hidden && !menu.contains(e.target)) tutup(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutup(true); });
   var lebarLama = window.innerWidth <= 480;
   window.addEventListener('resize', function () {
-    tutup(false);
     var k = window.innerWidth <= 480;
     if (k !== lebarLama) { lebarLama = k; pasang(); }
   });
-  window.addEventListener('scroll', function () { if (menu && !menu.hidden) letak(); }, true);
 
   window.BPKNav = pasang;
 
