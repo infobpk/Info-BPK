@@ -58,15 +58,17 @@
     st.id = 'sn-login-css';
     st.textContent =
       'html body .sitenav form.sn-login{flex:none;display:flex;align-items:center;gap:6px;margin:0 0 0 auto;padding:0 0 0 8px;position:sticky;right:0;background:#1d1012;min-height:44px}' +
-      'html body .sitenav .sn-login input{font:500 14px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;width:120px;height:32px;padding:0 10px;border-radius:8px;border:1px solid #5a3c40;background:#2a181b;color:#fff;color-scheme:dark;min-width:0}' +
-      'html body .sitenav .sn-login input::placeholder{color:#b9a5a7}' +
-      'html body .sitenav .sn-login input:focus{outline:2px solid #c9a227;outline-offset:0;border-color:#c9a227}' +
+      'html body .sitenav .sn-login input{font:600 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;width:240px;height:36px;padding:0 12px;border-radius:9px;border:2px solid #c9a227;background:#fff8e1;color:#1d1012;color-scheme:light;min-width:0;box-shadow:0 0 0 3px rgba(201,162,39,.18)}' +
+      'html body .sitenav .sn-login input:hover{background:#fff}' +
+      'html body .sitenav .sn-login input::placeholder{color:#8a6d55;font-weight:500}' +
+      'html body .sitenav .sn-login input:focus{outline:none;background:#fff;border-color:#e0b93a;box-shadow:0 0 0 3px rgba(224,185,58,.55)}' +
       'html body .sitenav .sn-login [hidden]{display:none}' +
-      'html body .sitenav .sn-login button{flex:none;height:32px;padding:0 12px;border:0;border-radius:8px;background:#c9a227;color:#1d1012;font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}' +
+      'html body .sitenav .sn-login button{flex:none;height:36px;padding:0 16px;border:0;border-radius:8px;background:#c9a227;color:#1d1012;font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}' +
       'html body .sitenav .sn-login button:disabled{opacity:.65;cursor:default}' +
       'html body .sitenav .sn-login button:focus-visible{outline:2px solid #fff;outline-offset:1px}' +
       '.sn-login-pesan{position:fixed;z-index:1000;max-width:min(300px,calc(100vw - 16px));background:#fff;color:#8a0f19;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.28);padding:10px 12px;font:600 14px/1.35 "Plus Jakarta Sans",system-ui,sans-serif}' +
       '.sn-login-pesan[hidden]{display:none}' +
+      '@media(max-width:1099px){html body .sitenav .sn-login input{width:150px}html body .sitenav form.sn-login.sn-lebar{position:absolute;right:0;left:0;top:0;bottom:0;z-index:2;justify-content:flex-end;padding:0 max(5vw,12px)}html body .sitenav form.sn-login.sn-lebar input{width:auto;flex:1 1 0;max-width:200px}}' +
       '@media(max-width:600px){html body .sitenav form.sn-login{padding-left:4px}html body .sitenav .sn-login input{width:64px;padding:0 8px}' +
       'html body .sitenav form.sn-login.sn-lebar{position:absolute;right:0;left:0;top:0;bottom:0;z-index:2;justify-content:flex-end;padding:0 max(5vw,12px)}' +
       'html body .sitenav form.sn-login.sn-lebar input{width:auto;flex:1 1 0;max-width:180px}}' +
