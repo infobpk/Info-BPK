@@ -7,7 +7,7 @@
 Masukan (hasil get_values, bentuk {"values": [...]}; sem.json = {"sp": [...], "dp": [...]}):
   master.json : '1. Master Data Pengajar'!C2:N  (satu baris per pengajar per seminar)
   pew.json    : '0. Copy of Pewarta 2026'!A1:Z  (dengan judul)
-  pd.json     : '6. Data PD'!A2:H              (tanpa judul; boleh juga dengan judul)
+  pd.json     : '6. Data PD'!A2:J              (tanpa judul; boleh juga dengan judul)
   sem.json    : '8. SP'!A1:Z  dan  '7. Data Perutusan'!A1:Z
 Daftar seminar & sesi (tetap) ada di member/fkpp-seminar.json.
 
@@ -114,7 +114,7 @@ def bangun(a):
     pdl, arl, cur = [], [], ''
     blok = 'pd'
     for r in PD:
-        r = [bersih(x) for x in r] + [''] * 8
+        r = [bersih(x) for x in r] + [''] * 10   # G = Jadwal, H = Moderator, I = kontak moderator (tidak dibaca), J = Website
         if r[0].lower() == 'no' or r[2].upper() == 'NAMA PD':
             continue
         if r[2] == 'FKPPD' or r[4] == 'FKPMD':
@@ -128,8 +128,8 @@ def bangun(a):
                 if r[3]: e['pa'] = r[3]
                 if r[4]: e['ko'] = r[4]
                 if r[5]: e['hp'] = hp(r[5])
-                if r[6]: e['w'] = r[6]
-                if r[7]: e['j'] = r[7]
+                if r[9]: e['w'] = r[9]
+                if r[6]: e['j'] = r[6]
                 pdl.append(e)
             elif not r[2] and r[1] and r[4]:
                 a_ = area(r[1])

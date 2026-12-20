@@ -63,8 +63,12 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   `Email` (R–V), dibaca dari judul oleh `update.py` → field `ms` ({ig,fb,tt,yt}) dan `em`. Ditampilkan juga di versi umum
   karena diizinkan lewat Formulir Persetujuan (izin_publik: sosmed & email boleh dipublikasikan).
 - Handle yang bukan nama akun valid (mis. berisi spasi) tampil sebagai teks tanpa link.
-- Catatan 20 Des 2026: susunan kolom tab "6. Data PD" berubah (G = Jadwal, H = Moderator, kolom Website hilang), sementara
-  `update.py` masih membaca G = website, H = jadwal. Data `pd` (Koordinator PD) sementara dipertahankan dari versi lama.
+
+## Tab "6. Data PD" (sejak 20 Des 2026)
+
+- Kolom: A No, B Area, C Nama PD, D Paroki, E Koordinator, F No WA, **G Jadwal PD**, H Nama Moderator,
+  I No. Kontak Moderator (data pribadi, TIDAK dibaca), **J Website**. Ambil `'6. Data PD'!A1:J200`.
+- `update.py` (paket pewarta) dan `member/buat_data_fkpp.py` sudah membaca G = jadwal, J = website. Tampilan Koordinator PD tidak diubah.
 
 ## Sumber data (Google Sheet)
 
