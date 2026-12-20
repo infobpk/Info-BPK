@@ -56,6 +56,16 @@ Hasilnya RAHASIA (berisi nomor HP). Sebelum dipasang, bandingkan dengan isi Supa
 ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tambalan hanya berisi perubahan isi
 (perubahan urutan di Sheet membuat tambalan ratusan potongan dan rawan salah salin).
 
+## Medsos & Email di kartu Pewarta & Pengajar
+
+- Sejak 20 Des 2026 kartu pewarta dan kartu pengajar punya baris **Medsos** (logo Instagram/Facebook/TikTok/YouTube + akun,
+  bisa diklik) dan **Email** (mailto). Kosong → `-`. Sumber: tab 0 kolom judul `Instagram`, `Facebook`, `Tiktok`, `Youtube`,
+  `Email` (R–V), dibaca dari judul oleh `update.py` → field `ms` ({ig,fb,tt,yt}) dan `em`. Ditampilkan juga di versi umum
+  karena diizinkan lewat Formulir Persetujuan (izin_publik: sosmed & email boleh dipublikasikan).
+- Handle yang bukan nama akun valid (mis. berisi spasi) tampil sebagai teks tanpa link.
+- Catatan 20 Des 2026: susunan kolom tab "6. Data PD" berubah (G = Jadwal, H = Moderator, kolom Website hilang), sementara
+  `update.py` masih membaca G = website, H = jadwal. Data `pd` (Koordinator PD) sementara dipertahankan dari versi lama.
+
 ## Sumber data (Google Sheet)
 
 - Kalender: Sheet "Tambah Kegiatan (Responses)" id `1J213XuIA5Gpwu8T5Onc4o4nvEkiv7BiTaXbgg1i6LcI`, tab "Form responses 1".
