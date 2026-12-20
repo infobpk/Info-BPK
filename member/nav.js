@@ -7,7 +7,7 @@
        Harian      : Beranda, Pewarta & Pengajar, Kalender Kegiatan
        Tim FKPP    : Beranda, Kalender Kegiatan (umum), Tim FKPP
        Admin       : Beranda, Kalender Kegiatan, Tim FKPP, Struktur, Pewarta & Pengajar, Unggah Data
-     Semua akun member juga mendapat "Struktur" (member/struktur/, dengan nomor WA). Umum: struktur/ tanpa nomor WA.
+     Semua akun member juga mendapat "Struktur" (versi umum struktur/, tanpa jeda).
      Semua akun: nama akun yang sedang login dan tombol "Keluar" di ujung kanan.
      Menekan "Keluar" memunculkan konfirmasi dulu (Batal / Keluar).
      Pengunggah harian membuka Unggah Data lewat tombol nama akun di kiri bawah halaman member.
@@ -74,9 +74,11 @@
   var PEW_TIM = { path: 'member/fkpp/', l: 'Tim FKPP', s: 'Tim FKPP' };
   var KOORDINATOR = { path: 'member/koordinator/', l: 'Pewarta & Pengajar', s: 'Pewarta' };
   var UNGGAH = { path: 'member/admin/', l: 'Unggah Data', s: 'Unggah' };
-  var STRUKTUR = { path: 'member/struktur/', l: 'Struktur', s: 'Struktur' };   // versi member: dengan nomor WA
+  // Struktur: semua akun memakai versi umum (struktur/). Isinya sama dengan member/struktur/ (nomor WA tidak ditampilkan
+  // sejak 19 Des 2026), tapi data sudah ada di halaman dan bisa di-prerender, jadi pindah halaman tanpa jeda.
+  var STRUKTUR = { path: 'struktur/', l: 'Struktur', s: 'Struktur' };
   // Belum login: menu umum yang sama di semua halaman (termasuk halaman member yang sedang meminta login).
-  var UMUM = [KAL_UMUM, { path: 'pewarta/', l: 'Pewarta & Pengajar', s: 'Pewarta' }, { path: 'struktur/', l: 'Struktur', s: 'Struktur' }];
+  var UMUM = [KAL_UMUM, { path: 'pewarta/', l: 'Pewarta & Pengajar', s: 'Pewarta' }, STRUKTUR];
   function susunMenu(akses) {
     if (akses.admin) return [KAL_HARIAN, PEW_TIM, STRUKTUR, KOORDINATOR, UNGGAH];
     if (akses.harian && akses.fkpp) return [PEW_TIM, KAL_HARIAN, STRUKTUR];

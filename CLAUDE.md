@@ -39,7 +39,8 @@ Kondisi per **20 Des 2026** (data kalender & Harian terakhir diperbarui 18 Des 2
 - Belum login: menu SAMA di semua halaman, termasuk halaman member yang meminta login: Beranda, Kalender Kegiatan
   (`kalender/`), Pewarta & Pengajar (`pewarta/`), **Struktur (`struktur/`, umum tanpa password)**, lalu tarik-turun Halaman Khusus.
   Link bawaan di HTML disembunyikan dan diganti daftar `UMUM` (sejak 20 Des 2026).
-- Sudah login: `susunMenu()` per akses; semua akun mendapat Struktur versi member (`member/struktur/`).
+- Sudah login: `susunMenu()` per akses; semua akun mendapat Struktur **versi umum** (`struktur/`), karena versi member
+  menunggu login + data Supabase (jeda) padahal isinya sama. `member/struktur/` tetap ada tapi tidak ditautkan di menu.
 
 ## Pindah halaman cepat (`member/nav.js`, fungsi `percepat()`)
 
