@@ -4,18 +4,18 @@
 
 | Halaman | Link |
 |---|---|
-| Beranda (Halaman Utama) | https://infobpk.github.io/Info-BPK/ |
-| Kalender Kegiatan | https://infobpk.github.io/Info-BPK/kalender/ |
-| Pewarta & Pengajar | https://infobpk.github.io/Info-BPK/pewarta/ |
+| Beranda (Halaman Utama) | https://infobpk.my.id/ |
+| Kalender Kegiatan | https://infobpk.my.id/kalender/ |
+| Pewarta & Pengajar | https://infobpk.my.id/pewarta/ |
 
 **Area Member** (perlu login):
 
 | Halaman | Link |
 |---|---|
-| Versi Koordinator | https://infobpk.github.io/Info-BPK/member/koordinator/ |
-| Versi Harian | https://infobpk.github.io/Info-BPK/member/harian/ |
-| Tim FKPP | https://infobpk.github.io/Info-BPK/member/fkpp/ |
-| Admin (unggah data) | https://infobpk.github.io/Info-BPK/member/admin/ |
+| Versi Koordinator | https://infobpk.my.id/member/koordinator/ |
+| Versi Harian | https://infobpk.my.id/member/harian/ |
+| Tim FKPP | https://infobpk.my.id/member/fkpp/ |
+| Admin (unggah data) | https://infobpk.my.id/member/admin/ |
 
 ---
 

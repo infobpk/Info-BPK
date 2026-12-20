@@ -1,6 +1,6 @@
 # Panduan Situs Info BPK PKK KAJ
 
-Alamat situs: https://infobpk.github.io/Info-BPK/
+Alamat situs: https://infobpk.my.id/
 Repo: https://github.com/infobpk/Info-BPK (publik, jadi siapa pun bisa membaca isinya)
 
 > **Aturan utama:** repo ini publik. **Data pribadi tidak boleh masuk ke repo.** Data pribadi

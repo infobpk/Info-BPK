@@ -112,6 +112,12 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 
 ## Link
 
+- Alamat situs: **https://infobpk.my.id** (domain .my.id dibeli di DomaiNesia atas akun infofBPK PKKKAJ, aktif s/d 20 Des 2027, Auto Renew aktif).
+  DNS di DomaiNesia: 4 record A `@` → 185.199.108–111.153 dan CNAME `www` → infobpk.github.io. File `CNAME` di repo berisi
+  `infobpk.my.id`, jangan dihapus. Alamat lama `infobpk.github.io/Info-BPK/` otomatis dialihkan. Formulir Persetujuan &
+  Pendaftaran tetap di `infobpk.github.io/...`. Kalau domain tidak dipakai lagi: Settings → Pages → Remove custom domain
+  sebelum masa aktif habis.
+
 README berisi tabel "🔗 Link halaman" (Beranda, Kalender, Pewarta, Area Member). Formulir Persetujuan tidak dicantumkan di sana.
 
 ## Struktur (`struktur/`, `member/struktur/`)
