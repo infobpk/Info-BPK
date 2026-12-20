@@ -1,8 +1,9 @@
 /* Menu atas situs, sama di semua halaman.
    - Belum login (umum), sama di SEMUA halaman (juga halaman member yang meminta login): Beranda, Kalender Kegiatan,
      Pewarta & Pengajar, Struktur (struktur/, tanpa password), dan di ujung kanan kotak login:
-     kotak ID; setelah ID diisi muncul kotak kata sandi. Setelah berhasil masuk, halaman dibuka sesuai akses akun
-     (Admin -> Unggah Data, Harian -> Kalender Versi Harian, Tim FKPP -> Tim FKPP, Koordinator -> Pewarta Versi Koordinator).
+     kotak ID; setelah ID diisi muncul kotak kata sandi. Setelah berhasil masuk, pindah ke Beranda.
+   - Sudah login: tautan ke kalender/ dan pewarta/ di isi halaman (mis. Beranda, termasuk ?tgl=) dibuka di versi sesuai akses
+     (versiAkses), sama dengan menu atas.
    - Sudah login, sesuai akses akun:
        Koordinator : Beranda, Kalender Kegiatan (umum), Pewarta & Pengajar
        Harian      : Beranda, Pewarta & Pengajar, Kalender Kegiatan
@@ -50,13 +51,6 @@
     var pola = (window.BPK_SUPABASE || {}).ID_EMAIL || '';
     if (isi.indexOf('@') >= 0 || !pola) return isi;
     return pola.replace('{id}', isi.toLowerCase());
-  }
-  // Halaman pertama sesudah login, sesuai akses akun.
-  function halamanAwal(a) {
-    if (a.admin) return 'member/admin/';
-    if (a.harian) return 'member/harian/';
-    if (a.fkpp) return 'member/fkpp/';
-    return 'member/koordinator/';
   }
   function gayaLogin() {
     if (document.getElementById('sn-login-css')) return;
@@ -156,7 +150,8 @@
         }
         try { localStorage.setItem('bpk-member-akses', JSON.stringify(a)); } catch (x) {}
         tb.textContent = 'Membuka…';
-        location.href = akar + halamanAwal(a);
+        // Sesudah login ke Beranda; tautan Kalender & Pewarta di sana lalu dibuka sesuai akses (lihat versiAkses).
+        if (jalur(location.href) === jalur(akar)) location.reload(); else location.href = akar;
       }).catch(function (err) {
         var m = String((err && (err.message || err.error_description)) || '');
         if (/invalid login credentials/i.test(m)) gagal('ID atau kata sandi salah.');
@@ -359,6 +354,7 @@
       st.textContent = '@media(max-width:480px){.sitenav .sn-in.sn-penuh{gap:0}.sitenav .sn-in.sn-penuh a{padding:0 7px;font-size:14px}.sitenav .sn-in.sn-penuh a.sn-home{margin-right:2px}}';
       document.head.appendChild(st);
     }
+    if (masuk) alihkanSemua();
     var cur = nav.querySelector('[aria-current="page"]');
     if (cur && cur.style.display !== 'none' && nav.scrollWidth > nav.clientWidth) {
       var x = cur.offsetLeft - nav.offsetLeft;
@@ -371,6 +367,34 @@
     var k = window.innerWidth <= 480;
     if (k !== lebarLama) { lebarLama = k; pasang(); }
   });
+
+  // Sudah login: tautan ke Kalender / Pewarta umum di isi halaman dibuka di versi sesuai akses akun (sama dengan menu atas).
+  function versiAkses(href) {
+    var akses = baca('bpk-member-akses');
+    if (!akses || !baca('bpk-member-auth')) return null;
+    var u; try { u = new URL(href, location.href); } catch (e) { return null; }
+    if (u.origin !== location.origin) return null;
+    var p = jalur(u.href), m = susunMenu(akses), cari = function (f) { for (var i = 0; i < m.length; i++) if (f(m[i])) return m[i].path; return null; };
+    var tuju = null;
+    if (p === jalur(akar + 'kalender/')) tuju = cari(function (L) { return L === KAL_HARIAN || L === KAL_UMUM; });
+    else if (p === jalur(akar + 'pewarta/')) tuju = cari(function (L) { return L.path === 'member/koordinator/'; }) || cari(function (L) { return L === PEW_TIM; });
+    if (!tuju || jalur(akar + tuju) === p) return null;
+    return akar + tuju + u.search + u.hash;
+  }
+  function alihkan(e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (!a || a.closest('.sitenav')) return;
+    var baru = versiAkses(a.getAttribute('href'));
+    if (baru) a.setAttribute('href', baru);
+  }
+  ['pointerdown', 'click', 'auxclick', 'contextmenu', 'keydown'].forEach(function (t) { document.addEventListener(t, alihkan, true); });
+  function alihkanSemua() {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (a.closest('.sitenav')) return;
+      var baru = versiAkses(a.getAttribute('href'));
+      if (baru) a.setAttribute('href', baru);
+    });
+  }
 
   window.BPKNav = pasang;
 

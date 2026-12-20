@@ -42,9 +42,11 @@ Kondisi per **20 Des 2026** (data kalender & Harian terakhir diperbarui 18 Des 2
 - Menu tarik-turun "Halaman Khusus" sudah DIHAPUS (20 Des 2026). Gantinya **kotak login di ujung kanan** (`pasangLogin()`):
   kotak ID; setelah ID diisi muncul kotak kata sandi + tombol Masuk. Pustaka Supabase (URL + SRI sama dengan halaman member)
   baru dimuat saat kotak ID disentuh. Login disimpan di kunci `bpk-member-auth` (sama dengan akses.js), akses ditulis ke
-  `bpk-member-akses`, lalu langsung pindah ke halaman sesuai akun (`halamanAwal()`): Admin → `member/admin/`,
-  Harian → `member/harian/`, Tim FKPP → `member/fkpp/`, lainnya → `member/koordinator/`. Giliran perangkat tetap diperiksa
-  akses.js di halaman tujuan. Kalau versi pustaka Supabase dinaikkan, ganti juga `PUSTAKA`/`PUSTAKA_SRI` di nav.js.
+  `bpk-member-akses`, lalu **kembali ke Beranda** (permintaan pengguna 20 Des 2026). Giliran perangkat diperiksa akses.js
+  saat halaman member dibuka.
+- Sudah login: tautan ke `kalender/` dan `pewarta/` di isi halaman (Beranda, kalender mini, `?tgl=`) diarahkan ke versi sesuai
+  akses (`versiAkses()`, mengikuti `susunMenu()`): Harian/Admin → `member/harian/`, Pewarta → `member/koordinator/`
+  (Tim FKPP tanpa Koordinator → `member/fkpp/`). Versi Harian membaca `?tgl=YYYY-MM-DD` (di `muat()`, sumber `harian-artifact.html`). Kalau versi pustaka Supabase dinaikkan, ganti juga `PUSTAKA`/`PUSTAKA_SRI` di nav.js.
 - Layar ≤640 px: saat kotak login tampil, label menu dipendekkan (kelas `sn-ada-login`); di HP kotak login melebar menutupi menu
   selama kotak kata sandi terbuka.
 - Sudah login: `susunMenu()` per akses; semua akun mendapat Struktur **versi umum** (`struktur/`), karena versi member

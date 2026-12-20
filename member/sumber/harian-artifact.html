@@ -666,7 +666,12 @@ document.addEventListener('click',e=>{if(e.target.id==='semua'){pilih=null;rende
 const SNAP_AT=+new Date(2026,11,13,9,14);let DB=null,DARIDB=false,MCP=null;
 function waktu(at){const d=new Date(at);return `${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}, pukul ${String(d.getHours()).padStart(2,'0')}.${String(d.getMinutes()).padStart(2,'0')} WIB`}
 function muat(v,at){VER=String(at);let d;try{d=bacaSheet(v)}catch(e){lapor('Kolom di Google Sheet tidak dikenali, jadi data tidak bisa dibaca.');return false}
-  DATA=d;siapSeksi(DATA);hitungCek();bangunFilter();render();$('upd').textContent='Data diperbarui '+waktu(at);return true}
+  DATA=d;siapSeksi(DATA);hitungCek();bangunFilter();
+  if(!TGLSUDAH){TGLSUDAH=true;const q=new URLSearchParams(location.search).get('tgl');   // ?tgl=YYYY-MM-DD dari Beranda
+    if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)&&thnAda().includes(+q.slice(0,4))){TH=+q.slice(0,4);isiBulan();bulan=+q.slice(5,7)-1;pilih=q;
+      if(innerWidth<=820)setTimeout(()=>{const ag=document.querySelector('.agenda');if(ag)ag.scrollIntoView({block:'start'})},60)}}
+  render();$('upd').textContent='Data diperbarui '+waktu(at);return true}
+let TGLSUDAH=false;
 function lapor(x){$('live').hidden=!x;$('liveT').textContent=x||''}
 let MCPSIAP=false;
 function tombol(){$('liveB').hidden=!CANAP||(MCPSIAP&&!MCP);$('csvB').hidden=!CANAP}
