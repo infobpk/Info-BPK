@@ -253,3 +253,32 @@ select distinct on (lower(btrim(nama)))
 from public.persetujuan_pewarta1
 order by lower(btrim(nama)), dikirim desc;
 revoke all on public.persetujuan_pewarta1_terbaru from anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Sudah dijalankan (migration persetujuan_lihat_hasil_admin).
+-- 21 Des 2026: tombol "Lihat hasil" di member/admin/ (khusus admin). Jawaban terbaru per nama. Aman diulang.
+create or replace function public.hasil_persetujuan1()
+returns json language plpgsql stable security definer set search_path = ''
+as $$
+begin
+  if not exists (select 1 from public.member m where m.user_id = auth.uid() and m.admin) then
+    raise exception 'Hanya admin' using errcode = '42501';
+  end if;
+  return coalesce((select json_agg(t order by t.dikirim desc) from public.persetujuan_pewarta1_terbaru t), '[]'::json);
+end
+$$;
+revoke all on function public.hasil_persetujuan1() from public, anon;
+grant execute on function public.hasil_persetujuan1() to authenticated;
+
+create or replace function public.hasil_persetujuan2()
+returns json language plpgsql stable security definer set search_path = ''
+as $$
+begin
+  if not exists (select 1 from public.member m where m.user_id = auth.uid() and m.admin) then
+    raise exception 'Hanya admin' using errcode = '42501';
+  end if;
+  return coalesce((select json_agg(t order by t.dikirim desc) from public.persetujuan_pewarta2_terbaru t), '[]'::json);
+end
+$$;
+revoke all on function public.hasil_persetujuan2() from public, anon;
+grant execute on function public.hasil_persetujuan2() to authenticated;

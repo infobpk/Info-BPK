@@ -50,6 +50,20 @@ td.c,th.c{text-align:center}
 .y{color:var(--ok);font-weight:700}.n{color:var(--mute)}
 .f{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
 .f input{width:auto;min-width:220px;font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+.tb{display:flex;gap:10px;flex-wrap:wrap}
+.go.dua{background:transparent;color:var(--red);border:2px solid var(--red)}
+/* Hasil formulir persetujuan (khusus admin) */
+#hasil{width:min(1200px,96vw);max-height:92vh;border:1px solid var(--line);border-radius:16px;padding:0;background:var(--bg);color:var(--ink)}
+#hasil::backdrop{background:rgba(0,0,0,.45)}
+#hasil .hd{position:sticky;top:0;background:var(--bg);padding:16px 20px 10px;border-bottom:1px solid var(--line);z-index:1}
+#hasil .hd h2{font-size:19px;margin:0 0 4px;padding-right:90px}
+#hasil .hd .x{position:absolute;top:12px;right:14px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-weight:600}
+#hasil .hd .f{margin-top:6px}
+#hasil .hd .f button{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-weight:600}
+#hasil .bd{padding:0 20px 20px}
+#hasil table{min-width:900px}
+#hasil td{vertical-align:top}
+#hasil td.w{min-width:220px}
 /* Pengunjung situs (khusus admin) */
 .kjc{grid-column:1/-1}
 .kjc .kj-t{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0 14px}
@@ -146,7 +160,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       <p class="now" id="now-p1">Memeriksa status formulir…</p>
       <p class="now" id="jml-p1" style="margin-top:-8px"></p>
       <p class="now" style="margin:0"><a href="https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-1/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
-      <button class="go" id="b-p1" type="button" disabled>…</button>
+      <div class="tb"><button class="go" id="b-p1" type="button" disabled>…</button><button class="go dua" id="h-p1btn" type="button">Lihat hasil</button></div>
       <div class="msg" id="m-p1" role="status"></div>
     </section>
     <section class="card" aria-labelledby="h-p">
@@ -154,7 +168,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       <p class="now" id="now-p">Memeriksa status formulir…</p>
       <p class="now" id="jml-p" style="margin-top:-8px"></p>
       <p class="now" style="margin:0"><a href="https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-2/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
-      <button class="go" id="b-p" type="button" disabled>…</button>
+      <div class="tb"><button class="go" id="b-p" type="button" disabled>…</button><button class="go dua" id="h-pbtn" type="button">Lihat hasil</button></div>
       <div class="msg" id="m-p" role="status"></div>
     </section>
     <section class="card" aria-labelledby="h-d">
@@ -190,6 +204,15 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     <div class="tbl"><table><thead><tr><th>ID / Email</th><th>Nama</th><th class="c">Koordinator</th><th class="c">Harian</th><th class="c">Penyetuju</th><th class="c">Unggah Harian</th><th class="c">Tim FKPP</th><th class="c">Tulis FKPP</th><th class="c">Admin</th></tr></thead><tbody id="tm"><tr><td colspan="9">Memuat…</td></tr></tbody></table></div>
   </section>
 </main>
+<dialog id="hasil" aria-labelledby="hasil-j">
+  <div class="hd">
+    <h2 id="hasil-j">Hasil formulir</h2>
+    <p class="now" id="hasil-n" style="margin:0"></p>
+    <div class="f"><input type="search" id="hasil-c" placeholder="Cari nama, PD, email, nomor…" aria-label="Cari di hasil"><button type="button" id="hasil-csv">Unduh CSV</button></div>
+    <button type="button" class="x" id="hasil-x">Tutup</button>
+  </div>
+  <div class="bd"><div class="tbl"><table id="hasil-t"></table></div></div>
+</dialog>
 
 <script src="../nav.js?v=202612211140" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
@@ -233,7 +256,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 
   // --- Formulir Persetujuan-1 & -2 (buka/tutup) ---
   // Persetujuan-2 (formulir lama) memakai fungsi bernama lama; Persetujuan-1 memakai fungsi bernomor 1.
-  function kartuPersetujuan(sfx, nama, fBuka, fAtur, fJumlah) {
+  function kartuPersetujuan(sfx, nama, fBuka, fAtur, fJumlah, fHasil, kolom) {
     var buka = null;
     async function cek() {
       var r = await sb.rpc(fBuka);
@@ -254,10 +277,57 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       msg('m-' + sfx, mau ? 'Formulir sudah DIBUKA.' : 'Formulir sudah DITUTUP.', 'ok');
       await cek();
     });
+    $('h-' + sfx + 'btn').addEventListener('click', function () { lihatHasil(nama, fHasil, kolom, this); });
     return cek;
   }
-  var statusPersetujuan1 = kartuPersetujuan('p1', 'Formulir Persetujuan-1', 'persetujuan1_buka', 'atur_persetujuan1', 'jumlah_persetujuan1');
-  var statusPersetujuan = kartuPersetujuan('p', 'Formulir Persetujuan-2', 'persetujuan_buka', 'atur_persetujuan', 'jumlah_persetujuan');
+  // Kolom tabel hasil: [judul, nama kolom, fungsi tampilan (opsional)]
+  var yaTidak = function (v) { return v === true ? 'Ya' : v === false ? 'Tidak' : ''; };
+  var daftar = function (v) { return Array.isArray(v) ? v.join(', ') : (v || ''); };
+  var tgl = function (v) { if (!v) return ''; var p = String(v).split('-'); return p.length === 3 ? p[2] + '-' + p[1] + '-' + p[0] : v; };
+  var KOL1 = [['Dikirim', 'dikirim', waktu], ['Perutusan', 'pd'], ['Nama', 'nama'], ['Nama di daftar', 'nama_di_daftar', yaTidak],
+    ['Izin publik', 'izin_publik', yaTidak], ['Media sosial', 'sosmed', daftar], ['Email', 'email'],
+    ['Izin koordinator', 'izin_koordinator', yaTidak], ['No HP (WA)', 'whatsapp'], ['Tanggal lahir', 'tanggal_lahir', tgl], ['Usia', 'usia']];
+  var KOL2 = [['Dikirim', 'dikirim', waktu], ['Perutusan', 'pd'], ['Nama', 'nama'],
+    ['Izin publik', 'izin_publik', yaTidak], ['Media sosial', 'sosmed', daftar], ['Email', 'email'], ['Foto', 'foto', function (v) { return v ? 'ada' : ''; }],
+    ['Izin koordinator', 'izin_koordinator', yaTidak], ['No HP (WA)', 'whatsapp'], ['Tanggal lahir', 'tanggal_lahir', tgl], ['Usia', 'usia'],
+    ['Ada perubahan', 'ada_perubahan', yaTidak], ['Perubahan', 'perubahan']];
+  var HASIL = { nama: '', kolom: [], baris: [] };
+  function selHasil(k, x) { var v = x[k[1]]; return k[2] ? k[2](v) : (v === null || v === undefined ? '' : String(v)); }
+  function gambarHasil() {
+    var q = $('hasil-c').value.trim().toLowerCase();
+    var rows = HASIL.baris.filter(function (x) { return !q || HASIL.kolom.some(function (k) { return selHasil(k, x).toLowerCase().indexOf(q) >= 0; }); });
+    $('hasil-n').textContent = HASIL.baris.length + ' nama (jawaban terakhir tiap nama)' + (q ? ', ' + rows.length + ' cocok dengan pencarian' : '') + '.';
+    $('hasil-t').innerHTML = '<thead><tr><th>No</th>' + HASIL.kolom.map(function (k) { return '<th>' + esc(k[0]) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      (rows.length ? rows.map(function (x, i) {
+        return '<tr><td>' + (i + 1) + '</td>' + HASIL.kolom.map(function (k) { return '<td' + (k[1] === 'perubahan' || k[1] === 'sosmed' ? ' class="w"' : '') + '>' + esc(selHasil(k, x)) + '</td>'; }).join('') + '</tr>';
+      }).join('') : '<tr><td colspan="' + (HASIL.kolom.length + 1) + '" class="n">Belum ada jawaban.</td></tr>') + '</tbody>';
+  }
+  async function lihatHasil(nama, fHasil, kolom, tombol) {
+    tombol.disabled = true; var t0 = tombol.textContent; tombol.textContent = 'Memuat…';
+    var r = await sb.rpc(fHasil);
+    tombol.disabled = false; tombol.textContent = t0;
+    if (r.error) { alert('Hasil belum bisa dibuka: ' + r.error.message); return; }
+    HASIL = { nama: nama, kolom: kolom, baris: r.data || [] };
+    $('hasil-j').textContent = 'Hasil ' + nama;
+    $('hasil-c').value = '';
+    gambarHasil();
+    $('hasil').showModal();
+  }
+  $('hasil-c').addEventListener('input', gambarHasil);
+  $('hasil-x').addEventListener('click', function () { $('hasil').close(); });
+  $('hasil-csv').addEventListener('click', function () {
+    var q = function (v) { v = String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var csv = [HASIL.kolom.map(function (k) { return q(k[0]); }).join(',')].concat(HASIL.baris.map(function (x) {
+      return HASIL.kolom.map(function (k) { return q(selHasil(k, x)); }).join(',');
+    })).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = HASIL.nama.replace(/[^A-Za-z0-9-]+/g, '-') + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  var statusPersetujuan1 = kartuPersetujuan('p1', 'Formulir Persetujuan-1', 'persetujuan1_buka', 'atur_persetujuan1', 'jumlah_persetujuan1', 'hasil_persetujuan1', KOL1);
+  var statusPersetujuan = kartuPersetujuan('p', 'Formulir Persetujuan-2', 'persetujuan_buka', 'atur_persetujuan', 'jumlah_persetujuan', 'hasil_persetujuan2', KOL2);
 
   // --- Formulir Pendaftaran (status saja; buka/tutup di halaman Presensi) ---
   async function statusPendaftaran() {
