@@ -282,3 +282,14 @@ end
 $$;
 revoke all on function public.hasil_persetujuan2() from public, anon;
 grant execute on function public.hasil_persetujuan2() to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Sudah dijalankan (migration persetujuan_usia_minimal_20).
+-- 21 Des 2026: usia minimal 20 tahun untuk tanggal lahir (formulir-1 & formulir-2). Aman diulang.
+-- "not valid": jawaban lama yang sudah masuk tidak ikut diperiksa (hanya jawaban baru).
+alter table public.persetujuan_pewarta1 drop constraint if exists usia_minimal_20;
+alter table public.persetujuan_pewarta1 add constraint usia_minimal_20
+  check (tanggal_lahir is null or tanggal_lahir <= current_date - interval '20 years') not valid;
+alter table public.persetujuan_pewarta2 drop constraint if exists usia_minimal_20;
+alter table public.persetujuan_pewarta2 add constraint usia_minimal_20
+  check (tanggal_lahir is null or tanggal_lahir <= current_date - interval '20 years') not valid;
