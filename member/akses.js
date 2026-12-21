@@ -3,6 +3,7 @@
    Halaman memanggil BPKMember.mulai({ hal, judul, akar, siap }). */
 (function () {
   'use strict';
+  var DIR_AKSES = ((document.currentScript && document.currentScript.src) || '').replace(/[^\/]*$/, '');
   var CFG = window.BPK_SUPABASE || {};
   var NAMA_HAL = {
     koordinator: 'Pewarta & Pengajar (Versi Koordinator)',
@@ -312,6 +313,14 @@
   }
 
   var sudah = false;
+  // Penghitung pengunjung halaman khusus (tanpa data akun; satu browser sekali per hari), dimuat setelah halaman terbuka.
+  function hitungKunjungan(hal) {
+    if (['harian', 'koordinator', 'fkpp'].indexOf(hal) < 0 || document.querySelector('script[data-hal]')) return;
+    var sc = document.createElement('script');
+    sc.src = DIR_AKSES + 'kunjungan.js?v=202612211205';
+    sc.setAttribute('data-hal', hal);
+    document.body.appendChild(sc);
+  }
   function lanjut(session) {
     if (!session) { simpanAkses(null); hapusSimpanan(); layarMasuk(); return Promise.resolve(); }
     TOKEN = session.access_token || TOKEN;
@@ -337,6 +346,7 @@
         layarMuat('Memuat data…');
         return Promise.resolve(opsi.siap({ sb: sb, user: user, member: m })).then(function () {
           tutupGate();
+          hitungKunjungan(opsi.hal);
           pasangBar(user.email, m);
           if (!m.admin) mulaiJaga(user.email);
         });

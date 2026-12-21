@@ -1,6 +1,7 @@
 /* Penghitung pengunjung halaman umum (tanpa data pribadi).
    Satu browser dihitung sekali per hari: sekali untuk "situs" dan sekali per halaman.
-   Halaman ditandai lewat data-hal di tag <script>. Di Beranda, angka ringkasan
+   Halaman ditandai lewat data-hal di tag <script>. Halaman khusus (harian, koordinator, fkpp) memuat skrip ini
+   lewat akses.js setelah login berhasil; hitungannya terpisah dari angka "situs". Di Beranda, angka ringkasan
    ditampilkan di elemen #kunjungan (bila ada). Butuh member/config.js. */
 (function () {
   'use strict';
@@ -23,7 +24,9 @@ function bpkKunjunganMulai(me) {
     try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' }); } catch (e) { return new Date().toISOString().slice(0, 10); }
   }
   var tgl = hariIni(), catat = [];
-  [hal ? 'situs' : '', hal].forEach(function (h) {
+  // Halaman khusus (dipanggil akses.js setelah login berhasil) dihitung terpisah, tidak menambah angka "situs".
+  var khusus = hal === 'harian' || hal === 'koordinator' || hal === 'fkpp';
+  [hal && !khusus ? 'situs' : '', hal].forEach(function (h) {
     if (!h) return;
     try {
       var k = 'bpk-kunjungan-' + h;

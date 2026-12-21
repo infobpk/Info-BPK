@@ -70,7 +70,11 @@ Kondisi per **20 Des 2026** (data kalender & Harian terakhir diperbarui 18 Des 2
   `member/kunjungan-2.sql` (21 Des 2026, aman diulang: Struktur ikut dihitung, `ringkas_kunjungan` + angka `hari` per halaman,
   `laporan_kunjungan()` khusus admin).
 - Beranda: ringkasan di footer (`#kunjungan`). Kalender, Pewarta, Struktur: baris "N pengunjung" di bawah halaman
-  (`bpkKunjunganBaris`; angka hari ini hanya di tooltip). Angka = pengunjung (browser) per hari, bukan jumlah kali dibuka. Halaman member tidak dihitung.
+  (`bpkKunjunganBaris`; angka hari ini hanya di tooltip). Angka = pengunjung (browser) per hari, bukan jumlah kali dibuka.
+- Halaman khusus (21 Des 2026): Versi Harian (`harian`), Versi Koordinator (`koordinator`), Tim FKPP (`fkpp`) ikut dihitung,
+  TERPISAH (tidak menambah "situs"), hanya setelah login berhasil: `akses.js` → `hitungKunjungan()` memuat `kunjungan.js`
+  dengan `data-hal` setelah `tutupGate()`. Baris "N pengunjung" juga tampil di bawah halaman itu. Admin tidak dihitung.
+  Di grafik Admin ada grup pilihan "Halaman khusus". Kalau `kunjungan.js` berubah, naikkan juga `?v=` di `hitungKunjungan()`.
 - Halaman Admin (`member/admin/`): kartu **Pengunjung situs**, khusus akun admin (dihapus untuk non-admin): kotak Hari ini /
   7 hari / Bulan ini / Total, pilihan halaman, grafik batang per hari (30 hari) atau per bulan (12 bulan), tooltip, tabel angka.
 

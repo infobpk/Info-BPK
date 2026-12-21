@@ -166,6 +166,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
         <select id="kj-h">
           <option value="situs">Seluruh situs</option><option value="beranda">Beranda</option><option value="kalender">Kalender Kegiatan</option>
           <option value="pewarta">Pewarta &amp; Pengajar</option><option value="struktur">Struktur</option>
+          <optgroup label="Halaman khusus (setelah login)"><option value="harian">Kalender Versi Harian</option><option value="koordinator">Pewarta Versi Koordinator</option><option value="fkpp">Tim FKPP</option></optgroup>
         </select>
         <span class="seg" role="group" aria-label="Rentang"><button type="button" data-r="hari" aria-pressed="true">Per hari</button><button type="button" data-r="bulan" aria-pressed="false">Per bulan</button></span>
       </div>
@@ -185,7 +186,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 <script src="../nav.js?v=202612211140" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=202612151657"></script>
-<script src="../akses.js?v=202612182141"></script>
+<script src="../akses.js?v=202612211205"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -374,7 +375,8 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 
   // --- Pengunjung situs (khusus admin): laporan_kunjungan() hanya bisa dipanggil akun admin ---
   var KJ = [], KJ_H = 'situs', KJ_R = 'hari';
-  var NAMA_HAL = { situs: 'Seluruh situs', beranda: 'Beranda', kalender: 'Kalender Kegiatan', pewarta: 'Pewarta & Pengajar', struktur: 'Struktur' };
+  var NAMA_HAL = { situs: 'Seluruh situs', beranda: 'Beranda', kalender: 'Kalender Kegiatan', pewarta: 'Pewarta & Pengajar', struktur: 'Struktur',
+    harian: 'Kalender Versi Harian', koordinator: 'Pewarta Versi Koordinator', fkpp: 'Tim FKPP' };
   var HARI_P = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
   var BULAN_P = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
   function kjAngka(n) { return Number(n || 0).toLocaleString('id-ID'); }
@@ -452,7 +454,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     KJ = (r.data || []).map(function (x) { return { hal: x.hal, tanggal: String(x.tanggal).slice(0, 10), jumlah: +x.jumlah || 0 }; })
       .sort(function (a, b) { return a.tanggal < b.tanggal ? -1 : a.tanggal > b.tanggal ? 1 : 0; });
     var awal = KJ.length ? KJ[0].tanggal : kjHariIni(), d = new Date(awal + 'T00:00:00Z');
-    $('now-v').innerHTML = 'Dihitung sejak <b>' + d.getUTCDate() + ' ' + BULAN_P[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + '</b>. Satu browser dihitung sekali per hari untuk tiap halaman; tanpa data pribadi.';
+    $('now-v').innerHTML = 'Dihitung sejak <b>' + d.getUTCDate() + ' ' + BULAN_P[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + '</b>. Satu browser dihitung sekali per hari untuk tiap halaman; tanpa data pribadi. Halaman khusus dihitung terpisah (tidak masuk \u201cSeluruh situs\u201d).';
     kjSemua();
   }
   $('kj-h').addEventListener('change', function () { KJ_H = this.value; kjSemua(); });
