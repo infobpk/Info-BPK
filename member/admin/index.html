@@ -141,6 +141,14 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       <button class="go" id="b-f" type="button" disabled>Unggah data Tim FKPP</button>
       <div class="msg" id="m-f" role="status"></div>
     </section>
+    <section class="card" aria-labelledby="h-p1">
+      <h2 id="h-p1">Formulir Persetujuan-1 (Data Pewarta &amp; Pengajar)</h2>
+      <p class="now" id="now-p1">Memeriksa status formulir…</p>
+      <p class="now" id="jml-p1" style="margin-top:-8px"></p>
+      <p class="now" style="margin:0"><a href="https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-1/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
+      <button class="go" id="b-p1" type="button" disabled>…</button>
+      <div class="msg" id="m-p1" role="status"></div>
+    </section>
     <section class="card" aria-labelledby="h-p">
       <h2 id="h-p">Formulir Persetujuan-2 (Data Pewarta &amp; Pengajar)</h2>
       <p class="now" id="now-p">Memeriksa status formulir…</p>
@@ -223,27 +231,33 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     });
   }
 
-  // --- Formulir Persetujuan (buka/tutup) ---
-  var P_BUKA = null;
-  async function statusPersetujuan() {
-    var r = await sb.rpc('persetujuan_buka');
-    if (r.error) { $('now-p').textContent = 'Status belum bisa dibaca: ' + r.error.message; return; }
-    P_BUKA = !!r.data;
-    $('now-p').innerHTML = P_BUKA ? 'Status: <b style="color:var(--ok)">TERBUKA</b>, menerima jawaban.' : 'Status: <b style="color:var(--red)">DITUTUP</b>, tidak menerima jawaban.';
-    var b = $('b-p'); b.disabled = false; b.textContent = P_BUKA ? 'Tutup formulir' : 'Buka formulir';
-    var j = await sb.rpc('jumlah_persetujuan');
-    if (!j.error && j.data) $('jml-p').textContent = 'Jawaban masuk: ' + j.data.jawaban + ' (dari ' + j.data.orang + ' nama)' + (j.data.terakhir ? ', terakhir ' + waktu(j.data.terakhir) : '') + '.';
+  // --- Formulir Persetujuan-1 & -2 (buka/tutup) ---
+  // Persetujuan-2 (formulir lama) memakai fungsi bernama lama; Persetujuan-1 memakai fungsi bernomor 1.
+  function kartuPersetujuan(sfx, nama, fBuka, fAtur, fJumlah) {
+    var buka = null;
+    async function cek() {
+      var r = await sb.rpc(fBuka);
+      if (r.error) { $('now-' + sfx).textContent = 'Status belum bisa dibaca: ' + r.error.message; return; }
+      buka = !!r.data;
+      $('now-' + sfx).innerHTML = buka ? 'Status: <b style="color:var(--ok)">TERBUKA</b>, menerima jawaban.' : 'Status: <b style="color:var(--red)">DITUTUP</b>, tidak menerima jawaban.';
+      var b = $('b-' + sfx); b.disabled = false; b.textContent = buka ? 'Tutup formulir' : 'Buka formulir';
+      var j = await sb.rpc(fJumlah);
+      if (!j.error && j.data) $('jml-' + sfx).textContent = 'Jawaban masuk: ' + j.data.jawaban + ' (dari ' + j.data.orang + ' nama)' + (j.data.terakhir ? ', terakhir ' + waktu(j.data.terakhir) : '') + '.';
+    }
+    $('b-' + sfx).addEventListener('click', async function () {
+      if (buka === null) return;
+      var mau = !buka;
+      if (!confirm(mau ? 'Buka ' + nama + '? Pengunjung bisa mengirim jawaban lagi.' : 'Tutup ' + nama + '? Pengunjung tidak bisa mengirim jawaban sampai dibuka lagi.')) return;
+      var b = $('b-' + sfx); b.disabled = true; msg('m-' + sfx, 'Menyimpan…');
+      var r = await sb.rpc(fAtur, { p_buka: mau });
+      if (r.error) { msg('m-' + sfx, 'Gagal: ' + r.error.message, 'err'); b.disabled = false; return; }
+      msg('m-' + sfx, mau ? 'Formulir sudah DIBUKA.' : 'Formulir sudah DITUTUP.', 'ok');
+      await cek();
+    });
+    return cek;
   }
-  $('b-p').addEventListener('click', async function () {
-    if (P_BUKA === null) return;
-    var mau = !P_BUKA;
-    if (!confirm(mau ? 'Buka Formulir Persetujuan? Pengunjung bisa mengirim jawaban lagi.' : 'Tutup Formulir Persetujuan? Pengunjung tidak bisa mengirim jawaban sampai dibuka lagi.')) return;
-    var b = $('b-p'); b.disabled = true; msg('m-p', 'Menyimpan…');
-    var r = await sb.rpc('atur_persetujuan', { p_buka: mau });
-    if (r.error) { msg('m-p', 'Gagal: ' + r.error.message, 'err'); b.disabled = false; return; }
-    msg('m-p', mau ? 'Formulir sudah DIBUKA.' : 'Formulir sudah DITUTUP.', 'ok');
-    await statusPersetujuan();
-  });
+  var statusPersetujuan1 = kartuPersetujuan('p1', 'Formulir Persetujuan-1', 'persetujuan1_buka', 'atur_persetujuan1', 'jumlah_persetujuan1');
+  var statusPersetujuan = kartuPersetujuan('p', 'Formulir Persetujuan-2', 'persetujuan_buka', 'atur_persetujuan', 'jumlah_persetujuan');
 
   // --- Formulir Pendaftaran (status saja; buka/tutup di halaman Presensi) ---
   async function statusPendaftaran() {
@@ -478,6 +492,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
         // Pengunggah harian: hanya bagian Kalender Kegiatan (Versi Harian).
         $('h-k').closest('section').remove();
         $('h-f').closest('section').remove();
+        $('h-p1').closest('section').remove();
         $('h-p').closest('section').remove();
         $('h-d').closest('section').remove();
         $('h-v').closest('section').remove();
@@ -488,6 +503,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
         return;
       }
       await status();
+      statusPersetujuan1();
       statusPersetujuan();
       statusPendaftaran();
       kunjungan();
