@@ -1,7 +1,8 @@
 /* Menu atas situs, sama di semua halaman.
    - Belum login (umum), sama di SEMUA halaman (juga halaman member yang meminta login): Beranda, Kalender Kegiatan,
      Pewarta & Pengajar, Struktur (struktur/, tanpa password), dan di ujung kanan kotak login:
-     kotak ID; setelah ID diisi muncul kotak kata sandi. Setelah berhasil masuk, pindah ke Beranda.
+     kotak ID; setelah ID diisi muncul kotak kata sandi. Setelah berhasil masuk, langsung ke halaman utama akun (halamanAwal):
+     Harian -> Kalender Versi Harian, Tim FKPP -> Tim FKPP, Koordinator -> Versi Koordinator, Admin -> Beranda.
    - Sudah login: tautan ke kalender/ dan pewarta/ di isi halaman (mis. Beranda, termasuk ?tgl=) dibuka di versi sesuai akses
      (versiAkses), sama dengan menu atas.
    - Sudah login, sesuai akses akun:
@@ -51,6 +52,14 @@
     var pola = (window.BPK_SUPABASE || {}).ID_EMAIL || '';
     if (isi.indexOf('@') >= 0 || !pola) return isi;
     return pola.replace('{id}', isi.toLowerCase());
+  }
+  // Halaman pertama sesudah login (permintaan pengguna 21 Des 2026):
+  // Harian -> Kalender Versi Harian, Tim FKPP -> Pewarta Versi Tim FKPP, Koordinator -> Pewarta Versi Koordinator, Admin -> Beranda.
+  function halamanAwal(a) {
+    if (a.admin) return '';
+    if (a.harian) return 'member/harian/';
+    if (a.fkpp) return 'member/fkpp/';
+    return 'member/koordinator/';
   }
   function gayaLogin() {
     if (document.getElementById('sn-login-css')) return;
@@ -152,8 +161,9 @@
         }
         try { localStorage.setItem('bpk-member-akses', JSON.stringify(a)); } catch (x) {}
         tb.textContent = 'Membuka…';
-        // Sesudah login ke Beranda; tautan Kalender & Pewarta di sana lalu dibuka sesuai akses (lihat versiAkses).
-        if (jalur(location.href) === jalur(akar)) location.reload(); else location.href = akar;
+        // Sesudah login langsung ke halaman utama akun itu (halamanAwal); Admin ke Beranda.
+        var tuju = akar + halamanAwal(a);
+        if (jalur(location.href) === jalur(tuju)) location.reload(); else location.href = tuju;
       }).catch(function (err) {
         var m = String((err && (err.message || err.error_description)) || '');
         if (/invalid login credentials/i.test(m)) gagal('ID atau kata sandi salah.');

@@ -42,8 +42,9 @@ Kondisi per **20 Des 2026** (data kalender & Harian terakhir diperbarui 18 Des 2
 - Menu tarik-turun "Halaman Khusus" sudah DIHAPUS (20 Des 2026). Gantinya **kotak login di ujung kanan** (`pasangLogin()`):
   kotak ID; setelah ID diisi muncul kotak kata sandi + tombol Masuk. Pustaka Supabase (URL + SRI sama dengan halaman member)
   baru dimuat saat kotak ID disentuh. Login disimpan di kunci `bpk-member-auth` (sama dengan akses.js), akses ditulis ke
-  `bpk-member-akses`, lalu **kembali ke Beranda** (permintaan pengguna 20 Des 2026). Giliran perangkat diperiksa akses.js
-  saat halaman member dibuka.
+  `bpk-member-akses`, lalu **langsung ke halaman utama akun** (`halamanAwal()`, permintaan pengguna 21 Des 2026):
+  Harian → `member/harian/`, Tim FKPP → `member/fkpp/`, Koordinator → `member/koordinator/`, Admin → Beranda.
+  Giliran perangkat diperiksa akses.js saat halaman member dibuka.
 - Sudah login: tautan ke `kalender/` dan `pewarta/` di isi halaman (Beranda, kalender mini, `?tgl=`) diarahkan ke versi sesuai
   akses (`versiAkses()`, mengikuti `susunMenu()`): Harian/Admin → `member/harian/`, Pewarta → `member/koordinator/`
   (Tim FKPP tanpa Koordinator → `member/fkpp/`). Versi Harian membaca `?tgl=YYYY-MM-DD` (di `muat()`, sumber `harian-artifact.html`). Kalau versi pustaka Supabase dinaikkan, ganti juga `PUSTAKA`/`PUSTAKA_SRI` di nav.js.
@@ -68,8 +69,8 @@ Kondisi per **20 Des 2026** (data kalender & Harian terakhir diperbarui 18 Des 2
   per halaman, tanpa data pribadi). Fungsi SQL: `member/kunjungan.sql` (awal, JANGAN dijalankan ulang: berisi `delete`) dan
   `member/kunjungan-2.sql` (21 Des 2026, aman diulang: Struktur ikut dihitung, `ringkas_kunjungan` + angka `hari` per halaman,
   `laporan_kunjungan()` khusus admin).
-- Beranda: ringkasan di footer (`#kunjungan`). Kalender, Pewarta, Struktur: baris "Halaman ini dilihat N kali · M hari ini" di bawah
-  halaman (`bpkKunjunganBaris`). Halaman member tidak dihitung.
+- Beranda: ringkasan di footer (`#kunjungan`). Kalender, Pewarta, Struktur: baris "N pengunjung" di bawah halaman
+  (`bpkKunjunganBaris`; angka hari ini hanya di tooltip). Angka = pengunjung (browser) per hari, bukan jumlah kali dibuka. Halaman member tidak dihitung.
 - Halaman Admin (`member/admin/`): kartu **Pengunjung situs**, khusus akun admin (dihapus untuk non-admin): kotak Hari ini /
   7 hari / Bulan ini / Total, pilihan halaman, grafik batang per hari (30 hari) atau per bulan (12 bulan), tooltip, tabel angka.
 

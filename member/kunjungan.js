@@ -74,9 +74,8 @@ function bpkKunjunganBaris(hal, total, hari, f) {
   var d = document.createElement('div');
   d.id = 'bpk-dilihat';
   d.setAttribute('role', 'note');
-  d.title = 'Satu browser dihitung sekali per hari';
-  d.innerHTML = '<span class="kj-i" aria-hidden="true"></span><span>Halaman ini dilihat <b>' + f(total) + '</b> kali' +
-    (hari ? ' · <b>' + f(hari) + '</b> hari ini' : '') + '</span>';
+  d.title = 'Jumlah pengunjung halaman ini' + (hari ? ' (' + f(hari) + ' hari ini)' : '') + '. Satu browser dihitung sekali per hari.';
+  d.innerHTML = '<span class="kj-i" aria-hidden="true"></span><span><b>' + f(total) + '</b> pengunjung</span>';
   // Latar gelap (mis. halaman yang mengikuti mode gelap): warna teks ikut terang.
   try {
     var bg = getComputedStyle(document.body).backgroundColor.match(/\d+/g);
