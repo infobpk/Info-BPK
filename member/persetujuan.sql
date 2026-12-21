@@ -227,3 +227,29 @@ end
 $$;
 revoke all on function public.jumlah_persetujuan1() from public, anon;
 grant execute on function public.jumlah_persetujuan1() to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Sudah dijalankan (migration persetujuan1_wa_tanggal_lahir).
+-- 21 Des 2026: Persetujuan-1 menanyakan nomor HP (WhatsApp) & tanggal lahir bila izin koordinator = Ya. Aman diulang.
+alter table public.persetujuan_pewarta1
+  add column if not exists whatsapp text check (whatsapp is null or whatsapp ~ '^62[0-9]{8,13}$'),
+  add column if not exists tanggal_lahir date check (tanggal_lahir is null or tanggal_lahir between date '1920-01-01' and current_date);
+
+alter table public.persetujuan_pewarta1 drop constraint if exists wa_lahir_hanya_jika_izin_koordinator;
+alter table public.persetujuan_pewarta1 add constraint wa_lahir_hanya_jika_izin_koordinator
+  check (izin_koordinator or (whatsapp is null and tanggal_lahir is null));
+alter table public.persetujuan_pewarta1 drop constraint if exists wa_lahir_wajib_jika_izin_koordinator;
+alter table public.persetujuan_pewarta1 add constraint wa_lahir_wajib_jika_izin_koordinator
+  check (not izin_koordinator or (whatsapp is not null and tanggal_lahir is not null));
+
+grant insert (whatsapp, tanggal_lahir) on public.persetujuan_pewarta1 to anon, authenticated;
+
+create or replace view public.persetujuan_pewarta1_terbaru
+with (security_invoker = true) as
+select distinct on (lower(btrim(nama)))
+  pd, nama, nama_di_daftar, izin_publik, sosmed, email, izin_koordinator, dikirim,
+  whatsapp, tanggal_lahir,
+  extract(year from age(current_date, tanggal_lahir))::int as usia
+from public.persetujuan_pewarta1
+order by lower(btrim(nama)), dikirim desc;
+revoke all on public.persetujuan_pewarta1_terbaru from anon, authenticated;
