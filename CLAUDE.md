@@ -47,6 +47,8 @@ Kondisi per **20 Des 2026** (data kalender & Harian terakhir diperbarui 18 Des 2
 - Sudah login: tautan ke `kalender/` dan `pewarta/` di isi halaman (Beranda, kalender mini, `?tgl=`) diarahkan ke versi sesuai
   akses (`versiAkses()`, mengikuti `susunMenu()`): Harian/Admin → `member/harian/`, Pewarta → `member/koordinator/`
   (Tim FKPP tanpa Koordinator → `member/fkpp/`). Versi Harian membaca `?tgl=YYYY-MM-DD` (di `muat()`, sumber `harian-artifact.html`). Kalau versi pustaka Supabase dinaikkan, ganti juga `PUSTAKA`/`PUSTAKA_SRI` di nav.js.
+- **Semua kotak cari** (`input[type=search]` di luar menu atas, di semua halaman) diberi gaya yang sama dengan kotak ID login:
+  latar krem `#fff8e1`, garis emas 2px `#c9a227`, fokus putih (`gayaCari()` di nav.js, 21 Des 2026). Kotak cari baru otomatis ikut.
 - Layar ≤640 px: saat kotak login tampil, label menu dipendekkan (kelas `sn-ada-login`); di HP kotak login melebar menutupi menu
   selama kotak kata sandi terbuka.
 - Sudah login: `susunMenu()` per akses; semua akun mendapat Struktur **versi umum** (`struktur/`), karena versi member

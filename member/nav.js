@@ -398,6 +398,22 @@
     });
   }
 
+  // Semua kotak cari di situs (input type=search di luar menu atas) memakai gaya yang sama dengan kotak ID login:
+  // latar krem terang + garis emas, supaya jelas terlihat. Ukuran, sudut dan ikon tiap halaman tidak diubah.
+  (function gayaCari() {
+    if (document.getElementById('sn-cari-css')) return;
+    var st = document.createElement('style');
+    st.id = 'sn-cari-css';
+    st.textContent =
+      'html body input[type=search]:not(.sitenav *){background-color:#fff8e1!important;border:2px solid #c9a227!important;color:#1d1012!important;' +
+      'box-shadow:0 0 0 3px rgba(201,162,39,.18)!important;color-scheme:light}' +
+      'html body input[type=search]:not(.sitenav *):hover{background-color:#fff!important}' +
+      'html body input[type=search]:not(.sitenav *)::placeholder{color:#8a6d55!important;opacity:1}' +
+      'html body input[type=search]:not(.sitenav *):focus{outline:none!important;background-color:#fff!important;border-color:#e0b93a!important;' +
+      'box-shadow:0 0 0 3px rgba(224,185,58,.55)!important}';
+    (document.head || document.documentElement).appendChild(st);
+  })();
+
   window.BPKNav = pasang;
 
   /* Pindah halaman lebih cepat lewat menu atas.
