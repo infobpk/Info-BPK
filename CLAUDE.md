@@ -126,7 +126,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   (ref `jryqiolpuaaujwrgddjk`, terpisah). Lihat `CLAUDE.md` di repo itu.
 - `member/admin/` punya kartu **Formulir Persetujuan-1** (21 Des 2026: status, jumlah jawaban, tombol Tutup/Buka lewat
   `persetujuan1_buka` / `atur_persetujuan1` / `jumlah_persetujuan1`), kartu **Formulir Persetujuan-2** (formulir lama; status, jumlah jawaban, tombol Tutup/Buka formulir lewat
-  `atur_persetujuan`, khusus `member.admin`; keduanya dari fungsi JS `kartuPersetujuan()`; tiap kartu punya tombol **Lihat hasil** (21 Des 2026): jendela `#hasil` berisi tabel jawaban terakhir per nama, kotak cari, Unduh CSV; data dari `hasil_persetujuan1()` / `hasil_persetujuan2()` (khusus admin, tidak pernah masuk repo)) dan kartu **Formulir Pendaftaran Acara** (status via `info_acara` anon proyek
+  `atur_persetujuan`, khusus `member.admin`; keduanya dari fungsi JS `kartuPersetujuan()`; tiap kartu punya tombol **Lihat hasil** (21 Des 2026): jendela `#hasil` berisi tabel jawaban terakhir per nama, kotak cari, **Unduh Excel** (.xlsx lewat SheetJS `xlsx@0.18.5` xlsx.mini + SRI, dimuat saat diklik; CSV dihentikan karena Excel memecah kolom di koma & nomor HP jadi 6,28E+12); data dari `hasil_persetujuan1()` / `hasil_persetujuan2()` (khusus admin, tidak pernah masuk repo)) dan kartu **Formulir Pendaftaran Acara** (status via `info_acara` anon proyek
   Pendaftaran + tombol pintas ke halaman Presensi). Semua kartu itu dihapus untuk pengguna non-admin.
 
 ## Link

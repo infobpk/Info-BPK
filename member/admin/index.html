@@ -208,7 +208,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   <div class="hd">
     <h2 id="hasil-j">Hasil formulir</h2>
     <p class="now" id="hasil-n" style="margin:0"></p>
-    <div class="f"><input type="search" id="hasil-c" placeholder="Cari nama, PD, email, nomor…" aria-label="Cari di hasil"><button type="button" id="hasil-csv">Unduh CSV</button></div>
+    <div class="f"><input type="search" id="hasil-c" placeholder="Cari nama, PD, email, nomor…" aria-label="Cari di hasil"><button type="button" id="hasil-csv">Unduh Excel</button></div>
     <button type="button" class="x" id="hasil-x">Tutup</button>
   </div>
   <div class="bd"><div class="tbl"><table id="hasil-t"></table></div></div>
@@ -315,15 +315,50 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   }
   $('hasil-c').addEventListener('input', gambarHasil);
   $('hasil-x').addEventListener('click', function () { $('hasil').close(); });
-  $('hasil-csv').addEventListener('click', function () {
-    var q = function (v) { v = String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    var csv = [HASIL.kolom.map(function (k) { return q(k[0]); }).join(',')].concat(HASIL.baris.map(function (x) {
-      return HASIL.kolom.map(function (k) { return q(selHasil(k, x)); }).join(',');
-    })).join('\r\n');
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
-    a.download = HASIL.nama.replace(/[^A-Za-z0-9-]+/g, '-') + '.csv';
-    document.body.appendChild(a); a.click(); a.remove();
+  // Unduh sebagai file Excel (.xlsx). CSV dihentikan 21 Des 2026: Excel memecah "21 Des 2026, 20.19 WIB"
+  // di tanda koma sehingga kolom bergeser, dan nomor HP jadi 6,28E+12. Pustaka SheetJS dimuat saat tombol diklik.
+  var XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.mini.min.js';
+  var XLSX_SRI = 'sha384-6fBkVFQw1YKyYpZpKf7bguegzeJqso45fTePEWGNuVaGy70fxEhICA/yswrPjW4+';
+  function muatXlsx() {
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    return new Promise(function (ok, gagal) {
+      var sc = document.createElement('script');
+      sc.src = XLSX_URL; sc.integrity = XLSX_SRI; sc.crossOrigin = 'anonymous';
+      sc.onload = function () { window.XLSX ? ok(window.XLSX) : gagal(new Error('pustaka tidak termuat')); };
+      sc.onerror = function () { gagal(new Error('pustaka Excel tidak bisa dimuat')); };
+      document.head.appendChild(sc);
+    });
+  }
+  function selExcel(k, x) {
+    var v = x[k[1]];
+    if (v === null || v === undefined || v === '') return '';
+    if (k[1] === 'usia') return Number(v);
+    if (k[1] === 'dikirim') {
+      var d = new Date(new Date(v).toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+      var p = function (n) { return String(n).padStart(2, '0'); };
+      return p(d.getDate()) + '-' + p(d.getMonth() + 1) + '-' + d.getFullYear() + ' ' + p(d.getHours()) + '.' + p(d.getMinutes());
+    }
+    return selHasil(k, x);
+  }
+  $('hasil-csv').addEventListener('click', async function () {
+    var b = this, t0 = b.textContent; b.disabled = true; b.textContent = 'Menyiapkan…';
+    try {
+      var X = await muatXlsx();
+      var judul = HASIL.kolom.map(function (k) { return k[0] === 'Dikirim' ? 'Dikirim (WIB)' : k[0]; });
+      var aoa = [judul].concat(HASIL.baris.map(function (x) { return HASIL.kolom.map(function (k) { return selExcel(k, x); }); }));
+      var ws = X.utils.aoa_to_sheet(aoa);
+      // semua sel teks dipaksa teks (nomor HP & tanggal tidak diubah Excel)
+      Object.keys(ws).forEach(function (a) { var c = ws[a]; if (a[0] !== '!' && c && c.t === 's') c.z = '@'; });
+      ws['!cols'] = judul.map(function (h, ci) {
+        var w = h.length; aoa.forEach(function (r) { w = Math.max(w, String(r[ci]).length); });
+        return { wch: Math.min(Math.max(w + 2, 8), 50) };
+      });
+      ws['!autofilter'] = { ref: X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: aoa.length - 1, c: judul.length - 1 } }) };
+      var wb = X.utils.book_new();
+      X.utils.book_append_sheet(wb, ws, 'Jawaban');
+      X.writeFile(wb, HASIL.nama.replace(/[^A-Za-z0-9-]+/g, '-') + '.xlsx');
+    } catch (e) { alert('File Excel belum bisa dibuat: ' + e.message); }
+    b.disabled = false; b.textContent = t0;
   });
 
   var statusPersetujuan1 = kartuPersetujuan('p1', 'Formulir Persetujuan-1', 'persetujuan1_buka', 'atur_persetujuan1', 'jumlah_persetujuan1', 'hasil_persetujuan1', KOL1);
