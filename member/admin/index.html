@@ -50,6 +50,30 @@ td.c,th.c{text-align:center}
 .y{color:var(--ok);font-weight:700}.n{color:var(--mute)}
 .f{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
 .f input{width:auto;min-width:220px;font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+/* Pengunjung situs (khusus admin) */
+.kjc{grid-column:1/-1}
+.kjc .kj-t{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0 14px}
+.kjc .kj-t div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kjc .kj-t span{display:block;font-size:13px;color:var(--mute)}
+.kjc .kj-t b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kjc .kj-c{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:14px}
+.kjc select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+.kjc .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kjc .seg button{border:0;background:transparent;color:var(--ink);padding:7px 14px;font-size:14px;font-weight:600}
+.kjc .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.kjc .kj-g{position:relative;--bar:light-dark(#8a1a2c,#e2788a)}
+.kjc svg{display:block;width:100%;height:auto;overflow:visible}
+.kjc svg text{font:500 12px "Plus Jakarta Sans",system-ui,sans-serif;fill:var(--mute)}
+.kjc svg .gl{stroke:var(--line);stroke-width:1}
+.kjc svg .bar{fill:var(--bar)}
+.kjc svg .hit{fill:transparent;cursor:default}
+.kjc svg .hit:hover+.bar,.kjc svg g.on .bar{fill:light-dark(#5c0f1c,#f3aab6)}
+.kjc .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px}
+.kjc .tip[hidden]{display:none}
+.kjc details{margin-top:12px;font-size:14px}
+.kjc summary{cursor:pointer;color:var(--mute);font-weight:600}
+.kjc table{min-width:0}
+.kjc td.r,.kjc th.r{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <style id="nav-putih">/* halaman berlatar putih: tombol aktif di menu atas ikut putih */
 html body .sitenav{--band:#fff;--sn-aktif-teks:#1d1012}</style>
@@ -132,6 +156,21 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       <p class="now" style="margin:0"><a href="https://infobpk.github.io/Pendaftaran-BPK/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
       <a class="go" href="https://infobpk.github.io/Pendaftaran-BPK/presensi/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Buka / tutup di halaman Presensi ↗</a>
       <p class="now" style="margin:8px 0 0">Formulir pendaftaran memakai akun panitia sendiri. Masuk sebagai admin panitia, lalu klik tombol <b>Tutup pendaftaran</b> / <b>Buka pendaftaran</b>.</p>
+    </section>
+    <section class="card kjc" aria-labelledby="h-v">
+      <h2 id="h-v">Pengunjung situs</h2>
+      <p class="now" id="now-v">Memuat hitungan pengunjung…</p>
+      <div class="kj-t" id="kj-t"></div>
+      <div class="kj-c">
+        <label for="kj-h" style="margin:0">Halaman</label>
+        <select id="kj-h">
+          <option value="situs">Seluruh situs</option><option value="beranda">Beranda</option><option value="kalender">Kalender Kegiatan</option>
+          <option value="pewarta">Pewarta &amp; Pengajar</option><option value="struktur">Struktur</option>
+        </select>
+        <span class="seg" role="group" aria-label="Rentang"><button type="button" data-r="hari" aria-pressed="true">Per hari</button><button type="button" data-r="bulan" aria-pressed="false">Per bulan</button></span>
+      </div>
+      <div class="kj-g" id="kj-g"><div class="tip" id="kj-tip" hidden></div></div>
+      <details><summary>Lihat angka dalam tabel</summary><div class="tbl"><table id="kj-tb"></table></div></details>
     </section>
   </div>
 
@@ -333,6 +372,100 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   }
   $('q').addEventListener('input', tabel);
 
+  // --- Pengunjung situs (khusus admin): laporan_kunjungan() hanya bisa dipanggil akun admin ---
+  var KJ = [], KJ_H = 'situs', KJ_R = 'hari';
+  var NAMA_HAL = { situs: 'Seluruh situs', beranda: 'Beranda', kalender: 'Kalender Kegiatan', pewarta: 'Pewarta & Pengajar', struktur: 'Struktur' };
+  var HARI_P = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+  var BULAN_P = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  function kjAngka(n) { return Number(n || 0).toLocaleString('id-ID'); }
+  function kjHariIni() { try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' }); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+  function kjTambah(iso, n) { var d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function kjJumlah(hal, f) { return KJ.reduce(function (s, x) { return x.hal === hal && f(x.tanggal) ? s + x.jumlah : s; }, 0); }
+  function kjDeret() {
+    var kini = kjHariIni(), awal = KJ.length ? KJ[0].tanggal : kini, per = {}, L = [];
+    KJ.forEach(function (x) { if (x.hal === KJ_H) { var k = KJ_R === 'hari' ? x.tanggal : x.tanggal.slice(0, 7); per[k] = (per[k] || 0) + x.jumlah; } });
+    if (KJ_R === 'hari') {
+      var mulai = kjTambah(kini, -29); if (awal > mulai) mulai = awal;
+      for (var t = mulai; t <= kini; t = kjTambah(t, 1)) {
+        var d = new Date(t + 'T00:00:00Z');
+        L.push({ k: t, n: per[t] || 0, lbl: d.getUTCDate() + ' ' + BULAN[d.getUTCMonth()], pj: HARI_P[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + BULAN[d.getUTCMonth()] + ' ' + d.getUTCFullYear() });
+      }
+    } else {
+      var y = +kini.slice(0, 4), m = +kini.slice(5, 7) - 1, bl = [];
+      for (var i = 11; i >= 0; i--) { var yy = y, mm = m - i; while (mm < 0) { mm += 12; yy--; } bl.push(yy + '-' + String(mm + 1).padStart(2, '0')); }
+      bl = bl.filter(function (b) { return b >= awal.slice(0, 7); });
+      bl.forEach(function (b) { var mm = +b.slice(5, 7) - 1; L.push({ k: b, n: per[b] || 0, lbl: BULAN[mm] + (mm === 0 || b === bl[0] ? ' ' + b.slice(2, 4) : ''), pj: BULAN_P[mm] + ' ' + b.slice(0, 4) }); });
+    }
+    return L;
+  }
+  function kjSkala(maks) {
+    if (maks <= 4) return { top: 4, step: 1 };
+    var kasar = maks / 4, p = Math.pow(10, Math.floor(Math.log10(kasar))), st = [1, 2, 2.5, 5, 10].map(function (x) { return x * p; }).find(function (x) { return x >= kasar; });
+    st = Math.max(1, Math.round(st)); return { top: Math.ceil(maks / st) * st, step: st };
+  }
+  function kjGambar() {
+    var g = $('kj-g'), tip = $('kj-tip'), L = kjDeret();
+    var old = g.querySelector('svg'); if (old) old.remove();
+    var W = Math.max(300, g.clientWidth || 600), H = 240, kiri = 34, kanan = 6, atas = 10, bawah = 26;
+    var pw = W - kiri - kanan, ph = H - atas - bawah, n = Math.max(L.length, 1), slot = pw / n;
+    var bw = Math.max(2, Math.min(36, slot - Math.max(2, slot * 0.25))), sk = kjSkala(Math.max.apply(null, L.map(function (x) { return x.n; }).concat([0])));
+    var y = function (v) { return atas + ph - (v / sk.top) * ph; };
+    var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Grafik pengunjung ' + esc(NAMA_HAL[KJ_H]) + ' ' + (KJ_R === 'hari' ? 'per hari' : 'per bulan') + '">';
+    for (var v = 0; v <= sk.top; v += sk.step) o += '<line class="gl" x1="' + kiri + '" x2="' + (W - kanan) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text x="' + (kiri - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + kjAngka(v) + '</text>';
+    var setiap = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(pw / 58))));
+    L.forEach(function (x, i) {
+      var cx = kiri + slot * i + slot / 2, bx = cx - bw / 2, by = y(x.n), bh = atas + ph - by, r = Math.min(4, bw / 2, bh);
+      var d = bh <= 0 ? '' : 'M' + bx + ',' + (atas + ph) + 'V' + (by + r) + 'Q' + bx + ',' + by + ' ' + (bx + r) + ',' + by + 'H' + (bx + bw - r) + 'Q' + (bx + bw) + ',' + by + ' ' + (bx + bw) + ',' + (by + r) + 'V' + (atas + ph) + 'Z';
+      o += '<g data-i="' + i + '"><rect class="hit" x="' + (kiri + slot * i) + '" y="' + atas + '" width="' + slot + '" height="' + ph + '"/>' + (d ? '<path class="bar" d="' + d + '"/>' : '') + '</g>';
+      if (i % setiap === 0 || i === n - 1 && n <= 12) o += '<text x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(x.lbl) + '</text>';
+    });
+    o += '</svg>';
+    g.insertAdjacentHTML('afterbegin', o);
+    var svg = g.querySelector('svg');
+    var tunjuk = function (gEl) {
+      svg.querySelectorAll('g.on').forEach(function (e) { e.classList.remove('on'); });
+      if (!gEl) { tip.hidden = true; return; }
+      var x = L[+gEl.getAttribute('data-i')]; gEl.classList.add('on');
+      tip.innerHTML = esc(x.pj) + ' · <b>' + kjAngka(x.n) + '</b> pengunjung';
+      var r = gEl.querySelector('.hit').getBoundingClientRect(), gr = g.getBoundingClientRect(), sc = gr.width / W;
+      tip.hidden = false;
+      var lx = r.left - gr.left + r.width / 2, half = tip.offsetWidth / 2;
+      tip.style.left = Math.max(half, Math.min(gr.width - half, lx)) + 'px';
+      tip.style.top = Math.max(0, y(x.n) * sc) + 'px';
+    };
+    svg.addEventListener('pointermove', function (e) { tunjuk(e.target.closest && e.target.closest('g[data-i]')); });
+    svg.addEventListener('pointerleave', function () { tunjuk(null); });
+    // Tabel angka (pengganti grafik untuk pembaca layar / dicetak)
+    $('kj-tb').innerHTML = '<thead><tr><th>' + (KJ_R === 'hari' ? 'Tanggal' : 'Bulan') + '</th><th class="r">Pengunjung ' + esc(NAMA_HAL[KJ_H]) + '</th></tr></thead><tbody>' +
+      L.slice().reverse().map(function (x) { return '<tr><td>' + esc(x.pj) + '</td><td class="r">' + kjAngka(x.n) + '</td></tr>'; }).join('') + '</tbody>';
+  }
+  function kjRingkas() {
+    var kini = kjHariIni(), w7 = kjTambah(kini, -6), bln = kini.slice(0, 7), h = KJ_H;
+    var kotak = [['Hari ini', kjJumlah(h, function (t) { return t === kini; })], ['7 hari terakhir', kjJumlah(h, function (t) { return t >= w7; })],
+      ['Bulan ini', kjJumlah(h, function (t) { return t.slice(0, 7) === bln; })], ['Total', kjJumlah(h, function () { return true; })]];
+    $('kj-t').innerHTML = kotak.map(function (k) { return '<div><span>' + k[0] + '</span><b>' + kjAngka(k[1]) + '</b></div>'; }).join('');
+  }
+  function kjSemua() { kjRingkas(); kjGambar(); }
+  async function kunjungan() {
+    var r = await sb.rpc('laporan_kunjungan');
+    if (r.error) { $('now-v').textContent = 'Hitungan belum bisa dibaca: ' + r.error.message; return; }
+    KJ = (r.data || []).map(function (x) { return { hal: x.hal, tanggal: String(x.tanggal).slice(0, 10), jumlah: +x.jumlah || 0 }; })
+      .sort(function (a, b) { return a.tanggal < b.tanggal ? -1 : a.tanggal > b.tanggal ? 1 : 0; });
+    var awal = KJ.length ? KJ[0].tanggal : kjHariIni(), d = new Date(awal + 'T00:00:00Z');
+    $('now-v').innerHTML = 'Dihitung sejak <b>' + d.getUTCDate() + ' ' + BULAN_P[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + '</b>. Satu browser dihitung sekali per hari untuk tiap halaman; tanpa data pribadi.';
+    kjSemua();
+  }
+  $('kj-h').addEventListener('change', function () { KJ_H = this.value; kjSemua(); });
+  document.querySelectorAll('.kjc .seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      KJ_R = b.getAttribute('data-r');
+      document.querySelectorAll('.kjc .seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      kjGambar();
+    });
+  });
+  var kjTunda = null;
+  window.addEventListener('resize', function () { if (!KJ.length) return; clearTimeout(kjTunda); kjTunda = setTimeout(kjGambar, 120); });
+
   BPKMember.mulai({
     hal: 'admin',
     judul: 'Unggah Data Member',
@@ -345,6 +478,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
         $('h-f').closest('section').remove();
         $('h-p').closest('section').remove();
         $('h-d').closest('section').remove();
+        $('h-v').closest('section').remove();
         document.querySelector('section.mem').remove();
         document.querySelector('main h1').textContent = 'Unggah data Kalender Harian';
         document.querySelector('.grid').style.gridTemplateColumns = 'minmax(0,1fr)';
@@ -354,6 +488,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       await status();
       statusPersetujuan();
       statusPendaftaran();
+      kunjungan();
       var r = await sb.from('member').select('*').order('email');
       MEM = r.data || [];
       tabel();

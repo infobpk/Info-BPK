@@ -62,6 +62,17 @@ Kondisi per **20 Des 2026** (data kalender & Harian terakhir diperbarui 18 Des 2
   tidak dihitung). Di Playwright prerender selalu gagal (`PrerenderingDisabledByDevTools`); itu normal.
 - Setelah mengubah `nav.js`, naikkan `?v=` di SEMUA halaman (termasuk member/admin, fkpp, harian yang tidak dibangun ulang otomatis).
 
+## Pengunjung (`member/kunjungan.js`, tabel `kunjungan`)
+
+- Halaman umum (Beranda, Kalender, Pewarta, Struktur) mencatat kunjungan lewat `catat_kunjungan` (satu browser sekali per hari
+  per halaman, tanpa data pribadi). Fungsi SQL: `member/kunjungan.sql` (awal, JANGAN dijalankan ulang: berisi `delete`) dan
+  `member/kunjungan-2.sql` (21 Des 2026, aman diulang: Struktur ikut dihitung, `ringkas_kunjungan` + angka `hari` per halaman,
+  `laporan_kunjungan()` khusus admin).
+- Beranda: ringkasan di footer (`#kunjungan`). Kalender, Pewarta, Struktur: baris "Halaman ini dilihat N kali · M hari ini" di bawah
+  halaman (`bpkKunjunganBaris`). Halaman member tidak dihitung.
+- Halaman Admin (`member/admin/`): kartu **Pengunjung situs**, khusus akun admin (dihapus untuk non-admin): kotak Hari ini /
+  7 hari / Bulan ini / Total, pilihan halaman, grafik batang per hari (30 hari) atau per bulan (12 bulan), tooltip, tabel angka.
+
 ## Data Tim FKPP (`fkpp`)
 
 Dibangun dengan `member/buat_data_fkpp.py` dari Sheet Tim FKPP (masukan sama dengan paket pewarta):
