@@ -6,7 +6,8 @@ Jalankan dari folder repo setiap kali Struktur diperbarui:
     python3 kalender/buat_kelompok.py
 
 Kelompok (keputusan pengguna, 22 Des 2026):
-  HARIAN      Moderator, Penasehat, Koordinator Umum & Wakil, Sekretaris, Bendahara
+  HARIAN      Moderator, Penasehat, Koordinator Umum & Wakil, Sekretaris, Bendahara + semua Korbid
+              (Korbid pasti Harian, Harian belum tentu Korbid; keputusan pengguna 22 Des 2026)
   KORBID      Ketua/Koordinator 6 bidang (termasuk Kepemudaan/YCCR)
   SEKSI       Semua pengurus unit di bawah 6 bidang (termasuk YCCR)
   KORDEK      Koordinator 9 dekenat + Koordinator Komunitas + Koordinator Perduki
@@ -32,9 +33,10 @@ def main():
     st, areas = d['struct'], d['areas']
     orang = lambda L: [[x['jab'], x['nama']] for x in L if x.get('nama')]
 
-    harian = [{'j': '', 'p': orang(st['pembina']) + orang(st['inti']) + orang(st['sekr']) + orang(st['bend'])}]
-
     korbid = [{'j': '', 'p': [['Bidang ' + b['nama'], b['ketua']['nama']] for b in st['bidang'] if b.get('ketua', {}).get('nama')]}]
+
+    harian = [{'j': 'Pengurus Harian', 'p': orang(st['pembina']) + orang(st['inti']) + orang(st['sekr']) + orang(st['bend'])},
+              {'j': 'Ketua bidang (Korbid)', 'p': korbid[0]['p']}]
 
     seksi = []
     for b in st['bidang']:
@@ -68,7 +70,7 @@ def main():
         'keterangan': 'Dibuat kalender/buat_kelompok.py dari data Struktur (tanpa nomor WA). INTI = Harian+Korbid+Seksi+Kordek; Pleno Besar = semua kelompok.',
         'urut': ['HARIAN', 'KORBID', 'SEKSI', 'KORDEK', 'KOORDINATOR'],
         'kelompok': {
-            'HARIAN': paket('Harian', 'Moderator, Penasehat, Koordinator Umum & Wakil, Sekretaris, Bendahara', harian),
+            'HARIAN': paket('Harian', 'Moderator, Penasehat, Koordinator Umum & Wakil, Sekretaris, Bendahara, dan semua Korbid', harian),
             'KORBID': paket('Korbid', 'Ketua/Koordinator bidang', korbid),
             'SEKSI': paket('Seksi', 'Pengurus seksi/unit di bawah setiap bidang', seksi),
             'KORDEK': paket('Kordek', 'Koordinator dekenat, Komunitas & Perduki', kordek),

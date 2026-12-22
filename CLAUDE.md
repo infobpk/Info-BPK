@@ -118,7 +118,8 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 ## Wajib hadir rapat (sejak 22 Des 2026)
 
 - Sheet kalender, kolom judul **"HARIAN, KORBID, SEKSI"** (dulu "WAJIB HADIR RAPAT") = kelompok yang wajib hadir. Kode:
-  `HARIAN` (Moderator, Penasehat 1–2, Koordinator Umum & Wakil, Sekretaris 1–2, Bendahara 1–2), `KORBID` (ketua 6 bidang termasuk
+  `HARIAN` (Moderator, Penasehat 1–2, Koordinator Umum & Wakil, Sekretaris 1–2, Bendahara 1–2, **dan semua Korbid**: Korbid pasti Harian,
+  Harian belum tentu Korbid; akun Korbid diisi HARIAN, KORBID), `KORBID` (ketua 6 bidang termasuk
   Kepemudaan/YCCR: Tri Yudha Kasman), `SEKSI` (semua pengurus unit di bawah 6 bidang termasuk YCCR), `KORDEK` (9 koordinator dekenat
   + koordinator Komunitas & Perduki; ejaan baku KORDEK, bukan KOORDEK), `KOORDINATOR` (koordinator PD, Komunitas, Kategorial, Chapter Perduki).
   Gabungan: `INTI` = HARIAN+KORBID+SEKSI+KORDEK (KORDEK ditambahkan 22 Des 2026); `PLENO` = Pleno Besar = semua kelompok. Rapat tanpa isian (rapat internal bidang) diabaikan.
@@ -132,7 +133,8 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   `akses.js` (`simpanAkses`) dan `nav.js` (login) menyimpannya sebagai `wajib` di `bpk-member-akses`; `wajib-hadir.js` membacanya
   (`BPKHadir.saya()`, kosong untuk admin/belum login). Semua rapat tetap tampil; rapat yang cocok diberi pita merah **"Anda wajib hadir"**,
   label kelompoknya merah, titik tanggalnya dilingkari merah, dan tombol saring berubah jadi **"Rapat wajib saya"**.
-  Isian: akun PD/Komunitas/Kategorial/Perduki = KOORDINATOR; Tim FKPP & admin kosong (keputusan pengguna). Akun baru: isi kolom ini juga.
+  Isian: akun PD/Komunitas/Kategorial/Perduki = KOORDINATOR (PD yang koordinatornya juga Kordek: KORDEK, KOORDINATOR, mis. Marcella
+  St. Theresia Pagi, St. Gabriel Pulo Gebang + akun Patricya Mok); Tim FKPP & admin kosong (keputusan pengguna). Akun baru: isi kolom ini juga.
 
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
 
