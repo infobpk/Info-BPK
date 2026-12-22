@@ -54,12 +54,12 @@
     b.textContent = 'Rapat wajib saya';
     b.title = 'Tampilkan hanya rapat yang wajib Anda hadiri (' + teks(SAYA) + ')';
   }
-  /* kalender umum: tombol hanya untuk akun Koordinator, Harian dan Admin yang sedang login (bukan pengunjung / Tim FKPP) */
+  /* kalender umum: tombol hanya untuk akun Koordinator, Harian, Admin dan Kordek/Seksi (akses Kalender) yang sedang login (bukan pengunjung / Tim FKPP) */
   function bolehTombol() {
     try {
       if (!localStorage.getItem('bpk-member-auth')) return false;
       var a = JSON.parse(localStorage.getItem('bpk-member-akses') || 'null');
-      return !!(a && (a.admin || a.harian || (a.koordinator && !a.fkpp)));
+      return !!(a && (a.admin || a.harian || (a.koordinator && !a.fkpp) || (!a.koordinator && Array.isArray(a.wajib) && a.wajib.length)));
     } catch (e) { return false; }
   }
   function teks(h) { return (h || []).map(function (k) { return NAMA[k] || k; }).join(', '); }

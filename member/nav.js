@@ -2,13 +2,15 @@
    - Belum login (umum), sama di SEMUA halaman (juga halaman member yang meminta login): Beranda, Kalender Kegiatan,
      Pewarta & Pengajar, Struktur (struktur/, tanpa password), dan di ujung kanan kotak login:
      kotak ID; setelah ID diisi muncul kotak kata sandi. Setelah berhasil masuk, langsung ke halaman utama akun (halamanAwal):
-     Harian -> Kalender Versi Harian, Tim FKPP -> Tim FKPP, Koordinator -> Versi Koordinator, Admin -> Beranda.
+     Harian -> Kalender Versi Harian, Tim FKPP -> Tim FKPP, Koordinator -> Versi Koordinator, Admin -> Beranda,
+     Kalender (Kordek/Seksi: tanpa akses halaman khusus, hanya punya wajib_hadir) -> Kalender Kegiatan umum.
    - Sudah login: tautan ke kalender/ dan pewarta/ di isi halaman (mis. Beranda, termasuk ?tgl=) dibuka di versi sesuai akses
      (versiAkses), sama dengan menu atas.
    - Sudah login, sesuai akses akun:
        Koordinator : Beranda, Kalender Kegiatan (umum), Pewarta & Pengajar
        Harian      : Beranda, Pewarta & Pengajar, Kalender Kegiatan
        Tim FKPP    : Beranda, Kalender Kegiatan (umum), Tim FKPP
+       Kalender    : Beranda, Kalender Kegiatan (umum), Pewarta & Pengajar (umum)
        Admin       : Beranda, Kalender Kegiatan, Tim FKPP, Struktur, Pewarta & Pengajar, Unggah Data
      Semua akun member juga mendapat "Struktur" (versi umum struktur/, tanpa jeda).
      Semua akun: nama akun yang sedang login dan tombol "Keluar" di ujung kanan.
@@ -59,6 +61,7 @@
     if (a.admin) return '';
     if (a.harian) return 'member/harian/';
     if (a.fkpp) return 'member/fkpp/';
+    if (!a.koordinator) return 'kalender/';
     return 'member/koordinator/';
   }
   function gayaLogin() {
@@ -157,7 +160,7 @@
           koordinator: !!(m.koordinator || m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis), harian: !!(m.harian || m.unggah_harian),
           fkpp: !!(m.fkpp || m.fkpp_tulis), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian),
           wajib: Array.isArray(m.wajib_hadir) ? m.wajib_hadir : [] };
-        if (!a.koordinator && !a.admin) {
+        if (!a.koordinator && !a.admin && !a.wajib.length) {
           return sb.auth.signOut({ scope: 'local' }).then(function () { gagal('ID ini belum punya akses ke halaman khusus. Hubungi admin BPK.'); });
         }
         try { localStorage.setItem('bpk-member-akses', JSON.stringify(a)); } catch (x) {}
@@ -190,6 +193,7 @@
     if (akses.harian && akses.fkpp) return [PEW_TIM, KAL_HARIAN, STRUKTUR];
     if (akses.harian) return [PEW_KOOR, KAL_HARIAN, STRUKTUR];
     if (akses.fkpp) return [KAL_UMUM, PEW_TIM, STRUKTUR];
+    if (!akses.koordinator) return UMUM;   // Kordek/Seksi: halaman umum saja
     return [KAL_UMUM, PEW_KOOR, STRUKTUR];
   }
   // Tombol "Keluar": lepaskan giliran ID, akhiri login di server, hapus tanda login, lalu ke Beranda versi umum.
@@ -368,11 +372,105 @@
       document.head.appendChild(st);
     }
     if (masuk) alihkanSemua();
+    pasangAkun(masuk ? akses : null);
     var cur = nav.querySelector('[aria-current="page"]');
     if (cur && cur.style.display !== 'none' && nav.scrollWidth > nav.clientWidth) {
       var x = cur.offsetLeft - nav.offsetLeft;
       if (x + cur.offsetWidth > nav.clientWidth) nav.scrollLeft = x - 16;
     }
+  }
+
+  // --- Menu akun di kiri bawah Kalender Kegiatan umum (sudah login): Ganti kata sandi & Keluar ---
+  // Halaman member/* punya menu yang sama dari akses.js. Akun Kordek/Seksi hanya memakai halaman umum, jadi butuh menu ini di sini.
+  function pasangAkun(akses) {
+    var lama = document.getElementById('bpk-akun');
+    if (!akses || jalur(location.href) !== jalur(akar + 'kalender/')) { if (lama) lama.remove(); return; }
+    if (lama) return;
+    if (!document.getElementById('bpk-akun-css')) {
+      var st = document.createElement('style');
+      st.id = 'bpk-akun-css';
+      st.textContent =
+        '#bpk-akun{position:fixed;left:12px;bottom:12px;z-index:900;font:600 14px/1.2 "Plus Jakarta Sans",system-ui,sans-serif}' +
+        '#bpk-akun>button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #c9a227;background:#1d1012;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);font:inherit;max-width:min(290px,calc(100vw - 24px))}' +
+        '#bpk-akun>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+        '#bpk-akun>button i{width:9px;height:9px;border-radius:50%;background:#3ecf6e;flex:none}' +
+        '#bpk-akun .bm{position:absolute;left:0;bottom:48px;width:240px;background:#fff;color:#1d1012;border:1px solid #eadfe0;border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.2)}' +
+        '#bpk-akun .bm[hidden]{display:none}#bpk-akun .bm small{display:block;padding:6px 12px 8px;color:#6d5a5c;font-weight:500;overflow-wrap:anywhere}' +
+        '#bpk-akun .bm button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:none;color:inherit;font:inherit;font-weight:500;border-radius:8px;cursor:pointer}' +
+        '#bpk-akun .bm button:hover{background:#fbf3f3}#bpk-akun button:focus-visible{outline:3px solid #c9a227;outline-offset:2px}' +
+        '#bpk-sandi{width:min(400px,calc(100vw - 32px));box-sizing:border-box;border:1px solid #eadfe0;border-top:6px solid #c9a227;border-radius:18px;padding:22px;background:#fff;color:#1d1012;color-scheme:light;font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}' +
+        '#bpk-sandi::backdrop{background:rgba(29,16,18,.55)}#bpk-sandi h2{margin:0 0 4px;font-size:21px}#bpk-sandi p{margin:0 0 6px;color:#6d5a5c;font-size:15px}' +
+        '#bpk-sandi label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}#bpk-sandi input[type=password],#bpk-sandi input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:11px 12px;border:1px solid #d9c9cb;border-radius:10px;background:#fff;color:inherit}' +
+        '#bpk-sandi input:focus{outline:3px solid #c9a227;outline-offset:1px}#bpk-sandi label.gt{display:flex;gap:8px;align-items:center;font-weight:500;color:#6d5a5c}#bpk-sandi label.gt input{width:18px;height:18px;margin:0;accent-color:#b3121f}' +
+        '#bpk-sandi button{font:inherit;font-weight:700;width:100%;min-height:46px;margin-top:12px;border-radius:10px;border:0;background:#b3121f;color:#fff;cursor:pointer}#bpk-sandi button:disabled{opacity:.6}' +
+        '#bpk-sandi button.gs{background:none;color:inherit;border:1px solid #d9c9cb;font-weight:600}#bpk-sandi .ge{color:#b3121f;font-size:14px;min-height:20px;margin-top:8px}' +
+        '@media(min-width:821px){html body .wrap>.side{padding-bottom:64px}}' +   // saringan paling bawah tidak tertutup menu akun
+        '@media print{#bpk-akun{display:none}}';
+      document.head.appendChild(st);
+    }
+    var nama = namaAkun(akses) || 'Akun saya';
+    var bar = document.createElement('div');
+    bar.id = 'bpk-akun';
+    bar.innerHTML = '<button type="button" aria-expanded="false" aria-controls="bpk-akun-m"><i aria-hidden="true"></i><span>' + esc(nama) + '</span></button>' +
+      '<div class="bm" id="bpk-akun-m" hidden><small>Masuk sebagai ' + esc(nama) + '</small>' +
+      '<button type="button" data-a="sandi">Ganti kata sandi</button><button type="button" data-a="keluar">Keluar</button></div>';
+    document.body.appendChild(bar);
+    var tb = bar.querySelector('button'), m = bar.querySelector('.bm');
+    var buka = function (v) { m.hidden = !v; tb.setAttribute('aria-expanded', String(v)); };
+    tb.addEventListener('click', function () { buka(m.hidden); });
+    document.addEventListener('click', function (e) { if (!bar.contains(e.target)) buka(false); });
+    bar.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) { buka(false); tb.focus(); } });
+    m.addEventListener('click', function (e) {
+      var a = e.target.getAttribute('data-a');
+      if (!a) return;
+      buka(false);
+      if (a === 'sandi') gantiSandi(); else konfirmasiKeluar(nama, keluar);
+    });
+  }
+  function gantiSandi() {
+    var d = document.getElementById('bpk-sandi');
+    if (d) d.remove();
+    d = document.createElement('dialog');
+    d.id = 'bpk-sandi';
+    d.setAttribute('aria-labelledby', 'bpk-sandi-j');
+    d.innerHTML = '<h2 id="bpk-sandi-j">Ganti kata sandi</h2><p>Buat kata sandi baru (minimal 6 karakter).</p><form novalidate>' +
+      '<label for="bpk-sn1">Kata sandi baru</label><input id="bpk-sn1" type="password" autocomplete="new-password">' +
+      '<label for="bpk-sn2">Ulangi kata sandi baru</label><input id="bpk-sn2" type="password" autocomplete="new-password">' +
+      '<label class="gt"><input type="checkbox"> Tampilkan kata sandi</label>' +
+      '<button type="submit">Simpan kata sandi</button><button type="button" class="gs">Batal</button><div class="ge" role="alert"></div></form>';
+    document.body.appendChild(d);
+    var f = d.querySelector('form'), a = f.elements[0], b = f.elements[1], lihat = f.elements[2], s = f.elements[3], g = d.querySelector('.ge');
+    lihat.addEventListener('change', function () { a.type = b.type = lihat.checked ? 'text' : 'password'; });
+    f.elements[4].addEventListener('click', function () { d.close(); });
+    d.addEventListener('close', function () { d.remove(); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (a.value.length < 6) { g.textContent = 'Kata sandi minimal 6 karakter.'; a.focus(); return; }
+      if (a.value !== b.value) { g.textContent = 'Kedua kata sandi tidak sama.'; b.focus(); return; }
+      var C = window.BPK_SUPABASE || {}, sb;
+      s.disabled = true; s.textContent = 'Menyimpan…'; g.textContent = '';
+      pustaka().then(function (lib) {
+        sb = lib.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: false, storageKey: 'bpk-member-auth' } });
+        return sb.auth.getSession();   // token yang kedaluwarsa diperbarui di sini
+      }).then(function (r) {
+        if (r.error || !r.data || !r.data.session) throw new Error('sesi habis');
+        return sb.auth.updateUser({ password: a.value });
+      }).then(function (r) {
+        if (r.error) throw r.error;
+        d.innerHTML = '<h2 id="bpk-sandi-j">Kata sandi berhasil diganti</h2><p>Pakai kata sandi baru ini saat login berikutnya.</p><button type="button">Lanjutkan</button>';
+        d.querySelector('button').addEventListener('click', function () { d.close(); });
+        d.querySelector('button').focus();
+      }).catch(function (err) {
+        var t = String((err && err.message) || '');
+        s.disabled = false; s.textContent = 'Simpan kata sandi';
+        g.textContent = /sesi habis|session|refresh token|jwt/i.test(t) ? 'Login Anda sudah berakhir. Tekan Keluar, lalu masuk lagi.' :
+          /same.*password|different from the old/i.test(t) ? 'Kata sandi baru harus berbeda dari yang lama.' :
+          /at least|weak/i.test(t) ? 'Kata sandi terlalu pendek atau terlalu mudah ditebak.' :
+          /muat|failed to fetch|network|load failed/i.test(t) ? 'Tidak bisa terhubung. Periksa koneksi internet lalu coba lagi.' : 'Gagal menyimpan: ' + (t || 'coba lagi.');
+      });
+    });
+    d.showModal();
+    a.focus();
   }
 
   var lebarLama = window.innerWidth <= 480;
