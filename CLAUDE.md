@@ -105,7 +105,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   Izin publik Ya → medsos & email tampil (juga umum); Tidak → dihapus. Izin koordinator Tidak → no HP & usia disembunyikan di Versi
   Koordinator DAN Tim FKPP (termasuk kontak PD-nya). Izin publik Tidak tetapi izin koordinator Ya → no HP tetap tampil untuk koordinator
   & Tim FKPP (keputusan pengguna 22 Des 2026, 17.51). Tanpa langkah ini nomor HP yang ditolak akan tampil lagi. Medsos tanpa nama platform tidak ditebak; hasil cek
-  pengguna ditulis di `pewarta/medsos-manual.json`. Nama orang yang menolak jangan ditulis di repo.
+  pengguna ditulis di `pewarta/medsos-manual.json`. Akun tanpa platform dianggap **Instagram** (keputusan pengguna 23 Des 2026); alamat email & inisial dilewati. Nama orang yang menolak jangan ditulis di repo.
 
 ## Tab "6. Data PD" (sejak 20 Des 2026)
 
@@ -180,6 +180,7 @@ README berisi tabel "🔗 Link halaman" (Beranda, Kalender, Pewarta, Area Member
 - Kartu PD di tiap kelompok diurutkan abjad (nama PD). Keterangan jumlah (`#cnt`) ada di atas kartu (kolom kanan), bukan di kolom kiri.
 - "Rita" (koord. Maria Bunda Perantara) memakai `foto/pd/rita.webp` (BUKAN Rita Wijaya). Foto Drive "Prajogi Sadikin.jpg" = Laurentius
   Prajogi Sadikin (Koord. Dekenat Timur), dikonfirmasi pengguna 19 Des (keterangan file di Drive keliru).
+- Koordinator Komunitas & Kategorial memakai nama **Ng Yenni** (dulu Emanuella Yustina Yenni, orang yang sama; dikonfirmasi 23 Des 2026).
 - Pilihan Dekenat di tab Pengurus PD diurutkan abjad. Keterangan jumlah hanya tampil di tab Pengurus PD.
 - Kecepatan: `isiFP()` memakai data kartu yang disimpan sekali (`pdsData()`) dan hitungan satu putaran; `<select>` hanya ditulis ulang
   bila isinya berubah; `.ar,.bid` memakai `content-visibility:auto`. Jangan kembali ke penghitungan per pilihan (lambat di HP).
