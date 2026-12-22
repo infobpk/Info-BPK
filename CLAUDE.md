@@ -117,19 +117,19 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 
 ## Wajib hadir rapat (sejak 22 Des 2026)
 
-- Sheet kalender, kolom judul **"HARIAN, KORBID, SEKSI"** (dulu "WAJIB HADIR RAPAT") = kelompok yang wajib hadir. Kode:
-  `HARIAN` (Moderator, Penasehat 1–2, Koordinator Umum & Wakil, Sekretaris 1–2, Bendahara 1–2, **dan semua Korbid**: Korbid pasti Harian,
-  Harian belum tentu Korbid; akun Korbid diisi HARIAN, KORBID), `KORBID` (ketua 6 bidang termasuk
-  Kepemudaan/YCCR: Tri Yudha Kasman), `SEKSI` (semua pengurus unit di bawah 6 bidang termasuk YCCR), `KORDEK` (9 koordinator dekenat
-  + koordinator Komunitas & Perduki; ejaan baku KORDEK, bukan KOORDEK), `KOORDINATOR` (koordinator PD, Komunitas, Kategorial, Chapter Perduki).
-  Gabungan: `INTI` = HARIAN+KORBID+SEKSI+KORDEK (KORDEK ditambahkan 22 Des 2026); `PLENO` = Pleno Besar = semua kelompok. Rapat tanpa isian (rapat internal bidang) diabaikan.
+- Sheet kalender, kolom judul **"HARIAN, KORBID, SEKSI"** (dulu "WAJIB HADIR RAPAT") = kelompok yang wajib hadir. Kelompok (keputusan
+  pengguna 22 Des 2026, 15.04): `HARIAN` (Moderator, Penasehat 1–2, Koordinator Umum & Wakil, Sekretaris 1–2, Bendahara 1–2 **+ semua Korbid**;
+  kode `KORBID` dibaca HARIAN, tidak ada label Korbid lagi), `SEKSI` (semua pengurus unit di bawah 6 bidang termasuk YCCR), `KORDEK`
+  (9 koordinator dekenat + koordinator Komunitas & Perduki; ejaan baku KORDEK, bukan KOORDEK), `KOORDINATOR` (koordinator PD, Komunitas,
+  Kategorial, Chapter Perduki). Gabungan: `INTI` = HARIAN+SEKSI+KORDEK; `PLENO KECIL` = HARIAN+KORDEK (Temu Pleno Kecil di Sheet diisi
+  "HARIAN, KORDEK"); `PLENO` = `PLENO BESAR` = HARIAN+SEKSI+KORDEK+KOORDINATOR. Rapat tanpa isian (rapat internal bidang) diabaikan.
 - `kalender.py` (skill perbarui-situs-bpk) menjabarkan kolom itu ke field `hadir` di `kalender/kegiatan.json` (urutan baku) dan TIDAK
   menganggapnya kolom seksi. Versi Harian menjabarkan sendiri dari data mentah lewat `BPKHadir.urai()`.
 - `kalender/wajib-hadir.js` (dipakai `kalender/index.html` dan Versi Harian lewat `../../kalender/wajib-hadir.js`): baris "Wajib hadir:" berisi
   label yang bisa diklik → jendela daftar nama; tombol saring **Rapat wajib hadir**; ikut di tabel, pencarian, dan PDF.
 - Daftar nama: `kalender/kelompok.json`, dibuat `python3 kalender/buat_kelompok.py` dari data Struktur umum (`struktur/index.html`, tanpa WA).
   **Jalankan ulang setiap kali Struktur diperbarui.** Kalau `wajib-hadir.js` berubah, naikkan `?v=` di kedua halaman.
-- **Tanda per akun** (22 Des 2026): kolom `member.wajib_hadir text[]` (SQL `member/wajib-hadir.sql`; kode yang boleh: 5 kelompok di atas).
+- **Tanda per akun** (22 Des 2026): kolom `member.wajib_hadir text[]` (SQL `member/wajib-hadir.sql`; kode yang boleh: HARIAN, SEKSI, KORDEK, KOORDINATOR; akun Korbid = HARIAN).
   `akses.js` (`simpanAkses`) dan `nav.js` (login) menyimpannya sebagai `wajib` di `bpk-member-akses`; `wajib-hadir.js` membacanya
   (`BPKHadir.saya()`, kosong untuk admin/belum login). Semua rapat tetap tampil; rapat yang cocok diberi pita merah **"Anda wajib hadir"**,
   label kelompoknya merah, titik tanggalnya dilingkari merah, dan tombol saring berubah jadi **"Rapat wajib saya"**.

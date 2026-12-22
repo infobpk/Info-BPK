@@ -2,10 +2,11 @@
    Data kegiatan: field "hadir" = ['HARIAN','KORBID','SEKSI','KORDEK','KOORDINATOR'] (sudah dijabarkan).
    Daftar nama: kelompok.json di folder yang sama (dibuat kalender/buat_kelompok.py dari data Struktur, tanpa WA). */
 (function () {
-  var URUT = ['HARIAN', 'KORBID', 'SEKSI', 'KORDEK', 'KOORDINATOR'];
-  var NAMA = { HARIAN: 'Harian', KORBID: 'Korbid', SEKSI: 'Seksi', KORDEK: 'Kordek', KOORDINATOR: 'Koordinator' };
-  var GABUNG = { INTI: ['HARIAN', 'KORBID', 'SEKSI', 'KORDEK'], PLENO: URUT, 'PLENO BESAR': URUT };
-  var EJAAN = { KOORDEK: 'KORDEK', 'KOORDINATOR DEKENAT': 'KORDEK', KOORD: 'KOORDINATOR', 'HARIAN BPK': 'HARIAN' };
+  // KORBID masuk HARIAN; INTI = Harian+Seksi+Kordek; Pleno Kecil = Harian+Kordek; Pleno (Besar) = semua (22 Des 2026)
+  var URUT = ['HARIAN', 'SEKSI', 'KORDEK', 'KOORDINATOR'];
+  var NAMA = { HARIAN: 'Harian', SEKSI: 'Seksi', KORDEK: 'Kordek', KOORDINATOR: 'Koordinator' };
+  var GABUNG = { INTI: ['HARIAN', 'SEKSI', 'KORDEK'], 'PLENO KECIL': ['HARIAN', 'KORDEK'], PLENO: URUT, 'PLENO BESAR': URUT };
+  var EJAAN = { KORBID: 'HARIAN', KOORDEK: 'KORDEK', 'KOORDINATOR DEKENAT': 'KORDEK', KOORD: 'KOORDINATOR', 'HARIAN BPK': 'HARIAN' };
   var src = (document.currentScript && document.currentScript.src) || '';
   var DASAR = src ? src.replace(/[^/]*(\?.*)?$/, '') : '';
   var DATA = null, MUAT = null;
@@ -30,7 +31,8 @@
       if (!localStorage.getItem('bpk-member-auth')) return [];
       var a = JSON.parse(localStorage.getItem('bpk-member-akses') || 'null');
       if (!a || a.admin || !Array.isArray(a.wajib)) return [];
-      return a.wajib.filter(function (k) { return NAMA[k]; });
+      var w = {}; a.wajib.forEach(function (k) { k = EJAAN[k] || k; if (NAMA[k]) w[k] = 1; });
+      return URUT.filter(function (k) { return w[k]; });
     } catch (e) { return []; }
   }
   var SAYA = saya();

@@ -8,11 +8,10 @@ Jalankan dari folder repo setiap kali Struktur diperbarui:
 Kelompok (keputusan pengguna, 22 Des 2026):
   HARIAN      Moderator, Penasehat, Koordinator Umum & Wakil, Sekretaris, Bendahara + semua Korbid
               (Korbid pasti Harian, Harian belum tentu Korbid; keputusan pengguna 22 Des 2026)
-  KORBID      Ketua/Koordinator 6 bidang (termasuk Kepemudaan/YCCR)
   SEKSI       Semua pengurus unit di bawah 6 bidang (termasuk YCCR)
   KORDEK      Koordinator 9 dekenat + Koordinator Komunitas + Koordinator Perduki
   KOORDINATOR Koordinator PD, Komunitas, Kategorial, Chapter Perduki
-  (INTI = HARIAN+KORBID+SEKSI+KORDEK dan PLENO = semuanya dijabarkan di skrip kalender, bukan di sini.)
+  (INTI, PLENO KECIL dan PLENO dijabarkan di skrip kalender, bukan di sini.)
 """
 import json, os, re, sys
 
@@ -67,11 +66,10 @@ def main():
         return {'nama': nama, 'ket': ket, 'n': n, 'grup': grup}
 
     out = {
-        'keterangan': 'Dibuat kalender/buat_kelompok.py dari data Struktur (tanpa nomor WA). INTI = Harian+Korbid+Seksi+Kordek; Pleno Besar = semua kelompok.',
-        'urut': ['HARIAN', 'KORBID', 'SEKSI', 'KORDEK', 'KOORDINATOR'],
+        'keterangan': 'Dibuat kalender/buat_kelompok.py dari data Struktur (tanpa nomor WA). Korbid masuk Harian. INTI = Harian+Seksi+Kordek; Pleno Kecil = Harian+Kordek; Pleno Besar = Harian+Seksi+Kordek+Koordinator.',
+        'urut': ['HARIAN', 'SEKSI', 'KORDEK', 'KOORDINATOR'],
         'kelompok': {
             'HARIAN': paket('Harian', 'Moderator, Penasehat, Koordinator Umum & Wakil, Sekretaris, Bendahara, dan semua Korbid', harian),
-            'KORBID': paket('Korbid', 'Ketua/Koordinator bidang', korbid),
             'SEKSI': paket('Seksi', 'Pengurus seksi/unit di bawah setiap bidang', seksi),
             'KORDEK': paket('Kordek', 'Koordinator dekenat, Komunitas & Perduki', kordek),
             'KOORDINATOR': paket('Koordinator', 'Koordinator PD, Komunitas, Kategorial & Chapter Perduki', koord),
