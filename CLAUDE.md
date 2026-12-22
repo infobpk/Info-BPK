@@ -121,7 +121,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   `HARIAN` (Moderator, Penasehat 1–2, Koordinator Umum & Wakil, Sekretaris 1–2, Bendahara 1–2), `KORBID` (ketua 6 bidang termasuk
   Kepemudaan/YCCR: Tri Yudha Kasman), `SEKSI` (semua pengurus unit di bawah 6 bidang termasuk YCCR), `KORDEK` (9 koordinator dekenat
   + koordinator Komunitas & Perduki; ejaan baku KORDEK, bukan KOORDEK), `KOORDINATOR` (koordinator PD, Komunitas, Kategorial, Chapter Perduki).
-  Gabungan: `INTI` = HARIAN+KORBID+SEKSI; `PLENO` = Pleno Besar = semua kelompok. Rapat tanpa isian (rapat internal bidang) diabaikan.
+  Gabungan: `INTI` = HARIAN+KORBID+SEKSI+KORDEK (KORDEK ditambahkan 22 Des 2026); `PLENO` = Pleno Besar = semua kelompok. Rapat tanpa isian (rapat internal bidang) diabaikan.
 - `kalender.py` (skill perbarui-situs-bpk) menjabarkan kolom itu ke field `hadir` di `kalender/kegiatan.json` (urutan baku) dan TIDAK
   menganggapnya kolom seksi. Versi Harian menjabarkan sendiri dari data mentah lewat `BPKHadir.urai()`.
 - `kalender/wajib-hadir.js` (dipakai `kalender/index.html` dan Versi Harian lewat `../../kalender/wajib-hadir.js`): baris "Wajib hadir:" berisi

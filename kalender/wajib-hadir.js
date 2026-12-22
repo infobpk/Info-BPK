@@ -4,7 +4,7 @@
 (function () {
   var URUT = ['HARIAN', 'KORBID', 'SEKSI', 'KORDEK', 'KOORDINATOR'];
   var NAMA = { HARIAN: 'Harian', KORBID: 'Korbid', SEKSI: 'Seksi', KORDEK: 'Kordek', KOORDINATOR: 'Koordinator' };
-  var GABUNG = { INTI: ['HARIAN', 'KORBID', 'SEKSI'], PLENO: URUT, 'PLENO BESAR': URUT };
+  var GABUNG = { INTI: ['HARIAN', 'KORBID', 'SEKSI', 'KORDEK'], PLENO: URUT, 'PLENO BESAR': URUT };
   var EJAAN = { KOORDEK: 'KORDEK', 'KOORDINATOR DEKENAT': 'KORDEK', KOORD: 'KOORDINATOR', 'HARIAN BPK': 'HARIAN' };
   var src = (document.currentScript && document.currentScript.src) || '';
   var DASAR = src ? src.replace(/[^/]*(\?.*)?$/, '') : '';
