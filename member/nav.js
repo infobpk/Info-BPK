@@ -1,9 +1,8 @@
 /* Menu atas situs, sama di semua halaman.
    - Belum login (umum), sama di SEMUA halaman (juga halaman member yang meminta login): Beranda, Kalender Kegiatan,
      Pewarta & Pengajar, Struktur (struktur/, tanpa password), dan di ujung kanan kotak login:
-     kotak ID; setelah ID diisi muncul kotak kata sandi. Setelah berhasil masuk, langsung ke halaman utama akun (halamanAwal):
-     Harian -> Kalender Versi Harian, Tim FKPP -> Tim FKPP, Koordinator -> Versi Koordinator, Admin -> Beranda,
-     Kalender (Kordek/Seksi: tanpa akses halaman khusus, hanya punya wajib_hadir) -> Kalender Kegiatan umum.
+     kotak ID; setelah ID diisi muncul kotak kata sandi. Setelah berhasil masuk, SEMUA akun ke Beranda (22 Des 2026).
+     Akses Kalender (Kordek/Seksi): tanpa akses halaman khusus, hanya punya wajib_hadir.
    - Sudah login: tautan ke kalender/ dan pewarta/ di isi halaman (mis. Beranda, termasuk ?tgl=) dibuka di versi sesuai akses
      (versiAkses), sama dengan menu atas.
    - Sudah login, sesuai akses akun:
@@ -54,15 +53,6 @@
     var pola = (window.BPK_SUPABASE || {}).ID_EMAIL || '';
     if (isi.indexOf('@') >= 0 || !pola) return isi;
     return pola.replace('{id}', isi.toLowerCase());
-  }
-  // Halaman pertama sesudah login (permintaan pengguna 21 Des 2026):
-  // Harian -> Kalender Versi Harian, Tim FKPP -> Pewarta Versi Tim FKPP, Koordinator -> Pewarta Versi Koordinator, Admin -> Beranda.
-  function halamanAwal(a) {
-    if (a.admin) return '';
-    if (a.harian) return 'member/harian/';
-    if (a.fkpp) return 'member/fkpp/';
-    if (!a.koordinator) return 'kalender/';
-    return 'member/koordinator/';
   }
   function gayaLogin() {
     if (document.getElementById('sn-login-css')) return;
@@ -165,8 +155,8 @@
         }
         try { localStorage.setItem('bpk-member-akses', JSON.stringify(a)); } catch (x) {}
         tb.textContent = 'Membuka…';
-        // Sesudah login langsung ke halaman utama akun itu (halamanAwal); Admin ke Beranda.
-        var tuju = akar + halamanAwal(a);
+        // Sesudah login semua akun ke Beranda (permintaan pengguna 22 Des 2026).
+        var tuju = akar;
         if (jalur(location.href) === jalur(tuju)) location.reload(); else location.href = tuju;
       }).catch(function (err) {
         var m = String((err && (err.message || err.error_description)) || '');
@@ -380,11 +370,12 @@
     }
   }
 
-  // --- Menu akun di kiri bawah Kalender Kegiatan umum (sudah login): Ganti kata sandi & Keluar ---
+  // --- Menu akun di kiri bawah Beranda dan Kalender Kegiatan umum (sudah login): Ganti kata sandi & Keluar ---
   // Halaman member/* punya menu yang sama dari akses.js. Akun Kordek/Seksi hanya memakai halaman umum, jadi butuh menu ini di sini.
   function pasangAkun(akses) {
     var lama = document.getElementById('bpk-akun');
-    if (!akses || jalur(location.href) !== jalur(akar + 'kalender/')) { if (lama) lama.remove(); return; }
+    var sini = jalur(location.href);
+    if (!akses || (sini !== jalur(akar + 'kalender/') && sini !== jalur(akar))) { if (lama) lama.remove(); return; }
     if (lama) return;
     if (!document.getElementById('bpk-akun-css')) {
       var st = document.createElement('style');

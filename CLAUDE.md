@@ -42,9 +42,7 @@ Kondisi per **20 Des 2026** (data kalender & Harian terakhir diperbarui 18 Des 2
 - Menu tarik-turun "Halaman Khusus" sudah DIHAPUS (20 Des 2026). Gantinya **kotak login di ujung kanan** (`pasangLogin()`):
   kotak ID; setelah ID diisi muncul kotak kata sandi + tombol Masuk. Pustaka Supabase (URL + SRI sama dengan halaman member)
   baru dimuat saat kotak ID disentuh. Login disimpan di kunci `bpk-member-auth` (sama dengan akses.js), akses ditulis ke
-  `bpk-member-akses`, lalu **langsung ke halaman utama akun** (`halamanAwal()`, permintaan pengguna 21 Des 2026):
-  Harian → `member/harian/`, Tim FKPP → `member/fkpp/`, Koordinator → `member/koordinator/`, Admin → Beranda,
-  akses Kalender (Kordek/Seksi) → `kalender/`.
+  `bpk-member-akses`, lalu **semua akun ke Beranda** (permintaan pengguna 22 Des 2026; sebelumnya ke halaman utama tiap akses).
   Giliran perangkat diperiksa akses.js saat halaman member dibuka.
 - Sudah login: tautan ke `kalender/` dan `pewarta/` di isi halaman (Beranda, kalender mini, `?tgl=`) diarahkan ke versi sesuai
   akses (`versiAkses()`, mengikuti `susunMenu()`): Harian/Admin → `member/harian/`, Pewarta → `member/koordinator/`
@@ -145,7 +143,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   Selatan 1 = HARIAN+KOORDINATOR, Keluarga Kasih Yesus = SEKSI+KOORDINATOR (Kordek Timur = Laurentius Prajogi, bukan Patricya Mok/St. Gabriel); Tim FKPP & admin kosong (keputusan pengguna). Akun baru: isi kolom ini juga.
 - **Akses "Kalender"** (Kordek & Seksi, 22 Des 2026): akun tanpa `koordinator/harian/fkpp/admin` tetapi `wajib_hadir` terisi. Diterima login
   di `nav.js`, hanya memakai halaman umum + tanda wajib hadir; data bernomor HP tetap ditolak Supabase (`punya_akses`). Perubahan kelompok
-  baru terlihat setelah login ulang. Menu akun kiri bawah (Ganti kata sandi, Keluar) di `kalender/` dari `nav.js` `pasangAkun()`.
+  baru terlihat setelah login ulang. Menu akun kiri bawah (Ganti kata sandi, Keluar) di Beranda dan `kalender/` dari `nav.js` `pasangAkun()`.
 - Daftar ID, akses, dan kelompok: tab "User ID" di Sheet Tim FKPP (kolom H = kelompok wajib hadir, I = jabatan).
 
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
