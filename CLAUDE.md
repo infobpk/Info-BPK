@@ -133,8 +133,8 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   `akses.js` (`simpanAkses`) dan `nav.js` (login) menyimpannya sebagai `wajib` di `bpk-member-akses`; `wajib-hadir.js` membacanya
   (`BPKHadir.saya()`, kosong untuk admin/belum login). Semua rapat tetap tampil; rapat yang cocok diberi pita merah **"Anda wajib hadir"**,
   label kelompoknya merah, titik tanggalnya dilingkari merah, dan tombol saring berubah jadi **"Rapat wajib saya"**.
-  Isian: akun PD/Komunitas/Kategorial/Perduki = KOORDINATOR (PD yang koordinatornya juga Kordek: KORDEK, KOORDINATOR, mis. Marcella
-  St. Theresia Pagi, St. Gabriel Pulo Gebang + akun Patricya Mok); Tim FKPP & admin kosong (keputusan pengguna). Akun baru: isi kolom ini juga.
+  Isian: akun PD/Komunitas/Kategorial/Perduki = KOORDINATOR (PD yang koordinatornya juga Kordek: KORDEK, KOORDINATOR, saat ini hanya Marcella
+  St. Theresia Pagi; Kordek Timur = Laurentius Prajogi, bukan Patricya Mok/St. Gabriel); Tim FKPP & admin kosong (keputusan pengguna). Akun baru: isi kolom ini juga.
 
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
 
