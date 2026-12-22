@@ -1,0 +1,97 @@
+/* Wajib hadir: label kelompok peserta rapat + daftar nama (kalender umum & Versi Harian).
+   Data kegiatan: field "hadir" = ['HARIAN','KORBID','SEKSI','KORDEK','KOORDINATOR'] (sudah dijabarkan).
+   Daftar nama: kelompok.json di folder yang sama (dibuat kalender/buat_kelompok.py dari data Struktur, tanpa WA). */
+(function () {
+  var URUT = ['HARIAN', 'KORBID', 'SEKSI', 'KORDEK', 'KOORDINATOR'];
+  var NAMA = { HARIAN: 'Harian', KORBID: 'Korbid', SEKSI: 'Seksi', KORDEK: 'Kordek', KOORDINATOR: 'Koordinator' };
+  var GABUNG = { INTI: ['HARIAN', 'KORBID', 'SEKSI'], PLENO: URUT, 'PLENO BESAR': URUT };
+  var EJAAN = { KOORDEK: 'KORDEK', 'KOORDINATOR DEKENAT': 'KORDEK', KOORD: 'KOORDINATOR', 'HARIAN BPK': 'HARIAN' };
+  var src = (document.currentScript && document.currentScript.src) || '';
+  var DASAR = src ? src.replace(/[^/]*(\?.*)?$/, '') : '';
+  var DATA = null, MUAT = null;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* Teks kolom Sheet -> daftar kode baku (sama dengan skrip kalender.py). */
+  function urai(t) {
+    var ada = {};
+    String(t || '').toUpperCase().split(/[,.;/&+]|\bDAN\b/).forEach(function (k) {
+      k = k.replace(/\s+/g, ' ').trim(); if (!k || k === '(BLANK)' || k === '-') return;
+      k = EJAAN[k] || k;
+      (GABUNG[k] || (NAMA[k] ? [k] : [])).forEach(function (x) { ada[x] = 1; });
+    });
+    return URUT.filter(function (k) { return ada[k]; });
+  }
+
+  function html(h) {
+    if (!h || !h.length) return '';
+    return '<div class="wh"><span class="whl">Wajib hadir:</span>' + h.map(function (k) {
+      return '<button type="button" class="whk" data-wh="' + k + '" title="Lihat daftar nama ' + esc(NAMA[k] || k) + '">' + esc(NAMA[k] || k) + '</button>';
+    }).join('') + '</div>';
+  }
+  function teks(h) { return (h || []).map(function (k) { return NAMA[k] || k; }).join(', '); }
+
+  function muat() {
+    if (DATA) return Promise.resolve(DATA);
+    if (!MUAT) MUAT = fetch(DASAR + 'kelompok.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { DATA = d; return d; }, function (e) { MUAT = null; throw e; });
+    return MUAT;
+  }
+
+  function dialog() {
+    var d = document.getElementById('wh-dlg');
+    if (d) return d;
+    d = document.createElement('dialog'); d.id = 'wh-dlg'; d.setAttribute('aria-labelledby', 'wh-j');
+    d.innerHTML = '<div class="whh"><h2 id="wh-j"></h2><p id="wh-k"></p><button type="button" class="whx" id="wh-x">Tutup</button></div><div class="whb" id="wh-b"></div>';
+    document.body.appendChild(d);
+    d.querySelector('#wh-x').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    return d;
+  }
+
+  function buka(k) {
+    var d = dialog();
+    d.querySelector('#wh-j').textContent = NAMA[k] || k;
+    d.querySelector('#wh-k').textContent = 'Memuat daftar nama…';
+    d.querySelector('#wh-b').innerHTML = '';
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    muat().then(function (D) {
+      var g = D.kelompok && D.kelompok[k];
+      if (!g) { d.querySelector('#wh-k').textContent = 'Daftar nama belum tersedia.'; return; }
+      d.querySelector('#wh-k').textContent = g.ket + ' · ' + g.n + ' orang';
+      d.querySelector('#wh-b').innerHTML = g.grup.map(function (gr) {
+        return (gr.j ? '<h3>' + esc(gr.j) + '</h3>' : '') + '<ol>' + gr.p.map(function (p) {
+          return '<li><span class="whn">' + esc(p[1]) + '</span><span class="whj">' + esc(p[0]) + '</span></li>';
+        }).join('') + '</ol>';
+      }).join('');
+    }, function () { d.querySelector('#wh-k').textContent = 'Daftar nama gagal dimuat. Coba lagi nanti.'; });
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.whk');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    buka(b.getAttribute('data-wh'));
+  }, true);
+
+  var css = document.createElement('style');
+  css.textContent =
+    '.wh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:6px;font-size:13px}' +
+    '.whl{font-weight:700;color:#7a1020}' +
+    '.whk{font:inherit;font-weight:700;font-size:12.5px;line-height:1;padding:5px 9px;min-height:26px;border-radius:999px;border:1.5px solid #c9a227;background:#fff8e1;color:#5a3d00;cursor:pointer}' +
+    '.whk:hover{background:#ffeeb3}.whk:focus-visible{outline:3px solid #c9a227;outline-offset:2px}' +
+    '.whf{font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #c9a227;background:#fff;color:#5a3d00;cursor:pointer;white-space:nowrap}' +
+    '.whf[aria-pressed="true"]{background:#c9a227;color:#fff}' +
+    '#wh-dlg{width:min(560px,94vw);max-height:88vh;padding:0;border:1px solid #e5d9c3;border-radius:16px;background:#fff;color:#1d1416}' +
+    '#wh-dlg::backdrop{background:rgba(0,0,0,.45)}' +
+    '#wh-dlg .whh{position:sticky;top:0;background:#fff;padding:16px 18px 10px;border-bottom:1px solid #eee2cc}' +
+    '#wh-dlg h2{margin:0;font-size:19px;padding-right:80px}#wh-dlg #wh-k{margin:4px 0 0;color:#6b5a5d;font-size:14px}' +
+    '#wh-dlg .whx{position:absolute;top:12px;right:12px;font:inherit;font-weight:700;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid #e5d9c3;background:#fbf6f6;cursor:pointer}' +
+    '#wh-dlg .whb{padding:4px 18px 18px}#wh-dlg h3{font-size:14px;margin:14px 0 4px;color:#7a1020;text-transform:uppercase;letter-spacing:.03em}' +
+    '#wh-dlg ol{margin:0;padding-left:22px}#wh-dlg li{padding:4px 0;border-bottom:1px solid #f3ece0}' +
+    '#wh-dlg .whn{display:block;font-weight:700}#wh-dlg .whj{display:block;font-size:13px;color:#6b5a5d}' +
+    '@media print{.wh .whk{border:0;background:none;padding:0 4px 0 0}}';
+  document.head.appendChild(css);
+
+  window.BPKHadir = { urai: urai, html: html, teks: teks, buka: buka, NAMA: NAMA };
+})();

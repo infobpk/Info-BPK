@@ -100,7 +100,7 @@ button,input,select{font:inherit;color:inherit}
 .chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
 .chips.aktif .chip[aria-pressed=false]{opacity:.45}
-@media(max-width:600px){.filters{gap:8px}.filters input{flex:1 1 100%}.filters select{flex:1 1 0;width:0;padding:0 8px}.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.chip{padding:6px 8px;font-size:13px;gap:5px;justify-content:center}.chip i{flex:none;width:8px;height:8px}.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip .x{display:none}}
+@media(max-width:600px){.filters #wajib{flex:1 1 100%}.filters{gap:8px}.filters input{flex:1 1 100%}.filters select{flex:1 1 0;width:0;padding:0 8px}.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.chip{padding:6px 8px;font-size:13px;gap:5px;justify-content:center}.chip i{flex:none;width:8px;height:8px}.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip .x{display:none}}
 .filters button:focus-visible,.filters input:focus-visible,.filters select:focus-visible,.months button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 </style>
 <style>
@@ -139,6 +139,7 @@ button,input,select{font:inherit;color:inherit}
 <input id="q" type="search" placeholder="Cari kegiatan atau tanggal…" title="Cari nama kegiatan, seksi, ruang, atau tanggal (mis. 17 Jan, 17/1, Januari, Senin)" aria-label="Cari">
 <select id="seksi" aria-label="Seksi"><option value="">Semua seksi</option></select>
 <select id="tempat" aria-label="Tempat"><option value="">Semua tempat</option></select>
+<button type="button" id="wajib" class="whf" aria-pressed="false" title="Tampilkan hanya rapat yang punya daftar wajib hadir">Rapat wajib hadir</button>
 </section>
 </aside>
 <div class="isi">
@@ -329,6 +330,7 @@ summary{cursor:pointer;font-weight:600}
 <style>.foot{max-width:1300px;margin:0 auto;padding:0 max(5vw,16px) 28px;font-size:13px;color:var(--mute)}.top .vis{font-size:13px;opacity:1;font-weight:600}</style>
 
 
+<script src="../../kalender/wajib-hadir.js?v=202612221030"></script>
 <script>
 {
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -337,7 +339,8 @@ const WARNA={'EVANGELISASI':'#b3121f','PEMBINAAN':'#f4a417','PELAYANAN':'#1f7a4d
 const LIBUR={'2027-01-01':['Tahun Baru 2027 Masehi',0],'2027-01-05':['Isra Mikraj Nabi Muhammad SAW',0],'2027-02-05':['Tahun Baru Imlek',1],'2027-02-06':['Tahun Baru Imlek 2578 Kongzili',0],'2027-03-08':['Hari Suci Nyepi',0],'2027-03-09':['Idul Fitri',1],'2027-03-10':['Idul Fitri 1448 H',0],'2027-03-11':['Idul Fitri 1448 H',0],'2027-03-12':['Idul Fitri',1],'2027-03-15':['Idul Fitri',1],'2027-03-25':['Wafat Yesus Kristus',1],'2027-03-26':['Wafat Yesus Kristus',0],'2027-03-28':['Paskah',0],'2027-05-01':['Hari Buruh',0],'2027-05-06':['Kenaikan Yesus Kristus',0],'2027-05-17':['Idul Adha 1448 H',0],'2027-05-18':['Idul Adha',1],'2027-05-19':['Hari Raya Waisak',1],'2027-05-20':['Hari Raya Waisak 2571 BE',0],'2027-06-01':['Hari Lahir Pancasila',0],'2027-06-06':['Tahun Baru Islam 1449 H',0],'2027-08-15':['Maulid Nabi Muhammad SAW',0],'2027-08-17':['Hari Kemerdekaan RI',0],'2027-12-24':['Kelahiran Yesus Kristus',1],'2027-12-25':['Hari Raya Natal',0],'2027-12-26':['Isra Mikraj Nabi Muhammad SAW',0]};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-let RKB=-1,TBB=-1,DATA=[],TH=2027,bulan=-1,pilih=null,rk=false,tb=false,cek=false,cekF='all',CEK=[],CEKD={};const sel=new Set();
+let RKB=-1,TBB=-1,DATA=[],TH=2027,bulan=-1,pilih=null,rk=false,tb=false,cek=false,cekF='all',CEK=[],CEKD={};const sel=new Set();let WJ=false;
+const WH=window.BPKHadir||{html:()=>'',teks:()=>'',urai:()=>[]};
 const nz=s=>String(s??'').toLowerCase().replace(/\s+/g,' ').trim();
 const adaJam=e=>e.m!=null&&e.s!=null;
 const SID='1J213XuIA5Gpwu8T5Onc4o4nvEkiv7BiTaXbgg1i6LcI',SRV='Google Sheets',RNG=["'Form responses 1'!A1:P320","'Form responses 1'!A321:P3000"],SNAP='10 Desember 2026, pukul 09.42 WIB';
@@ -352,12 +355,12 @@ function tglOf(x){x=String(x||'').trim().replace(/^[A-Za-z]+\s*,\s*/,'');let y,m
   if(mo==null||!d||y<2020||y>2100)return null;const dt=new Date(y,mo,d);if(dt.getMonth()!==mo)return null;
   return `${y}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
 function bacaSheet(v){const H=(v[0]||[]).map(h=>nz(h));const ix=re=>H.findIndex(h=>re.test(h));
-  const iA=ix(/nama anda/),iW=ix(/^no\.? ?wa|whatsapp|^no\.? ?hp/),iT=ix(/tanggal/),iJ=ix(/^jam/),iN=ix(/nama kegiatan/),iC=ix(/biaya/),iP=ix(/tempat/),iR=ix(/ruang/),iB=H.findIndex(h=>h==='bidang');
+  const iA=ix(/nama anda/),iW=ix(/^no\.? ?wa|whatsapp|^no\.? ?hp/),iT=ix(/tanggal/),iJ=ix(/^jam/),iN=ix(/nama kegiatan/),iC=ix(/biaya/),iP=ix(/tempat/),iR=ix(/ruang/),iB=H.findIndex(h=>h==='bidang'),iH=H.findIndex(h=>/korbid|wajib hadir|peserta/.test(h));
   if(iN<0||iT<0||iB<0)throw new Error('kolom');
   const out=[];for(let r=1;r<v.length;r++){const w=v[r]||[];const g=i=>{if(i<0)return'';const x=String(w[i]??'').trim();return x==='(blank)'?'':x};
-    const nama=g(iN);let seksi='';for(let i=iB+1;i<H.length;i++){if(g(i)){seksi=g(i);break}}if(!nama&&!seksi)continue;
+    const nama=g(iN);let seksi='';for(let i=iB+1;i<H.length;i++){if(i!==iH&&g(i)){seksi=g(i);break}}if(!nama&&!seksi)continue;
     const tt=g(iT),jam=g(iJ),j=tm(jam);
-    out.push({id:r,tgl:tglOf(tt),tglTeks:tt||'Tanpa tanggal',jam,m:j?j[0]:null,s:j?j[1]:null,bidang:g(iB).toUpperCase(),seksi,nama,tempat:g(iP).toUpperCase(),ruang:g(iR),a:g(iA),w:g(iW),c:uang(g(iC))})}
+    out.push({id:r,tgl:tglOf(tt),tglTeks:tt||'Tanpa tanggal',jam,m:j?j[0]:null,s:j?j[1]:null,bidang:g(iB).toUpperCase(),seksi,nama,tempat:g(iP).toUpperCase(),ruang:g(iR),a:g(iA),w:g(iW),c:uang(g(iC)),hadir:WH.urai(g(iH))})}
   return out}
 /* ---- persetujuan (sama seperti dashboard Harian) ---- */
 let ALL=[],APPR=[],NII=0,SH=new Set(),LOC=new Set(),MODE='local',IGR=null,CANAP=false,PEND=null,UNDO=[],busy=0,again=0,IGN='',APOPEN=false;
@@ -471,13 +474,14 @@ function cocok(e){
   if(sel.size&&!bids(e).some(b=>sel.has(b))&&!sel.has(e.bidang||'—'))return false;
   if($('seksi').value&&!skp(e).includes($('seksi').value))return false;
   if($('tempat').value&&e.tempat!==$('tempat').value)return false;
+  if(WJ&&!(e.hadir&&e.hadir.length))return false;
   const q=$('q').value.trim().toLowerCase().replace(/\s+/g,' ');
-  if(q&&!(`${e.nama} ${e.seksi} ${e.bidang} ${e.ruang} ${e.tempat}`.toLowerCase().includes(q))&&!cocokTgl(e,q))return false;
+  if(q&&!(`${e.nama} ${e.seksi} ${e.bidang} ${e.ruang} ${e.tempat} ${WH.teks(e.hadir)}`.toLowerCase().includes(q))&&!cocokTgl(e,q))return false;
   return true;
 }
 function evHTML(e,f){
   const mj=f&&f.ovs.has(e),mr=f&&e.ruang&&f.rooms.has(nz(e.ruang));
-  return `<div class="ev" style="--c:${warna(e.bidang)}"><b>${esc(e.nama||'(tanpa nama)')}</b><div class="meta">${e.jam?`<span${mj?' class="merah"':''}>${esc(e.jam.replace('-','–'))}</span>`:(f?'<span class="merah">Jam kosong</span>':'')}<span>${esc(e.seksi||e.bidang)}</span>${e.tempat?`<span>${esc(e.tempat)}</span>`:''}${e.ruang?`<span${mr?' class="merah"':''}>${esc(e.ruang)}</span>`:''}${e.c?`<span class="biaya">${rp(e.c)}</span>`:''}${f?waLink(e):''}</div></div>`;
+  return `<div class="ev" style="--c:${warna(e.bidang)}"><b>${esc(e.nama||'(tanpa nama)')}</b><div class="meta">${e.jam?`<span${mj?' class="merah"':''}>${esc(e.jam.replace('-','–'))}</span>`:(f?'<span class="merah">Jam kosong</span>':'')}<span>${esc(e.seksi||e.bidang)}</span>${e.tempat?`<span>${esc(e.tempat)}</span>`:''}${e.ruang?`<span${mr?' class="merah"':''}>${esc(e.ruang)}</span>`:''}${e.c?`<span class="biaya">${rp(e.c)}</span>`:''}${f?waLink(e):''}</div>${WH.html(e.hadir)}</div>`;
 }
 function renderTahun(){
   const byDay={};DATA.forEach(e=>{if(e.tgl&&cocok(e))(byDay[e.tgl]=byDay[e.tgl]||[]).push(e)});
@@ -532,7 +536,7 @@ function renderTb(){
   const nmB=b=>b?bids({bidang:b}).map(x=>x==='SEKRETARIAT BPK'?'Sekretariat BPK':x==='YCCR'?'YCCR':x.charAt(0)+x.slice(1).toLowerCase()).join(' & '):'–';
   $('tbBody').innerHTML=L.length?L.map((e,i)=>{const dt=e.tgl?new Date(e.tgl+'T00:00'):null;
     const id=idK(e),td=TANDA.has(id),ks=[PC.has(e)&&'pc',CANAP&&'klik',TBSEL===id&&'tsel'].filter(Boolean).join(' ');
-    return `<tr data-id="${esc(id)}"${ks?` class="${ks}"`:''}${CANAP?' tabindex="0"':''}><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${esc(e.jam||'–')}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan">${td?'<span class="tdf">⚑ Perlu dicek</span>':''}<b>${esc(e.nama||'–')}</b></td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td><td data-l="Dibuat oleh">${siapa(e)||'–'}</td><td class="r" data-l="Biaya">${e.c?rp(e.c):'–'}</td></tr>`+(CANAP&&TBSEL===id?`<tr class="tbact"><td colspan="10" data-l=""><div class="tdb"><button class="tdy${td?' hps':''}" type="button" data-td="${esc(id)}" data-on="${td?0:1}">${td?'✓ Selesai dicek (hapus tanda)':'⚑ Tandai perlu dicek'}</button><button class="reset" type="button" data-tdx>Batal</button></div></td></tr>`:'')}).join(''):'<tr><td colspan="10" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
+    return `<tr data-id="${esc(id)}"${ks?` class="${ks}"`:''}${CANAP?' tabindex="0"':''}><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${esc(e.jam||'–')}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan">${td?'<span class="tdf">⚑ Perlu dicek</span>':''}<b>${esc(e.nama||'–')}</b>${WH.html(e.hadir)}</td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td><td data-l="Dibuat oleh">${siapa(e)||'–'}</td><td class="r" data-l="Biaya">${e.c?rp(e.c):'–'}</td></tr>`+(CANAP&&TBSEL===id?`<tr class="tbact"><td colspan="10" data-l=""><div class="tdb"><button class="tdy${td?' hps':''}" type="button" data-td="${esc(id)}" data-on="${td?0:1}">${td?'✓ Selesai dicek (hapus tanda)':'⚑ Tandai perlu dicek'}</button><button class="reset" type="button" data-tdx>Batal</button></div></td></tr>`:'')}).join(''):'<tr><td colspan="10" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
   $('tbFoot').innerHTML=L.length?`<tr><td colspan="9" data-l="">Total biaya</td><td class="r" data-l="Total biaya">${rp(tot)}</td></tr>`:'';
   TBC={L,tot,PC,nmB};$('tbPdf').disabled=!L.length;
 }
@@ -546,13 +550,13 @@ async function cetakPdf(){
     if(!window.jspdf)await muatJs('../../kalender/lib/jspdf.umd.min.js');
     if(!window.jspdf.jsPDF.API.autoTable)await muatJs('../../kalender/lib/jspdf.plugin.autotable.min.js');
     const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),now=new Date(),uangT=n=>rp(n).replace(/\u00a0/g,' ');
-    const npc=L.filter(e=>PC.has(e)).length,sar=[...[...sel].map(x=>nmB(x)),$('seksi').value&&'Seksi '+$('seksi').value,$('tempat').value&&'Tempat '+$('tempat').value,$('q').value.trim()&&`Kata "${$('q').value.trim()}"`].filter(Boolean);
+    const npc=L.filter(e=>PC.has(e)).length,sar=[...[...sel].map(x=>nmB(x)),$('seksi').value&&'Seksi '+$('seksi').value,$('tempat').value&&'Tempat '+$('tempat').value,WJ&&'Rapat wajib hadir',$('q').value.trim()&&`Kata "${$('q').value.trim()}"`].filter(Boolean);
     const sub=doc.setFontSize(10).splitTextToSize(`${L.length} kegiatan · Total biaya ${uangT(tot)}${sar.length?' · Saringan: '+sar.join(', '):''}${npc?` · ${npc} baris merah muda perlu dicek`:''}`,269);
     const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
     doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(judul+' (versi Harian)',14,16);
     doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(110);doc.text(sub,14,22);doc.setTextColor(0);
     const rows=L.map((e,i)=>{const dt=e.tgl?new Date(e.tgl+'T00:00'):null;
-      return [i+1,dt?`${HARI[dt.getDay()]}, ${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}`:(e.tglTeks||'-'),e.jam||'-',e.bidang?nmB(e.bidang):'-',e.seksi||'-',e.nama||'-',e.tempat||'-',e.ruang||'-',e.a||'-',e.c?uangT(e.c):'-']});
+      return [i+1,dt?`${HARI[dt.getDay()]}, ${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}`:(e.tglTeks||'-'),e.jam||'-',e.bidang?nmB(e.bidang):'-',e.seksi||'-',(e.nama||'-')+(e.hadir&&e.hadir.length?'\nWajib hadir: '+WH.teks(e.hadir):''),e.tempat||'-',e.ruang||'-',e.a||'-',e.c?uangT(e.c):'-']});
     doc.autoTable({startY:23+sub.length*4.2,head:[['No','Tanggal','Jam','Bidang','Seksi','Kegiatan','Tempat','Ruang','Dibuat oleh',{content:'Biaya',styles:{halign:'right'}}]],body:rows,
       foot:[[{content:'Total biaya',colSpan:9},{content:uangT(tot),styles:{halign:'right'}}]],showFoot:'lastPage',theme:'grid',rowPageBreak:'avoid',
       styles:{font:'helvetica',fontSize:8,cellPadding:1.6,valign:'top',lineColor:[220,222,230],lineWidth:.2,overflow:'linebreak',textColor:[29,16,18]},
@@ -662,7 +666,7 @@ el.addEventListener('touchcancel',selesai,{passive:true})})();
 $('cal').addEventListener('click',e=>{const b=e.target.closest('button.d');if(!b)return;pilih=pilih===b.dataset.d?null:b.dataset.d;render()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));$('chips').classList.toggle('aktif',sel.size>0);isiSeksi();render()});
 ['q','seksi','tempat'].forEach(id=>$(id).addEventListener('input',render));
-document.addEventListener('click',e=>{if(e.target.id==='semua'){pilih=null;render()}if(e.target.id==='hapus'){sel.clear();$('chips').classList.remove('aktif');isiSeksi();$('q').value='';$('seksi').value='';$('tempat').value='';[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed','false'));render()}});
+document.addEventListener('click',e=>{if(e.target.id==='semua'){pilih=null;render()}if(e.target.id==='hapus'){sel.clear();WJ=false;$('wajib').setAttribute('aria-pressed','false');$('chips').classList.remove('aktif');isiSeksi();$('q').value='';$('seksi').value='';$('tempat').value='';[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed','false'));render()}});
 const SNAP_AT=+new Date(2026,11,13,9,14);let DB=null,DARIDB=false,MCP=null;
 function waktu(at){const d=new Date(at);return `${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}, pukul ${String(d.getHours()).padStart(2,'0')}.${String(d.getMinutes()).padStart(2,'0')} WIB`}
 function muat(v,at){VER=String(at);let d;try{d=bacaSheet(v)}catch(e){lapor('Kolom di Google Sheet tidak dikenali, jadi data tidak bisa dibaca.');return false}
@@ -675,6 +679,7 @@ let TGLSUDAH=false;
 function lapor(x){$('live').hidden=!x;$('liveT').textContent=x||''}
 let MCPSIAP=false;
 function tombol(){$('liveB').hidden=!CANAP||(MCPSIAP&&!MCP);$('csvB').hidden=!CANAP}
+$('wajib').addEventListener('click',function(){WJ=!WJ;this.setAttribute('aria-pressed',WJ);render()});
 fetch('data.json').then(r=>r.json()).then(v=>{if(!DARIDB)muat(v,SNAP_AT)}).catch(()=>{if(!DARIDB)$('upd').textContent='Data kegiatan gagal dimuat. Muat ulang halaman.'});
 const vals=p=>{if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){return null}}if(!p)return null;if(Array.isArray(p.values))return p.values;if(p.content&&Array.isArray(p.content.values))return p.content.values;if(p.range&&!p.values)return[];return null};
 function salahLive(er){const c=er&&er.code;
