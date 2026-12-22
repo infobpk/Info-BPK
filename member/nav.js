@@ -11,7 +11,7 @@
        Harian      : Beranda, Pewarta & Pengajar, Kalender Kegiatan
        Tim FKPP    : Beranda, Kalender Kegiatan (umum), Tim FKPP
        Kalender    : Beranda, Kalender Kegiatan (umum), Pewarta & Pengajar (umum)
-       Admin       : Beranda, Kalender Kegiatan, Tim FKPP, Struktur, Pewarta & Pengajar, Unggah Data
+       Admin       : Beranda, Kalender Kegiatan, Tim FKPP, Struktur, Pewarta & Pengajar, ADM (halaman Unggah Data)
      Semua akun member juga mendapat "Struktur" (versi umum struktur/, tanpa jeda).
      Semua akun: nama akun yang sedang login dan tombol "Keluar" di ujung kanan.
      Menekan "Keluar" memunculkan konfirmasi dulu (Batal / Keluar).
@@ -182,7 +182,7 @@
   var PEW_KOOR = { path: 'member/koordinator/', l: 'Pewarta & Pengajar', s: 'Pewarta' };
   var PEW_TIM = { path: 'member/fkpp/', l: 'Tim FKPP', s: 'Tim FKPP' };
   var KOORDINATOR = { path: 'member/koordinator/', l: 'Pewarta & Pengajar', s: 'Pewarta' };
-  var UNGGAH = { path: 'member/admin/', l: 'Unggah Data', s: 'Unggah' };
+  var UNGGAH = { path: 'member/admin/', l: 'ADM', s: 'ADM' };
   // Struktur: semua akun memakai versi umum (struktur/). Isinya sama dengan member/struktur/ (nomor WA tidak ditampilkan
   // sejak 19 Des 2026), tapi data sudah ada di halaman dan bisa di-prerender, jadi pindah halaman tanpa jeda.
   var STRUKTUR = { path: 'struktur/', l: 'Struktur', s: 'Struktur' };
