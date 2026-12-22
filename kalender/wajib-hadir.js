@@ -47,12 +47,21 @@
   }
   /* atribut kelas untuk titik tanggal di kalender */
   function cls(h) { return wajibSaya(h) ? ' class="whd"' : ''; }
-  /* tombol saring: akun dengan kelompok -> "Rapat wajib saya" (hanya rapatnya); lainnya -> semua rapat wajib hadir */
+  /* tombol saring "Rapat wajib saya" (teks sama untuk semua akun): akun dengan kelompok -> hanya rapatnya; Admin -> semua rapat wajib hadir */
   function lolos(h) { return SAYA.length ? wajibSaya(h) : !!(h && h.length); }
   function pasangTombol(b) {
-    if (!b || !SAYA.length) return;
-    b.textContent = 'Rapat wajib saya';
-    b.title = 'Tampilkan hanya rapat yang wajib Anda hadiri (' + teks(SAYA) + ')';
+    if (!b) return;
+    if (SAYA.length) {
+      b.title = 'Tampilkan hanya rapat yang wajib Anda hadiri (' + teks(SAYA) + ')';
+    }
+    /* saat aktif teksnya "Lihat semua kegiatan"; nama saringan tetap di data-nama (dipakai PDF) */
+    var nama = b.textContent, judul = b.title;
+    b.setAttribute('data-nama', nama);
+    new MutationObserver(function () {
+      var on = b.getAttribute('aria-pressed') === 'true';
+      b.textContent = on ? 'Lihat semua kegiatan' : nama;
+      b.title = on ? 'Tampilkan lagi semua kegiatan' : judul;
+    }).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] });
   }
   /* kalender umum: tombol hanya untuk akun Koordinator, Harian, Admin dan Kordek/Seksi (akses Kalender) yang sedang login (bukan pengunjung / Tim FKPP) */
   function bolehTombol() {
