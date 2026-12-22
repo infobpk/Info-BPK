@@ -126,13 +126,13 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - `kalender.py` (skill perbarui-situs-bpk) menjabarkan kolom itu ke field `hadir` di `kalender/kegiatan.json` (urutan baku) dan TIDAK
   menganggapnya kolom seksi. Versi Harian menjabarkan sendiri dari data mentah lewat `BPKHadir.urai()`.
 - `kalender/wajib-hadir.js` (dipakai `kalender/index.html` dan Versi Harian lewat `../../kalender/wajib-hadir.js`): baris "Wajib hadir:" berisi
-  label yang bisa diklik → jendela daftar nama; tombol saring **Rapat wajib hadir**; ikut di tabel, pencarian, dan PDF.
+  label yang bisa diklik → jendela daftar nama; tombol saring **Rapat wajib hadir** (hanya di Versi Harian; dihapus dari kalender umum 22 Des 2026); ikut di tabel, pencarian, dan PDF.
 - Daftar nama: `kalender/kelompok.json`, dibuat `python3 kalender/buat_kelompok.py` dari data Struktur umum (`struktur/index.html`, tanpa WA).
   **Jalankan ulang setiap kali Struktur diperbarui.** Kalau `wajib-hadir.js` berubah, naikkan `?v=` di kedua halaman.
 - **Tanda per akun** (22 Des 2026): kolom `member.wajib_hadir text[]` (SQL `member/wajib-hadir.sql`; kode yang boleh: HARIAN, SEKSI, KORDEK, KOORDINATOR; akun Korbid = HARIAN).
   `akses.js` (`simpanAkses`) dan `nav.js` (login) menyimpannya sebagai `wajib` di `bpk-member-akses`; `wajib-hadir.js` membacanya
   (`BPKHadir.saya()`, kosong untuk admin/belum login). Semua rapat tetap tampil; rapat yang cocok diberi pita merah **"Anda wajib hadir"**,
-  label kelompoknya merah, titik tanggalnya dilingkari merah, dan tombol saring berubah jadi **"Rapat wajib saya"**.
+  label kelompoknya merah, titik tanggalnya dilingkari merah, dan tombol saring (Versi Harian) berubah jadi **"Rapat wajib saya"**.
   Isian: akun PD/Komunitas/Kategorial/Perduki = KOORDINATOR (PD yang koordinatornya juga Kordek: KORDEK, KOORDINATOR, saat ini hanya Marcella
   St. Theresia Pagi; Kordek Timur = Laurentius Prajogi, bukan Patricya Mok/St. Gabriel); Tim FKPP & admin kosong (keputusan pengguna). Akun baru: isi kolom ini juga.
 

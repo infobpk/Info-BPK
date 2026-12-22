@@ -123,6 +123,8 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 </header>
 
 <style>
+.cari{padding:0 0 10px}.cari input{display:block;width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}.cari input:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+@media(min-width:900px){.cari{padding:0 0 16px}}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0 12px}
 .filters input,.filters select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
 .filters input{flex:1 1 220px}
@@ -161,13 +163,13 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 
 <div class="lay">
 <aside class="side" aria-label="Bulan dan saringan">
+<div class="cari"><input id="q" type="search" placeholder="Cari kegiatan atau tanggal…" title="Cari nama kegiatan, seksi, ruang, atau tanggal (mis. 17 Jan, 17/1, Januari, Senin)" aria-label="Cari"></div>
 <h2 class="h-bln">Tahun & bulan</h2>
 <label class="thn" id="thnL"><span class="sr">Pilih tahun</span><select id="thn" aria-label="Pilih tahun"></select><small id="thnN"></small></label>
 <nav class="months" id="months" aria-label="Pilih bulan"></nav>
 <section class="filters" id="filtersec" aria-label="Saring kegiatan">
-<h2 class="h-bln" style="margin:0">Cari & saring</h2>
+<h2 class="h-bln" style="margin:0">Saring kegiatan</h2>
 <div class="chips" id="chips" role="group" aria-label="Bidang"></div>
-<input id="q" type="search" placeholder="Cari kegiatan atau tanggal…" title="Cari nama kegiatan, seksi, ruang, atau tanggal (mis. 17 Jan, 17/1, Januari, Senin)" aria-label="Cari">
 <select id="seksi" aria-label="Seksi"><option value="">Semua seksi</option></select>
 <select id="tempat" aria-label="Tempat"><option value="">Semua tempat</option></select>
 <button type="button" id="wajib" class="whf" aria-pressed="false" title="Tampilkan hanya rapat yang punya daftar wajib hadir">Rapat wajib hadir</button>
