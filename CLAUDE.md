@@ -126,7 +126,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - `kalender.py` (skill perbarui-situs-bpk) menjabarkan kolom itu ke field `hadir` di `kalender/kegiatan.json` (urutan baku) dan TIDAK
   menganggapnya kolom seksi. Versi Harian menjabarkan sendiri dari data mentah lewat `BPKHadir.urai()`.
 - `kalender/wajib-hadir.js` (dipakai `kalender/index.html` dan Versi Harian lewat `../../kalender/wajib-hadir.js`): baris "Wajib hadir:" berisi
-  label yang bisa diklik → jendela daftar nama; tombol saring **Rapat wajib hadir** (paling atas, sebelum kotak cari; di `kalender/` hanya tampil untuk akun Koordinator/Harian/Admin yang login lewat `BPKHadir.bolehTombol()`, tidak untuk pengunjung umum & Tim FKPP; 22 Des 2026); ikut di tabel, pencarian, dan PDF.
+  label yang bisa diklik → jendela daftar nama; tombol saring **Rapat wajib hadir** (paling atas, sebelum kotak cari; di `kalender/` hanya tampil untuk akun Koordinator/Harian/Admin yang login lewat `BPKHadir.bolehTombol()`, tidak untuk pengunjung umum & Tim FKPP; warna hitam `#1d1012` tulisan putih, saat aktif merah `#b3121f` sama dengan label "Anda wajib hadir"; 22 Des 2026); ikut di tabel, pencarian, dan PDF.
 - Daftar nama: `kalender/kelompok.json`, dibuat `python3 kalender/buat_kelompok.py` dari data Struktur umum (`struktur/index.html`, tanpa WA).
   **Jalankan ulang setiap kali Struktur diperbarui.** Kalau `wajib-hadir.js` berubah, naikkan `?v=` di kedua halaman.
 - **Tanda per akun** (22 Des 2026): kolom `member.wajib_hadir text[]` (SQL `member/wajib-hadir.sql`; kode yang boleh: HARIAN, SEKSI, KORDEK, KOORDINATOR; akun Korbid = HARIAN).
