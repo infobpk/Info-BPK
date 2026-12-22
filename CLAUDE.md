@@ -101,6 +101,13 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   `Email` (R–V), dibaca dari judul oleh `update.py` → field `ms` ({ig,fb,tt,yt}) dan `em`. Ditampilkan juga di versi umum
   karena diizinkan lewat Formulir Persetujuan (izin_publik: sosmed & email boleh dipublikasikan).
 - Handle yang bukan nama akun valid (mis. berisi spasi) tampil sebagai teks tanpa link.
+- **Formulir Persetujuan-1 ikut diterapkan** (22 Des 2026, keputusan pengguna: di situs saja, tidak ditulis ke Sheet). WAJIB setiap kali data
+  pewarta diperbarui: ambil `persetujuan_pewarta1_terbaru` (RAHASIA, di luar repo), lalu setelah `pewarta.py` jalankan
+  `python3 member/terapkan_persetujuan.py jawaban.json --publik pewarta/index.html --data <data-koordinator.json> --fkpp <data-fkpp.json> --laporan <cek.json>`.
+  Izin publik Ya → medsos & email tampil (juga umum); Tidak → dihapus. Izin koordinator Tidak → no HP & usia disembunyikan di Versi
+  Koordinator DAN Tim FKPP (termasuk kontak PD-nya). Izin publik Tidak tetapi izin koordinator Ya → no HP tetap tampil untuk koordinator
+  & Tim FKPP (keputusan pengguna 22 Des 2026, 17.51). Tanpa langkah ini nomor HP yang ditolak akan tampil lagi. Medsos tanpa nama platform tidak ditebak; hasil cek
+  pengguna ditulis di `pewarta/medsos-manual.json`. Nama orang yang menolak jangan ditulis di repo.
 
 ## Tab "6. Data PD" (sejak 20 Des 2026)
 
