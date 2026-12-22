@@ -23,11 +23,34 @@
     return URUT.filter(function (k) { return ada[k]; });
   }
 
+  /* Kelompok akun yang sedang login (kolom member.wajib_hadir, disimpan akses.js/nav.js di bpk-member-akses).
+     Admin dan pengunjung tanpa login: kosong (tidak ada tanda "Anda wajib hadir"). */
+  function saya() {
+    try {
+      if (!localStorage.getItem('bpk-member-auth')) return [];
+      var a = JSON.parse(localStorage.getItem('bpk-member-akses') || 'null');
+      if (!a || a.admin || !Array.isArray(a.wajib)) return [];
+      return a.wajib.filter(function (k) { return NAMA[k]; });
+    } catch (e) { return []; }
+  }
+  var SAYA = saya();
+  function wajibSaya(h) { return !!(h && h.length && SAYA.some(function (k) { return h.indexOf(k) >= 0; })); }
+
   function html(h) {
     if (!h || !h.length) return '';
-    return '<div class="wh"><span class="whl">Wajib hadir:</span>' + h.map(function (k) {
-      return '<button type="button" class="whk" data-wh="' + k + '" title="Lihat daftar nama ' + esc(NAMA[k] || k) + '">' + esc(NAMA[k] || k) + '</button>';
+    var w = wajibSaya(h);
+    return (w ? '<div class="whsaya">Anda wajib hadir</div>' : '') + '<div class="wh"><span class="whl">Wajib hadir:</span>' + h.map(function (k) {
+      return '<button type="button" class="whk' + (w && SAYA.indexOf(k) >= 0 ? ' whku' : '') + '" data-wh="' + k + '" title="Lihat daftar nama ' + esc(NAMA[k] || k) + '">' + esc(NAMA[k] || k) + '</button>';
     }).join('') + '</div>';
+  }
+  /* atribut kelas untuk titik tanggal di kalender */
+  function cls(h) { return wajibSaya(h) ? ' class="whd"' : ''; }
+  /* tombol saring: akun dengan kelompok -> "Rapat wajib saya" (hanya rapatnya); lainnya -> semua rapat wajib hadir */
+  function lolos(h) { return SAYA.length ? wajibSaya(h) : !!(h && h.length); }
+  function pasangTombol(b) {
+    if (!b || !SAYA.length) return;
+    b.textContent = 'Rapat wajib saya';
+    b.title = 'Tampilkan hanya rapat yang wajib Anda hadiri (' + teks(SAYA) + ')';
   }
   function teks(h) { return (h || []).map(function (k) { return NAMA[k] || k; }).join(', '); }
 
@@ -82,6 +105,11 @@
     '.whk:hover{background:#ffeeb3}.whk:focus-visible{outline:3px solid #c9a227;outline-offset:2px}' +
     '.whf{font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #c9a227;background:#fff;color:#5a3d00;cursor:pointer;white-space:nowrap}' +
     '.whf[aria-pressed="true"]{background:#c9a227;color:#fff}' +
+    '.whsaya{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:4px 10px;border-radius:6px;background:#b3121f;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.02em}' +
+    '.whsaya:before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}' +
+    '.whk.whku{background:#b3121f;border-color:#b3121f;color:#fff}' +
+    'i.whd{box-shadow:0 0 0 2px #fff,0 0 0 4px #b3121f}' +
+    '.ev:has(.whsaya){box-shadow:inset 4px 0 0 #b3121f}' +
     '#wh-dlg{width:min(560px,94vw);max-height:88vh;padding:0;border:1px solid #e5d9c3;border-radius:16px;background:#fff;color:#1d1416}' +
     '#wh-dlg::backdrop{background:rgba(0,0,0,.45)}' +
     '#wh-dlg .whh{position:sticky;top:0;background:#fff;padding:16px 18px 10px;border-bottom:1px solid #eee2cc}' +
@@ -93,5 +121,5 @@
     '@media print{.wh .whk{border:0;background:none;padding:0 4px 0 0}}';
   document.head.appendChild(css);
 
-  window.BPKHadir = { urai: urai, html: html, teks: teks, buka: buka, NAMA: NAMA };
+  window.BPKHadir = { urai: urai, html: html, teks: teks, buka: buka, NAMA: NAMA, saya: function () { return SAYA.slice(); }, wajibSaya: wajibSaya, cls: cls, lolos: lolos, pasangTombol: pasangTombol };
 })();

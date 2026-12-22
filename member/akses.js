@@ -177,7 +177,7 @@
 
   function simpanAkses(m, email) {
     try {
-      if (m) localStorage.setItem('bpk-member-akses', JSON.stringify({ nama: namaAkun(m, email), koordinator: !!(m.koordinator || m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis), harian: !!(m.harian || m.unggah_harian), fkpp: !!(m.fkpp || m.fkpp_tulis), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian) }));
+      if (m) localStorage.setItem('bpk-member-akses', JSON.stringify({ nama: namaAkun(m, email), koordinator: !!(m.koordinator || m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis), harian: !!(m.harian || m.unggah_harian), fkpp: !!(m.fkpp || m.fkpp_tulis), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian), wajib: Array.isArray(m.wajib_hadir) ? m.wajib_hadir : [] }));
       else localStorage.removeItem('bpk-member-akses');
     } catch (x) {}
     if (window.BPKNav) window.BPKNav();

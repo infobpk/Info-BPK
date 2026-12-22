@@ -155,7 +155,8 @@
         var m = r.data || {};
         var a = { nama: (m.nama ? String(m.nama).trim() : '') || id.value.trim(),
           koordinator: !!(m.koordinator || m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis), harian: !!(m.harian || m.unggah_harian),
-          fkpp: !!(m.fkpp || m.fkpp_tulis), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian) };
+          fkpp: !!(m.fkpp || m.fkpp_tulis), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian),
+          wajib: Array.isArray(m.wajib_hadir) ? m.wajib_hadir : [] };
         if (!a.koordinator && !a.admin) {
           return sb.auth.signOut({ scope: 'local' }).then(function () { gagal('ID ini belum punya akses ke halaman khusus. Hubungi admin BPK.'); });
         }

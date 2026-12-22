@@ -128,6 +128,11 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   label yang bisa diklik → jendela daftar nama; tombol saring **Rapat wajib hadir**; ikut di tabel, pencarian, dan PDF.
 - Daftar nama: `kalender/kelompok.json`, dibuat `python3 kalender/buat_kelompok.py` dari data Struktur umum (`struktur/index.html`, tanpa WA).
   **Jalankan ulang setiap kali Struktur diperbarui.** Kalau `wajib-hadir.js` berubah, naikkan `?v=` di kedua halaman.
+- **Tanda per akun** (22 Des 2026): kolom `member.wajib_hadir text[]` (SQL `member/wajib-hadir.sql`; kode yang boleh: 5 kelompok di atas).
+  `akses.js` (`simpanAkses`) dan `nav.js` (login) menyimpannya sebagai `wajib` di `bpk-member-akses`; `wajib-hadir.js` membacanya
+  (`BPKHadir.saya()`, kosong untuk admin/belum login). Semua rapat tetap tampil; rapat yang cocok diberi pita merah **"Anda wajib hadir"**,
+  label kelompoknya merah, titik tanggalnya dilingkari merah, dan tombol saring berubah jadi **"Rapat wajib saya"**.
+  Isian: akun PD/Komunitas/Kategorial/Perduki = KOORDINATOR; Tim FKPP & admin kosong (keputusan pengguna). Akun baru: isi kolom ini juga.
 
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
 
