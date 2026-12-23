@@ -250,13 +250,15 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 <dialog id="foto" aria-labelledby="foto-j">
   <h2 id="foto-j"></h2>
   <img id="foto-g" alt="">
-  <div class="f"><a id="foto-u">Unduh foto</a><button type="button" id="foto-x">Tutup</button></div>
+  <div class="f"><button type="button" id="foto-d" hidden>Kirim ke Drive</button><a id="foto-u">Unduh foto</a><button type="button" id="foto-x">Tutup</button></div>
+  <p class="msg" id="foto-dm" role="status"></p>
 </dialog>
 <dialog id="hasil" aria-labelledby="hasil-j">
   <div class="hd">
     <h2 id="hasil-j">Hasil formulir</h2>
     <p class="now" id="hasil-n" style="margin:0"></p>
-    <div class="f"><input type="search" id="hasil-c" placeholder="Cari nama, PD, email, nomor…" aria-label="Cari di hasil"><button type="button" id="hasil-csv">Unduh Excel</button></div>
+    <div class="f"><input type="search" id="hasil-c" placeholder="Cari nama, PD, email, nomor…" aria-label="Cari di hasil"><button type="button" id="hasil-csv">Unduh Excel</button><button type="button" id="hasil-d" hidden>Kirim foto ke Drive</button></div>
+    <p class="msg" id="hasil-dm" role="status"></p>
     <button type="button" class="x" id="hasil-x">Tutup</button>
   </div>
   <div class="bd"><div class="tbl"><table id="hasil-t"></table></div></div>
@@ -264,7 +266,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 
 <script src="../nav.js?v=202612221845" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
-<script src="../config.js?v=202612151657"></script>
+<script src="../config.js?v=202612231705"></script>
 <script src="../akses.js?v=202612221140"></script>
 <script>
 (function () {
@@ -355,12 +357,39 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     var r = await sb.rpc(fHasil);
     tombol.disabled = false; tombol.textContent = t0;
     if (r.error) { alert('Hasil belum bisa dibuka: ' + r.error.message); return; }
-    HASIL = { nama: nama, kolom: kolom, baris: r.data || [] };
+    HASIL = { nama: nama, kolom: kolom, baris: r.data || [] }; msg('hasil-dm', '');
     $('hasil-j').textContent = 'Hasil ' + nama;
     $('hasil-c').value = '';
     gambarHasil();
     $('hasil').showModal();
   }
+  // Kirim ke Drive: Web app member/foto-drive.gs (folder "Foto Pengajar 2026 - JPG"). Yang menolak publikasi dilewati.
+  var fotoKini = '', URL_DRIVE = (window.BPK_SUPABASE || {}).FOTO_DRIVE_URL || '';
+  $('hasil-d').hidden = $('foto-d').hidden = !URL_DRIVE;
+  async function kirimDrive(foto, tombol, idPesan) {
+    var teks = tombol.textContent; tombol.disabled = true; tombol.textContent = 'Mengirim…'; msg(idPesan, '');
+    try {
+      var s = await sb.auth.getSession(), t = s.data && s.data.session && s.data.session.access_token;
+      if (!t) throw new Error('Silakan login ulang.');
+      var r = await fetch(URL_DRIVE, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ token: t, formulir: /-2$/.test(HASIL.nama) ? 2 : 1, foto: foto || undefined }) });
+      var j = await r.json(); if (!j.ok) throw new Error(j.pesan || 'coba lagi');
+      var h = j.hasil, p = [];
+      if (h.terkirim.length) p.push((foto ? 'Terkirim ke Drive: ' : h.terkirim.length + ' foto terkirim ke Drive: ') + h.terkirim.join(', ') + '.');
+      if (h.sudah) p.push(foto ? 'Foto ini sudah pernah dikirim.' : h.sudah + ' foto sudah pernah dikirim.');
+      if (h.dilewati.length) p.push('Dilewati karena tidak mengizinkan publikasi: ' + h.dilewati.join(', ') + '.');
+      if (h.gagal.length) p.push('Gagal: ' + h.gagal.join(', ') + '.');
+      if (h.sisa) p.push('Masih ada ' + h.sisa + ' foto, klik sekali lagi.');
+      msg(idPesan, p.join(' ') || 'Belum ada foto untuk dikirim.', h.gagal.length ? 'err' : 'ok');
+    } catch (err) { msg(idPesan, 'Belum terkirim: ' + (err.message || err), 'err'); }
+    tombol.disabled = false; tombol.textContent = teks;
+  }
+  $('foto-d').addEventListener('click', function () { kirimDrive(fotoKini, this, 'foto-dm'); });
+  $('hasil-d').addEventListener('click', function () {
+    var n = HASIL.baris.filter(function (x) { return x.foto; }).length;
+    if (!n) { msg('hasil-dm', 'Belum ada foto untuk dikirim.'); return; }
+    if (confirm('Kirim semua foto baru ke folder Drive "Foto Pengajar 2026 - JPG"?\n\nYang sudah pernah dikirim dan yang tidak mengizinkan publikasi akan dilewati.')) kirimDrive('', this, 'hasil-dm');
+  });
   // Lihat foto: bucket privat foto-persetujuan, hanya admin yang boleh membaca (policy "admin lihat foto persetujuan")
   $('hasil-t').addEventListener('click', async function (e) {
     var b = e.target.closest('.lf'); if (!b) return;
@@ -369,7 +398,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     b.disabled = false; b.textContent = 'Lihat foto';
     if (r.error || !r.data) { alert('Foto belum bisa dibuka: ' + ((r.error && r.error.message) || 'tidak ditemukan')); return; }
     var u = URL.createObjectURL(r.data);
-    $('foto-j').textContent = b.dataset.nama; $('foto-g').src = u; $('foto-g').alt = 'Foto ' + b.dataset.nama;
+    fotoKini = b.dataset.foto; msg('foto-dm', ''); $('foto-j').textContent = b.dataset.nama; $('foto-g').src = u; $('foto-g').alt = 'Foto ' + b.dataset.nama;
     $('foto-u').href = u; $('foto-u').download = b.dataset.nama.replace(/[^A-Za-z0-9 .-]+/g, '').trim() + '.jpg';
     $('foto').showModal();
   });

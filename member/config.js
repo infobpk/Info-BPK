@@ -14,5 +14,7 @@ window.BPK_SUPABASE = {
   ID_EMAIL: 'info.bpkpkk.kaj+{id}@gmail.com',
   // Alamat Web app Apps Script untuk "Tambah perutusan" di halaman Tim FKPP (member/fkpp-tulis.gs).
   // Kosong = form tidak aktif.
-  FKPP_TULIS_URL: 'https://script.google.com/macros/s/AKfycbwV5ADEuZk-0hUMlu7dKyWPVi37y57Ew8v32S_dYIJxSfNV3iFo_pkktqhnRBmtpeeaRg/exec'
+  FKPP_TULIS_URL: 'https://script.google.com/macros/s/AKfycbwV5ADEuZk-0hUMlu7dKyWPVi37y57Ew8v32S_dYIJxSfNV3iFo_pkktqhnRBmtpeeaRg/exec',
+  // Alamat Web app Apps Script untuk tombol "Kirim ke Drive" di ADM (member/foto-drive.gs). Kosong = tombol tidak tampil.
+  FOTO_DRIVE_URL: 'https://script.google.com/macros/s/AKfycbzWSvyOeEi9Kl12GOvBI8In95-FJXRTl_vBhooXHhmS_8NNPH1AiMrT70EM_wIloJB8kQ/exec'
 };

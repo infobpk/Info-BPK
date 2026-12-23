@@ -144,6 +144,11 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - **Akses "Kalender"** (Kordek & Seksi, 22 Des 2026): akun tanpa `koordinator/harian/fkpp/admin` tetapi `wajib_hadir` terisi. Diterima login
   di `nav.js`, hanya memakai halaman umum + tanda wajib hadir; data bernomor HP tetap ditolak Supabase (`punya_akses`). Perubahan kelompok
   baru terlihat setelah login ulang. Menu akun kiri bawah (Ganti kata sandi, Keluar) di Beranda dan `kalender/` dari `nav.js` `pasangAkun()`.
+- **Kirim foto ke Drive** (23 Des 2026): ADM > Lihat hasil, tombol **Kirim foto ke Drive** (semua foto baru) dan **Kirim ke Drive** (satu foto, di jendela
+  Lihat foto) → Web app Apps Script `member/foto-drive.gs` (proyek "Kirim Foto ke Drive", akun info.bpkpkk.kaj; alamat di `FOTO_DRIVE_URL` di config.js)
+  → folder Drive **Foto Pengajar 2026 - JPG** (id `1T5oD3R0ZiD39NUBnushMldZ1h1fPadpv`). Hanya menambah file; nama yang sudah ada jadi "Nama (formulir).jpg";
+  yang menolak publikasi dilewati; foto yang sudah dikirim dicatat di Script Properties. Foto di Drive tidak otomatis tampil di situs.
+  Kalau `foto-drive.gs` berubah: tempel ulang di Apps Script, lalu Deploy > Manage deployments > Edit > New version (alamat tetap).
 - **Ubah akses & Tambah akun** (23 Des 2026): ADM > Daftar member, tombol **Ubah** dan **+ Tambah akun** (jendela `#ubah`), lewat fungsi
   `atur_akses()` dan `tambah_akun()` (SQL `member/atur-akses.sql`, khusus admin). Akun admin & tanda admin/penyetuju/unggah_harian hanya bisa
   diubah lewat Supabase. Kata sandi diketik admin sendiri; Sheet tab "User ID" tidak ikut berubah.
