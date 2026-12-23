@@ -318,3 +318,61 @@ create policy "unggah foto persetujuan 1" on storage.objects
   with check (bucket_id = 'foto-persetujuan'
               and name ~ '^p1/[0-9a-f-]{36}\.jpg$'
               and public.persetujuan1_buka());
+
+-- ---------------------------------------------------------------------------
+-- 23 Des 2026 (2): foto Persetujuan-1 tidak wajib; "Kirim foto saja" untuk yang sudah mengisi -> tabel foto_susulan1;
+-- tombol "Lihat foto" di member/admin/ (admin boleh membaca bucket foto-persetujuan). Aman diulang.
+create table if not exists public.foto_susulan1 (
+  id uuid primary key default gen_random_uuid(),
+  dikirim timestamptz not null default now(),
+  pd text not null check (char_length(pd) between 1 and 200),
+  nama text not null check (char_length(btrim(nama)) between 2 and 120),
+  nama_di_daftar boolean not null default true,
+  foto text not null check (foto ~ '^p1/[0-9a-f-]{36}\.jpg$')
+);
+alter table public.foto_susulan1 enable row level security;
+revoke all on public.foto_susulan1 from anon, authenticated;
+grant insert (pd, nama, nama_di_daftar, foto) on public.foto_susulan1 to anon, authenticated;
+drop policy if exists "kirim foto susulan" on public.foto_susulan1;
+create policy "kirim foto susulan" on public.foto_susulan1
+  for insert to anon, authenticated with check (public.persetujuan1_buka());
+
+-- foto = foto terbaru orang itu (dari formulir atau susulan). Kalau jawaban terakhir menolak publikasi
+-- dan dikirim sesudah fotonya, foto tidak ditampilkan.
+create or replace view public.persetujuan_pewarta1_terbaru with (security_invoker = true) as
+select t.pd, t.nama, t.nama_di_daftar, t.izin_publik, t.sosmed, t.email, t.izin_koordinator, t.dikirim, t.whatsapp, t.tanggal_lahir,
+  extract(year from age(current_date, t.tanggal_lahir))::int as usia,
+  (select x.foto from (
+      select a.foto, a.dikirim from public.persetujuan_pewarta1 a where a.foto is not null and lower(btrim(a.nama)) = lower(btrim(t.nama))
+      union all
+      select b.foto, b.dikirim from public.foto_susulan1 b where lower(btrim(b.nama)) = lower(btrim(t.nama))) x
+    where t.izin_publik or x.dikirim > t.dikirim
+    order by x.dikirim desc limit 1) as foto
+from (select distinct on (lower(btrim(nama))) * from public.persetujuan_pewarta1 order by lower(btrim(nama)), dikirim desc) t
+order by lower(btrim(t.nama));
+revoke all on public.persetujuan_pewarta1_terbaru from anon, authenticated;
+
+-- Hasil untuk admin: jawaban terbaru + foto susulan yang namanya tidak ada di jawaban (catatan terisi)
+create or replace function public.hasil_persetujuan1()
+returns json language plpgsql stable security definer set search_path = ''
+as $$
+begin
+  if not exists (select 1 from public.member m where m.user_id = auth.uid() and m.admin) then
+    raise exception 'Hanya admin' using errcode = '42501';
+  end if;
+  return (select coalesce(json_agg(q.j order by q.dikirim desc), '[]'::json) from (
+    select to_jsonb(t) as j, t.dikirim from public.persetujuan_pewarta1_terbaru t
+    union all
+    select to_jsonb(s) - 'id' || jsonb_build_object('catatan', 'Foto saja, nama belum ada di jawaban'), s.dikirim
+    from (select distinct on (lower(btrim(nama))) * from public.foto_susulan1 order by lower(btrim(nama)), dikirim desc) s
+    where not exists (select 1 from public.persetujuan_pewarta1 p where lower(btrim(p.nama)) = lower(btrim(s.nama)))) q);
+end
+$$;
+revoke all on function public.hasil_persetujuan1() from public, anon;
+grant execute on function public.hasil_persetujuan1() to authenticated;
+
+drop policy if exists "admin lihat foto persetujuan" on storage.objects;
+create policy "admin lihat foto persetujuan" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'foto-persetujuan'
+         and exists (select 1 from public.member m where m.user_id = (select auth.uid()) and m.admin));

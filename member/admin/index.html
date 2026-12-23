@@ -60,6 +60,13 @@ td.c,th.c{text-align:center}
 #hasil .hd .x{position:absolute;top:12px;right:14px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-weight:600}
 #hasil .hd .f{margin-top:6px}
 #hasil .hd .f button{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-weight:600}
+#hasil .lf{min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font-weight:600;white-space:nowrap;cursor:pointer}
+#foto{width:min(460px,94vw);border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);color:var(--ink)}
+#foto::backdrop{background:rgba(0,0,0,.6)}
+#foto h2{font-size:18px;margin:0 0 10px}
+#foto img{display:block;max-width:100%;max-height:68vh;margin:0 auto;border-radius:10px}
+#foto .f{display:flex;gap:10px;margin-top:12px}
+#foto .f a,#foto .f button{flex:1;min-height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
 #hasil .bd{padding:0 20px 20px}
 #hasil table{min-width:900px}
 #hasil td{vertical-align:top}
@@ -204,6 +211,11 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     <div class="tbl"><table><thead><tr><th>ID / Email</th><th>Nama</th><th class="c">Koordinator</th><th class="c">Harian</th><th class="c">Penyetuju</th><th class="c">Unggah Harian</th><th class="c">Tim FKPP</th><th class="c">Tulis FKPP</th><th class="c">Admin</th></tr></thead><tbody id="tm"><tr><td colspan="9">Memuat…</td></tr></tbody></table></div>
   </section>
 </main>
+<dialog id="foto" aria-labelledby="foto-j">
+  <h2 id="foto-j"></h2>
+  <img id="foto-g" alt="">
+  <div class="f"><a id="foto-u">Unduh foto</a><button type="button" id="foto-x">Tutup</button></div>
+</dialog>
 <dialog id="hasil" aria-labelledby="hasil-j">
   <div class="hd">
     <h2 id="hasil-j">Hasil formulir</h2>
@@ -286,7 +298,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   var tgl = function (v) { if (!v) return ''; var p = String(v).split('-'); return p.length === 3 ? p[2] + '-' + p[1] + '-' + p[0] : v; };
   var KOL1 = [['Dikirim', 'dikirim', waktu], ['Perutusan', 'pd'], ['Nama', 'nama'], ['Nama di daftar', 'nama_di_daftar', yaTidak],
     ['Izin publik', 'izin_publik', yaTidak], ['Media sosial', 'sosmed', daftar], ['Email', 'email'], ['Foto', 'foto', function (v) { return v ? 'ada' : ''; }],
-    ['Izin koordinator', 'izin_koordinator', yaTidak], ['No HP (WA)', 'whatsapp'], ['Tanggal lahir', 'tanggal_lahir', tgl], ['Usia', 'usia']];
+    ['Izin koordinator', 'izin_koordinator', yaTidak], ['No HP (WA)', 'whatsapp'], ['Tanggal lahir', 'tanggal_lahir', tgl], ['Usia', 'usia'], ['Catatan', 'catatan']];
   var KOL2 = [['Dikirim', 'dikirim', waktu], ['Perutusan', 'pd'], ['Nama', 'nama'],
     ['Izin publik', 'izin_publik', yaTidak], ['Media sosial', 'sosmed', daftar], ['Email', 'email'], ['Foto', 'foto', function (v) { return v ? 'ada' : ''; }],
     ['Izin koordinator', 'izin_koordinator', yaTidak], ['No HP (WA)', 'whatsapp'], ['Tanggal lahir', 'tanggal_lahir', tgl], ['Usia', 'usia'],
@@ -299,7 +311,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     $('hasil-n').textContent = HASIL.baris.length + ' nama (jawaban terakhir tiap nama)' + (q ? ', ' + rows.length + ' cocok dengan pencarian' : '') + '.';
     $('hasil-t').innerHTML = '<thead><tr><th>No</th>' + HASIL.kolom.map(function (k) { return '<th>' + esc(k[0]) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       (rows.length ? rows.map(function (x, i) {
-        return '<tr><td>' + (i + 1) + '</td>' + HASIL.kolom.map(function (k) { return '<td' + (k[1] === 'perubahan' || k[1] === 'sosmed' ? ' class="w"' : '') + '>' + esc(selHasil(k, x)) + '</td>'; }).join('') + '</tr>';
+        return '<tr><td>' + (i + 1) + '</td>' + HASIL.kolom.map(function (k) { return '<td' + (k[1] === 'perubahan' || k[1] === 'sosmed' ? ' class="w"' : '') + '>' + (k[1] === 'foto' && x.foto ? '<button type="button" class="lf" data-foto="' + esc(x.foto) + '" data-nama="' + esc(x.nama) + '">Lihat foto</button>' : esc(selHasil(k, x))) + '</td>'; }).join('') + '</tr>';
       }).join('') : '<tr><td colspan="' + (HASIL.kolom.length + 1) + '" class="n">Belum ada jawaban.</td></tr>') + '</tbody>';
   }
   async function lihatHasil(nama, fHasil, kolom, tombol) {
@@ -313,6 +325,20 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     gambarHasil();
     $('hasil').showModal();
   }
+  // Lihat foto: bucket privat foto-persetujuan, hanya admin yang boleh membaca (policy "admin lihat foto persetujuan")
+  $('hasil-t').addEventListener('click', async function (e) {
+    var b = e.target.closest('.lf'); if (!b) return;
+    b.disabled = true; b.textContent = 'Memuat…';
+    var r; try { r = await sb.storage.from('foto-persetujuan').download(b.dataset.foto); } catch (err) { r = { error: err }; }
+    b.disabled = false; b.textContent = 'Lihat foto';
+    if (r.error || !r.data) { alert('Foto belum bisa dibuka: ' + ((r.error && r.error.message) || 'tidak ditemukan')); return; }
+    var u = URL.createObjectURL(r.data);
+    $('foto-j').textContent = b.dataset.nama; $('foto-g').src = u; $('foto-g').alt = 'Foto ' + b.dataset.nama;
+    $('foto-u').href = u; $('foto-u').download = b.dataset.nama.replace(/[^A-Za-z0-9 .-]+/g, '').trim() + '.jpg';
+    $('foto').showModal();
+  });
+  $('foto-x').addEventListener('click', function () { $('foto').close(); });
+  $('foto').addEventListener('close', function () { URL.revokeObjectURL($('foto-g').src); $('foto-g').removeAttribute('src'); });
   $('hasil-c').addEventListener('input', gambarHasil);
   $('hasil-x').addEventListener('click', function () { $('hasil').close(); });
   // Unduh sebagai file Excel (.xlsx). CSV dihentikan 21 Des 2026: Excel memecah "21 Des 2026, 20.19 WIB"
