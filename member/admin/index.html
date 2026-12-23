@@ -285,7 +285,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   var daftar = function (v) { return Array.isArray(v) ? v.join(', ') : (v || ''); };
   var tgl = function (v) { if (!v) return ''; var p = String(v).split('-'); return p.length === 3 ? p[2] + '-' + p[1] + '-' + p[0] : v; };
   var KOL1 = [['Dikirim', 'dikirim', waktu], ['Perutusan', 'pd'], ['Nama', 'nama'], ['Nama di daftar', 'nama_di_daftar', yaTidak],
-    ['Izin publik', 'izin_publik', yaTidak], ['Media sosial', 'sosmed', daftar], ['Email', 'email'],
+    ['Izin publik', 'izin_publik', yaTidak], ['Media sosial', 'sosmed', daftar], ['Email', 'email'], ['Foto', 'foto', function (v) { return v ? 'ada' : ''; }],
     ['Izin koordinator', 'izin_koordinator', yaTidak], ['No HP (WA)', 'whatsapp'], ['Tanggal lahir', 'tanggal_lahir', tgl], ['Usia', 'usia']];
   var KOL2 = [['Dikirim', 'dikirim', waktu], ['Perutusan', 'pd'], ['Nama', 'nama'],
     ['Izin publik', 'izin_publik', yaTidak], ['Media sosial', 'sosmed', daftar], ['Email', 'email'], ['Foto', 'foto', function (v) { return v ? 'ada' : ''; }],

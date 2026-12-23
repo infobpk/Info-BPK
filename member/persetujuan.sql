@@ -293,3 +293,28 @@ alter table public.persetujuan_pewarta1 add constraint usia_minimal_20
 alter table public.persetujuan_pewarta2 drop constraint if exists usia_minimal_20;
 alter table public.persetujuan_pewarta2 add constraint usia_minimal_20
   check (tanggal_lahir is null or tanggal_lahir <= current_date - interval '20 years') not valid;
+
+-- ---------------------------------------------------------------------------
+-- 23 Des 2026: foto di Formulir Persetujuan-1 (sesudah email, muncul & wajib di halaman bila izin publik = Ya). Aman diulang.
+-- Bucket privat yang sama dengan Persetujuan-2 ("foto-persetujuan"), folder p1/. Pengunjung hanya boleh mengunggah.
+-- Kewajiban foto diperiksa di halaman saja, supaya halaman lama yang masih tersimpan di browser tetap bisa mengirim.
+alter table public.persetujuan_pewarta1 add column if not exists foto text;
+alter table public.persetujuan_pewarta1 drop constraint if exists foto_nama_file;
+alter table public.persetujuan_pewarta1 add constraint foto_nama_file
+  check (foto is null or (izin_publik and foto ~ '^p1/[0-9a-f-]{36}\.jpg$'));
+grant insert (foto) on public.persetujuan_pewarta1 to anon, authenticated;
+
+create or replace view public.persetujuan_pewarta1_terbaru with (security_invoker = true) as
+select distinct on (lower(btrim(nama)))
+  pd, nama, nama_di_daftar, izin_publik, sosmed, email, izin_koordinator, dikirim, whatsapp, tanggal_lahir,
+  extract(year from age(current_date, tanggal_lahir))::int as usia, foto
+from public.persetujuan_pewarta1
+order by lower(btrim(nama)), dikirim desc;
+revoke all on public.persetujuan_pewarta1_terbaru from anon, authenticated;
+
+drop policy if exists "unggah foto persetujuan 1" on storage.objects;
+create policy "unggah foto persetujuan 1" on storage.objects
+  for insert to anon, authenticated
+  with check (bucket_id = 'foto-persetujuan'
+              and name ~ '^p1/[0-9a-f-]{36}\.jpg$'
+              and public.persetujuan1_buka());
