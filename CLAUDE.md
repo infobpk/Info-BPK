@@ -3,8 +3,7 @@
 Baca file ini dan **`PANDUAN.md`** sebelum mengubah apa pun. Balas pengguna dalam **Bahasa Indonesia**, langkah jelas dan
 bertahap (pengguna memakai Mac, GitHub Desktop, Finder).
 
-Kondisi per **20 Des 2026** (data kalender & Harian terakhir diperbarui 18 Des 2026, 18.37 WIB; pewarta, Koordinator & Tim FKPP
-20 Des 2026, 08.45 WIB).
+Kondisi per **20 Des 2026** (pewarta, Koordinator & Tim FKPP terakhir diperbarui 23 Des 2026, 17.54 WIB).
 
 ## Aturan utama
 
@@ -106,6 +105,9 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   Koordinator DAN Tim FKPP (termasuk kontak PD-nya). Izin publik Tidak tetapi izin koordinator Ya → no HP tetap tampil untuk koordinator
   & Tim FKPP (keputusan pengguna 22 Des 2026, 17.51). Tanpa langkah ini nomor HP yang ditolak akan tampil lagi. Medsos tanpa nama platform tidak ditebak; hasil cek
   pengguna ditulis di `pewarta/medsos-manual.json`. Akun tanpa platform dianggap **Instagram** (keputusan pengguna 23 Des 2026); alamat email & inisial dilewati. Nama orang yang menolak jangan ditulis di repo.
+- **Foto dari formulir** (23 Des 2026): diambil dari folder Drive "Foto Pengajar 2026 - JPG" (hasil tombol Kirim foto ke Drive), dipotong persegi di wajah
+  (maks 600 px) → `pewarta/foto/<slug nama>.jpg`; foto formulir menggantikan foto lama (keputusan pengguna). Sesudahnya isi juga peta `<script id="foto">`
+  di `member/fkpp/index.html` (JANGAN pakai `--fkpp`: sumbernya belum memuat `nav-putih`). Titik dobel di email formulir dibetulkan otomatis.
 
 ## Tab "6. Data PD" (sejak 20 Des 2026)
 

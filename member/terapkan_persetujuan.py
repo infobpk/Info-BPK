@@ -70,7 +70,7 @@ def main():
                     for k, v in h.items(): ms.setdefault(k, v)
                     if ragu: cek.append({'nama': t['nama'], 'isian': s, 'alasan': ragu})
         semua[kunci(t['nama'])] = {'nama': t['nama'], 'publik': t['izin_publik'], 'koor': t['izin_koordinator'],
-                                  'ms': {k: ms[k] for k in ('ig', 'fb', 'tt', 'yt') if ms.get(k)}, 'em': (t['email'] or '').strip()}
+                                  'ms': {k: ms[k] for k in ('ig', 'fb', 'tt', 'yt') if ms.get(k)}, 'em': re.sub(r'\.{2,}', '.', (t['email'] or '').strip())}  # titik dobel = salah ketik
 
     def cocokkan(ada):
         # nama formulir yang lebih lengkap dari nama kartu: cocok bila hanya ada SATU kartu yang semua katanya (min. 2) termuat
