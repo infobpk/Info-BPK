@@ -60,6 +60,19 @@ td.c,th.c{text-align:center}
 #hasil .hd .x{position:absolute;top:12px;right:14px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-weight:600}
 #hasil .hd .f{margin-top:6px}
 #hasil .hd .f button{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-weight:600}
+.ub{min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font-weight:600;cursor:pointer}
+#ubah{width:min(460px,94vw);max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg);color:var(--ink)}
+#ubah::backdrop{background:rgba(0,0,0,.45)}
+#ubah h2{font-size:19px;margin:0 0 2px}
+#ubah fieldset{border:0;padding:0;margin:14px 0 0}
+#ubah legend{font-weight:700;padding:0;margin-bottom:6px}
+#ubah #ub-baru label{display:block;font-weight:600;padding:10px 0 4px}
+#ubah #ub-baru input{width:100%;height:auto;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+.f #ub-t{margin:0;min-height:38px;padding:0 16px}
+#ubah label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;margin:0;font-weight:400;font-size:14px;line-height:1.4;cursor:pointer}
+#ubah input{width:20px;height:20px;min-height:0;flex:none;margin:0;accent-color:var(--red)}
+#ubah fieldset.dua{display:grid;grid-template-columns:1fr 1fr}
+#ubah fieldset.dua legend{grid-column:1/-1}
 #hasil .lf{min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font-weight:600;white-space:nowrap;cursor:pointer}
 #foto{width:min(460px,94vw);border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);color:var(--ink)}
 #foto::backdrop{background:rgba(0,0,0,.6)}
@@ -206,11 +219,34 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 
   <section class="mem" aria-labelledby="h-m">
     <h2 id="h-m">Daftar member</h2>
-    <p class="now">Untuk menambah member atau mengubah aksesnya, buka dashboard Supabase: <b>Authentication &gt; Users &gt; Add user</b> untuk akun baru, lalu centang aksesnya di <b>Table Editor &gt; member</b>.</p>
-    <div class="f"><label for="q" style="margin:0">Cari</label><input id="q" type="search" placeholder="ID, email, atau nama"><span id="cnt"></span></div>
-    <div class="tbl"><table><thead><tr><th>ID / Email</th><th>Nama</th><th class="c">Koordinator</th><th class="c">Harian</th><th class="c">Penyetuju</th><th class="c">Unggah Harian</th><th class="c">Tim FKPP</th><th class="c">Tulis FKPP</th><th class="c">Admin</th></tr></thead><tbody id="tm"><tr><td colspan="9">Memuat…</td></tr></tbody></table></div>
+    <p class="now">Untuk mengubah akses, cari namanya lalu klik <b>Ubah</b>. Untuk orang yang belum punya akun, klik <b>Tambah akun</b>.</p>
+    <div class="f"><label for="q" style="margin:0">Cari</label><input id="q" type="search" placeholder="ID, email, atau nama"><button type="button" class="go" id="ub-t">+ Tambah akun</button><span id="cnt"></span></div>
+    <div class="tbl"><table><thead><tr><th>ID / Email</th><th>Nama</th><th class="c">Akses</th><th>Wajib hadir</th><th class="c">Koordinator</th><th class="c">Harian</th><th class="c">Penyetuju</th><th class="c">Unggah Harian</th><th class="c">Tim FKPP</th><th class="c">Tulis FKPP</th><th class="c">Admin</th></tr></thead><tbody id="tm"><tr><td colspan="11">Memuat…</td></tr></tbody></table></div>
   </section>
 </main>
+<dialog id="ubah" aria-labelledby="ub-j">
+  <h2 id="ub-j"></h2>
+  <p class="now" id="ub-i"></p>
+  <div id="ub-baru" hidden>
+    <label for="ub-nama">Nama</label><input type="text" id="ub-nama" maxlength="120" autocomplete="off">
+    <label for="ub-id">ID untuk login</label><input type="text" id="ub-id" maxlength="50" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Contoh: susan.hartanto">
+    <label for="ub-pw">Kata sandi awal (minimal 6 karakter)</label><input type="text" id="ub-pw" maxlength="72" autocomplete="off" autocapitalize="none" spellcheck="false">
+  </div>
+  <fieldset><legend>Halaman yang boleh dibuka</legend>
+    <label><input type="checkbox" id="ub-koordinator" name="akses" value="koordinator"><span><b>Koordinator</b><br>Pewarta &amp; Pengajar dengan nomor HP</span></label>
+    <label><input type="checkbox" id="ub-harian" name="akses" value="harian"><span><b>Harian</b><br>Kalender Versi Harian, termasuk Koordinator</span></label>
+    <label><input type="checkbox" id="ub-fkpp" name="akses" value="fkpp"><span><b>Tim FKPP</b><br>Melihat halaman Tim FKPP</span></label>
+    <label><input type="checkbox" id="ub-fkpp_tulis" name="akses" value="fkpp_tulis"><span><b>Tulis FKPP</b><br>Menambah perutusan di halaman Tim FKPP</span></label>
+  </fieldset>
+  <fieldset class="dua"><legend>Kelompok wajib hadir rapat</legend>
+    <label><input type="checkbox" name="wajib" value="HARIAN"><span>HARIAN</span></label>
+    <label><input type="checkbox" name="wajib" value="SEKSI"><span>SEKSI</span></label>
+    <label><input type="checkbox" name="wajib" value="KORDEK"><span>KORDEK</span></label>
+    <label><input type="checkbox" name="wajib" value="KOORDINATOR"><span>KOORDINATOR</span></label>
+  </fieldset>
+  <p class="msg" id="ub-m" role="status"></p>
+  <div class="tb"><button type="button" class="go" id="ub-s">Simpan</button><button type="button" class="go dua" id="ub-x">Tutup</button></div>
+</dialog>
 <dialog id="foto" aria-labelledby="foto-j">
   <h2 id="foto-j"></h2>
   <img id="foto-g" alt="">
@@ -511,12 +547,67 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     var L = MEM.filter(function (m) { return !q || (m.email || '').toLowerCase().indexOf(q) >= 0 || (m.nama || '').toLowerCase().indexOf(q) >= 0; });
     var yn = function (b) { return b ? '<span class="y">Ya</span>' : '<span class="n">-</span>'; };
     $('tm').innerHTML = L.length ? L.map(function (m) {
-      return '<tr><td title="' + esc(m.email) + '">' + esc(BPKMember.namaTampil(m.email)) + '</td><td>' + esc(m.nama || '') + '</td><td class="c">' + yn(m.koordinator) + '</td><td class="c">' + yn(m.harian) + '</td><td class="c">' + yn(m.penyetuju) + '</td><td class="c">' + yn(m.unggah_harian) + '</td><td class="c">' + yn(m.fkpp) + '</td><td class="c">' + yn(m.fkpp_tulis) + '</td><td class="c">' + yn(m.admin) + '</td></tr>';
-    }).join('') : '<tr><td colspan="9">Tidak ada member yang cocok.</td></tr>';
+      return '<tr><td title="' + esc(m.email) + '">' + esc(BPKMember.namaTampil(m.email)) + '</td><td>' + esc(m.nama || '') + '</td><td class="c">' + (m.admin ? '<span class="n">-</span>' : '<button type="button" class="ub" data-id="' + esc(m.user_id) + '">Ubah</button>') + '</td><td>' + esc((m.wajib_hadir || []).join(', ') || '-') + '</td><td class="c">' + yn(m.koordinator) + '</td><td class="c">' + yn(m.harian) + '</td><td class="c">' + yn(m.penyetuju) + '</td><td class="c">' + yn(m.unggah_harian) + '</td><td class="c">' + yn(m.fkpp) + '</td><td class="c">' + yn(m.fkpp_tulis) + '</td><td class="c">' + yn(m.admin) + '</td></tr>';
+    }).join('') : '<tr><td colspan="11">Tidak ada member yang cocok.</td></tr>';
     var k = MEM.filter(function (m) { return m.koordinator; }).length, h = MEM.filter(function (m) { return m.harian; }).length;
     $('cnt').textContent = MEM.length + ' akun · ' + k + ' akses koordinator · ' + h + ' akses harian · ' + MEM.filter(function (m) { return m.fkpp; }).length + ' akses FKPP';
   }
   $('q').addEventListener('input', tabel);
+  // Ubah akses: fungsi atur_akses() (member/atur-akses.sql), hanya admin; akun admin tidak bisa diubah dari sini
+  var UB = null;
+  var ubKotak = function () { return [].slice.call(document.querySelectorAll('#ubah input[type=checkbox]')); };
+  function ubKait() { // Harian selalu punya akses Koordinator; Tulis FKPP selalu punya akses Tim FKPP
+    [['harian', 'koordinator'], ['fkpp_tulis', 'fkpp']].forEach(function (a) {
+      var i = $('ub-' + a[0]), j = $('ub-' + a[1]); if (i.checked) j.checked = true; j.disabled = i.checked;
+    });
+  }
+  $('tm').addEventListener('click', function (e) {
+    var b = e.target.closest('.ub'); if (!b) return;
+    UB = MEM.find(function (m) { return m.user_id === b.dataset.id; }); if (!UB) return;
+    $('ub-j').textContent = UB.nama || BPKMember.namaTampil(UB.email);
+    $('ub-i').textContent = 'ID: ' + BPKMember.namaTampil(UB.email);
+    ubKotak().forEach(function (c) { c.disabled = false; c.checked = c.name === 'wajib' ? (UB.wajib_hadir || []).indexOf(c.value) >= 0 : !!UB[c.value]; });
+    ubBuka(false);
+  });
+  function ubBuka(baru) {
+    $('ub-baru').hidden = !baru; $('ub-i').hidden = baru; $('ub-s').textContent = baru ? 'Buat akun' : 'Simpan';
+    $('ub-nama').value = $('ub-id').value = $('ub-pw').value = '';
+    ubKait(); msg('ub-m', ''); $('ub-s').disabled = false; $('ubah').showModal();
+  }
+  // Tambah akun: fungsi tambah_akun() (member/atur-akses.sql)
+  $('ub-t').addEventListener('click', function () {
+    UB = null; $('ub-j').textContent = 'Tambah akun';
+    ubKotak().forEach(function (c) { c.disabled = false; c.checked = false; });
+    ubBuka(true); $('ub-nama').focus();
+  });
+  $('ubah').addEventListener('close', function () { $('ub-pw').value = ''; });
+  $('ubah').addEventListener('change', ubKait);
+  $('ub-x').addEventListener('click', function () { $('ubah').close(); });
+  $('ub-s').addEventListener('click', async function () {
+    var ada = function (id) { return $('ub-' + id).checked; }, m = UB, b = this;
+    var wajib = ubKotak().filter(function (c) { return c.name === 'wajib' && c.checked; }).map(function (c) { return c.value; });
+    if (!wajib.length && !ada('koordinator') && !ada('harian') && !ada('fkpp') && !ada('fkpp_tulis') &&
+      !confirm('Semua centang kosong, jadi akun ini tidak akan bisa masuk. Lanjutkan?')) return;
+    var hak = { p_koordinator: ada('koordinator'), p_harian: ada('harian'), p_fkpp: ada('fkpp'), p_fkpp_tulis: ada('fkpp_tulis'), p_wajib: wajib }, id = '', nama = '';
+    if (!m) {
+      nama = $('ub-nama').value.trim(); id = $('ub-id').value.trim().toLowerCase();
+      if (nama.length < 2) { msg('ub-m', 'Nama wajib diisi.', 'err'); $('ub-nama').focus(); return; }
+      if (!/^[a-z0-9][a-z0-9._-]{1,48}[a-z0-9]$/.test(id) || id.indexOf('..') >= 0) { msg('ub-m', 'ID minimal 3 karakter: huruf, angka, titik, garis bawah, atau strip, tanpa spasi.', 'err'); $('ub-id').focus(); return; }
+      if ($('ub-pw').value.length < 6) { msg('ub-m', 'Kata sandi minimal 6 karakter.', 'err'); $('ub-pw').focus(); return; }
+      if ($('ub-pw').value !== $('ub-pw').value.trim()) { msg('ub-m', 'Kata sandi tidak boleh diawali atau diakhiri spasi.', 'err'); $('ub-pw').focus(); return; }
+    }
+    b.disabled = true; msg('ub-m', 'Menyimpan…');
+    var r; try { r = await (m ? sb.rpc('atur_akses', Object.assign({ p_user: m.user_id }, hak))
+      : sb.rpc('tambah_akun', Object.assign({ p_id: id, p_nama: nama, p_sandi: $('ub-pw').value }, hak))); }
+    catch (err) { r = { error: err }; }
+    b.disabled = false;
+    if (r.error || !r.data) { msg('ub-m', 'Belum tersimpan: ' + ((r.error && r.error.message) || 'coba lagi'), 'err'); return; }
+    if (!m) {
+      MEM.push(r.data); $('q').value = id; tabel(); b.disabled = true; $('ub-pw').value = '';
+      msg('ub-m', 'Akun ' + id + ' sudah dibuat dan bisa langsung dipakai. Berikan ID dan kata sandinya ke ' + nama + '.', 'ok'); return;
+    }
+    Object.assign(m, r.data); tabel(); msg('ub-m', 'Tersimpan. Berlaku setelah orangnya keluar lalu masuk lagi.', 'ok');
+  });
 
   // --- Pengunjung situs (khusus admin): laporan_kunjungan() hanya bisa dipanggil akun admin ---
   var KJ = [], KJ_H = 'situs', KJ_R = 'hari';

@@ -144,6 +144,9 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - **Akses "Kalender"** (Kordek & Seksi, 22 Des 2026): akun tanpa `koordinator/harian/fkpp/admin` tetapi `wajib_hadir` terisi. Diterima login
   di `nav.js`, hanya memakai halaman umum + tanda wajib hadir; data bernomor HP tetap ditolak Supabase (`punya_akses`). Perubahan kelompok
   baru terlihat setelah login ulang. Menu akun kiri bawah (Ganti kata sandi, Keluar) di Beranda dan `kalender/` dari `nav.js` `pasangAkun()`.
+- **Ubah akses & Tambah akun** (23 Des 2026): ADM > Daftar member, tombol **Ubah** dan **+ Tambah akun** (jendela `#ubah`), lewat fungsi
+  `atur_akses()` dan `tambah_akun()` (SQL `member/atur-akses.sql`, khusus admin). Akun admin & tanda admin/penyetuju/unggah_harian hanya bisa
+  diubah lewat Supabase. Kata sandi diketik admin sendiri; Sheet tab "User ID" tidak ikut berubah.
 - Daftar ID, akses, dan kelompok: tab "User ID" di Sheet Tim FKPP (kolom H = kelompok wajib hadir, I = jabatan).
 
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
