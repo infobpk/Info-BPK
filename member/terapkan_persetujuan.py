@@ -9,13 +9,15 @@ Aturan (keputusan pengguna 22 Des 2026):
   izin_publik = Tidak    -> medsos & email dihapus dari kartu (juga bila ada di Sheet).
   izin_koordinator = Tidak -> no HP & usia disembunyikan di Versi Koordinator, termasuk kontak PD-nya.
   izin_publik = Tidak tetapi izin_koordinator = Ya -> no HP tetap tampil untuk koordinator.
+  Pengecualian (tabel Supabase izin_khusus, --khusus): izin_koordinator = Tidak, tetapi no HP dan/atau usia boleh tampil di Versi Koordinator.
+      select coalesce(json_agg(k),'[]') from public.izin_khusus k;   -> simpan di luar repo (RAHASIA)
   Tim FKPP: semua no HP & usia SELALU tampil, apa pun jawabannya (keputusan pengguna 24 Des 2026), jadi datanya tidak diolah di sini.
   Belum menjawab         -> tidak diubah.
 Medsos ditulis bebas di formulir. Yang platformnya tidak disebut TIDAK ditebak: dilaporkan, lalu hasil cek pengguna
 ditulis di pewarta/medsos-manual.json ({"Nama": {"ig": "...", "fb": "...", "tt": "...", "yt": "..."}}; {} = tidak punya).
 
   python3 member/terapkan_persetujuan.py jawaban.json --publik pewarta/index.html \\
-      --data ~/work/rahasia/data-koordinator.json --laporan ~/work/rahasia/medsos-cek.json
+      --data ~/work/rahasia/data-koordinator.json --khusus ~/work/rahasia/izin-khusus.json --laporan ~/work/rahasia/medsos-cek.json
 Jalankan SETELAH data pewarta dibangun (pewarta.py) dan sebelum dipasang.
 """
 import argparse, json, os, re, sys
@@ -56,10 +58,12 @@ def urai(teks):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('jawaban'); ap.add_argument('--publik'); ap.add_argument('--data'); ap.add_argument('--laporan')
+    ap.add_argument('jawaban'); ap.add_argument('--publik'); ap.add_argument('--data'); ap.add_argument('--khusus'); ap.add_argument('--laporan')
     a = ap.parse_args()
     F = json.load(open(a.jawaban, encoding='utf-8'))
     manual = {kunci(k): v for k, v in json.load(open(MANUAL, encoding='utf-8')).items()} if os.path.exists(MANUAL) else {}
+    khusus = {kunci(k['nama']): k for k in json.load(open(a.khusus, encoding='utf-8'))} if a.khusus else {}
+    if a.data and not a.khusus: print('PERINGATAN: --khusus tidak diisi, pengecualian di tabel izin_khusus tidak diterapkan')
     semua, cek = {}, []
     for t in F:
         ms = {}
@@ -70,7 +74,8 @@ def main():
                     h, ragu = urai(s)
                     for k, v in h.items(): ms.setdefault(k, v)
                     if ragu: cek.append({'nama': t['nama'], 'isian': s, 'alasan': ragu})
-        semua[kunci(t['nama'])] = {'nama': t['nama'], 'publik': t['izin_publik'], 'koor': t['izin_koordinator'],
+        semua[kunci(t['nama'])] = {'nama': t['nama'], 'publik': t['izin_publik'], 'hp': t['izin_koordinator'] or bool(khusus.get(kunci(t['nama']), {}).get('tampil_hp')),
+                                  'usia': t['izin_koordinator'] or bool(khusus.get(kunci(t['nama']), {}).get('tampil_usia')),
                                   'ms': {k: ms[k] for k in ('ig', 'fb', 'tt', 'yt') if ms.get(k)}, 'em': re.sub(r'\.{2,}', '.', (t['email'] or '').strip())}  # titik dobel = salah ketik
 
     def cocokkan(ada):
@@ -95,13 +100,13 @@ def main():
                 if i['ms']: r['ms'] = i['ms']; n['medsos'] += 1
                 if i['em']: r['em'] = i['em']; n['email'] += 1
             else: r.pop('ms', None); r.pop('em', None)
-            if not i['koor'] and r.pop('hp', None): n['hp_disembunyikan'] += 1
-            if not i['koor']: r.pop('age', None)
+            if not i['hp'] and r.pop('hp', None): n['hp_disembunyikan'] += 1
+            if not i['usia']: r.pop('age', None)
         # kontak koordinator PD orang yang sama (daftar Koordinator PD)
         for g in d.get('pd', []):
             for q in g['pd']:
                 i = izin.get(kunci(q.get('k')))
-                if i and not i['koor'] and q.pop('hp', None): n['hp_disembunyikan'] += 1
+                if i and not i['hp'] and q.pop('hp', None): n['hp_disembunyikan'] += 1
         if publik and any('hp' in r or 'age' in r for r in d['pewarta'] + d['rows']): sys.exit('BERHENTI: versi publik memuat HP/usia')
         return n, 'tidak cocok: %s' % sorted(i['nama'] for i in semua.values() if kunci(i['nama']) not in kena)
 

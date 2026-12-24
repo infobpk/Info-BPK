@@ -100,7 +100,9 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - Handle yang bukan nama akun valid (mis. berisi spasi) tampil sebagai teks tanpa link.
 - **Formulir Persetujuan-1 ikut diterapkan** (22 Des 2026, keputusan pengguna: di situs saja, tidak ditulis ke Sheet). WAJIB setiap kali data
   pewarta diperbarui: ambil `persetujuan_pewarta1_terbaru` (RAHASIA, di luar repo), lalu setelah `pewarta.py` jalankan
-  `python3 member/terapkan_persetujuan.py jawaban.json --publik pewarta/index.html --data <data-koordinator.json> --laporan <cek.json>`.
+  `python3 member/terapkan_persetujuan.py jawaban.json --publik pewarta/index.html --data <data-koordinator.json> --khusus <izin-khusus.json> --laporan <cek.json>`.
+  **Pengecualian** (24 Des 2026): tabel Supabase `izin_khusus` (SQL `member/izin-khusus.sql`, tertutup untuk situs) untuk orang yang menjawab Tidak tetapi
+  menyetujui no HP dan/atau usia tampil di Versi Koordinator. WAJIB ambil isinya setiap kali (`select coalesce(json_agg(k),'[]') from public.izin_khusus k;`), simpan di luar repo, jangan tulis namanya di repo.
   Izin publik Ya → medsos & email tampil (juga umum); Tidak → dihapus. Izin koordinator Tidak → no HP & usia disembunyikan di Versi
   Koordinator (termasuk kontak PD-nya). Izin publik Tidak tetapi izin koordinator Ya → no HP tetap tampil untuk koordinator
   (keputusan pengguna 22 Des 2026, 17.51). **Tim FKPP: semua no HP & usia SELALU tampil, apa pun jawabannya** (keputusan pengguna
