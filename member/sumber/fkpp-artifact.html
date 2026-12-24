@@ -198,7 +198,8 @@ a[href^="https://wa.me/"],a[href^="https://wa.me/"].tel,a[href^="https://wa.me/"
 h1.ttl{display:flex;align-items:center;gap:16px}.ttl .logo{flex:none;display:block;height:clamp(60px,9vw,84px)}.ttl .logo img{height:100%;width:auto;max-width:none;display:block}@media(prefers-color-scheme:dark){.ttl .logo img{filter:invert(1)}}
 .hdr{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px}.hdr .stamp{margin:0;padding-top:.5em}
 .pfoto{object-fit:cover;padding:0;border:3px solid rgba(255,255,255,.85);background:#fff;width:120px;height:120px}.card-top{flex-wrap:nowrap}.card-top>.who{min-width:0;flex:1}@media(max-width:600px){.card-top{gap:14px;align-items:flex-start}.pfoto{width:84px;height:84px}.card-top .mono:not(.pfoto){width:60px;height:60px;font-size:22px}}
-</style><style>.gsrch{margin:0 0 14px}.gsrch label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 6px}.gsrch input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.gsrch input:focus{outline:2px solid var(--tg,#1f7a4d);outline-offset:1px}
+</style>
+<style id="geser">#geser-k{touch-action:pan-y pinch-zoom}.geser{display:none}@media(hover:none) and (pointer:coarse){.geser{display:block;margin:8px 0 0;font-size:13px;color:var(--mute)}}</style><style>.gsrch{margin:0 0 14px}.gsrch label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 6px}.gsrch input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.gsrch input:focus{outline:2px solid var(--tg,#1f7a4d);outline-offset:1px}
 html body label.gq-asal,html body .gq-asal{display:none!important}
 @media(max-width:900px){.side .sstick{position:static}.gsrch label{display:none}.gsrch{margin:0 0 10px}}</style>
 </head><body>
@@ -225,6 +226,8 @@ html body label.gq-asal,html body .gq-asal{display:none!important}
   </div>
   <div class="nav"><button id="prev" type="button">‹ Sebelumnya</button><button id="next" type="button">Berikutnya ›</button><span class="pos" id="pos"></span></div>
 
+  <p class="geser">Geser kartu ke kiri atau kanan untuk melihat profil lain.</p>
+  <div id="geser-k">
   <div id="card"></div>
 
   <h3>Kompetensi seminar</h3>
@@ -234,6 +237,7 @@ html body label.gq-asal,html body .gq-asal{display:none!important}
   <h3 id="h-riwayat">Riwayat mengajar</h3>
   <p class="sub">Dari tab Data Perutusan. Paroki diambil dari tab SP bila nomor SP dan seminarnya cocok.</p>
   <table class="stack"><thead><tr><th>Tanggal</th><th>Seminar</th><th>Sesi</th><th>Tempat</th><th>Paroki</th><th>No SP</th></tr></thead><tbody id="riwayat"></tbody></table>
+  </div>
   </section>
 
   <section id="v-jdw" hidden>
@@ -1122,6 +1126,35 @@ $('pick').addEventListener('change', (e) => go(e.target.value || null));
 const step = (d) => { const L = list(); const i = L.findIndex((p) => p.n === cur); if (i < 0) { if (d > 0 && L[0]) go(L[0].n); return; } const j = Math.min(L.length - 1, Math.max(0, i + d)); if (L[j]) go(L[j].n); };
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
+// HP: geser kartu profil ke kiri = berikutnya, ke kanan = sebelumnya
+(() => {
+  const K = $('geser-k'); let x0 = 0, y0 = 0, dx = 0, st = 0;   // st: 0 diam, 1 baru disentuh, 2 sedang digeser
+  const tenang = matchMedia('(prefers-reduced-motion: reduce)');
+  const pindah = (x, op, ms) => { K.style.transition = ms && !tenang.matches ? `transform ${ms}ms ease-out,opacity ${ms}ms ease-out` : 'none'; K.style.transform = x ? `translateX(${x}px)` : ''; K.style.opacity = op === 1 ? '' : op; };
+  K.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    // dua jari = perbesar; tepi layar = gerakan "kembali" milik HP
+    if (e.touches.length > 1 || t.clientX < 24 || t.clientX > innerWidth - 24) { if (st === 2) pindah(0, 1, 150); st = 0; return; }
+    x0 = t.clientX; y0 = t.clientY; dx = 0; st = 1;
+  }, { passive: true });
+  K.addEventListener('touchmove', (e) => {
+    if (!st) return;
+    const t = e.touches[0]; dx = t.clientX - x0; const dy = t.clientY - y0;
+    if (st === 1) { if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) { st = 0; return; } if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.5) return; st = 2; }
+    const mentok = $(dx < 0 ? 'next' : 'prev').disabled;
+    pindah(mentok ? dx * .2 : dx, mentok ? 1 : Math.max(.35, 1 - Math.abs(dx) / innerWidth), 0);
+  }, { passive: true });
+  K.addEventListener('touchend', () => {
+    if (st !== 2) { st = 0; return; }
+    st = 0; const arah = dx < 0 ? 1 : -1;
+    if (Math.abs(dx) < 60 || $(arah > 0 ? 'next' : 'prev').disabled) { pindah(0, 1, 180); return; }
+    step(arah);
+    pindah(tenang.matches ? 0 : arah * innerWidth * .5, .35, 0); K.getBoundingClientRect(); pindah(0, 1, 200);
+    const nv = $('card');   // kalau sedang di bawah, naik supaya nama terlihat
+    if (nv.getBoundingClientRect().top < 40) window.scrollTo({ top: Math.max(0, nv.getBoundingClientRect().top + scrollY - 70) });
+  });
+  K.addEventListener('touchcancel', () => { if (st === 2) pindah(0, 1, 150); st = 0; });
+})();
 route();
 }
 </script>

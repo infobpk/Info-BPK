@@ -183,6 +183,13 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 
 README berisi tabel "🔗 Link halaman" (Beranda, Kalender, Pewarta, Area Member). Formulir Persetujuan tidak dicantumkan di sana.
 
+## Geser profil di HP (24 Des 2026)
+
+- Tab Profil di `pewarta/`, Versi Koordinator (dibuat otomatis), dan Tim FKPP: geser kartu ke kiri = berikutnya, ke kanan = sebelumnya
+  (cari `HP: geser kartu profil` dan `<style id="geser">`). Urutan sama dengan tombol Sebelumnya/Berikutnya.
+- Tim FKPP: kode ini ditulis di `member/fkpp/index.html` DAN `member/sumber/fkpp-artifact.html`. Jangan sembarang menjalankan `--fkpp`:
+  hasilnya kehilangan `<style id="nav-putih">` yang ditambahkan langsung di halaman.
+
 ## Struktur (`struktur/`, `member/struktur/`)
 
 - Dibangun dengan `python3 member/buat_struktur.py data.json` dari `member/sumber/struktur-artifact.html`.
