@@ -198,6 +198,8 @@ README berisi tabel "🔗 Link halaman" (Beranda, Kalender, Pewarta, Area Member
 
 - Dibangun dengan `python3 member/buat_struktur.py data.json` dari `member/sumber/struktur-artifact.html`.
   Kalau hanya mengubah kode/tampilan, `data.json` boleh diambil dari data di `struktur/index.html` (versi umum, tanpa WA).
+- Logo di kepala halaman (24 Des 2026): laptop `kalender/logo.png` (tulisan di kanan), HP ≤640 px `kalender/logo-bawah.png` (tulisan di bawah), lewat `<picture>`.
+  Sama untuk Kalender dan Versi Harian (ditulis di sumber DAN halaman jadi). Di Struktur logo disembunyikan saat digulir di HP (kelas `ringkas`).
 - Tombol aktif di menu atas memakai warna banner judul (`--band:#8a1a2c`, teks putih; diatur di `buat_struktur.py`).
   Aturan umum situs: tombol aktif = `var(--band)` halaman itu (Kalender emas, Kalender member biru); halaman tanpa banner berwarna tetap emas.
 - Kelompok dekenat di tab Pengurus PD diurutkan abjad (Barat I … Utara, sama seperti Pewarta); Komunitas, Kategorial, Perduki, OMPKK, PD Kampus tetap di bawah.

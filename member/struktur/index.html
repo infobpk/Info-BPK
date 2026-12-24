@@ -78,10 +78,14 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 .srch input::placeholder{color:#f3d3d7}
 .srch input:focus{outline:2px solid #e8b04b;outline-offset:2px}
 </style>
+<style id="logo-kop">.kop{display:flex;align-items:center;gap:clamp(12px,2vw,20px)}.kop picture{display:flex;flex:none}.kop img{height:clamp(56px,8vw,84px);width:auto}.kop>div{min-width:0}
+@media(max-width:900px){.kop img{height:56px}header.top.ringkas .kop picture{display:none}}@media(max-width:640px){.kop img{height:72px}}</style>
 <header class="band top">
   <div class="wrap">
+    <div class="kop"><picture><source media="(max-width:640px)" srcset="../../kalender/logo-bawah.png" width="393" height="400"><img src="../../kalender/logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"></picture><div>
     <h1>Struktur Pengurus BPK PKK KAJ</h1>
     <p>Periode 2025–2028</p>
+    </div></div>
     <div class="bar">
       <nav class="tabs"><a href="#bpk" id="t-bpk">Pengurus BPK</a><a href="#pd" id="t-pd">Pengurus PD</a></nav>
     </div>
@@ -306,6 +310,8 @@ $('pd').innerHTML=ORD.map(ai=>{const a=A[ai];const rich=a.pd.some(p=>p.koord);co
 
 /* ---- cari, pilihan & jumlah (kolom kiri) ---- */
 const BAND=document.querySelector('.top'),setBH=()=>document.documentElement.style.setProperty('--bh',BAND.offsetHeight+'px');setBH();if(window.ResizeObserver)new ResizeObserver(setBH).observe(BAND);
+// HP: logo disembunyikan saat digulir supaya kepala halaman tidak memakan layar
+addEventListener('scroll',()=>{if(scrollY>90)BAND.classList.add('ringkas');else if(scrollY<6)BAND.classList.remove('ringkas')},{passive:true});
 const q=$('q'),V={bpk:{q:'',pil:'all'},pd:{q:'',pil:'all'}};let tab='bpk';
 const PH={bpk:'Cari nama, bidang, atau seksi…',pd:'Cari nama, PD, paroki, atau hari…'},PL={bpk:'Bidang',pd:'Dekenat'};
 const cocok=(s,t)=>!t||s.includes(t);

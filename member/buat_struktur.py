@@ -97,6 +97,7 @@ def bangun(data_path):
     # --- versi member: data dari Supabase ---
     i = t.index('<script>', t.index('<div id="v-pd"'))
     m = t[:i] + '<script type="text/x-bpk-app" id="bpk-app">' + t[i + len('<script>'):]
+    m = m.replace('"../kalender/', '"../../kalender/')   # logo kepala halaman
     m = kepala(m, '../../', '<meta name="robots" content="noindex,nofollow">\n')
     m = re.sub(r'<title>([^<]*)</title>', r'<title>\1 (Member)</title>', m, count=1)
     m = m.replace(body, body + '\n' + STICKY + '\n' + nav('../../', True), 1)
