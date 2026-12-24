@@ -72,12 +72,13 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 .big .ic{flex:none;height:76px;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 8px;border-radius:14px;background:#fff;border:1px solid #eadfe0}
 .big .ic img{height:100%;width:auto;display:block}
 .big .ic2{padding:6px}
+.big .ic1{height:96px;padding:6px 7px}.big .ic1 img{filter:brightness(0)}   /* gambarnya putih, dihitamkan */
 .big .ic1{height:104px;width:88px;padding:6px}
 .big .ic1 img{height:100%;width:100%;object-fit:contain}
 .big b{display:block;font-size:clamp(20px,2.4vw,24px);font-weight:800;line-height:1.15}
 .big span{display:block;color:var(--mute);font-size:15px;margin-top:3px}
 .big .ar{margin-left:auto;font-size:24px;color:var(--red);flex:none}
-@media(max-width:640px){.big{grid-template-columns:minmax(0,1fr)}.big a{padding:16px 18px;gap:14px}.big .ic{height:64px}.big .ic1{height:88px;width:74px}}
+@media(max-width:640px){.big{grid-template-columns:minmax(0,1fr)}.big a{padding:16px 18px;gap:14px}.big .ic{height:64px}.big .ic1{height:92px}}
 </style>
 <style>
 .sitenav{position:sticky;top:0;z-index:50}
@@ -87,7 +88,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 
 <div class="wrap">
 <nav class="big" aria-label="Halaman utama">
-  <a href="kalender/"><span class="ic ic1"><img src="emblem-bpk.png" alt="" width="239" height="360"></span><div><b>Kalender Kegiatan</b><span id="kcount">Kegiatan BPK di tahun 2027</span></div><span class="ar" aria-hidden="true">→</span></a>
+  <a href="kalender/"><span class="ic ic1"><img src="kalender/logo-bawah.png" alt="" width="393" height="400"></span><div><b>Kalender Kegiatan</b><span id="kcount">Kegiatan BPK di tahun 2027</span></div><span class="ar" aria-hidden="true">→</span></a>
   <a href="pewarta/"><span class="ic ic2"><img src="pewarta/logo/fkpm.png" alt="" width="227" height="320"><img src="pewarta/logo/fkpp.png" alt="" width="227" height="320"></span><div><b>Pewarta &amp; Pengajar</b><span>Data pewarta dan pengajar FKPM FKPP</span></div><span class="ar" aria-hidden="true">→</span></a>
 </nav>
 </div>
