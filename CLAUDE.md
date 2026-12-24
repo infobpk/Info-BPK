@@ -175,6 +175,10 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 
 ## Link
 
+- Gambar pratinjau link (WhatsApp, 24 Des 2026): `pratinjau.jpg` di root (1200×630, logo BPK dari pengguna, tulisan BPK PKK KAJ di bawah),
+  lewat tag `og:image` di Beranda, Kalender, Struktur (juga di sumber `struktur-artifact.html`). Pewarta memakai `pewarta/pratinjau.jpg` (logo FKPM & FKPP). Ganti gambar = naikkan `?v=` di tag itu.
+  Repo Pendaftaran-BPK punya salinan sendiri; Formulir Persetujuan memakai logo FKPM & FKPP.
+
 - Alamat situs: **https://infobpk.my.id** (domain .my.id dibeli di DomaiNesia atas akun infofBPK PKKKAJ, aktif s/d 20 Des 2027, Auto Renew aktif).
   DNS di DomaiNesia: 4 record A `@` → 185.199.108–111.153 dan CNAME `www` → infobpk.github.io. File `CNAME` di repo berisi
   `infobpk.my.id`, jangan dihapus. Alamat lama `infobpk.github.io/Info-BPK/` otomatis dialihkan. Formulir Persetujuan &
