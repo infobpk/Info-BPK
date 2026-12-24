@@ -18,10 +18,16 @@
   "ig": "melindakalianda"
  },
  "Theresia Nursaida Sitinjak": {
-  "ig": "faithtrens"
+  "ig": [
+   "faithtrens",
+   "trns"
+  ]
  },
  "Ignatius Popo Kosim": {
-  "ig": "ignatius_popo"
+  "ig": [
+   "ignatius_popo",
+   "ignatiuspopo9486"
+  ]
  },
  "Eka Wong": {
   "ig": "y05u4.g4br13l.3k4.w0n5"
@@ -63,7 +69,10 @@
   "ig": "aurorakartika"
  },
  "Stefanus Oey": {
-  "ig": "stefanusoeyjandji"
+  "ig": [
+   "stefanusoeyjandji",
+   "stefanusoey1"
+  ]
  },
  "Hansen Khoe": {
   "ig": "Hansen.Khoe.7"
@@ -103,7 +112,10 @@
   "ig": "Reinardwinardi"
  },
  "Albertus Karel Wunardi": {
-  "ig": "kwunardi1964"
+  "ig": [
+   "kwunardi1964",
+   "karel.wunardi"
+  ]
  },
  "Berman Ali": {
   "ig": "bermamali"
@@ -167,7 +179,20 @@
   "ig": "andrewtwidjaja"
  },
  "Silvia Tika": {
-  "ig": "tickho",
+  "ig": [
+   "tickho",
+   "silvia.tika.v"
+  ],
   "fb": "Tika Tickho"
+ },
+ "David Eko Yuwono": {
+  "ig": [
+   "david.yuwomo",
+   "DavidEkoyuwono",
+   "david.wbm"
+  ]
+ },
+ "Antonius Laba": {
+  "ig": "kaka koneng"
  }
 }

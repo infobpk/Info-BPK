@@ -2,6 +2,17 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pewarta &amp; Pengajar FKPM FKPP (Versi Koordinator)</title>
 <meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Data pewarta dan pengajar FKPM FKPP BPK PKK KAJ.">
+<!-- pratinjau link di WhatsApp: ganti gambar = naikkan ?v= -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pewarta &amp; Pengajar FKPM FKPP">
+<meta property="og:description" content="Data pewarta dan pengajar FKPM FKPP BPK PKK KAJ.">
+<meta property="og:image" content="https://infobpk.my.id/pewarta/pratinjau.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo FKPM dan FKPP BPK PKK KAJ">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="../../favicon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../../favicon-512.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -390,8 +401,8 @@ const msTeks = (v) => v.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
 const medsos = (x) => {
   const L = Object.keys(MSI).filter((k) => x.ms && x.ms[k]);
   if (!L.length) return '-';
-  return `<div class="ms">${L.map((k) => { const v = x.ms[k], u = msUrl(k, v), i = msIkon(MSI[k][1], MSI[k][0]) + esc(msTeks(v));
-    return u ? `<a class="${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${MSI[k][0]}">${i}</a>` : `<span class="mi ${k}" title="${MSI[k][0]}">${i}</span>`; }).join('')}</div>`;
+  return `<div class="ms">${L.flatMap((k) => [].concat(x.ms[k]).map((v) => { const u = msUrl(k, v), i = msIkon(MSI[k][1], MSI[k][0]) + esc(msTeks(v));
+    return u ? `<a class="${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${MSI[k][0]}">${i}</a>` : `<span class="mi ${k}" title="${MSI[k][0]}">${i}</span>`; })).join('')}</div>`;
 };
 const email = (x) => x.em ? `<div class="ms"><a class="em" href="mailto:${esc(x.em)}">${msIkon('M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z', 'Email')}${esc(x.em)}</a></div>` : '-';
 const kontak = (x) => `<div class="fx-w"><dt>Medsos</dt><dd>${medsos(x)}</dd></div><div class="fx-w"><dt>Email</dt><dd>${email(x)}</dd></div>`;

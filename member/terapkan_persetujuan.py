@@ -14,7 +14,8 @@ Aturan (keputusan pengguna 22 Des 2026):
   Tim FKPP: semua no HP & usia SELALU tampil, apa pun jawabannya (keputusan pengguna 24 Des 2026), jadi datanya tidak diolah di sini.
   Belum menjawab         -> tidak diubah.
 Medsos ditulis bebas di formulir. Yang platformnya tidak disebut TIDAK ditebak: dilaporkan, lalu hasil cek pengguna
-ditulis di pewarta/medsos-manual.json ({"Nama": {"ig": "...", "fb": "...", "tt": "...", "yt": "..."}}; {} = tidak punya).
+ditulis di pewarta/medsos-manual.json ({"Nama": {"ig": "...", "fb": "...", "tt": "...", "yt": "..."}}; {} = tidak punya;
+lebih dari satu akun per platform ditulis sebagai daftar: {"ig": ["a", "b"]}, semuanya tampil).
 
   python3 member/terapkan_persetujuan.py jawaban.json --publik pewarta/index.html \\
       --data ~/work/rahasia/data-koordinator.json --khusus ~/work/rahasia/izin-khusus.json --laporan ~/work/rahasia/medsos-cek.json
@@ -56,6 +57,15 @@ def urai(teks):
     return {k: ('@' + v if k == 'yt' and at else v) for k in pl}, None
 
 
+def tambah(ms, k, v):
+    """Tambah akun; lebih dari satu akun per platform jadi daftar (semua tampil di kartu), akun kembar dilewati."""
+    ada = ms.get(k) or []
+    if isinstance(ada, str): ada = [ada]
+    for x in v if isinstance(v, list) else [v]:
+        if x and x.lstrip('@').lower() not in {y.lstrip('@').lower() for y in ada}: ada = ada + [x]
+    if ada: ms[k] = ada[0] if len(ada) == 1 else ada
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('jawaban'); ap.add_argument('--publik'); ap.add_argument('--data'); ap.add_argument('--khusus'); ap.add_argument('--laporan')
@@ -68,11 +78,12 @@ def main():
     for t in F:
         ms = {}
         if t['izin_publik']:
-            if kunci(t['nama']) in manual: ms = dict(manual[kunci(t['nama'])])
+            if kunci(t['nama']) in manual:
+                for k, v in manual[kunci(t['nama'])].items(): tambah(ms, k, v)
             else:
                 for s in t['sosmed'] or []:
                     h, ragu = urai(s)
-                    for k, v in h.items(): ms.setdefault(k, v)
+                    for k, v in h.items(): tambah(ms, k, v)
                     if ragu: cek.append({'nama': t['nama'], 'isian': s, 'alasan': ragu})
         semua[kunci(t['nama'])] = {'nama': t['nama'], 'publik': t['izin_publik'], 'hp': t['izin_koordinator'] or bool(khusus.get(kunci(t['nama']), {}).get('tampil_hp')),
                                   'usia': t['izin_koordinator'] or bool(khusus.get(kunci(t['nama']), {}).get('tampil_usia')),

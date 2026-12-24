@@ -107,7 +107,8 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   Koordinator (termasuk kontak PD-nya). Izin publik Tidak tetapi izin koordinator Ya → no HP tetap tampil untuk koordinator
   (keputusan pengguna 22 Des 2026, 17.51). **Tim FKPP: semua no HP & usia SELALU tampil, apa pun jawabannya** (keputusan pengguna
   24 Des 2026; formulir hanya menanyakan izin ke koordinator/seksi pewartaan PD), jadi `data-fkpp.json` tidak lewat skrip ini. Tanpa langkah ini nomor HP yang ditolak akan tampil lagi. Medsos tanpa nama platform tidak ditebak; hasil cek
-  pengguna ditulis di `pewarta/medsos-manual.json`. Akun tanpa platform dianggap **Instagram** (keputusan pengguna 23 Des 2026); alamat email & inisial dilewati. Nama orang yang menolak jangan ditulis di repo.
+  pengguna ditulis di `pewarta/medsos-manual.json`. Akun tanpa platform dianggap **Instagram** (keputusan pengguna 23 Des 2026); alamat email & inisial dilewati.
+  **Lebih dari satu akun di platform yang sama: semua ditampilkan** (keputusan pengguna 24 Des 2026): `ms.ig` dst. boleh teks atau daftar `["a","b"]`. Nama orang yang menolak jangan ditulis di repo.
 - **Foto dari formulir** (23 Des 2026): diambil dari folder Drive "Foto Pengajar 2026 - JPG" (hasil tombol Kirim foto ke Drive), dipotong persegi di wajah
   (maks 600 px) → `pewarta/foto/<slug nama>.jpg`; foto formulir menggantikan foto lama (keputusan pengguna). Sesudahnya isi juga peta `<script id="foto">`
   di `member/fkpp/index.html` (JANGAN pakai `--fkpp`: sumbernya belum memuat `nav-putih`). Titik dobel di email formulir dibetulkan otomatis.
