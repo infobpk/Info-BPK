@@ -301,9 +301,9 @@ def harian(sumber):
     assert n == 1, 'SNAP_AT tidak ditemukan'
     # Data kegiatan hanya berubah lewat halaman Unggah Data (admin):
     # tombol "Perbarui data" / "Import CSV" dihilangkan, dan data hasil Import CSV lama di database tidak dipakai.
-    # Tombol "Import CSV" hanya untuk admin dan member yang dicentang "unggah_harian";
+    # Tombol "Import CSV" dihilangkan untuk semua akun (24 Des 2026, permintaan pengguna; CSV tetap bisa lewat Unggah Data);
     # hasilnya disimpan ke tempat yang sama dengan halaman Unggah Data (data_halaman 'harian').
-    s, n = re.subn(r'function tombol\(\)\{[^}]*\}', "function tombol(){$('liveB').hidden=true;$('csvB').hidden=!window.BPK_UNGGAH}", s, count=1)
+    s, n = re.subn(r'function tombol\(\)\{[^}]*\}', "function tombol(){$('liveB').hidden=true;$('csvB').hidden=true}", s, count=1)
     assert n == 1, 'fungsi tombol tidak ditemukan'
     s, n = re.subn(r'async function simpan\(all,at\)\{.*?\}\}(?=\s*function csv\()',
                    "async function simpan(all,at){try{await window.BPKSimpanHarian(all,at);lapor('Data berhasil diperbarui untuk semua orang.')}"

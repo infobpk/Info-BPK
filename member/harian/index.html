@@ -711,7 +711,7 @@ function muat(v,at){VER=String(at);let d;try{d=bacaSheet(v)}catch(e){lapor('Kolo
 let TGLSUDAH=false;
 function lapor(x){$('live').hidden=!x;$('liveT').textContent=x||''}
 let MCPSIAP=false;
-function tombol(){$('liveB').hidden=true;$('csvB').hidden=!window.BPK_UNGGAH}
+function tombol(){$('liveB').hidden=true;$('csvB').hidden=true}
 WH.pasangTombol($('wajib'));
 $('wajib').addEventListener('click',function(){WJ=!WJ;this.setAttribute('aria-pressed',WJ);render()});
 BPKHarianData().then(r=>r.json()).then(v=>{if(!DARIDB)muat(v,SNAP_AT)}).catch(()=>{if(!DARIDB)$('upd').textContent='Data kegiatan gagal dimuat. Muat ulang halaman.'});

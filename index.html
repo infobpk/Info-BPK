@@ -61,8 +61,9 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 <style>
 .top{background:var(--gold);color:#1d1012;padding:clamp(24px,4vw,44px) 0 clamp(72px,9vw,96px)}
 .brand{display:flex;align-items:center;gap:clamp(16px,2.6vw,30px)}
-@media(max-width:480px){.brand{flex-direction:column;align-items:flex-start;gap:12px}}
+.brand picture{display:flex;flex:none}.brand>div{min-width:0}
 .brand img{height:clamp(96px,13vw,150px);width:auto;flex:none;filter:brightness(0)}
+@media(max-width:640px){.brand{gap:14px}.brand img{height:96px}.top p{font-size:14.5px;line-height:1.4}}
 .top h1{margin:0;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
 .top p{margin:6px 0 0;opacity:.85;max-width:60ch}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:calc(-1 * clamp(52px,7vw,72px))}
@@ -84,7 +85,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 .sitenav{position:sticky;top:0;z-index:50}
 .top{padding-top:clamp(12px,1.6vw,18px)}
 </style>
-<header class="top"><div class="wrap brand"><img src="kalender/logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>BPK PKK KAJ</h1><p>Badan Pelayanan Keuskupan Pembaruan Karismatik Katolik Keuskupan Agung Jakarta</p></div></div></header>
+<header class="top"><div class="wrap brand"><picture><source media="(max-width:640px)" srcset="kalender/logo-bawah.png" width="393" height="400"><img src="kalender/logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"></picture><div><h1>BPK PKK KAJ</h1><p>Badan Pelayanan Keuskupan Pembaruan Karismatik Katolik Keuskupan Agung Jakarta</p></div></div></header>
 
 <div class="wrap">
 <nav class="big" aria-label="Halaman utama">

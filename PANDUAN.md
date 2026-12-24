@@ -91,7 +91,7 @@ python3 member/buat_halaman_member.py --fkpp member/sumber/fkpp-artifact.html   
 Skrip ini:
 - membuat ulang `member/koordinator/index.html` dari `pewarta/index.html`;
 - memasang `member/nav.js?v=...`, label "Beranda", dan banner yang menempel di semua halaman;
-- membuat `member/harian/index.html` dari sumbernya. Datanya kemudian dibaca dari Supabase, tombol Import CSV hanya muncul untuk admin dan pengunggah harian, dan persetujuan diperiksa tiap 30 detik saat tab terlihat.
+- membuat `member/harian/index.html` dari sumbernya. Datanya kemudian dibaca dari Supabase, tombol Import CSV tidak ditampilkan (CSV diunggah di halaman Unggah Data), dan persetujuan diperiksa tiap 30 detik saat tab terlihat.
 
 Untuk pembaruan **data saja**, skrip ini tidak perlu dijalankan.
 
