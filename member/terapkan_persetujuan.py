@@ -7,14 +7,15 @@ Masukan (RAHASIA, jangan masuk repo): JSON daftar jawaban terbaru per nama, dari
 Aturan (keputusan pengguna 22 Des 2026):
   izin_publik = Ya       -> medsos & email tampil di kartu (juga versi umum).
   izin_publik = Tidak    -> medsos & email dihapus dari kartu (juga bila ada di Sheet).
-  izin_koordinator = Tidak -> no HP & usia disembunyikan di Versi Koordinator DAN Tim FKPP, termasuk kontak PD-nya.
-  izin_publik = Tidak tetapi izin_koordinator = Ya -> no HP tetap tampil untuk koordinator & Tim FKPP.
+  izin_koordinator = Tidak -> no HP & usia disembunyikan di Versi Koordinator, termasuk kontak PD-nya.
+  izin_publik = Tidak tetapi izin_koordinator = Ya -> no HP tetap tampil untuk koordinator.
+  Tim FKPP: semua no HP & usia SELALU tampil, apa pun jawabannya (keputusan pengguna 24 Des 2026), jadi datanya tidak diolah di sini.
   Belum menjawab         -> tidak diubah.
 Medsos ditulis bebas di formulir. Yang platformnya tidak disebut TIDAK ditebak: dilaporkan, lalu hasil cek pengguna
 ditulis di pewarta/medsos-manual.json ({"Nama": {"ig": "...", "fb": "...", "tt": "...", "yt": "..."}}; {} = tidak punya).
 
   python3 member/terapkan_persetujuan.py jawaban.json --publik pewarta/index.html \\
-      --data ~/work/rahasia/data-koordinator.json --fkpp ~/work/rahasia/data-fkpp.json --laporan ~/work/rahasia/medsos-cek.json
+      --data ~/work/rahasia/data-koordinator.json --laporan ~/work/rahasia/medsos-cek.json
 Jalankan SETELAH data pewarta dibangun (pewarta.py) dan sebelum dipasang.
 """
 import argparse, json, os, re, sys
@@ -55,7 +56,7 @@ def urai(teks):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('jawaban'); ap.add_argument('--publik'); ap.add_argument('--data'); ap.add_argument('--fkpp'); ap.add_argument('--laporan')
+    ap.add_argument('jawaban'); ap.add_argument('--publik'); ap.add_argument('--data'); ap.add_argument('--laporan')
     a = ap.parse_args()
     F = json.load(open(a.jawaban, encoding='utf-8'))
     manual = {kunci(k): v for k, v in json.load(open(MANUAL, encoding='utf-8')).items()} if os.path.exists(MANUAL) else {}
@@ -114,13 +115,6 @@ def main():
         d = json.load(open(a.data, encoding='utf-8'))
         print('koordinator:', *terapkan(d, False))
         json.dump(d, open(a.data, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    if a.fkpp:
-        d = json.load(open(a.fkpp, encoding='utf-8')); izin = cocokkan({x['n'] for x in d['pw'] + d['rows']}); h = 0
-        for r in d['rows'] + d['pw'] + d['koor']['pd']:
-            i = izin.get(kunci(r.get('n') or r.get('ko')))
-            if i and not i['koor'] and r.get('hp'): r['hp'] = ''; h += 1
-        print('fkpp       :', {'hp_disembunyikan': h})
-        json.dump(d, open(a.fkpp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('perlu dicek:', len({c['nama'] for c in cek}), 'orang')
     if a.laporan: json.dump(cek, open(a.laporan, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
