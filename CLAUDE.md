@@ -152,6 +152,9 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - **Tombol "+ Tambah ke kalender saya"** (25 Des 2026): di bawah tombol Rapat wajib saya saat saringannya aktif (Kalender & Versi Harian, dari
   `wajib-hadir.js` `bukaKalender()`). Kalender langganan `kalender/ics/<kelompok>.ics` dibuat `kalender/buat_ics.py`, dijalankan otomatis oleh
   `saring_umum.py`: **push juga folder `kalender/ics/` setiap data kalender diperbarui.** Nama file ics jangan diganti (sudah dilanggan orang).
+- **Centang beberapa kegiatan** (25 Des 2026): kotak "Pilih" di agenda + kotak centang tabel (`PIL`, sama dengan pilihan PDF) → bilah bawah `#plB` →
+  `WH.dialogKalender()` dengan alamat Edge Function **kalender-pilihan** (proyek InfoBPKPKKKAJ, verify_jwt=false; sumber `member/fungsi/kalender-pilihan.js`,
+  tanpa database, hanya membaca `kegiatan.json` publik). Maks. 100 kegiatan (`?k=`); kalau semua kegiatan seksi yang disaring dicentang: `?s=` per seksi, tanpa batas. `kunciK()` di halaman harus sama dengan fungsi; JANGAN ubah bentuk kunci (sudah dilanggan orang).
 - **Akses "Kalender"** (Kordek & Seksi, 22 Des 2026): akun tanpa `koordinator/harian/fkpp/admin` tetapi `wajib_hadir` terisi. Diterima login
   di `nav.js`, hanya memakai halaman umum + tanda wajib hadir; data bernomor HP tetap ditolak Supabase (`punya_akses`). Perubahan kelompok
   baru terlihat setelah login ulang. Menu akun kiri bawah (Ganti kata sandi, Keluar) di Beranda dan `kalender/` dari `nav.js` `pasangAkun()`.

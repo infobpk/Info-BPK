@@ -262,6 +262,13 @@ table.kg{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
 .ev b{display:block;font-weight:600;line-height:1.35}
 .ev .meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
 .ev .meta span{white-space:nowrap}
+.gkr{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+.pl{display:inline-flex;align-items:center;gap:7px;margin-top:7px;min-height:30px;font-size:14px;font-weight:600;cursor:pointer}.pl input{width:19px;height:19px;margin:0;accent-color:var(--red);cursor:pointer}
+.pls{margin:0 0 12px}
+#plB{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:890;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:8px 8px 8px 16px;border-radius:999px;background:#1d1012;color:#fff;box-shadow:0 8px 26px rgba(0,0,0,.35);font-size:14px;font-weight:700;white-space:nowrap}
+#plB button{font:inherit;min-height:42px;border-radius:999px;cursor:pointer;border:0;padding:0 16px}#plK{background:#1a56b0;color:#fff}#plK:disabled{opacity:.45;cursor:default}#plX{background:none;color:#fff;text-decoration:underline;padding:0 10px!important}
+#plB button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+@media(max-width:820px){.pl{min-height:38px}#plB{bottom:64px;gap:6px;width:max-content;padding-left:14px;font-size:13.5px}#plB button{flex:none;padding:0 13px}#plK:disabled{display:none}}@media(max-width:350px){#plB{font-size:12.5px;gap:3px;padding-left:12px}#plB button{padding:0 9px!important}}@media print{.pl,#plB{display:none!important}}
 .gk{display:flex;width:fit-content;align-items:center;margin-top:7px;padding:0 11px;min-height:30px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:light-dark(#1a56b0,#9cc0ff);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
 .gk:hover{border-color:currentColor;text-decoration:underline}.gk:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 @media(max-width:820px){.gk{min-height:38px;padding:0 14px}}@media print{.gk{display:none}}
@@ -278,6 +285,7 @@ summary{cursor:pointer;font-weight:600}
 <section class="agenda" aria-live="polite">
 <h2 id="agTitle">Agenda</h2>
 <p class="hint" id="agHint"></p>
+<label class="pl pls" id="plSW" hidden><input type="checkbox" id="plS"><span id="plST"></span></label>
 <div id="agenda"></div>
 <details id="lain"><summary id="lainSum">Kegiatan tanpa tanggal pasti</summary><div id="lainList"></div></details>
 </section>
@@ -286,7 +294,8 @@ summary{cursor:pointer;font-weight:600}
 </div>
 
 
-<script src="wajib-hadir.js?v=202612251120"></script>
+<div id="plB" role="region" aria-label="Kegiatan yang dipilih" hidden><span id="plN" aria-live="polite"></span><button type="button" id="plK">+ Tambah ke kalender</button><button type="button" id="plX">Batal</button></div>
+<script src="wajib-hadir.js?v=202612251230"></script>
 <script>
 {
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -340,9 +349,28 @@ function gkUrl(e){
     details:`${ket}\n\nJadwal bisa berubah. Cek lagi jadwal terbaru di https://infobpk.my.id/kalender/`}));
 }
 function gkHTML(e){return !e.tgl||e.tgl<todayISO?'':`<a class="gk" href="${esc(gkUrl(e))}" target="_blank" rel="noopener" aria-label="Tambahkan ${esc(e.nama||'kegiatan')} ke Google Kalender" title="Simpan kegiatan ini ke Google Kalender Anda">+ Google Kalender</a>`}
+/* Centang beberapa kegiatan -> satu kalender langganan (Edge Function kalender-pilihan, sumber member/fungsi/kalender-pilihan.js).
+   kunciK() harus sama dengan sidik()/hari() di fungsi itu. */
+const KAL_URL='https://tzkwrtjqnqgaowxfomvb.supabase.co/functions/v1/kalender-pilihan?k=',KAL_MAKS=100;
+const bisaKal=e=>!!e.tgl&&e.tgl>=todayISO;
+const b36=(n,p)=>n.toString(36).padStart(p,'0').slice(-p);
+function sidikK(t){let h=2166136261;for(const c of String(t||'').trim().replace(/\s+/g,' ').toLowerCase())h=Math.imul(h^c.codePointAt(0),16777619)>>>0;return b36(h,4)}
+function kunciK(e){
+  return b36(e.id,3)+sidikK(e.nama)+b36(Math.round((Date.parse(e.tgl+'T00:00:00Z')-Date.UTC(2020,0,1))/864e5),3);
+}
+let AGL=[];
+function plSemua(){const n=AGL.filter(e=>PIL.has(e._i)).length,c=$('plS');$('plSW').hidden=!AGL.length;$('plST').textContent=`Pilih semua (${AGL.length})`;c.checked=!!AGL.length&&n===AGL.length;c.indeterminate=n>0&&n<AGL.length;bilah()}
+const pilKal=()=>DATA.filter(e=>PIL.has(e._i)&&bisaKal(e));
+/* semua kegiatan seksi yang disaring ikut dicentang -> langganan per seksi (tanpa batas, kegiatan baru ikut masuk) */
+function seksiPenuh(L){if(!SEK.size)return null;const S=DATA.filter(e=>bisaKal(e)&&skp(e).some(x=>SEK.has(x)));return S.length>1&&S.length===L.length&&S.every(e=>PIL.has(e._i))?[...new Set(S.map(e=>sidikK(e.seksi)))].sort():null}
+function bilah(){
+  const L=pilKal(),n=L.length,lebih=n>KAL_MAKS&&!seksiPenuh(L);$('plB').hidden=!n;if(!n)return;
+  $('plN').textContent=lebih?`${n} dipilih, maks. ${KAL_MAKS}`:`${n} dipilih`;$('plK').disabled=lebih;
+}
+function plHTML(e){return bisaKal(e)?`<label class="pl"><input type="checkbox" data-p="${e._i}"${PIL.has(e._i)?' checked':''} aria-label="Pilih ${esc(e.nama||'kegiatan')}">Pilih</label>`:''}
 function evHTML(e){
   const nj=e.m==null;
-  return `<div class="ev${nj?' nj':''}" style="--c:${warna(e.bidang)}"><b>${esc(e.nama||'(tanpa nama)')}</b><div class="meta">${nj?`<span class="nojam">${e.jam?esc(e.jam)+' (jam tidak terbaca)':'Jam belum diisi'}</span>`:`<span>${esc(e.jam.replace('-','–'))}</span>`}<span>${esc(e.seksi||e.bidang)}</span>${e.tempat?`<span>${esc(e.tempat)}</span>`:''}${e.ruang?`<span>${esc(e.ruang)}</span>`:''}</div>${WH.html(e.hadir)}${gkHTML(e)}</div>`;
+  return `<div class="ev${nj?' nj':''}" style="--c:${warna(e.bidang)}"><b>${esc(e.nama||'(tanpa nama)')}</b><div class="meta">${nj?`<span class="nojam">${e.jam?esc(e.jam)+' (jam tidak terbaca)':'Jam belum diisi'}</span>`:`<span>${esc(e.jam.replace('-','–'))}</span>`}<span>${esc(e.seksi||e.bidang)}</span>${e.tempat?`<span>${esc(e.tempat)}</span>`:''}${e.ruang?`<span>${esc(e.ruang)}</span>`:''}</div>${WH.html(e.hadir)}<div class="gkr">${plHTML(e)}${gkHTML(e)}</div></div>`;
 }
 function renderTahun(){
   const byDay={};DATA.forEach(e=>{if(e.tgl&&cocok(e))(byDay[e.tgl]=byDay[e.tgl]||[]).push(e)});
@@ -381,6 +409,7 @@ function render(){
   $('agTitle').textContent=pilih&&pilih.startsWith(prefix)?`${HARI[new Date(pilih+'T00:00').getDay()]}, ${+pilih.slice(8)} ${BLN[m]}`:`Agenda ${BLN[m]}`;
   const total=tampil.reduce((s,k)=>s+(byDay[k]||[]).length,0);
   $('agHint').innerHTML=pilih&&pilih.startsWith(prefix)?`${total} kegiatan. <button class="reset" id="semua">Lihat sebulan</button>`:`${total} kegiatan di ${tampil.filter(k=>byDay[k]).length} hari. Klik tanggal untuk melihat satu hari.`;
+  AGL=tampil.flatMap(k=>byDay[k]||[]).filter(bisaKal);plSemua();
   $('agenda').innerHTML=tampil.length&&(total||tampil.some(k=>LIBUR[k]))?tampil.map(k=>{const dt=new Date(k+'T00:00');const ev=(byDay[k]||[]).sort((a,b)=>(a.m??9999)-(b.m??9999));const lb=LIBUR[k];return ev.length||lb?`<div class="day"><div><div class="big">${dt.getDate()}</div><div class="wd">${HARI[dt.getDay()]}</div></div><div>${lb?`<div class="libur${lb[1]?' cb':''}">${lb[1]?'Cuti bersama: ':''}${esc(lb[0])}</div>`:''}${ev.map(evHTML).join('')}</div></div>`:''}).join(''):`<div class="empty">Tidak ada kegiatan yang cocok.<br><button class="reset" id="hapus">Hapus semua saringan</button></div>`;
   const lain=DATA.filter(e=>!e.tgl&&cocok(e));
   $('lainSum').textContent=`Kegiatan tanpa tanggal pasti (${lain.length})`;
@@ -395,12 +424,13 @@ function renderTb(){
   const L=DATA.filter(e=>(e.tgl?e.tgl.startsWith(pre):TBB<0)&&cocok(e)).sort((a,b)=>a.tgl&&b.tgl?(a.tgl<b.tgl?-1:a.tgl>b.tgl?1:(a.m??9999)-(b.m??9999)):a.tgl?-1:b.tgl?1:0);
   const fil=sel.size||SEK.size||$('tempat').value||$('q').value.trim(),tanpa=L.filter(e=>!e.tgl).length;
   $('tbTitle').textContent=TBB<0?`Tabel kegiatan ${TH}`:`Tabel kegiatan ${BLN[TBB]} ${TH}`;
-  $('tbHint').textContent=`${L.length.toLocaleString('id-ID')} kegiatan${fil?' yang cocok dengan saringan':''}${tanpa?`, termasuk ${tanpa} tanpa tanggal pasti di bagian akhir`:''}. Klik tanggal untuk membukanya di kalender. Centang kegiatan untuk mengunduh PDF hanya kegiatan itu.`;
+  $('tbHint').textContent=`${L.length.toLocaleString('id-ID')} kegiatan${fil?' yang cocok dengan saringan':''}${tanpa?`, termasuk ${tanpa} tanpa tanggal pasti di bagian akhir`:''}. Klik tanggal untuk membukanya di kalender. Centang kegiatan untuk memasukkannya ke kalender Anda, atau mengunduh PDF hanya kegiatan itu.`;
   TBL=L;queueMicrotask(pdfInfo);
   $('tbBody').innerHTML=L.length?L.map((e,i)=>{const dt=e.tgl?new Date(e.tgl+'T00:00'):null,dp=PIL.has(e._i);
     return `<tr class="${e.m==null?'nj':''}${dp?' dp':''}"><td class="pk" data-l="Pilih"><input type="checkbox" data-i="${e._i}"${dp?' checked':''} aria-label="Pilih ${esc(e.nama||'kegiatan')}"></td><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${e.m==null?(e.jam?esc(e.jam)+' (tidak terbaca)':'Belum diisi'):esc(e.jam)}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan"><b>${esc(e.nama||'–')}</b>${WH.html(e.hadir)}${gkHTML(e)}</td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td></tr>`}).join(''):'<tr><td colspan="9" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
 }
 function pdfInfo(){
+  bilah();
   const n=TBL.filter(e=>PIL.has(e._i)).length;
   $('tbPdfT').textContent=n?`Unduh PDF (${n} dipilih)`:`Unduh PDF (${TBL.length})`;
   $('tbPdfX').hidden=!n;$('tbPdf').disabled=!TBL.length;
@@ -472,6 +502,13 @@ $('tbBody').addEventListener('change',e=>{const c=e.target.closest('input[data-i
 $('tbAll').addEventListener('change',e=>{const on=e.target.checked;TBL.forEach(x=>on?PIL.add(x._i):PIL.delete(x._i));$('tbBody').querySelectorAll('input[data-i]').forEach(c=>{c.checked=on;c.closest('tr').classList.toggle('dp',on)});pdfInfo()});
 $('tbPdfX').addEventListener('click',()=>{TBL.forEach(x=>PIL.delete(x._i));renderTb()});
 $('tbPdf').addEventListener('click',unduhPdf);
+document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('input[data-p]');if(!c)return;const i=+c.dataset.p;c.checked?PIL.add(i):PIL.delete(i);plSemua()});
+$('plS').addEventListener('change',e=>{const on=e.target.checked;AGL.forEach(x=>on?PIL.add(x._i):PIL.delete(x._i));$('agenda').querySelectorAll('input[data-p]').forEach(c=>c.checked=on);plSemua()});
+$('plX').addEventListener('click',()=>{PIL.clear();render();bilah()});
+$('plK').addEventListener('click',()=>{const L=pilKal();if(!L.length||!WH.dialogKalender)return;
+  const S=seksiPenuh(L);if(S){WH.dialogKalender(KAL_URL.replace('?k=','?s=')+S.join(''),`Semua kegiatan seksi ${[...SEK].join(', ')} (${L.length}) masuk sekaligus, termasuk kegiatan baru yang ditambahkan nanti.`);return}
+  if(L.length>KAL_MAKS)return;
+  WH.dialogKalender(KAL_URL+L.map(kunciK).join(''),L.length===1?'1 kegiatan yang Anda pilih akan masuk.':`${L.length} kegiatan yang Anda pilih masuk sekaligus.`)});
 $('tbBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(+g.slice(0,4)!==TH){TH=+g.slice(0,4);isiBulan()}bulan=+g.slice(5,7)-1;pilih=g;tb=false;render();atas()});
 $('tahun').addEventListener('click',e=>{const b=e.target.closest('button.mini');if(!b)return;const d=e.target.closest('[data-d]');bulan=+b.dataset.m;pilih=d?d.dataset.d:null;render();atas()});
 $('back').addEventListener('click',()=>{bulan=-1;pilih=null;render()});

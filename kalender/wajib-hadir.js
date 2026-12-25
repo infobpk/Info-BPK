@@ -80,12 +80,18 @@
   /* Kalender langganan: kalender/ics/<kelompok>.ics (dibuat buat_ics.py). Admin: semua kelompok. */
   function bukaKalender() {
     var g = SAYA.length ? SAYA : URUT;
-    var url = 'https://infobpk.my.id/kalender/ics/' + g.join('-').toLowerCase() + '.ics', wc = url.replace('https:', 'webcal:');
+    dialogKalender('https://infobpk.my.id/kalender/ics/' + g.join('-').toLowerCase() + '.ics',
+      'Semua rapat wajib Anda (' + teks(g) + ') masuk sekaligus.');
+  }
+  /* Jendela pilihan kalender untuk satu alamat langganan (rapat wajib, atau kegiatan yang dicentang) */
+  function dialogKalender(url, isi) {
+    var wc = url.replace('https:', 'webcal:');
     var d = document.getElementById('wh-kal');
-    if (!d) {
+    if (d) d.remove();
+    {
       d = document.createElement('dialog'); d.id = 'wh-kal'; d.setAttribute('aria-labelledby', 'wh-kj');
       d.innerHTML = '<h2 id="wh-kj">Tambah ke kalender saya</h2>' +
-        '<p>Semua rapat wajib Anda (' + esc(teks(g)) + ') masuk sekaligus. Kalau jadwal berubah, kalender Anda ikut diperbarui, biasanya dalam 1 hari.</p>' +
+        '<p>' + esc(isi) + ' Kalau jadwal berubah, kalender Anda ikut diperbarui, biasanya dalam 1 hari.</p>' +
         '<a class="whg" target="_blank" rel="noopener" href="https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent('https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(wc)) + '">Google Kalender</a>' +
         '<small>Buka dari laptop atau komputer, cukup satu kali. Pilih atau masuk ke akun Google Anda, lalu setujui. Sesudah itu rapatnya muncul juga di HP dengan akun Google yang sama.</small>' +
         '<a class="whg" href="' + wc + '">iPhone, iPad, atau Mac</a><small>Memakai aplikasi Kalender Apple. Bisa langsung dari HP.</small>' +
@@ -179,5 +185,5 @@
     '@media print{.whkal{display:none}.wh .whk{border:0;background:none;padding:0 4px 0 0}}';
   document.head.appendChild(css);
 
-  window.BPKHadir = { urai: urai, html: html, teks: teks, buka: buka, NAMA: NAMA, saya: function () { return SAYA.slice(); }, wajibSaya: wajibSaya, cls: cls, lolos: lolos, pasangTombol: pasangTombol, bolehTombol: bolehTombol };
+  window.BPKHadir = { urai: urai, html: html, teks: teks, buka: buka, NAMA: NAMA, saya: function () { return SAYA.slice(); }, wajibSaya: wajibSaya, cls: cls, lolos: lolos, pasangTombol: pasangTombol, bolehTombol: bolehTombol, dialogKalender: dialogKalender };
 })();
