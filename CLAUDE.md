@@ -147,7 +147,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   label kelompoknya merah, titik tanggalnya dilingkari merah; tombol saring hanya menampilkan rapat akun itu.
   Isian: akun PD/Komunitas/Kategorial/Perduki = KOORDINATOR. Rangkap: Marcella St. Theresia Pagi = KORDEK+KOORDINATOR, Perduki Chapter
   Selatan 1 = HARIAN+KOORDINATOR, Keluarga Kasih Yesus = SEKSI+KOORDINATOR (Kordek Timur = Laurentius Prajogi, bukan Patricya Mok/St. Gabriel); Tim FKPP & admin kosong (keputusan pengguna). Akun baru: isi kolom ini juga.
-- **Tombol "+ Google Kalender"** (25 Des 2026): di tiap kegiatan `kalender/index.html` (agenda & tabel), fungsi `gkUrl()`/`gkHTML()`. Tautan formulir acara
+- **Tombol "+ Google Kalender"** (25 Des 2026): di tiap kegiatan `kalender/index.html` (agenda & tabel), fungsi `gkUrl()`/`gkHTML()`. Tautan (lewat `accounts.google.com/AccountChooser?continue=` supaya yang belum login Google tidak masuk halaman promosi) formulir acara
   Google Kalender yang sudah terisi (zona Asia/Jakarta); salinan, tidak ikut berubah kalau jadwal berubah. Tanpa tanggal pasti atau sudah lewat: tanpa tombol. Belum ada di Versi Harian.
 - **Tombol "+ Tambah ke kalender saya"** (25 Des 2026): di bawah tombol Rapat wajib saya saat saringannya aktif (Kalender & Versi Harian, dari
   `wajib-hadir.js` `bukaKalender()`). Kalender langganan `kalender/ics/<kelompok>.ics` dibuat `kalender/buat_ics.py`, dijalankan otomatis oleh

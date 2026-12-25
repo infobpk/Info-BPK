@@ -86,8 +86,8 @@
       d = document.createElement('dialog'); d.id = 'wh-kal'; d.setAttribute('aria-labelledby', 'wh-kj');
       d.innerHTML = '<h2 id="wh-kj">Tambah ke kalender saya</h2>' +
         '<p>Semua rapat wajib Anda (' + esc(teks(g)) + ') masuk sekaligus. Kalau jadwal berubah, kalender Anda ikut diperbarui, biasanya dalam 1 hari.</p>' +
-        '<a class="whg" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(wc) + '">Google Kalender</a>' +
-        '<small>Buka dari laptop atau komputer, cukup satu kali. Sesudah itu rapatnya muncul juga di HP dengan akun Google yang sama.</small>' +
+        '<a class="whg" target="_blank" rel="noopener" href="https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent('https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(wc)) + '">Google Kalender</a>' +
+        '<small>Buka dari laptop atau komputer, cukup satu kali. Pilih atau masuk ke akun Google Anda, lalu setujui. Sesudah itu rapatnya muncul juga di HP dengan akun Google yang sama.</small>' +
         '<a class="whg" href="' + wc + '">iPhone, iPad, atau Mac</a><small>Memakai aplikasi Kalender Apple. Bisa langsung dari HP.</small>' +
         '<button type="button" class="whg" id="wh-salin">Salin link kalender</button><small>Untuk Google Kalender: Kalender lain, +, Dari URL. Bisa juga untuk Outlook.</small>' +
         '<button type="button" class="whtt" id="wh-kx">Tutup</button>';
