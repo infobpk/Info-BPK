@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Kalender langganan harus tetap memakai akhir baris CRLF (standar iCalendar)
+*.ics -text
