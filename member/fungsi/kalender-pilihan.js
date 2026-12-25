@@ -2,10 +2,13 @@
    Kalender langganan (.ics) berisi kegiatan yang dicentang di infobpk.my.id/kalender/.
    Alamat: /functions/v1/kalender-pilihan?k=<kunci 10 huruf per kegiatan>
    atau ?s=<sidik seksi 4 huruf per isian kolom seksi>: semua kegiatan seksi itu, termasuk yang ditambahkan nanti.
-   Hanya membaca kalender/kegiatan.json yang memang publik: tidak membuka database, tidak menyimpan apa pun.
+   atau ?p=<kode kalender pribadi>: daftar kegiatan di tabel kalender_pribadi, dibaca lewat fungsi kalender_baca() dengan kunci publik.
+   ?k= dan ?s= bentuk lama (25 Des 2026), tetap dilayani untuk yang sudah berlangganan.
    Kunci = nomor (3) + sidik nama (4) + tanggal (3), basis 36; dibuat kunciK() di kalender/index.html. Keduanya HARUS sama. */
 const DATA = 'https://infobpk.my.id/kalender/kegiatan.json';
 const MAKS = 100;
+const DB = 'https://tzkwrtjqnqgaowxfomvb.supabase.co/rest/v1/rpc/kalender_baca';
+const KUNCI = 'sb_publishable_YQb-C1Ezb-kvWicfa_Nj-w_JJix6NOX'; // kunci publik, sama dengan member/config.js
 const NAMA = { HARIAN: 'Harian', SEKSI: 'Seksi', KORDEK: 'Kordek', KOORDINATOR: 'Koordinator' };
 
 const b36 = (n, p) => n.toString(36).padStart(p, '0').slice(-p);
@@ -46,6 +49,12 @@ export function cariSeksi(S, keg) {
   });
 }
 
+/* Kalender pribadi: kegiatan pilihan + seksi penuh - yang dihapus orangnya; satu kegiatan hanya sekali */
+export function cariPribadi(d, keg) {
+  const A = cari(d.k, keg), sudah = new Set(A.map((x) => x[1])), buang = new Set(cari(d.x, keg).map((x) => x[1]));
+  return [...A, ...cariSeksi(d.s, keg).filter(([, e]) => !sudah.has(e) && !buang.has(e))];
+}
+
 const esc = (t) => String(t || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r/g, '').replace(/\n/g, '\\n');
 const byte = new TextEncoder();
 function lipat(b) {
@@ -77,17 +86,26 @@ export function buatIcs(pilihan, judul = 'Kegiatan BPK pilihan saya', kini = new
 export async function layani(req, ambil = fetch) {
   const teks = (s, t) => new Response(t, { status: s, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   if (req.method !== 'GET' && req.method !== 'HEAD') return teks(405, 'Hanya GET.');
-  const q = new URL(req.url).searchParams, k = q.get('k') || '', s = q.get('s') || '', seksi = /^([0-9a-z]{4}){1,60}$/.test(s);
-  if (!seksi && (!/^([0-9a-z]{10})+$/.test(k) || k.length > MAKS * 10)) return teks(400, 'Alamat kalender tidak lengkap. Pilih ulang kegiatan di https://infobpk.my.id/kalender/');
-  let keg;
+  const q = new URL(req.url).searchParams, k = q.get('k') || '', s = q.get('s') || '', p = q.get('p') || '', seksi = /^([0-9a-z]{4}){1,60}$/.test(s);
+  const pribadi = /^[0-9a-f]{32}$/.test(p);
+  if (!pribadi && !seksi && (!/^([0-9a-z]{10})+$/.test(k) || k.length > MAKS * 10)) return teks(400, 'Alamat kalender tidak lengkap. Pilih ulang kegiatan di https://infobpk.my.id/kalender/');
+  let keg, d;
+  if (pribadi) {
+    try {
+      const r = await ambil(DB, { method: 'POST', headers: { apikey: KUNCI, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_kode: p }), signal: AbortSignal.timeout(10000) });
+      if (!r.ok) throw 0; d = await r.json();
+    } catch { return teks(503, 'Kalender sedang tidak bisa dibaca. Coba lagi nanti.'); }
+    if (!d) return teks(404, 'Kalender tidak ditemukan.');
+  }
   try { const r = await ambil(DATA, { signal: AbortSignal.timeout(10000) }); if (!r.ok) throw 0; keg = await r.json(); }
   catch { return teks(503, 'Data kalender sedang tidak bisa dibaca. Coba lagi nanti.'); } // 503: kalender orang tidak dikosongkan
   let isi;
-  if (seksi) {
+  if (pribadi) isi = buatIcs(cariPribadi(d, keg));
+  else if (seksi) {
     const P = cariSeksi(s.match(/.{4}/g), keg), N = [...new Set(P.map((x) => x[1].seksi))];
     isi = buatIcs(P, 'Kegiatan BPK: ' + (N.length && N.length < 4 ? N.join(', ') : 'seksi pilihan saya'));
   } else isi = buatIcs(cari(k.match(/.{10}/g), keg));
   return new Response(req.method === 'HEAD' ? null : isi,
-    { headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'inline; filename="kegiatan-bpk.ics"', 'Cache-Control': 'public, max-age=1800' } });
+    { headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'inline; filename="kegiatan-bpk.ics"', 'Cache-Control': pribadi ? 'no-cache' : 'public, max-age=1800' } });
 }
 if (typeof Deno !== 'undefined') Deno.serve((req) => layani(req));

@@ -84,7 +84,7 @@
     dialogKalender('https://infobpk.my.id/kalender/ics/' + g.join('-').toLowerCase() + '.ics',
       'Semua rapat wajib Anda (' + teks(g) + ') masuk sekaligus.' +
       (sudah ? ' Kalender ini sudah pernah Anda tambahkan dari browser ini. Tidak perlu ditambahkan lagi, kecuali belum muncul atau sudah Anda hapus.' : '') +
-      (kembar ? ' ' + kembar + ' rapat sudah pernah Anda tambahkan satu per satu dan akan muncul dua kali. Hapus dulu yang lama di kalender Anda.' : ''), '',
+      (kembar ? ' ' + kembar + ' rapat sudah ada di kalender pilihan Anda dan akan muncul dua kali. Hapus dulu yang lama.' : ''), '',
       function () { ubahCatat(function (d) { g.forEach(function (k) { if (d.w.indexOf(k) < 0) d.w.push(k); }); d.x = []; }); });
   }
   /* Catatan di browser ini: apa yang sudah ditambahkan ke kalender, supaya tidak dobel. Situs tidak bisa membaca Google Kalender.
@@ -99,7 +99,7 @@
     window.dispatchEvent(new Event('bpk-kalender-ditambah'));
   }
   /* Jendela pilihan kalender untuk satu alamat langganan (rapat wajib, atau kegiatan yang dicentang) */
-  function dialogKalender(url, isi, satu, saat) {
+  function dialogKalender(url, isi, satu, saat, tutup) {
     var wc = url.replace('https:', 'webcal:');
     var d = document.getElementById('wh-kal');
     if (d) d.remove();
@@ -108,14 +108,15 @@
       d.innerHTML = '<h2 id="wh-kj">Tambah ke kalender saya</h2>' +
         '<p>' + esc(isi) + (satu ? '' : ' Kalau jadwal berubah, kalender Anda ikut diperbarui, biasanya dalam 1 hari.') + '</p>' +
         /* satu kegiatan: simpan salinannya, bisa langsung dari HP Android */
-        (satu ? '<a class="whg" target="_blank" rel="noopener" href="' + esc(satu) + '">Simpan kegiatan ini</a><small>Masuk ke Google Kalender, bisa langsung dari HP. Ini salinan, jadi tidak ikut berubah kalau jadwalnya pindah.</small>' : '') +
+        (satu ? '<a class="whg whs" target="_blank" rel="noopener" href="' + esc(satu) + '">Simpan kegiatan ini</a><small>Masuk ke Google Kalender, bisa langsung dari HP. Ini salinan, jadi tidak ikut berubah kalau jadwalnya pindah.</small>' : '') +
         '<a class="whg" target="_blank" rel="noopener" href="https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent('https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(wc)) + '">' + (satu ? 'Google Kalender, ikut diperbarui' : 'Google Kalender') + '</a>' +
         '<small>Buka dari laptop atau komputer, cukup satu kali. Pilih atau masuk ke akun Google Anda, lalu setujui. Sesudah itu rapatnya muncul juga di HP dengan akun Google yang sama.</small>' +
         '<a class="whg" href="' + wc + '">iPhone, iPad, atau Mac</a><small>Memakai aplikasi Kalender Apple. Bisa langsung dari HP.</small>' +
         '<button type="button" class="whg" id="wh-salin">Salin link kalender</button><small>Untuk Google Kalender: Kalender lain, +, Dari URL. Bisa juga untuk Outlook.</small>' +
         '<button type="button" class="whtt" id="wh-kx">Tutup</button>';
       document.body.appendChild(d);
-      if (saat) d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.whg')) setTimeout(saat, 0); });
+      if (saat) d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.whg')) { var el = e.target.closest('.whg'); setTimeout(function () { saat(el.classList.contains('whs')); }, 0); } });
+      if (tutup) d.addEventListener('close', tutup);
       d.querySelector('#wh-kx').addEventListener('click', function () { d.close(); });
       d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
       d.querySelector('#wh-salin').addEventListener('click', function () {

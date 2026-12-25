@@ -125,7 +125,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 </style>
 <div class="wrap">
 <aside class="side" aria-label="Pilih bulan dan saring kegiatan">
-<div class="cari"><button type="button" id="wajib" class="whf" aria-pressed="false" title="Tampilkan hanya rapat yang punya daftar wajib hadir" hidden>Rapat wajib saya</button><input id="q" type="search" placeholder="Cari kegiatan atau tanggal…" title="Cari nama kegiatan, seksi, ruang, atau tanggal (mis. 17 Jan, 17/1, Januari, Senin)" aria-label="Cari"></div>
+<div class="cari"><button type="button" id="wajib" class="whf" aria-pressed="false" title="Tampilkan hanya rapat yang punya daftar wajib hadir" hidden>Rapat wajib saya</button><input id="q" type="search" placeholder="Cari kegiatan atau tanggal…" title="Cari nama kegiatan, seksi, ruang, atau tanggal (mis. 17 Jan, 17/1, Januari, Senin)" aria-label="Cari"><button type="button" class="kals" id="kalS" aria-pressed="false" hidden>Kalender saya</button><button type="button" class="kall" id="kalL" hidden>Kalender belum muncul di Google? Sambungkan lagi</button></div>
 <div class="mon"><h2 class="sl">Tahun &amp; bulan</h2><label class="thn" id="thnL"><span class="sr">Pilih tahun</span><select id="thn" aria-label="Pilih tahun"></select><small id="thnN"></small></label><nav class="months" id="months" aria-label="Pilih bulan"></nav></div>
 
 <style>
@@ -264,11 +264,15 @@ table.kg{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
 .ev .meta span{white-space:nowrap}
 .pl{display:inline-flex;align-items:center;gap:7px;margin-top:7px;min-height:30px;font-size:14px;font-weight:600;cursor:pointer}.pl input{width:19px;height:19px;margin:0;accent-color:var(--red);cursor:pointer}
 .pls{margin:0 0 12px}
+#plP{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:895;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:2px 14px;width:max-content;max-width:min(520px,calc(100vw - 24px));box-sizing:border-box;padding:12px 16px;border-radius:14px;background:#1f6b42;color:#fff;box-shadow:0 8px 26px rgba(0,0,0,.35);font-size:14px;font-weight:600;line-height:1.4}#plP span{flex:1 1 240px}
+#plP button{font:inherit;min-height:36px;border:0;background:none;color:#fff;text-decoration:underline;cursor:pointer;padding:0 2px}#plP button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.kals{display:block;width:100%;min-height:44px;margin:10px 0 0;font:inherit;font-weight:700;font-size:14px;border-radius:999px;border:1.5px solid #1f6b42;background:#fff;color:#1f6b42;cursor:pointer}.kals[aria-pressed=true]{background:#1d1012;border-color:#1d1012;color:#fff}.kals:focus-visible,.kall:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.kall{display:block;margin:6px auto 0;min-height:32px;border:0;background:none;font:inherit;font-size:13px;color:inherit;text-decoration:underline;cursor:pointer}
 .ada{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;margin-top:7px;min-height:30px;font-size:14px;font-weight:600;color:light-dark(#1f6b42,#7fd3a4)}.ada button{font:inherit;font-weight:500;min-height:30px;padding:0 2px;border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer}.ada button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 #plB{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:890;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:8px 8px 8px 16px;border-radius:999px;background:#1d1012;color:#fff;box-shadow:0 8px 26px rgba(0,0,0,.35);font-size:14px;font-weight:700;white-space:nowrap}
 #plB button{font:inherit;min-height:42px;border-radius:999px;cursor:pointer;border:0;padding:0 16px}#plK{background:#1a56b0;color:#fff}#plK:disabled{opacity:.45;cursor:default}#plX{background:none;color:#fff;text-decoration:underline;padding:0 10px!important}
 #plB button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
-@media(max-width:820px){.pl{min-height:38px}#plB{bottom:64px;gap:6px;width:max-content;padding-left:14px;font-size:13.5px}#plB button{flex:none;padding:0 13px}#plK:disabled{display:none}}@media(max-width:350px){#plB{font-size:12.5px;gap:3px;padding-left:12px}#plB button{padding:0 9px!important}}@media print{.pl,.ada,#plB{display:none!important}}
+@media(max-width:820px){.pl{min-height:38px}#plP{bottom:64px}#plB{bottom:64px;gap:6px;width:max-content;padding-left:14px;font-size:13.5px}#plB button{flex:none;padding:0 13px}#plK:disabled{display:none}}@media(max-width:350px){#plB{font-size:12.5px;gap:3px;padding-left:12px}#plB button{padding:0 9px!important}}#plP:has(~#plB:not([hidden])){bottom:84px}@media(max-width:820px){#plP:has(~#plB:not([hidden])){bottom:130px}}@media print{.pl,.ada,.kals,.kall,#plP,#plB{display:none!important}}
 .nojam{color:var(--red);font-weight:700}.ev.nj b,.ev.nj .nojam{color:light-dark(#9e0f1b,#ff8a93)}
 .kg tr.nj td.jm,.kg tr.nj b{color:var(--red)}.kg tr.nj td.jm{font-weight:700}
 .kg tr.nj td,.kg tbody tr.nj:hover td{background:light-dark(#f8c4c9,#4d1a20);color:light-dark(#9e0f1b,#ff8a93)}.kg tr.nj td:first-child{box-shadow:inset 5px 0 0 var(--red)}.kg tr.nj td.no,.kg tr.nj td.jm,.kg tr.nj b{color:light-dark(#9e0f1b,#ff8a93)}
@@ -291,8 +295,10 @@ summary{cursor:pointer;font-weight:600}
 </div>
 
 
+<div id="plP" role="status" hidden><span id="plPT"></span><button type="button" id="plPS">Belum muncul?</button><button type="button" id="plPX" aria-label="Tutup pesan">Tutup</button></div>
 <div id="plB" role="region" aria-label="Kegiatan yang dipilih" hidden><span id="plN" aria-live="polite"></span><button type="button" id="plK">+ Tambah ke kalender</button><button type="button" id="plX">Batal</button></div>
-<script src="wajib-hadir.js?v=202612251330"></script>
+<script src="wajib-hadir.js?v=202612251400"></script>
+<script src="pribadi.js?v=202612251400"></script>
 <script>
 {
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -329,6 +335,7 @@ function cocok(e){
   if($('tempat').value&&e.tempat!==$('tempat').value)return false;
   const q=$('q').value.trim().toLowerCase().replace(/\s+/g,' ');
   if(WJ&&!WH.lolos(e.hadir))return false;
+  if(KS&&!P.ada(e))return false;
   if(q&&!(`${e.nama} ${e.seksi} ${e.bidang} ${e.ruang} ${e.tempat} ${WH.teks(e.hadir)}`.toLowerCase().includes(q))&&!cocokTgl(e,q))return false;
   return true;
 }
@@ -345,33 +352,51 @@ function gkUrl(e){
   return 'https://accounts.google.com/AccountChooser?continue='+encodeURIComponent('https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.nama||'Kegiatan BPK PKK KAJ',dates:e.m==null?`${hr(0)}/${hr(1)}`:`${wk(e.m)}/${wk(akhir)}`,ctz:'Asia/Jakarta',location:[tp,e.ruang].filter(Boolean).join(', '),
     details:`${ket}\n\nJadwal bisa berubah. Cek lagi jadwal terbaru di https://infobpk.my.id/kalender/`}));
 }
-/* Centang beberapa kegiatan -> satu kalender langganan (Edge Function kalender-pilihan, sumber member/fungsi/kalender-pilihan.js).
-   kunciK() harus sama dengan sidik()/hari() di fungsi itu. */
-const KAL_URL='https://tzkwrtjqnqgaowxfomvb.supabase.co/functions/v1/kalender-pilihan?k=',KAL_MAKS=100;
+/* Centang beberapa kegiatan -> kalender pribadi (kalender/pribadi.js); isinya bisa ditambah dan dihapus dari sini. */
+const P=window.BPKPribadi,sidikK=P.sidik;
 const bisaKal=e=>!!e.tgl&&e.tgl>=todayISO;
-const b36=(n,p)=>n.toString(36).padStart(p,'0').slice(-p);
-function sidikK(t){let h=2166136261;for(const c of String(t||'').trim().replace(/\s+/g,' ').toLowerCase())h=Math.imul(h^c.codePointAt(0),16777619)>>>0;return b36(h,4)}
-function kunciK(e){
-  return b36(e.id,3)+sidikK(e.nama)+b36(Math.round((Date.parse(e.tgl+'T00:00:00Z')-Date.UTC(2020,0,1))/864e5),3);
-}
-let AGL=[];
+let AGL=[],KS=false;
 function plSemua(){const n=AGL.filter(e=>PIL.has(e._i)).length,c=$('plS');$('plSW').hidden=!AGL.length;$('plST').textContent=`Pilih semua (${AGL.length})`;c.checked=!!AGL.length&&n===AGL.length;c.indeterminate=n>0&&n<AGL.length;bilah()}
-/* sudah pernah ditambahkan dari browser ini (catatan di wajib-hadir.js) -> tidak ikut lagi */
-let ADA={k:new Set(),s:new Set(),w:[],x:new Set()};
-function bacaAda(){const d=WH.catat?WH.catat():{k:[],s:[],w:[],x:[]};ADA={k:new Set(d.k),s:new Set(d.s),w:d.w,x:new Set(d.x)}}
+/* catatan di wajib-hadir.js: k = disimpan sebagai salinan, w = kalender rapat wajib yang sudah ditambahkan, x = dipilih lagi */
+let ADA={k:new Set(),w:[],x:new Set()};
+function bacaAda(){const d=WH.catat?WH.catat():{k:[],w:[],x:[]};ADA={k:new Set(d.k),w:d.w,x:new Set(d.x)}}
+if(WH.catat&&WH.catat().v!==2)WH.ubahCatat(d=>{d.k=[];d.s=[];d.x=[];d.v=2});   // tanda versi lama (alamat ?k=) tidak dipakai lagi
 bacaAda();
-const kn=e=>kunciK(e).slice(3);
-const sudahAda=e=>{if(!e.tgl||!(ADA.k.size||ADA.s.size||ADA.w.length))return false;const n=kn(e);return ADA.k.has(n)||!ADA.x.has(n)&&(ADA.s.has(sidikK(e.seksi))||(e.hadir||[]).some(h=>ADA.w.includes(h)))};
-WH.hitungAda=g=>DATA.filter(e=>bisaKal(e)&&(e.hadir||[]).some(h=>g.includes(h))&&sudahAda(e)).length;
-function catatTambah(L,S){WH.ubahCatat&&WH.ubahCatat(d=>{const n=L.map(kn),m=new Set(n);d.x=d.x.filter(x=>!m.has(x));if(S)d.s=[...new Set([...d.s,...S])];else d.k=[...new Set([...d.k,...n])]});L.forEach(e=>PIL.delete(e._i));render();bilah()}
+const kn=e=>P.kunci(e).slice(3);
+const adaLain=e=>{if(!e.tgl||!(ADA.k.size||ADA.w.length))return false;const n=kn(e);return ADA.k.has(n)||!ADA.x.has(n)&&(e.hadir||[]).some(h=>ADA.w.includes(h))};
+const sudahAda=e=>P.ada(e)||adaLain(e);
+WH.hitungAda=g=>DATA.filter(e=>bisaKal(e)&&(e.hadir||[]).some(h=>g.includes(h))&&(P.ada(e)||ADA.k.has(kn(e)))).length;
 const pilKal=()=>DATA.filter(e=>PIL.has(e._i)&&bisaKal(e)&&!sudahAda(e));
-/* semua kegiatan seksi yang disaring ikut dicentang -> langganan per seksi (tanpa batas, kegiatan baru ikut masuk) */
-function seksiPenuh(L){if(!SEK.size)return null;const S=DATA.filter(e=>bisaKal(e)&&skp(e).some(x=>SEK.has(x)));return S.length>1&&S.length===L.length&&S.every(e=>PIL.has(e._i))?[...new Set(S.map(e=>sidikK(e.seksi)))].sort():null}
+/* semua kegiatan seksi yang disaring dicentang (atau sudah ada) -> langganan seksi, kegiatan baru ikut masuk */
+function seksiPenuh(L){if(!SEK.size)return null;const S=DATA.filter(e=>bisaKal(e)&&skp(e).some(x=>SEK.has(x)));return S.length>1&&L.every(e=>S.includes(e))&&S.every(e=>PIL.has(e._i)||P.ada(e))&&!S.some(adaLain)?[...new Set(S.map(e=>sidikK(e.seksi)))]:null}
 function bilah(){
-  const L=pilKal(),n=L.length,ada=DATA.filter(e=>PIL.has(e._i)&&bisaKal(e)&&sudahAda(e)).length,lebih=n>KAL_MAKS&&!seksiPenuh(L);$('plB').hidden=!n&&!ada;if(!n&&!ada)return;
-  $('plN').textContent=lebih?`${n} dipilih, maks. ${KAL_MAKS}`:!n?`Sudah ditambahkan`:ada?`${n} baru`:`${n} dipilih`;$('plK').disabled=lebih||!n;
+  const n=pilKal().length,ada=DATA.some(e=>PIL.has(e._i)&&bisaKal(e)&&sudahAda(e));$('plB').hidden=!n&&!ada;if(n)$('plP').hidden=true;
+  $('plN').textContent=!n?'Sudah ditambahkan':ada?`${n} baru`:`${n} dipilih`;$('plK').disabled=!n;
+  const ks=DATA.filter(e=>bisaKal(e)&&P.ada(e)).length,b=$('kalS');b.hidden=!P.tersambung();b.textContent=KS?'Lihat semua kegiatan':`Kalender saya (${ks})`;b.setAttribute('aria-pressed',KS);$('kalL').hidden=!KS;
 }
-const adaHTML=e=>`<div class="ada"><span>✓ Sudah ditambahkan</span><button type="button" data-lagi="${e._i}" aria-label="Pilih lagi ${esc(e.nama||'kegiatan')}">Pilih lagi</button></div>`;
+let plT=0;
+function kabar(t,sambung){$('plPT').textContent=t;$('plPS').hidden=!sambung;$('plP').hidden=false;clearTimeout(plT);plT=setTimeout(()=>{$('plP').hidden=true},12000)}
+function sambungkan(){$('plP').hidden=true;WH.dialogKalender(P.url(),'Sambungkan lagi kalau kalender pilihan Anda belum muncul atau sudah Anda hapus dari Google Kalender.')}
+async function tambahKal(){
+  const L=pilKal();if(!L.length||!WH.dialogKalender)return;
+  const S=seksiPenuh(L),b=$('plK'),t=b.textContent,lama=P.tersambung();b.disabled=true;b.textContent='Menyimpan…';
+  try{await P.tambah(L,S)}catch(x){kabar('Gagal menyimpan. Periksa koneksi internet, lalu coba lagi.');return}
+  finally{b.disabled=false;b.textContent=t}
+  const n=L.length,selesai=()=>{L.forEach(e=>PIL.delete(e._i));render();bilah()};
+  if(lama){selesai();kabar(`${n} kegiatan ditambahkan ke kalender Anda. Biasanya tampil dalam 1 hari.`,true);return}
+  let klik=false;
+  WH.dialogKalender(P.url(),(S?`Semua kegiatan seksi ${[...SEK].join(', ')} (${n}) masuk sekaligus, termasuk kegiatan baru yang ditambahkan nanti.`:n===1?'1 kegiatan yang Anda pilih akan masuk.':`${n} kegiatan yang Anda pilih masuk sekaligus.`)+(n>1?' Nanti isinya bisa Anda tambah atau hapus dari situs ini.':''),n===1?gkUrl(L[0]):'',
+    salinan=>{if(salinan){if(!klik)P.kosongkan().catch(()=>{});WH.ubahCatat(d=>{L.forEach(e=>{const k=kn(e);d.x=d.x.filter(v=>v!==k);if(!d.k.includes(k))d.k.push(k)})})}else{klik=true;P.sambung()}selesai()},
+    ()=>{if(!klik)P.kosongkan().catch(()=>{})});
+}
+async function hapusKal(e,b){
+  b.disabled=true;b.textContent='Menghapus…';
+  try{await P.hapus(e);kabar('Dihapus dari kalender Anda. Biasanya hilang dari Google Kalender dalam 1 hari.')}
+  catch(x){kabar('Gagal menghapus. Periksa koneksi internet, lalu coba lagi.')}
+  PIL.delete(e._i);render();bilah();
+}
+const adaHTML=e=>P.ada(e)?`<div class="ada"><span>✓ Di kalender saya</span><button type="button" data-hapus="${e._i}" aria-label="Hapus ${esc(e.nama||'kegiatan')} dari kalender saya">Hapus</button></div>`
+  :`<div class="ada"><span>✓ ${ADA.k.has(kn(e))?'Sudah disimpan':'Ada di kalender rapat wajib'}</span><button type="button" data-lagi="${e._i}" aria-label="Pilih lagi ${esc(e.nama||'kegiatan')}">Pilih lagi</button></div>`;
 function plHTML(e){return bisaKal(e)?sudahAda(e)?adaHTML(e):`<label class="pl"><input type="checkbox" data-p="${e._i}"${PIL.has(e._i)?' checked':''} aria-label="Pilih ${esc(e.nama||'kegiatan')}">Pilih</label>`:''}
 function evHTML(e){
   const nj=e.m==null;
@@ -510,12 +535,12 @@ $('tbPdf').addEventListener('click',unduhPdf);
 document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('input[data-p]');if(!c)return;const i=+c.dataset.p;c.checked?PIL.add(i):PIL.delete(i);plSemua()});
 $('plS').addEventListener('change',e=>{const on=e.target.checked;AGL.forEach(x=>on?PIL.add(x._i):PIL.delete(x._i));$('agenda').querySelectorAll('input[data-p]').forEach(c=>c.checked=on);plSemua()});
 $('plX').addEventListener('click',()=>{PIL.clear();render();bilah()});
-$('plK').addEventListener('click',()=>{const L=pilKal();if(!L.length||!WH.dialogKalender)return;
-  const S=seksiPenuh(L);if(S){WH.dialogKalender(KAL_URL.replace('?k=','?s=')+S.join(''),`Semua kegiatan seksi ${[...SEK].join(', ')} (${L.length}) masuk sekaligus, termasuk kegiatan baru yang ditambahkan nanti.`,'',()=>catatTambah(L,S));return}
-  if(L.length>KAL_MAKS)return;
-  WH.dialogKalender(KAL_URL+L.map(kunciK).join(''),L.length===1?'1 kegiatan yang Anda pilih akan masuk.':`${L.length} kegiatan yang Anda pilih masuk sekaligus.`,L.length===1?gkUrl(L[0]):'',()=>catatTambah(L))});
+$('plK').addEventListener('click',tambahKal);
+$('plPX').addEventListener('click',()=>{$('plP').hidden=true});$('plPS').addEventListener('click',sambungkan);$('kalL').addEventListener('click',sambungkan);
+$('kalS').addEventListener('click',()=>{KS=!KS;render();bilah();if(innerWidth<=820)atas()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hapus]');if(b)hapusKal(DATA[+b.dataset.hapus],b)});
 window.addEventListener('bpk-kalender-ditambah',()=>{bacaAda();if(DATA.length){render();bilah()}});
-window.addEventListener('storage',e=>{if(e.key==='bpk-kalender-ditambah'){bacaAda();render();bilah()}});
+window.addEventListener('storage',e=>{if(e.key==='bpk-kalender-ditambah'||e.key===P.NAMA){bacaAda();P.segarkan();render();bilah()}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lagi]');if(!b)return;const x=DATA[+b.dataset.lagi],n=kn(x);WH.ubahCatat(d=>{d.k=d.k.filter(v=>v!==n);if(!d.x.includes(n))d.x.push(n)});PIL.add(x._i);render();bilah()});
 $('tbBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(+g.slice(0,4)!==TH){TH=+g.slice(0,4);isiBulan()}bulan=+g.slice(5,7)-1;pilih=g;tb=false;render();atas()});
 $('tahun').addEventListener('click',e=>{const b=e.target.closest('button.mini');if(!b)return;const d=e.target.closest('[data-d]');bulan=+b.dataset.m;pilih=d?d.dataset.d:null;render();atas()});
@@ -543,11 +568,11 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  $('seksiX').addEventListener('click',()=>{SEK.clear();$('seksiL').querySelectorAll('input').forEach(c=>c.checked=false);seksiLabel();render()});
  document.addEventListener('click',e=>{if(!P.hidden&&!e.target.closest('#seksiW'))buka(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.hidden){buka(false);B.focus()}});}
-document.addEventListener('click',e=>{if(e.target.id==='semua'){pilih=null;render()}if(e.target.id==='hapus'){sel.clear();WJ=false;$('wajib').setAttribute('aria-pressed','false');$('chips').classList.remove('aktif');isiSeksi();$('q').value='';SEK.clear();isiSeksi();$('tempat').value='';[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed','false'));render()}});
+document.addEventListener('click',e=>{if(e.target.id==='semua'){pilih=null;render()}if(e.target.id==='hapus'){sel.clear();WJ=false;KS=false;$('wajib').setAttribute('aria-pressed','false');$('chips').classList.remove('aktif');isiSeksi();$('q').value='';SEK.clear();isiSeksi();$('tempat').value='';[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed','false'));render()}});
 WH.pasangTombol($('wajib'));$('wajib').hidden=!WH.bolehTombol();
 $('wajib').addEventListener('click',function(){WJ=!WJ;this.setAttribute('aria-pressed',WJ);render()});
 fetch('kegiatan.json').then(r=>r.json()).then(d=>{
-  DATA=d;DATA.forEach((e,i)=>e._i=i);siapSeksi(DATA);bangunFilter();
+  DATA=d;DATA.forEach((e,i)=>e._i=i);P.muat(DATA);bilah();siapSeksi(DATA);bangunFilter();
   bulan=-1;
   const q=new URLSearchParams(location.search).get('tgl');
   if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)&&thnAda().includes(+q.slice(0,4))){TH=+q.slice(0,4);isiBulan();bulan=+q.slice(5,7)-1;pilih=q}

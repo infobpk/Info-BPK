@@ -152,11 +152,13 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - **Tombol "+ Tambah ke kalender saya"** (25 Des 2026): di bawah tombol Rapat wajib saya saat saringannya aktif (Kalender & Versi Harian, dari
   `wajib-hadir.js` `bukaKalender()`). Kalender langganan `kalender/ics/<kelompok>.ics` dibuat `kalender/buat_ics.py`, dijalankan otomatis oleh
   `saring_umum.py`: **push juga folder `kalender/ics/` setiap data kalender diperbarui.** Nama file ics jangan diganti (sudah dilanggan orang).
-- **Centang beberapa kegiatan** (25 Des 2026): kotak "Pilih" di agenda + kotak centang tabel (`PIL`, sama dengan pilihan PDF) → bilah bawah `#plB` →
-  `WH.dialogKalender()` dengan alamat Edge Function **kalender-pilihan** (proyek InfoBPKPKKKAJ, verify_jwt=false; sumber `member/fungsi/kalender-pilihan.js`,
-  tanpa database, hanya membaca `kegiatan.json` publik). Maks. 100 kegiatan (`?k=`); kalau semua kegiatan seksi yang disaring dicentang: `?s=` per seksi, tanpa batas. `kunciK()` di halaman harus sama dengan fungsi; JANGAN ubah bentuk kunci (sudah dilanggan orang).
-- **Cegah dobel** (25 Des 2026): begitu orang mengeklik pilihan di jendela kalender, kegiatannya dicatat di localStorage `bpk-kalender-ditambah`
-  (`BPKHadir.catat()/ubahCatat()`), tampil "✓ Sudah ditambahkan" dan tidak ikut ditambahkan lagi; "Pilih lagi" membuka kembali. Hanya per browser: situs tidak bisa membaca Google Kalender.
+- **Kalender pribadi** (25 Des 2026, `kalender/pribadi.js` + SQL `member/kalender-pribadi.sql`): kotak "Pilih" (agenda) / kotak centang tabel (`PIL`, sama dengan pilihan PDF) →
+  bilah `#plB` → disimpan ke tabel `kalender_pribadi` lewat RPC `kalender_simpan(kunci, isi)`; tiap browser punya satu alamat kalender tetap
+  `functions/v1/kalender-pilihan?p=<kode>` (Edge Function, verify_jwt=false, sumber `member/fungsi/kalender-pilihan.js`; `?k=`/`?s=` = bentuk lama, tetap dilayani).
+  Kegiatan yang sudah masuk tampil "✓ Di kalender saya" + **Hapus**; tombol hijau **Kalender saya (n)** menyaring daftar. Isi: k = kegiatan (kunci 10 huruf), s = seksi penuh,
+  x = dihapus dari seksi. `sidik()/kunci()/cari()` harus sama di halaman dan fungsi; JANGAN ubah bentuk kunci (sudah dilanggan orang).
+  Kunci pengubah hanya ada di localStorage `bpk-kalender-pribadi`; database hanya menyimpan sidiknya, tanpa data pribadi. Data browser terhapus = tidak bisa mengubah lagi.
+- **Catatan lain anti-dobel**: localStorage `bpk-kalender-ditambah` (`BPKHadir.catat()`): k = "Simpan kegiatan ini" (salinan), w = kelompok kalender rapat wajib yang sudah ditambahkan.
 - **Akses "Kalender"** (Kordek & Seksi, 22 Des 2026): akun tanpa `koordinator/harian/fkpp/admin` tetapi `wajib_hadir` terisi. Diterima login
   di `nav.js`, hanya memakai halaman umum + tanda wajib hadir; data bernomor HP tetap ditolak Supabase (`punya_akses`). Perubahan kelompok
   baru terlihat setelah login ulang. Menu akun kiri bawah (Ganti kata sandi, Keluar) di Beranda dan `kalender/` dari `nav.js` `pasangAkun()`.
