@@ -147,6 +147,11 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   label kelompoknya merah, titik tanggalnya dilingkari merah; tombol saring hanya menampilkan rapat akun itu.
   Isian: akun PD/Komunitas/Kategorial/Perduki = KOORDINATOR. Rangkap: Marcella St. Theresia Pagi = KORDEK+KOORDINATOR, Perduki Chapter
   Selatan 1 = HARIAN+KOORDINATOR, Keluarga Kasih Yesus = SEKSI+KOORDINATOR (Kordek Timur = Laurentius Prajogi, bukan Patricya Mok/St. Gabriel); Tim FKPP & admin kosong (keputusan pengguna). Akun baru: isi kolom ini juga.
+- **Tombol "+ Google Kalender"** (25 Des 2026): di tiap kegiatan `kalender/index.html` (agenda & tabel), fungsi `gkUrl()`/`gkHTML()`. Tautan formulir acara
+  Google Kalender yang sudah terisi (zona Asia/Jakarta); salinan, tidak ikut berubah kalau jadwal berubah. Tanpa tanggal pasti atau sudah lewat: tanpa tombol. Belum ada di Versi Harian.
+- **Tombol "+ Tambah ke kalender saya"** (25 Des 2026): di bawah tombol Rapat wajib saya saat saringannya aktif (Kalender & Versi Harian, dari
+  `wajib-hadir.js` `bukaKalender()`). Kalender langganan `kalender/ics/<kelompok>.ics` dibuat `kalender/buat_ics.py`, dijalankan otomatis oleh
+  `saring_umum.py`: **push juga folder `kalender/ics/` setiap data kalender diperbarui.** Nama file ics jangan diganti (sudah dilanggan orang).
 - **Akses "Kalender"** (Kordek & Seksi, 22 Des 2026): akun tanpa `koordinator/harian/fkpp/admin` tetapi `wajib_hadir` terisi. Diterima login
   di `nav.js`, hanya memakai halaman umum + tanda wajib hadir; data bernomor HP tetap ditolak Supabase (`punya_akses`). Perubahan kelompok
   baru terlihat setelah login ulang. Menu akun kiri bawah (Ganti kata sandi, Keluar) di Beranda dan `kalender/` dari `nav.js` `pasangAkun()`.

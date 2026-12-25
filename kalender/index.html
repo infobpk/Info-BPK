@@ -262,6 +262,9 @@ table.kg{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
 .ev b{display:block;font-weight:600;line-height:1.35}
 .ev .meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
 .ev .meta span{white-space:nowrap}
+.gk{display:flex;width:fit-content;align-items:center;margin-top:7px;padding:0 11px;min-height:30px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:light-dark(#1a56b0,#9cc0ff);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.gk:hover{border-color:currentColor;text-decoration:underline}.gk:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+@media(max-width:820px){.gk{min-height:38px;padding:0 14px}}@media print{.gk{display:none}}
 .nojam{color:var(--red);font-weight:700}.ev.nj b,.ev.nj .nojam{color:light-dark(#9e0f1b,#ff8a93)}
 .kg tr.nj td.jm,.kg tr.nj b{color:var(--red)}.kg tr.nj td.jm{font-weight:700}
 .kg tr.nj td,.kg tbody tr.nj:hover td{background:light-dark(#f8c4c9,#4d1a20);color:light-dark(#9e0f1b,#ff8a93)}.kg tr.nj td:first-child{box-shadow:inset 5px 0 0 var(--red)}.kg tr.nj td.no,.kg tr.nj td.jm,.kg tr.nj b{color:light-dark(#9e0f1b,#ff8a93)}
@@ -283,7 +286,7 @@ summary{cursor:pointer;font-weight:600}
 </div>
 
 
-<script src="wajib-hadir.js?v=202612221735"></script>
+<script src="wajib-hadir.js?v=202612251100"></script>
 <script>
 {
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -323,9 +326,22 @@ function cocok(e){
   if(q&&!(`${e.nama} ${e.seksi} ${e.bidang} ${e.ruang} ${e.tempat} ${WH.teks(e.hadir)}`.toLowerCase().includes(q))&&!cocokTgl(e,q))return false;
   return true;
 }
+/* Tombol "+ Google Kalender": membuka formulir acara Google Kalender yang sudah terisi (salinan, tidak ikut berubah).
+   Tanpa tanggal pasti atau sudah lewat: tanpa tombol. Jam tidak terbaca: acara sepanjang hari. */
+function gkUrl(e){
+  const p2=n=>String(n).padStart(2,'0'),[y,mo,d]=e.tgl.split('-').map(Number);
+  const hr=n=>{const t=new Date(Date.UTC(y,mo-1,d+n));return `${t.getUTCFullYear()}${p2(t.getUTCMonth()+1)}${p2(t.getUTCDate())}`};
+  const wk=m=>`${hr(Math.floor(m/1440))}T${p2(Math.floor(m%1440/60))}${p2(m%60)}00`;
+  const akhir=e.s!=null&&e.s>e.m?e.s:e.m+60;
+  const tp=/^to be/i.test(e.tempat||'')?'':(e.tempat||'');
+  const ket=[e.bidang&&`Bidang: ${nmB(e.bidang)}`,e.seksi&&`Seksi: ${e.seksi}`,e.hadir&&e.hadir.length&&`Wajib hadir: ${WH.teks(e.hadir)}`,e.m==null&&`Jam: ${e.jam||'belum diisi'}`].filter(Boolean).join('\n');
+  return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.nama||'Kegiatan BPK PKK KAJ',dates:e.m==null?`${hr(0)}/${hr(1)}`:`${wk(e.m)}/${wk(akhir)}`,ctz:'Asia/Jakarta',location:[tp,e.ruang].filter(Boolean).join(', '),
+    details:`${ket}\n\nJadwal bisa berubah. Cek lagi jadwal terbaru di https://infobpk.my.id/kalender/`});
+}
+function gkHTML(e){return !e.tgl||e.tgl<todayISO?'':`<a class="gk" href="${esc(gkUrl(e))}" target="_blank" rel="noopener" aria-label="Tambahkan ${esc(e.nama||'kegiatan')} ke Google Kalender" title="Simpan kegiatan ini ke Google Kalender Anda">+ Google Kalender</a>`}
 function evHTML(e){
   const nj=e.m==null;
-  return `<div class="ev${nj?' nj':''}" style="--c:${warna(e.bidang)}"><b>${esc(e.nama||'(tanpa nama)')}</b><div class="meta">${nj?`<span class="nojam">${e.jam?esc(e.jam)+' (jam tidak terbaca)':'Jam belum diisi'}</span>`:`<span>${esc(e.jam.replace('-','–'))}</span>`}<span>${esc(e.seksi||e.bidang)}</span>${e.tempat?`<span>${esc(e.tempat)}</span>`:''}${e.ruang?`<span>${esc(e.ruang)}</span>`:''}</div>${WH.html(e.hadir)}</div>`;
+  return `<div class="ev${nj?' nj':''}" style="--c:${warna(e.bidang)}"><b>${esc(e.nama||'(tanpa nama)')}</b><div class="meta">${nj?`<span class="nojam">${e.jam?esc(e.jam)+' (jam tidak terbaca)':'Jam belum diisi'}</span>`:`<span>${esc(e.jam.replace('-','–'))}</span>`}<span>${esc(e.seksi||e.bidang)}</span>${e.tempat?`<span>${esc(e.tempat)}</span>`:''}${e.ruang?`<span>${esc(e.ruang)}</span>`:''}</div>${WH.html(e.hadir)}${gkHTML(e)}</div>`;
 }
 function renderTahun(){
   const byDay={};DATA.forEach(e=>{if(e.tgl&&cocok(e))(byDay[e.tgl]=byDay[e.tgl]||[]).push(e)});
@@ -381,7 +397,7 @@ function renderTb(){
   $('tbHint').textContent=`${L.length.toLocaleString('id-ID')} kegiatan${fil?' yang cocok dengan saringan':''}${tanpa?`, termasuk ${tanpa} tanpa tanggal pasti di bagian akhir`:''}. Klik tanggal untuk membukanya di kalender. Centang kegiatan untuk mengunduh PDF hanya kegiatan itu.`;
   TBL=L;queueMicrotask(pdfInfo);
   $('tbBody').innerHTML=L.length?L.map((e,i)=>{const dt=e.tgl?new Date(e.tgl+'T00:00'):null,dp=PIL.has(e._i);
-    return `<tr class="${e.m==null?'nj':''}${dp?' dp':''}"><td class="pk" data-l="Pilih"><input type="checkbox" data-i="${e._i}"${dp?' checked':''} aria-label="Pilih ${esc(e.nama||'kegiatan')}"></td><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${e.m==null?(e.jam?esc(e.jam)+' (tidak terbaca)':'Belum diisi'):esc(e.jam)}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan"><b>${esc(e.nama||'–')}</b>${WH.html(e.hadir)}</td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td></tr>`}).join(''):'<tr><td colspan="9" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
+    return `<tr class="${e.m==null?'nj':''}${dp?' dp':''}"><td class="pk" data-l="Pilih"><input type="checkbox" data-i="${e._i}"${dp?' checked':''} aria-label="Pilih ${esc(e.nama||'kegiatan')}"></td><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${e.m==null?(e.jam?esc(e.jam)+' (tidak terbaca)':'Belum diisi'):esc(e.jam)}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan"><b>${esc(e.nama||'–')}</b>${WH.html(e.hadir)}${gkHTML(e)}</td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td></tr>`}).join(''):'<tr><td colspan="9" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
 }
 function pdfInfo(){
   const n=TBL.filter(e=>PIL.has(e._i)).length;

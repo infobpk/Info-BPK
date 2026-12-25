@@ -64,6 +64,9 @@ def main(argv):
     print(f"Kalender umum: {len(sisa)} kegiatan ({dibuang} disembunyikan, daftar berisi {len(tutup)}).")
     if cocok:
         print(f"Catatan: {cocok} entri daftar tidak ditemukan di data (wajar kalau data ini sudah pernah disaring; kalau baru dibuat ulang, cek apakah tanggal/namanya berubah).")
+    import buat_ics  # kalender langganan rapat wajib ikut diperbarui
+    print('Kalender langganan rapat wajib:')
+    buat_ics.main()
     return 0
 
 

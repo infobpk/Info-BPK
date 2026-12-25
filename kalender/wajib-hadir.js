@@ -57,10 +57,16 @@
     /* saat aktif teksnya "Lihat semua kegiatan"; nama saringan tetap di data-nama (dipakai PDF) */
     var nama = b.textContent, judul = b.title;
     b.setAttribute('data-nama', nama);
+    /* tombol "Tambah ke kalender saya": tampil saat daftar rapat wajib dibuka */
+    var k = document.createElement('button');
+    k.type = 'button'; k.className = 'whkal'; k.textContent = '+ Tambah ke kalender saya'; k.hidden = true;
+    k.addEventListener('click', bukaKalender);
+    b.insertAdjacentElement('afterend', k);
     new MutationObserver(function () {
       var on = b.getAttribute('aria-pressed') === 'true';
       b.textContent = on ? 'Lihat semua kegiatan' : nama;
       b.title = on ? 'Tampilkan lagi semua kegiatan' : judul;
+      k.hidden = !on;
     }).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] });
   }
   /* kalender umum: tombol hanya untuk akun Koordinator, Harian, Admin dan Kordek/Seksi (akses Kalender) yang sedang login (bukan pengunjung / Tim FKPP) */
@@ -70,6 +76,31 @@
       var a = JSON.parse(localStorage.getItem('bpk-member-akses') || 'null');
       return !!(a && (a.admin || a.harian || (a.koordinator && !a.fkpp) || (!a.koordinator && Array.isArray(a.wajib) && a.wajib.length)));
     } catch (e) { return false; }
+  }
+  /* Kalender langganan: kalender/ics/<kelompok>.ics (dibuat buat_ics.py). Admin: semua kelompok. */
+  function bukaKalender() {
+    var g = SAYA.length ? SAYA : URUT;
+    var url = 'https://infobpk.my.id/kalender/ics/' + g.join('-').toLowerCase() + '.ics', wc = url.replace('https:', 'webcal:');
+    var d = document.getElementById('wh-kal');
+    if (!d) {
+      d = document.createElement('dialog'); d.id = 'wh-kal'; d.setAttribute('aria-labelledby', 'wh-kj');
+      d.innerHTML = '<h2 id="wh-kj">Tambah ke kalender saya</h2>' +
+        '<p>Semua rapat wajib Anda (' + esc(teks(g)) + ') masuk sekaligus. Kalau jadwal berubah, kalender Anda ikut diperbarui, biasanya dalam 1 hari.</p>' +
+        '<a class="whg" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(wc) + '">Google Kalender</a>' +
+        '<small>Buka dari laptop atau komputer, cukup satu kali. Sesudah itu rapatnya muncul juga di HP dengan akun Google yang sama.</small>' +
+        '<a class="whg" href="' + wc + '">iPhone, iPad, atau Mac</a><small>Memakai aplikasi Kalender Apple. Bisa langsung dari HP.</small>' +
+        '<button type="button" class="whg" id="wh-salin">Salin link kalender</button><small>Untuk Google Kalender: Kalender lain, +, Dari URL. Bisa juga untuk Outlook.</small>' +
+        '<button type="button" class="whtt" id="wh-kx">Tutup</button>';
+      document.body.appendChild(d);
+      d.querySelector('#wh-kx').addEventListener('click', function () { d.close(); });
+      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+      d.querySelector('#wh-salin').addEventListener('click', function () {
+        var t = this, ok = function () { t.textContent = 'Link sudah disalin'; setTimeout(function () { t.textContent = 'Salin link kalender'; }, 2500); };
+        var manual = function () { window.prompt('Salin link ini:', url); };
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, manual); else manual();
+      });
+    }
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   }
   function teks(h) { return (h || []).map(function (k) { return NAMA[k] || k; }).join(', '); }
 
@@ -138,7 +169,14 @@
     '#wh-dlg .whb{padding:4px 18px 18px}#wh-dlg h3{font-size:14px;margin:14px 0 4px;color:#7a1020;text-transform:uppercase;letter-spacing:.03em}' +
     '#wh-dlg ol{margin:0;padding-left:22px}#wh-dlg li{padding:4px 0;border-bottom:1px solid #f3ece0}' +
     '#wh-dlg .whn{display:block;font-weight:700}#wh-dlg .whj{display:block;font-size:13px;color:#6b5a5d}' +
-    '@media print{.wh .whk{border:0;background:none;padding:0 4px 0 0}}';
+    '.whkal{display:block;width:100%;min-height:44px;margin:0 0 10px;font:inherit;font-weight:700;font-size:14px;border-radius:999px;border:1.5px solid #1a56b0;background:#fff;color:#1a56b0;cursor:pointer}' +
+    '.whkal[hidden]{display:none}.whkal:hover{background:#eaf1fd}.whkal:focus-visible,#wh-kal .whg:focus-visible{outline:3px solid #c9a227;outline-offset:2px}' +
+    '#wh-kal{width:min(420px,92vw);box-sizing:border-box;max-height:90vh;overflow:auto;padding:20px;border:1px solid #e5d9c3;border-radius:16px;background:#fff;color:#1d1416}' +
+    '#wh-kal::backdrop{background:rgba(0,0,0,.45)}#wh-kal h2{margin:0 0 6px;font-size:20px}#wh-kal p{margin:0 0 14px;font-size:15px;line-height:1.45}' +
+    '#wh-kal .whg{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:46px;font:inherit;font-weight:700;font-size:15px;border:1.5px solid #1a56b0;border-radius:10px;background:#fff;color:#1a56b0;text-decoration:none;cursor:pointer}' +
+    '#wh-kal a.whg:first-of-type{background:#1a56b0;color:#fff}#wh-kal small{display:block;margin:5px 2px 14px;font-size:13px;line-height:1.4;color:#6b5a5d}' +
+    '#wh-kal .whtt{display:block;margin:0 auto;font:inherit;font-weight:700;min-height:40px;padding:0 20px;border:0;background:none;color:#1d1416;cursor:pointer}' +
+    '@media print{.whkal{display:none}.wh .whk{border:0;background:none;padding:0 4px 0 0}}';
   document.head.appendChild(css);
 
   window.BPKHadir = { urai: urai, html: html, teks: teks, buka: buka, NAMA: NAMA, saya: function () { return SAYA.slice(); }, wajibSaya: wajibSaya, cls: cls, lolos: lolos, pasangTombol: pasangTombol, bolehTombol: bolehTombol };
