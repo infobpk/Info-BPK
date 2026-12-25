@@ -155,6 +155,8 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - **Centang beberapa kegiatan** (25 Des 2026): kotak "Pilih" di agenda + kotak centang tabel (`PIL`, sama dengan pilihan PDF) → bilah bawah `#plB` →
   `WH.dialogKalender()` dengan alamat Edge Function **kalender-pilihan** (proyek InfoBPKPKKKAJ, verify_jwt=false; sumber `member/fungsi/kalender-pilihan.js`,
   tanpa database, hanya membaca `kegiatan.json` publik). Maks. 100 kegiatan (`?k=`); kalau semua kegiatan seksi yang disaring dicentang: `?s=` per seksi, tanpa batas. `kunciK()` di halaman harus sama dengan fungsi; JANGAN ubah bentuk kunci (sudah dilanggan orang).
+- **Cegah dobel** (25 Des 2026): begitu orang mengeklik pilihan di jendela kalender, kegiatannya dicatat di localStorage `bpk-kalender-ditambah`
+  (`BPKHadir.catat()/ubahCatat()`), tampil "✓ Sudah ditambahkan" dan tidak ikut ditambahkan lagi; "Pilih lagi" membuka kembali. Hanya per browser: situs tidak bisa membaca Google Kalender.
 - **Akses "Kalender"** (Kordek & Seksi, 22 Des 2026): akun tanpa `koordinator/harian/fkpp/admin` tetapi `wajib_hadir` terisi. Diterima login
   di `nav.js`, hanya memakai halaman umum + tanda wajib hadir; data bernomor HP tetap ditolak Supabase (`punya_akses`). Perubahan kelompok
   baru terlihat setelah login ulang. Menu akun kiri bawah (Ganti kata sandi, Keluar) di Beranda dan `kalender/` dari `nav.js` `pasangAkun()`.

@@ -80,11 +80,26 @@
   /* Kalender langganan: kalender/ics/<kelompok>.ics (dibuat buat_ics.py). Admin: semua kelompok. */
   function bukaKalender() {
     var g = SAYA.length ? SAYA : URUT;
+    var c = catat(), sudah = g.every(function (k) { return c.w.indexOf(k) >= 0; }), kembar = sudah || !API.hitungAda ? 0 : API.hitungAda(g);
     dialogKalender('https://infobpk.my.id/kalender/ics/' + g.join('-').toLowerCase() + '.ics',
-      'Semua rapat wajib Anda (' + teks(g) + ') masuk sekaligus.');
+      'Semua rapat wajib Anda (' + teks(g) + ') masuk sekaligus.' +
+      (sudah ? ' Kalender ini sudah pernah Anda tambahkan dari browser ini. Tidak perlu ditambahkan lagi, kecuali belum muncul atau sudah Anda hapus.' : '') +
+      (kembar ? ' ' + kembar + ' rapat sudah pernah Anda tambahkan satu per satu dan akan muncul dua kali. Hapus dulu yang lama di kalender Anda.' : ''), '',
+      function () { ubahCatat(function (d) { g.forEach(function (k) { if (d.w.indexOf(k) < 0) d.w.push(k); }); d.x = []; }); });
+  }
+  /* Catatan di browser ini: apa yang sudah ditambahkan ke kalender, supaya tidak dobel. Situs tidak bisa membaca Google Kalender.
+     k = kegiatan (sidik nama + tanggal), s = seksi penuh, w = kelompok rapat wajib, x = dipilih lagi oleh orangnya */
+  var CATAT = 'bpk-kalender-ditambah';
+  function catat() {
+    var d = {}; try { d = JSON.parse(localStorage.getItem(CATAT) || '{}') || {}; } catch (e) { }
+    ['k', 's', 'w', 'x'].forEach(function (n) { if (!Array.isArray(d[n])) d[n] = []; }); return d;
+  }
+  function ubahCatat(f) {
+    var d = catat(); f(d); try { localStorage.setItem(CATAT, JSON.stringify(d)); } catch (e) { }
+    window.dispatchEvent(new Event('bpk-kalender-ditambah'));
   }
   /* Jendela pilihan kalender untuk satu alamat langganan (rapat wajib, atau kegiatan yang dicentang) */
-  function dialogKalender(url, isi, satu) {
+  function dialogKalender(url, isi, satu, saat) {
     var wc = url.replace('https:', 'webcal:');
     var d = document.getElementById('wh-kal');
     if (d) d.remove();
@@ -100,6 +115,7 @@
         '<button type="button" class="whg" id="wh-salin">Salin link kalender</button><small>Untuk Google Kalender: Kalender lain, +, Dari URL. Bisa juga untuk Outlook.</small>' +
         '<button type="button" class="whtt" id="wh-kx">Tutup</button>';
       document.body.appendChild(d);
+      if (saat) d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.whg')) setTimeout(saat, 0); });
       d.querySelector('#wh-kx').addEventListener('click', function () { d.close(); });
       d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
       d.querySelector('#wh-salin').addEventListener('click', function () {
@@ -187,5 +203,5 @@
     '@media print{.whkal{display:none}.wh .whk{border:0;background:none;padding:0 4px 0 0}}';
   document.head.appendChild(css);
 
-  window.BPKHadir = { urai: urai, html: html, teks: teks, buka: buka, NAMA: NAMA, saya: function () { return SAYA.slice(); }, wajibSaya: wajibSaya, cls: cls, lolos: lolos, pasangTombol: pasangTombol, bolehTombol: bolehTombol, dialogKalender: dialogKalender };
+  var API = window.BPKHadir = { catat: catat, ubahCatat: ubahCatat, urai: urai, html: html, teks: teks, buka: buka, NAMA: NAMA, saya: function () { return SAYA.slice(); }, wajibSaya: wajibSaya, cls: cls, lolos: lolos, pasangTombol: pasangTombol, bolehTombol: bolehTombol, dialogKalender: dialogKalender };
 })();
