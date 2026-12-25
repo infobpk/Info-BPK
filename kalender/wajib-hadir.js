@@ -84,15 +84,17 @@
       'Semua rapat wajib Anda (' + teks(g) + ') masuk sekaligus.');
   }
   /* Jendela pilihan kalender untuk satu alamat langganan (rapat wajib, atau kegiatan yang dicentang) */
-  function dialogKalender(url, isi) {
+  function dialogKalender(url, isi, satu) {
     var wc = url.replace('https:', 'webcal:');
     var d = document.getElementById('wh-kal');
     if (d) d.remove();
     {
       d = document.createElement('dialog'); d.id = 'wh-kal'; d.setAttribute('aria-labelledby', 'wh-kj');
       d.innerHTML = '<h2 id="wh-kj">Tambah ke kalender saya</h2>' +
-        '<p>' + esc(isi) + ' Kalau jadwal berubah, kalender Anda ikut diperbarui, biasanya dalam 1 hari.</p>' +
-        '<a class="whg" target="_blank" rel="noopener" href="https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent('https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(wc)) + '">Google Kalender</a>' +
+        '<p>' + esc(isi) + (satu ? '' : ' Kalau jadwal berubah, kalender Anda ikut diperbarui, biasanya dalam 1 hari.') + '</p>' +
+        /* satu kegiatan: simpan salinannya, bisa langsung dari HP Android */
+        (satu ? '<a class="whg" target="_blank" rel="noopener" href="' + esc(satu) + '">Simpan kegiatan ini</a><small>Masuk ke Google Kalender, bisa langsung dari HP. Ini salinan, jadi tidak ikut berubah kalau jadwalnya pindah.</small>' : '') +
+        '<a class="whg" target="_blank" rel="noopener" href="https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent('https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(wc)) + '">' + (satu ? 'Google Kalender, ikut diperbarui' : 'Google Kalender') + '</a>' +
         '<small>Buka dari laptop atau komputer, cukup satu kali. Pilih atau masuk ke akun Google Anda, lalu setujui. Sesudah itu rapatnya muncul juga di HP dengan akun Google yang sama.</small>' +
         '<a class="whg" href="' + wc + '">iPhone, iPad, atau Mac</a><small>Memakai aplikasi Kalender Apple. Bisa langsung dari HP.</small>' +
         '<button type="button" class="whg" id="wh-salin">Salin link kalender</button><small>Untuk Google Kalender: Kalender lain, +, Dari URL. Bisa juga untuk Outlook.</small>' +
