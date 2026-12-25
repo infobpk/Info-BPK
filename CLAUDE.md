@@ -158,6 +158,8 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   Kegiatan yang sudah masuk tampil "✓ Di kalender saya" + **Hapus**; tombol hijau **Kalender saya (n)** menyaring daftar. Isi: k = kegiatan (kunci 10 huruf), s = seksi penuh,
   x = dihapus dari seksi. `sidik()/kunci()/cari()` harus sama di halaman dan fungsi; JANGAN ubah bentuk kunci (sudah dilanggan orang).
   Kunci pengubah hanya ada di localStorage `bpk-kalender-pribadi`; database hanya menyimpan sidiknya, tanpa data pribadi. Data browser terhapus = tidak bisa mengubah lagi.
+  **Versi Harian** punya fitur yang sama (25 Des 2026, ditulis di `member/sumber/harian-artifact.html`): hanya kegiatan yang ada di `kalender/kegiatan.json` (`_pub`, dicocokkan
+  id+tanggal+nama) yang bisa masuk kalender; kegiatan internal tidak punya kotak "Pilih" di agenda, di tabel kotaknya hanya untuk Cetak PDF. Ubah kode centang di kalender umum = ubah juga di sini.
 - **Catatan lain anti-dobel**: localStorage `bpk-kalender-ditambah` (`BPKHadir.catat()`): k = "Simpan kegiatan ini" (salinan), w = kelompok kalender rapat wajib yang sudah ditambahkan.
 - **Akses "Kalender"** (Kordek & Seksi, 22 Des 2026): akun tanpa `koordinator/harian/fkpp/admin` tetapi `wajib_hadir` terisi. Diterima login
   di `nav.js`, hanya memakai halaman umum + tanda wajib hadir; data bernomor HP tetap ditolak Supabase (`punya_akses`). Perubahan kelompok
