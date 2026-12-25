@@ -547,7 +547,8 @@ function gkUrl(e){
     details:`${ket}\n\nJadwal bisa berubah. Cek lagi jadwal terbaru di https://infobpk.my.id/kalender/`}));
 }
 /* Centang beberapa kegiatan -> kalender pribadi (kalender/pribadi.js), sama seperti di Kalender umum (kalender/index.html).
-   Kalender itu dibaca dari kalender/kegiatan.json, jadi hanya kegiatan yang ada di Kalender umum (_pub) yang bisa masuk; kegiatan internal tidak. */
+   Kalender itu dibaca dari kalender/kegiatan.json, jadi hanya kegiatan yang ada di Kalender umum (_pub) yang bisa masuk.
+   Kegiatan internal (bisaInt) disimpan satu per satu sebagai salinan langsung ke Google Kalender orang itu, tidak lewat alamat kalender. */
 const nmBd=b=>bids({bidang:b}).map(x=>x==='SEKRETARIAT BPK'?'Sekretariat BPK':x==='YCCR'?'YCCR':x.charAt(0)+x.slice(1).toLowerCase()).join(' & ');
 const P0=window.BPKPribadi,sidikK=P0.sidik,P=Object.assign({},P0,{ada:e=>!!e._pub&&P0.ada(e)}),PIL=new Set();
 let PUB=null;
@@ -555,6 +556,7 @@ const pk=e=>[e.id,e.tgl,nz(e.nama)].join('|');
 function tandaiPub(){DATA.forEach((e,i)=>{e._i=i;e._pub=!!(PUB&&PUB.has(pk(e)))});P.muat(DATA.filter(e=>e._pub))}
 fetch('../../kalender/kegiatan.json').then(r=>r.json()).then(d=>{PUB=new Set(d.map(pk));if(DATA.length){tandaiPub();render();bilah()}}).catch(()=>{});
 const bisaKal=e=>!!e._pub&&e.tgl>=todayISO;
+const bisaInt=e=>!!PUB&&!e._pub&&!!e.tgl&&e.tgl>=todayISO,bisaP=e=>bisaKal(e)||bisaInt(e);
 let AGL=[],KS=false;
 function plSemua(){const n=AGL.filter(e=>PIL.has(e._i)).length,c=$('plS');$('plSW').hidden=$('plH').hidden=!AGL.length;$('plST').textContent=`Pilih semua (${AGL.length})`;c.checked=!!AGL.length&&n===AGL.length;c.indeterminate=n>0&&n<AGL.length;bilah()}
 /* catatan di wajib-hadir.js: k = disimpan sebagai salinan, w = kalender rapat wajib yang sudah ditambahkan, x = dipilih lagi */
@@ -563,14 +565,14 @@ function bacaAda(){const d=WH.catat?WH.catat():{k:[],w:[],x:[]};ADA={k:new Set(d
 if(WH.catat&&WH.catat().v!==2)WH.ubahCatat(d=>{d.k=[];d.s=[];d.x=[];d.v=2});   // tanda versi lama (alamat ?k=) tidak dipakai lagi
 bacaAda();
 const kn=e=>P.kunci(e).slice(3);
-const adaLain=e=>{if(!e.tgl||!(ADA.k.size||ADA.w.length))return false;const n=kn(e);return ADA.k.has(n)||!ADA.x.has(n)&&(e.hadir||[]).some(h=>ADA.w.includes(h))};
+const adaLain=e=>{if(!e.tgl||!(ADA.k.size||ADA.w.length))return false;const n=kn(e);return ADA.k.has(n)||e._pub&&!ADA.x.has(n)&&(e.hadir||[]).some(h=>ADA.w.includes(h))};
 const sudahAda=e=>P.ada(e)||adaLain(e);
 WH.hitungAda=g=>DATA.filter(e=>bisaKal(e)&&(e.hadir||[]).some(h=>g.includes(h))&&(P.ada(e)||ADA.k.has(kn(e)))).length;
-const pilKal=()=>DATA.filter(e=>PIL.has(e._i)&&bisaKal(e)&&!sudahAda(e));
+const pilKal=()=>DATA.filter(e=>PIL.has(e._i)&&bisaKal(e)&&!sudahAda(e)),pilInt=()=>DATA.filter(e=>PIL.has(e._i)&&bisaInt(e)&&!sudahAda(e));
 /* semua kegiatan seksi yang disaring dicentang (atau sudah ada) -> langganan seksi, kegiatan baru ikut masuk */
 function seksiPenuh(L){const v=$('seksi').value;if(!v)return null;const S=DATA.filter(e=>bisaKal(e)&&skp(e).includes(v));return S.length>1&&L.every(e=>S.includes(e))&&S.every(e=>PIL.has(e._i)||P.ada(e))&&!S.some(adaLain)?[...new Set(S.map(e=>sidikK(e.seksi)))]:null}
 function bilah(){
-  const n=pilKal().length,ada=DATA.some(e=>PIL.has(e._i)&&bisaKal(e)&&sudahAda(e));$('plB').hidden=!n&&!ada;if(n)$('plP').hidden=true;
+  const n=pilKal().length+pilInt().length,ada=DATA.some(e=>PIL.has(e._i)&&bisaP(e)&&sudahAda(e));$('plB').hidden=!n&&!ada;if(n)$('plP').hidden=true;
   $('plN').textContent=!n?'Sudah ditambahkan':ada?`${n} baru`:`${n} dipilih`;$('plK').disabled=!n;
   const ks=DATA.filter(e=>bisaKal(e)&&P.ada(e)).length,b=$('kalS');b.hidden=!P.tersambung();b.textContent=KS?'Lihat semua kegiatan':`Kalender saya (${ks})`;b.setAttribute('aria-pressed',KS);$('kalL').hidden=!KS;
 }
@@ -578,16 +580,31 @@ let plT=0;
 function kabar(t,sambung){$('plPT').textContent=t;$('plPS').hidden=!sambung;$('plP').hidden=false;clearTimeout(plT);plT=setTimeout(()=>{$('plP').hidden=true},12000)}
 function sambungkan(){$('plP').hidden=true;WH.dialogKalender(P.url(),'Sambungkan lagi kalau kalender pilihan Anda belum muncul atau sudah Anda hapus dari Google Kalender.')}
 async function tambahKal(){
-  const L=pilKal();if(!L.length||!WH.dialogKalender)return;
+  const L=pilKal();if(!L.length){simpanInt();return}if(!WH.dialogKalender)return;
   const S=seksiPenuh(L),b=$('plK'),t=b.textContent,lama=P.tersambung();b.disabled=true;b.textContent='Menyimpan…';
   try{await P.tambah(L,S)}catch(x){kabar('Gagal menyimpan. Periksa koneksi internet, lalu coba lagi.');return}
   finally{b.disabled=false;b.textContent=t}
   const n=L.length,selesai=()=>{L.forEach(e=>PIL.delete(e._i));render();bilah()};
-  if(lama){selesai();kabar(`${n} kegiatan ditambahkan ke kalender Anda. Biasanya tampil dalam 1 hari.`,true);return}
+  if(lama){selesai();kabar(`${n} kegiatan ditambahkan ke kalender Anda. Biasanya tampil dalam 1 hari.`,true);simpanInt();return}
   let klik=false;
   WH.dialogKalender(P.url(),(S?`Semua kegiatan seksi ${$('seksi').value} (${n}) masuk sekaligus, termasuk kegiatan baru yang ditambahkan nanti.`:n===1?'1 kegiatan yang Anda pilih akan masuk.':`${n} kegiatan yang Anda pilih masuk sekaligus.`)+(n>1?' Nanti isinya bisa Anda tambah atau hapus dari situs ini.':''),n===1?gkUrl(L[0]):'',
     salinan=>{if(salinan){if(!klik)P.kosongkan().catch(()=>{});WH.ubahCatat(d=>{L.forEach(e=>{const k=kn(e);d.x=d.x.filter(v=>v!==k);if(!d.k.includes(k))d.k.push(k)})})}else{klik=true;P.sambung()}selesai()},
     ()=>{if(!klik)P.kosongkan().catch(()=>{})});
+}
+/* Kegiatan internal: salinan per kegiatan, lewat formulir acara Google Kalender yang sudah terisi */
+function simpanInt(){
+  const L=pilInt();if(!L.length)return;
+  let d=$('wh-kal');if(d)d.remove();
+  d=document.createElement('dialog');d.id='wh-kal';d.setAttribute('aria-labelledby','wh-kj');
+  d.innerHTML=`<h2 id="wh-kj">Simpan kegiatan internal</h2><p>${L.length>1?`${L.length} kegiatan ini tidak tampil`:'Kegiatan ini tidak tampil'} di kalender umum, jadi disimpan ${L.length>1?'satu per satu ':''}ke Google Kalender Anda sendiri. Klik, lalu tekan Simpan di Google Kalender.</p>`+
+    L.map(e=>`<a class="whg" target="_blank" rel="noopener" data-int="${e._i}" href="${esc(gkUrl(e).replace(encodeURIComponent(encodeURIComponent('/kalender/')),encodeURIComponent(encodeURIComponent('/member/harian/'))))}">${esc(e.nama||'Kegiatan')}</a><small>${esc(`${HARI[new Date(e.tgl+'T00:00').getDay()]}, ${+e.tgl.slice(8)} ${BLN[+e.tgl.slice(5,7)-1]} ${e.tgl.slice(0,4)}${e.jam?', '+e.jam:''}`)}</small>`).join('')+
+    '<small>Ini salinan, jadi tidak ikut berubah kalau jadwalnya pindah.</small><button type="button" class="whtt" id="wh-kx">Tutup</button>';
+  document.body.appendChild(d);
+  d.addEventListener('click',ev=>{
+    if(ev.target===d||ev.target.id==='wh-kx'){d.close();return}
+    const a=ev.target.closest('[data-int]');if(!a)return;const e=DATA[+a.dataset.int];if(!e||a.dataset.ok)return;
+    setTimeout(()=>{a.dataset.ok=1;a.textContent='✓ '+a.textContent;const k=kn(e);PIL.delete(e._i);WH.ubahCatat(c=>{c.x=c.x.filter(v=>v!==k);if(!c.k.includes(k))c.k.push(k)})},0)});
+  if(d.showModal)d.showModal();else d.setAttribute('open','');
 }
 async function hapusKal(e,b){
   b.disabled=true;b.textContent='Menghapus…';
@@ -597,7 +614,7 @@ async function hapusKal(e,b){
 }
 const adaHTML=e=>P.ada(e)?`<div class="ada"><span>✓ Di kalender saya</span><button type="button" data-hapus="${e._i}" aria-label="Hapus ${esc(e.nama||'kegiatan')} dari kalender saya">Hapus</button></div>`
   :`<div class="ada"><span>✓ ${ADA.k.has(kn(e))?'Sudah disimpan':'Ada di kalender rapat wajib'}</span><button type="button" data-lagi="${e._i}" aria-label="Pilih lagi ${esc(e.nama||'kegiatan')}">Pilih lagi</button></div>`;
-function plHTML(e){return bisaKal(e)&&!cek?sudahAda(e)?adaHTML(e):`<label class="pl"><input type="checkbox" data-p="${e._i}"${PIL.has(e._i)?' checked':''} aria-label="Pilih ${esc(e.nama||'kegiatan')}">Pilih</label>`:''}
+function plHTML(e){return bisaP(e)&&!cek?sudahAda(e)?adaHTML(e):`<label class="pl"><input type="checkbox" data-p="${e._i}"${PIL.has(e._i)?' checked':''} aria-label="Pilih ${esc(e.nama||'kegiatan')}">Pilih</label>`:''}
 function evHTML(e,f){
   const mj=f&&f.ovs.has(e),mr=f&&e.ruang&&f.rooms.has(nz(e.ruang));
   return `<div class="ev" style="--c:${warna(e.bidang)}"><b>${esc(e.nama||'(tanpa nama)')}</b><div class="meta">${e.jam?`<span${mj?' class="merah"':''}>${esc(e.jam.replace('-','–'))}</span>`:(f?'<span class="merah">Jam kosong</span>':'')}<span>${esc(e.seksi||e.bidang)}</span>${e.tempat?`<span>${esc(e.tempat)}</span>`:''}${e.ruang?`<span${mr?' class="merah"':''}>${esc(e.ruang)}</span>`:''}${e.c?`<span class="biaya">${rp(e.c)}</span>`:''}${f?waLink(e):''}</div>${WH.html(e.hadir)}${plHTML(e)}</div>`;
@@ -655,7 +672,7 @@ function renderTb(){
   const nmB=b=>b?bids({bidang:b}).map(x=>x==='SEKRETARIAT BPK'?'Sekretariat BPK':x==='YCCR'?'YCCR':x.charAt(0)+x.slice(1).toLowerCase()).join(' & '):'–';
   $('tbBody').innerHTML=L.length?L.map((e,i)=>{const dt=e.tgl?new Date(e.tgl+'T00:00'):null;
     const id=idK(e),td=TANDA.has(id),ks=[PC.has(e)&&'pc',PIL.has(e._i)&&'dp',CANAP&&'klik',TBSEL===id&&'tsel'].filter(Boolean).join(' ');
-    return `<tr data-id="${esc(id)}"${ks?` class="${ks}"`:''}${CANAP?' tabindex="0"':''}><td class="pk" data-l="Pilih"><input type="checkbox" data-i="${e._i}"${PIL.has(e._i)?' checked':''} aria-label="Pilih ${esc(e.nama||'kegiatan')}"></td><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${esc(e.jam||'–')}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan">${td?'<span class="tdf">⚑ Perlu dicek</span>':''}<b>${esc(e.nama||'–')}</b>${WH.html(e.hadir)}${bisaKal(e)&&sudahAda(e)?adaHTML(e):''}</td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td><td data-l="Dibuat oleh">${siapa(e)||'–'}</td><td class="r" data-l="Biaya">${e.c?rp(e.c):'–'}</td></tr>`+(CANAP&&TBSEL===id?`<tr class="tbact"><td colspan="11" data-l=""><div class="tdb"><button class="tdy${td?' hps':''}" type="button" data-td="${esc(id)}" data-on="${td?0:1}">${td?'✓ Selesai dicek (hapus tanda)':'⚑ Tandai perlu dicek'}</button><button class="reset" type="button" data-tdx>Batal</button></div></td></tr>`:'')}).join(''):'<tr><td colspan="11" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
+    return `<tr data-id="${esc(id)}"${ks?` class="${ks}"`:''}${CANAP?' tabindex="0"':''}><td class="pk" data-l="Pilih"><input type="checkbox" data-i="${e._i}"${PIL.has(e._i)?' checked':''} aria-label="Pilih ${esc(e.nama||'kegiatan')}"></td><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${esc(e.jam||'–')}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan">${td?'<span class="tdf">⚑ Perlu dicek</span>':''}<b>${esc(e.nama||'–')}</b>${WH.html(e.hadir)}${bisaP(e)&&sudahAda(e)?adaHTML(e):''}</td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td><td data-l="Dibuat oleh">${siapa(e)||'–'}</td><td class="r" data-l="Biaya">${e.c?rp(e.c):'–'}</td></tr>`+(CANAP&&TBSEL===id?`<tr class="tbact"><td colspan="11" data-l=""><div class="tdb"><button class="tdy${td?' hps':''}" type="button" data-td="${esc(id)}" data-on="${td?0:1}">${td?'✓ Selesai dicek (hapus tanda)':'⚑ Tandai perlu dicek'}</button><button class="reset" type="button" data-tdx>Batal</button></div></td></tr>`:'')}).join(''):'<tr><td colspan="11" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
   $('tbFoot').innerHTML=L.length?`<tr><td colspan="10" data-l="">Total biaya</td><td class="r" data-l="Total biaya">${rp(tot)}</td></tr>`:'';
   TBC={L,PC,nmB};pdfInfo();
 }
@@ -724,7 +741,7 @@ function render(){
   $('agTitle').textContent=pilih&&pilih.startsWith(prefix)?`${HARI[new Date(pilih+'T00:00').getDay()]}, ${+pilih.slice(8)} ${BLN[m]}`:`Agenda ${BLN[m]}`;
   const total=tampil.reduce((s,k)=>s+(byDay[k]||[]).length,0),tbiaya=tampil.reduce((s,k)=>s+(byDay[k]||[]).reduce((a,e)=>a+(e.c||0),0),0),bt=` Total biaya <b>${rp(tbiaya)}</b>.`;
   $('agHint').innerHTML=pilih&&pilih.startsWith(prefix)?`${total} kegiatan.${bt} <button class="reset" id="semua">Lihat sebulan</button>`:`${total} kegiatan di ${tampil.filter(k=>byDay[k]).length} hari.${bt} Klik tanggal untuk melihat satu hari.`;
-  AGL=tampil.flatMap(k=>byDay[k]||[]).filter(e=>bisaKal(e)&&!sudahAda(e));plSemua();
+  AGL=tampil.flatMap(k=>byDay[k]||[]).filter(e=>bisaP(e)&&!sudahAda(e));plSemua();
   $('agenda').innerHTML=tampil.length&&(total||tampil.some(k=>LIBUR[k]))?tampil.map(k=>{const dt=new Date(k+'T00:00');const ev=(byDay[k]||[]).sort((a,b)=>(a.m??9999)-(b.m??9999));const lb=LIBUR[k];return ev.length||lb?`<div class="day"><div><div class="big">${dt.getDate()}</div><div class="wd">${HARI[dt.getDay()]}</div></div><div>${lb?`<div class="libur${lb[1]?' cb':''}">${lb[1]?'Cuti bersama: ':''}${esc(lb[0])}</div>`:''}${CEKD[k]&&ev.length?`<div class="cekline${CEKD[k].kind.has('ruang')?' r':''}">⚠ Perlu dicek: ${esc(CEKD[k].note)}</div>`:''}${ev.map(e=>evHTML(e,CEKD[k])).join('')}</div></div>`:''}).join(''):`<div class="empty">Tidak ada kegiatan yang cocok.<br><button class="reset" id="hapus">Hapus semua saringan</button></div>`;
   const lain=DATA.filter(e=>!e.tgl&&cocok(e));
   $('lainSum').textContent=`Kegiatan tanpa tanggal pasti (${lain.length})`;
