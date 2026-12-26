@@ -191,6 +191,21 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - Tombol 12 bulan di samping/atas kalender diganti dropdown `<select id="months">` di sebelah pilihan tahun (permintaan pengguna): "Semua bulan (n)" = -1,
   lalu "Januari (n)" dst. Juga menyaring Tabel (`TBB`) dan Rangkuman (`RKB`). Sama di `kalender/index.html` dan Versi Harian (`member/sumber/harian-artifact.html`).
 
+## Laporan PDPKK (26 Des 2026)
+
+- **Formulir** `laporan/` (login koordinator) dan **halaman ADM laporan** `member/laporan/` (lihat, unduh Excel, ID koordinator, tunjuk ADM).
+  Sengaja tidak ada di menu situs dan `noindex`. Kode bersama: `laporan/laporan.js` (daftar PD `DEK`, tanggal `PLENO`, susunan bagian `SEC`,
+  pembuat Excel lewat ExcelJS sesuai format asli). Kalau `laporan.js` berubah, naikkan `?v=` di kedua halaman.
+- **SQL** `member/laporan.sql` (aman diulang): tabel `laporan_pd` (isi laporan) dan `laporan_akun` (satu ID = satu PD), kolom `member.laporan` (ADM laporan).
+  Koordinator hanya bisa mengirim untuk PD-nya (`boleh_kirim`), setelah sandi awal diganti (`sandi_pd_diganti` membandingkan hash).
+  Hanya ADM laporan & admin situs yang membaca. Kirim ulang = baris baru; ADM menampilkan yang terbaru per PD.
+- ID dibuat admin situs di `member/laporan/` (satu per satu atau tempel dari Excel). ID Area Member yang sudah ada: kosongkan sandi = dihubungkan.
+  Jangan minta kata sandi di chat dan jangan simpan daftar ID/sandi di repo.
+- **Kalau Struktur diperbarui** (nama PD, koordinator, jadwal), perbarui juga `DEK` di `laporan.js` dari `struktur/index.html` (`[nama + ", " + paroki, koordinator, jadwal]`,
+  tanpa OMPKK & PD Kampus, keputusan pengguna). Kalau **nama/paroki/dekenat** PD berubah, kolom `dek`/`nama` di `laporan_akun` harus ikut diubah
+  (harus sama persis), kalau tidak PD itu tidak bisa masuk. Jadwal pleno kecil baru: ubah `PLENO` (4 tanggal per tahun).
+- Bulan kegiatan: "sudah terlaksana" = bulan pleno + 2 bulan sebelumnya; "rencana" = 3 bulan sesudahnya; sebulan penuh (keputusan pengguna).
+
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
 
 - **Formulir Persetujuan Data Pewarta & Pengajar**: repo `infobpk/Persetujuan-FKPMFKPP` (sejak 19 Des 2026 ada dua):

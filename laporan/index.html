@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Formulir laporan PDPKK</title>
+<meta name="description" content="Formulir laporan PDPKK untuk PD, Komunitas, Kategorial, dan Perduki.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Formulir laporan PDPKK"><meta property="og:description" content="Laporan PD, Komunitas, Kategorial, dan Perduki untuk pleno kecil BPK PKK KAJ."><meta property="og:image" content="https://infobpk.my.id/pratinjau.jpg?v=1">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1012);--ink:light-dark(#16090c,#fff5f3);--soft:light-dark(#faeeec,#2b191c);--mute:light-dark(#4d3439,#dcc6c8);--line:light-dark(#8d666b,#9b767b);--red:#9d1526;--act:light-dark(#9d1526,#ff9d9f);--field:light-dark(#fff,#1b1012)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1100px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2{font-weight:800;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:26px}p{margin:0;max-width:68ch}
+button{font:700 16px/1.2 Archivo,Arial,sans-serif;min-height:44px;padding:10px 18px;border-radius:6px;border:1.5px solid var(--act);background:none;color:var(--act);cursor:pointer}
+button.p{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid #e8a33d;outline-offset:2px}
+label{display:block;font-weight:700;font-size:15px;line-height:1.35}
+input,textarea,select{display:block;width:100%;margin-top:4px;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:5px;background:var(--field);color:var(--ink);font:500 16px/1.4 Archivo,Arial,sans-serif}
+textarea{resize:vertical}::placeholder{color:var(--mute);opacity:.85}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;align-items:end}
+@media(min-width:520px) and (max-width:959px){.g:has(>label:nth-last-child(4)){grid-template-columns:1fr 1fr}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}.bad{border:2px solid var(--act)}
+.ko{margin-top:16px;font-size:20px;font-weight:800}#fm{margin-top:4px}
+.msg{font-weight:700;color:var(--act)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff;padding-top:30px}header h1{font-size:clamp(32px,5vw,44px)}header p{margin:8px 0 28px}
+</style>
+<header><div class="w"><h1>Laporan PDPKK</h1>
+<p>Masuk dengan ID PD Anda, isi bagian yang ada kegiatannya saja, lalu tekan Kirim laporan. Isian tersimpan otomatis di perangkat ini.</p>
+</div></header>
+<style>
+section{padding-block:28px}section:nth-of-type(even){background:var(--soft)}section h2+p{margin-top:4px;color:var(--mute)}section .g{margin-top:16px}
+.row{border:0;border-top:1px solid var(--line);margin:16px 0 0;padding:12px 0 0}.row .top{display:flex;justify-content:space-between;align-items:center}.row .top b{font-size:18px}.row .g{margin-top:4px}
+.row .x{border:0;padding-inline:8px;text-decoration:underline;font-weight:700}.row .wide{grid-column:1/-1}
+.add{margin-top:16px}
+</style>
+<main id="masuk"><section><div class="w"><h2>Pilih PD Anda</h2><div class="g">
+<label>Dekenat / Komunitas / Kategorial / Perduki<select id="l-dek"></select></label>
+<label>Nama PD / Komunitas / Kategorial / Perduki<select id="l-nama"></select></label></div>
+<p class="ko" id="l-ko" aria-live="polite" hidden></p>
+<form id="fm" hidden><div class="g"><label>ID<input id="l-id" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label>Kata sandi<input id="l-sandi" type="password" autocomplete="current-password"></label></div>
+<div class="bar" style="margin-top:16px"><button class="p" id="login">Masuk</button></div></form>
+<p class="msg" id="m-login" role="status" style="margin-top:12px"></p></div></section></main>
+<main id="sandi" hidden><section><div class="w"><h2>Ganti kata sandi</h2><p id="s-ket"></p>
+<form id="fs"><input id="s-id" autocomplete="username" hidden><div class="g"><label>Kata sandi baru (minimal 6 karakter)<input id="s-1" type="password" autocomplete="new-password"></label><label>Ulangi kata sandi baru<input id="s-2" type="password" autocomplete="new-password"></label></div>
+<div class="bar" style="margin-top:16px"><button class="p" id="s-ok">Simpan kata sandi</button><button type="button" id="s-batal">Batal</button></div></form>
+<p class="msg" id="m-sandi" role="status" style="margin-top:12px"></p></div></section></main>
+<main id="isi" hidden>
+<section><div class="w"><h2 id="i-nama"></h2><p id="i-dek"></p><p class="ko" id="i-ko"></p><label id="i-kol" hidden style="margin-top:14px">Nama koordinator<input id="f-pelapor" data-f="pelapor"></label>
+<div class="bar" style="margin-top:14px"><button id="g-sandi">Ganti kata sandi</button><button id="keluar">Keluar</button></div>
+<div class="g"><label>Tanggal pleno kecil<select id="f-pleno" data-f="pleno"></select></label></div></div></section>
+<div id="secs" style="display:contents"></div>
+<section><div class="w"><h2>Masukan, usulan, keluhan, kendala, pertanyaan</h2><div class="g"><label>Tulis di sini<textarea id="f-masukan" data-f="masukan" rows="5"></textarea></label></div></div></section>
+<section><div class="w"><h2>Kirim laporan</h2><p>Laporan langsung masuk ke halaman ADM BPK PKK KAJ.</p>
+<div class="bar" style="margin-top:16px"><button class="p" id="send">Kirim laporan</button><button id="xl">Unduh Excel</button><button id="reset">Kosongkan formulir</button></div>
+<p class="msg" id="m-isi" role="status" style="margin-top:12px"></p>
+<div id="sure" class="bar" hidden style="margin-top:8px"><span>Semua isian akan dihapus.</span><button class="p" id="yes">Ya, kosongkan</button><button id="no">Batal</button></div>
+</div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script src="../member/config.js?v=202612231705"></script>
+<script src="laporan.js?v=1"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const FK=['pelapor','masukan'];
+let KEY='',AKUN=null;
+const blank=()=>({f:{},t:Object.fromEntries(SEC.map(s=>[s.id,[{}]]))});
+let S=blank();
+const save=()=>{if(KEY)try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+/* 3 bulan penuh: sampai bulan pleno kecil, atau sesudahnya untuk rencana */
+const p2=n=>String(n).padStart(2,'0');
+function span(s){const m=/^(\d+)-(\d+)-(\d+)$/.exec(S.f.pleno||'');if(!m)return[];const[y,b]=m.slice(1).map(Number),o=[];
+ for(let k=s.v?-1:2,e=k-3;k>e;k--){const a=new Date(y,b-1-k,1),n=new Date(y,b-k,0).getDate();o.push({m:a.getFullYear()+'-'+p2(a.getMonth()+1),t:a.toLocaleDateString('id-ID',{month:'long',year:'numeric'}),a:1,z:n})}return o}
+const isT=s=>s.c[0][2]=='tgl';
+const okTgl=(s,r)=>span(s).some(x=>x.m==r.m&&+r.d>=x.a&&+r.d<=x.z);
+function tglField(s,i,c){const r=S.t[s.id][i],q=span(s),x=q.find(x=>x.m==r.m),id=`${s.id}-${i}-`,at=k=>`data-s="${s.id}" data-i="${i}" data-k="${k}"`,op=(v,l,on)=>`<option value="${v}"${on?' selected':''}>${esc(l)}</option>`;
+ return `<label>Bulan kegiatan<select id="${id}m" ${at('m')} ${q.length?'':'disabled'}>${op('',!q.length?'Pilih tanggal pleno kecil dulu':r.w&&!r.m?'Pilih bulan (tadinya: '+r.w+')':'Pilih bulan')}${q.map(y=>op(y.m,y.t,y==x)).join('')}</select></label><label>Tanggal kegiatan<select id="${id}d" ${at('d')} ${x?'':'disabled'}>${op('',x?'Pilih tanggal':'Pilih bulan dulu')}${x?Array.from({length:x.z-x.a+1},(_,k)=>x.a+k).map(d=>op(d,new Date(...x.m.split('-').map((v,j)=>v-j),d).toLocaleDateString('id-ID',{weekday:'long',day:'numeric'}),d==r.d)).join(''):''}</select></label>`}
+function field(s,i,c,wide){if(c[2]=='tgl')return tglField(s,i,c);const id=`${s.id}-${i}-${c[0]}`,v=esc(S.t[s.id][i][c[0]]),a=`id="${id}" data-s="${s.id}" data-i="${i}" data-k="${c[0]}"`;
+ return `<label class="${wide?'wide':''}">${esc(c[1])}${c[2]=='+'?`<textarea rows="3" ${a}>${v}</textarea>`:`<input ${a} value="${v}" ${c[2]=='#'?'inputmode="numeric"':''} placeholder="${c[0]=='w'?s.e:''}">`}</label>`}
+function draw(s){$('b-'+s.id).innerHTML=S.t[s.id].map((r,i)=>`<fieldset class="row">${s.id=='a5'?'':`<div class="top"><b>No. ${i+1}</b><button class="x" data-del="${s.id}" data-i="${i}" aria-label="Hapus no. ${i+1}, ${esc(s.t)}">Hapus</button></div>`}<div class="g">${s.o?[...s.o].map(k=>k=='n'?field(s,i,['n',s.k,''],1):field(s,i,s.c.find(c=>c[0]==k))).join(''):field(s,i,['n',s.k,''],1)+s.c.map(c=>field(s,i,c)).join('')}</div></fieldset>`).join('')}
+const opts=(id,first,a,v)=>{$(id).innerHTML=`<option value="">${first}</option>`+a.map(([x,l])=>`<option value="${esc(x)}">${esc(l||x)}</option>`).join('');$(id).value=v||'';if($(id).selectedIndex<0)$(id).value=''};
+const members=()=>DEK.find(x=>x[0]==S.f.dek)?.[1]||[];
+function idf(){S.f.dek=AKUN.dek;S.f.nama=AKUN.nama;const ko=members().find(m=>m[0]==AKUN.nama)?.[1];if(ko)S.f.pelapor=ko;
+ $('i-nama').textContent=AKUN.nama;$('i-dek').textContent=AKUN.dek;$('i-ko').textContent=ko?'Koordinator: '+ko:'';$('i-kol').hidden=!!ko;
+ opts('f-pleno','Pilih',PLENO.map((d,i)=>[d,`Ke-${i+1}: ${tgl(d)}`]),S.f.pleno);S.f.pleno=$('f-pleno').value}
+/* nama dan hari persekutuan doa ikut identitas */
+function grow(ganti){const a=S.t.a5||[],r={...(a.find(x=>x.n&&x.n==S.f.nama)||a[0])};delete r.q;if(ganti||r.n!=S.f.nama||!r.p)r.p=members().find(m=>m[0]==S.f.nama)?.[2]||(ganti?'':r.p||'');r.n=S.f.nama||'';S.t.a5=[r];if(ganti)draw(SEC.find(s=>s.id=='a5'))}
+function fill(){idf();grow();for(const k of FK)$('f-'+k).value=S.f[k]||'';SEC.forEach(draw)}
+function check(){document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));const bad=['pelapor','pleno'].filter(k=>!one(S.f[k])).map(k=>$('f-'+k));
+ for(const s of SEC)if(s.id!='a5')S.t[s.id].forEach((r,i)=>{if(!one(r.n)&&Object.values(r).some(one))bad.push($(`${s.id}-${i}-n`));if(isT(s)&&Object.values(r).some(one)&&!okTgl(s,r))bad.push($(`${s.id}-${i}-${span(s).some(x=>x.m==r.m)?'d':'m'}`))});
+ if(!bad.length&&!SEC.some(s=>s.id=='a5'?['w','h','l'].some(k=>one(S.t.a5[0][k])):rows(S.t,s.id).length)&&!one(S.f.masukan)){$('m-isi').textContent='Belum ada kegiatan atau masukan yang diisi.';return false}
+ if(!bad.length)return true;bad.forEach(e=>e.classList.add('bad'));(bad.find(e=>!e.disabled)||bad[0]).focus();$('m-isi').textContent=`Lengkapi ${bad.length} kolom yang bergaris merah.`;return false}
+
+document.addEventListener('input',e=>{const x=e.target,d=x.dataset;if(d.f){S.f[d.f]=x.value;}else if(d.s){const r=S.t[d.s][d.i],q=SEC.find(s=>s.id==d.s);r[d.k]=x.value;if(d.k=='m'||d.k=='d'){if(d.k=='m'&&!okTgl(q,r))r.d='';r.w=okTgl(q,r)?tgl(r.m+'-'+p2(r.d)):'';if(d.k=='m'){draw(q);$(x.id).focus()}}}else return;if(d.f=='pleno')SEC.filter(isT).forEach(draw);save()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.add){S.t[d.add].push({});draw(SEC.find(s=>s.id==d.add));$(`${d.add}-${S.t[d.add].length-1}-${isT(SEC.find(s=>s.id==d.add))&&S.f.pleno?'m':'n'}`).focus();save()}
+ if(d.del){const a=S.t[d.del],i=+d.i,old=a.splice(i,1)[0];if(!a.length)a.push({});draw(SEC.find(s=>s.id==d.del));save();
+  const u=$('u-'+d.del);if(Object.values(old).some(one)){u.hidden=false;u.onclick=()=>{if(a.length==1&&!Object.values(a[0]).some(one))a.pop();a.splice(i,0,old);draw(SEC.find(s=>s.id==d.del));u.hidden=true;save()}}}});
+$('secs').innerHTML=SEC.map(s=>`<section><div class="w"><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p><div id="b-${s.id}"></div>${s.id=='a5'?'':`<div class="bar add"><button data-add="${s.id}">Tambah baris</button><button id="u-${s.id}" hidden>Batalkan hapus</button></div>`}</div></section>`).join('');
+document.head.insertAdjacentHTML('beforeend','<style>#secs section:nth-child(odd){background:var(--soft)}#secs section:nth-child(even){background:var(--bg)}#secs~section:nth-of-type(2){background:var(--bg)}#secs~section:nth-of-type(3){background:var(--soft)}</style>');
+const CFG=window.BPK_SUPABASE||{};
+$('send').onclick=async()=>{if(!check())return;const b=$('send'),m=$('m-isi'),{dek,nama,pelapor,pleno,masukan}=S.f,t={};
+ for(const s of SEC){const q=rows(S.t,s.id).map(r=>Object.fromEntries(['n',...s.c.map(c=>c[0])].filter(k=>one(r[k])).map(k=>[k,String(r[k]).trim()])));if(q.length)t[s.id]=q}
+ b.disabled=true;m.textContent='Mengirim…';const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
+ try{const{error}=await sb.from('laporan_pd').insert({dek,nama,pelapor:pelapor.trim(),pleno,isi:{t,masukan:(masukan||'').trim()}}).abortSignal(ac.signal);
+  if(error)throw error;m.textContent='Laporan terkirim ke ADM pukul '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+'. Kalau ada yang perlu diperbaiki, ubah isiannya lalu kirim lagi.'}
+ catch(e){m.textContent=e.code=='42501'||/row-level|JWT/i.test(e.message||'')?'Laporan ditolak. ID Anda mungkin dinonaktifkan atau perlu masuk ulang. Tekan Keluar, masuk lagi, atau hubungi ADM. Isian Anda masih tersimpan.':'Laporan belum terkirim. Periksa internet lalu tekan Kirim laporan lagi. Isian Anda masih tersimpan.'}
+ finally{clearTimeout(tm);b.disabled=false}};
+$('xl').onclick=()=>check()&&give(satu({...S.f,isi:{t:S.t,masukan:S.f.masukan}}),`Laporan ${S.f.dek} ${S.f.nama}`,$('m-isi'));
+$('reset').onclick=()=>$('sure').hidden=false;$('no').onclick=()=>$('sure').hidden=true;
+$('yes').onclick=()=>{S=blank();$('sure').hidden=true;$('m-isi').textContent='Formulir sudah kosong.';fill();save()};
+/* masuk: pilih PD, koordinator muncul, lalu ID dan kata sandi */
+const lihat=v=>{for(const x of['masuk','sandi','isi'])$(x).hidden=x!=v;scrollTo(0,0)},ml=$('m-login'),ms=$('m-sandi');
+const sb=window.supabase?.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY,{auth:{storageKey:'laporan-pd-auth',persistSession:true,autoRefreshToken:true}});
+const galat=e=>{const t=e?.message||'';return /invalid login/i.test(t)?'ID atau kata sandi salah.':/rate limit|too many/i.test(t)?'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.':/different from the old|same.*password/i.test(t)?'Kata sandi baru harus berbeda dari yang lama.':/at least|weak/i.test(t)?'Kata sandi terlalu lemah. Pakai minimal 6 karakter yang sulit ditebak.':/fetch|network/i.test(t)?'Tidak bisa terhubung. Periksa internet lalu coba lagi.':t||'Terjadi kesalahan. Coba lagi.'};
+const daftar=()=>DEK.find(x=>x[0]==$('l-dek').value)?.[1]||[];
+opts('l-dek','Pilih',DEK.map(x=>[x[0]]));opts('l-nama','Pilih dekenat atau kelompok dulu',[]);$('l-nama').disabled=true;
+const ko=()=>{const x=daftar().find(m=>m[0]==$('l-nama').value);$('l-ko').hidden=$('fm').hidden=!x;$('l-ko').textContent=x?'Koordinator: '+(x[1]||'belum tercatat'):'';ml.textContent=''};
+$('l-dek').onchange=()=>{const a=daftar();opts('l-nama',a.length?'Pilih':'Pilih dekenat atau kelompok dulu',a.map(x=>[x[0]]));$('l-nama').disabled=!a.length;ko()};
+$('l-nama').onchange=ko;
+const putus=()=>sb.auth.signOut({scope:'local'}).catch(()=>{});
+/* pilihan = PD yang dipilih di layar masuk; kosong bila login tersimpan */
+async function buka(pilihan){const{data:{session:u}}=await sb.auth.getSession();if(!u)return lihat('masuk');
+ const{data:a,error}=await sb.from('laporan_akun').select('user_id,id_login,dek,nama,aktif,ganti_pada').eq('user_id',u.user.id).maybeSingle();if(error)throw error;
+ let t=!a?'ID ini belum terhubung ke PD mana pun. Hubungi ADM.':!a.aktif?'ID ini dinonaktifkan. Hubungi ADM.':pilihan&&(pilihan[0]!=a.dek||pilihan[1]!=a.nama)?`ID ini bukan untuk ${pilihan[1]}. Pilih PD Anda sendiri.`:'';
+ if(t){await putus();throw new Error(t)}
+ AKUN=a;$('s-id').value=a.id_login;
+ if(!a.ganti_pada){const{data:ok}=await sb.rpc('sandi_pd_diganti');if(!ok){$('s-ket').textContent='Ini pertama kali Anda masuk dengan kata sandi dari ADM. Buat kata sandi baru dulu sebelum mengisi laporan.';$('s-batal').textContent='Keluar';return lihat('sandi')}}
+ KEY='laporan-pd-'+a.user_id;S=blank();try{const q=JSON.parse(localStorage.getItem(KEY));if(q)S={f:q.f||{},t:{...blank().t,...q.t}}}catch{}
+ fill();$('m-isi').textContent='';lihat('isi')}
+$('fm').onsubmit=async e=>{e.preventDefault();const id=$('l-id').value.trim().toLowerCase(),p=$('l-sandi').value;if(!id||!p){ml.textContent='Isi ID dan kata sandi.';return}
+ $('login').disabled=true;ml.textContent='Memeriksa…';try{const{error}=await sb.auth.signInWithPassword({email:CFG.ID_EMAIL.replace('{id}',id),password:p});if(error)throw error;await buka([$('l-dek').value,$('l-nama').value]);ml.textContent='';$('l-sandi').value=''}catch(x){ml.textContent=galat(x)}finally{$('login').disabled=false}};
+$('fs').onsubmit=async e=>{e.preventDefault();const a=$('s-1').value;if(a.length<6){ms.textContent='Kata sandi minimal 6 karakter.';return}if(a!=$('s-2').value){ms.textContent='Kedua kata sandi tidak sama.';return}
+ $('s-ok').disabled=true;ms.textContent='Menyimpan…';try{const{error}=await sb.auth.updateUser({password:a});if(error)throw error;$('s-1').value=$('s-2').value='';ms.textContent='';await buka();if(!$('isi').hidden)$('m-isi').textContent=''}catch(x){ms.textContent=galat(x)}finally{$('s-ok').disabled=false}};
+const keluar=async()=>{await putus();KEY='';AKUN=null;S=blank();$('l-id').value=$('l-sandi').value=$('l-dek').value='';$('l-dek').onchange();ms.textContent='';lihat('masuk')};
+$('keluar').onclick=keluar;$('s-batal').onclick=()=>{$('s-1').value=$('s-2').value='';ms.textContent='';KEY?lihat('isi'):keluar()};
+$('g-sandi').onclick=()=>{$('s-ket').textContent='Kata sandi baru langsung berlaku.';$('s-batal').textContent='Batal';lihat('sandi')};
+if(!sb)ml.textContent='Halaman belum termuat lengkap. Periksa internet lalu muat ulang.';else buka().catch(x=>{ml.textContent=galat(x)});
+}
+</script></body></html>
