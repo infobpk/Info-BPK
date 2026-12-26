@@ -174,6 +174,13 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   diubah lewat Supabase. Kata sandi diketik admin sendiri; Sheet tab "User ID" tidak ikut berubah.
 - Daftar ID, akses, dan kelompok: tab "User ID" di Sheet Tim FKPP (kolom H = kelompok wajib hadir, I = jabatan).
 
+## Hari libur di Kalender (26 Des 2026)
+
+- Daftar `const LIBUR` (`[nama, 1 = cuti bersama]`) ada di EMPAT file: `index.html`, `kalender/index.html`, `member/sumber/harian-artifact.html`,
+  `member/harian/index.html`. 2027 sudah dicocokkan dengan SKB 3 Menteri (18 libur nasional + 8 cuti bersama). Tahun baru: isi keempatnya.
+- Nama libur ditulis di bawah tiap bulan (tampilan 12 bulan) dan di bawah kalender bulan di HP (`liburBln()`, `#lbk`); di Tabel jadi baris
+  merah/oranye (`liburTr()`), hanya tanpa saringan, tidak dihitung sebagai kegiatan dan tidak ikut PDF.
+
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
 
 - **Formulir Persetujuan Data Pewarta & Pengajar**: repo `infobpk/Persetujuan-FKPMFKPP` (sejak 19 Des 2026 ada dua):

@@ -284,6 +284,10 @@ table.kg{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
 .kg .wa{color:#1f7a4d;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.kg tr.tbact{margin-top:-6px}.kg tr.tbact td{padding:4px 0}.kg tr.tbact td::before{display:none}.kg tbody tr.tsel{outline:2px solid #c9a227}.kg tbody tr.tsel td{outline:0}.tw{border:0;overflow:visible}table.kg{min-width:0}.kg thead{display:none}.kg,.kg tbody,.kg tfoot{display:block}.kg tr{display:block;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}
 .kg td{display:flow-root;border:0;padding:3px 0 3px 6.5em;text-align:left!important}.kg td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--mute);font-size:12px;font-weight:600}.kg td:empty{display:none}.kg td.pk,.kg td.no{display:inline-block;width:auto;vertical-align:middle;padding:2px 10px 4px 0}.kg td.pk::before{display:none}.kg tr.dp:not(.pc) td{background:none}.kg tr.dp:not(.pc){background:light-dark(#fdf1e2,#3a2a14)}.kg tr.dp.pc td.pk{outline:0}.kg td.no::before{display:none}.kg tbody tr:hover td{background:none}.kg tfoot tr{background:var(--soft)}.kg tfoot td{background:none}.kg tfoot td:first-child{display:none}.kg tr.pc{background:light-dark(#f5b8bc,#5a1a20);border-color:#c01622;border-left-width:6px}.kg tr.pc td,.kg tr.pc td:first-child,.kg tbody tr.pc:hover td{background:none;box-shadow:none}}
+.lbl{display:flex;flex-direction:column;gap:2px;margin-top:8px;font-size:12.5px;line-height:1.35;font-weight:400}.lbl .t{color:var(--red)}.lbl .c{color:light-dark(#a86200,#f4a417)}.lbl b{font-weight:700}
+#lbk{display:none}@media(max-width:520px){#lbk:not(:empty){display:flex;font-size:14px;margin-top:10px}}
+.kg tr.lbr td,.kg tbody tr.lbr:hover td{background:light-dark(#fdeced,#35161a);color:var(--red);font-weight:600}.kg tr.lbr.cb td,.kg tbody tr.lbr.cb:hover td{background:light-dark(#fff4dc,#33260f);color:light-dark(#a86200,#f4a417)}.kg tr.lbr.cb .tg{color:inherit}
+@media(max-width:700px){.kg tr.lbr{background:light-dark(#fdeced,#35161a)}.kg tr.lbr.cb{background:light-dark(#fff4dc,#33260f)}.kg tr.lbr td,.kg tbody tr.lbr:hover td,.kg tr.lbr.cb td,.kg tbody tr.lbr.cb:hover td{background:none}.kg tr.lbr td.pk,.kg tr.lbr td.no{display:none}}
 </style>
 <section class="tb" id="tbsec" hidden aria-label="Tabel kegiatan">
 <div class="calhead"><div class="tbh"><h2 id="tbTitle">Tabel kegiatan</h2><label class="tbs"><span class="sr">Pilih bulan</span><select id="tbBln" aria-label="Pilih bulan"></select></label></div><div class="tbakt"><button type="button" class="pdfx" id="tbPdfX" hidden>Hapus pilihan</button><button type="button" class="pdf" id="tbPdf" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span id="tbPdfT">Cetak PDF</span></button><button class="back" id="tbBack">Kembali ke kalender</button></div></div>
@@ -335,6 +339,7 @@ table.kg{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
 <section aria-label="Kalender bulan">
 <div class="calhead"><div class="mnav"><button type="button" class="nb" id="prevM" aria-label="Bulan sebelumnya" title="Bulan sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="calTitle"></h2><button type="button" class="nb" id="nextM" aria-label="Bulan berikutnya" title="Bulan berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="back" id="back">Lihat 12 bulan</button></div>
 <div class="cal" id="cal"></div>
+<div class="lbl" id="lbk"></div>
 <p class="geser-hint">Geser kiri atau kanan untuk pindah bulan.</p>
 <div class="legend" id="legend"></div>
 </section>
@@ -619,6 +624,16 @@ function evHTML(e,f){
   const mj=f&&f.ovs.has(e),mr=f&&e.ruang&&f.rooms.has(nz(e.ruang));
   return `<div class="ev" style="--c:${warna(e.bidang)}"><b>${esc(e.nama||'(tanpa nama)')}</b><div class="meta">${e.jam?`<span${mj?' class="merah"':''}>${esc(e.jam.replace('-','–'))}</span>`:(f?'<span class="merah">Jam kosong</span>':'')}<span>${esc(e.seksi||e.bidang)}</span>${e.tempat?`<span>${esc(e.tempat)}</span>`:''}${e.ruang?`<span${mr?' class="merah"':''}>${esc(e.ruang)}</span>`:''}${e.c?`<span class="biaya">${rp(e.c)}</span>`:''}${f?waLink(e):''}</div>${WH.html(e.hadir)}${plHTML(e)}</div>`;
 }
+// Daftar libur satu bulan (di bawah kalender 12 bulan dan kalender bulan di HP); tanggal berurutan dengan nama sama digabung.
+function liburBln(y,m){
+  const p=`${y}-${String(m+1).padStart(2,'0')}-`,G=[],C=[];
+  Object.keys(LIBUR).filter(k=>k.startsWith(p)).sort().forEach(k=>{const d=+k.slice(8),[n,c]=LIBUR[k],A=c?C:G,z=A[A.length-1];if(z&&z.b===d-1&&(c||z.n===n))z.b=d;else A.push({a:d,b:d,n})});
+  const r=x=>x.a===x.b?x.a:`${x.a}–${x.b}`;
+  return G.map(x=>`<span class="t"><b>${r(x)}</b> ${esc(x.n)}</span>`).join('')+(C.length?`<span class="c"><b>${C.map(r).join(', ')}</b> Cuti bersama</span>`:'');
+}
+// Baris libur di Tabel: hanya tampil tanpa saringan, tidak dihitung sebagai kegiatan.
+function liburTr(k,kol){const dt=new Date(k+'T00:00'),[n,c]=LIBUR[k];
+  return `<tr class="lbr${c?' cb':''}"><td class="pk"></td><td class="no"></td><td data-l="Tanggal"><button class="tg" data-go="${k}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button></td><td colspan="${kol}" data-l="${c?'Cuti':'Libur'}">${c?'Cuti bersama':'Libur nasional'}: ${esc(n)}</td></tr>`}
 function renderTahun(){
   const byDay={};DATA.forEach(e=>{if(e.tgl&&cocok(e))(byDay[e.tgl]=byDay[e.tgl]||[]).push(e)});
   $('tahun').innerHTML=`<div class="legend">${$('legend').innerHTML}</div>`+BLN.map((nm,m)=>{
@@ -627,7 +642,7 @@ function renderTahun(){
     for(let d=1;d<=n;d++){const iso=`${TH}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,lb=LIBUR[iso],ev=byDay[iso]||[],sun=(st+d-1)%7===0;
       g+=`<span class="d${sun?' sun':''}${lb?(lb[1]?' cb':' lib'):''}" data-d="${iso}"${lb?` title="${esc(lb[0])}"`:''}><span class="n">${d}</span>${CEKD[iso]&&CEKD[iso].items.some(cocok)?`<span class="wr${CEKD[iso].kind.has('ruang')?' r':''}" title="Perlu dicek">!</span>`:''}<span class="dots">${ev.slice(0,6).map(e=>`<i${WH.cls(e.hadir)} style="background:${warna(e.bidang)}"></i>`).join('')}</span></span>`}
     g+='<span class="d out"></span>'.repeat((7-(st+n)%7)%7);
-    return `<button class="mini" data-m="${m}" aria-label="${nm} ${TH}, ${Object.keys(byDay).filter(k=>k.startsWith(`${TH}-${String(m+1).padStart(2,'0')}`)).reduce((a,k)=>a+byDay[k].length,0)} kegiatan"><h3>${nm} ${TH}</h3><span class="cal ys">${g}</span></button>`}).join('');
+    return `<button class="mini" data-m="${m}" aria-label="${nm} ${TH}, ${Object.keys(byDay).filter(k=>k.startsWith(`${TH}-${String(m+1).padStart(2,'0')}`)).reduce((a,k)=>a+byDay[k].length,0)} kegiatan"><h3>${nm} ${TH}</h3><span class="cal ys">${g}</span><span class="lbl">${liburBln(TH,m)}</span></button>`}).join('');
 }
 function batang(L,fmt,warnaF){if(!L.length)return '<div class="kosong">Belum ada data.</div>';const mx=Math.max(...L.map(x=>x[1]),1);
   return L.map(x=>`<div class="bar" title="${esc(x[0])}: ${esc(fmt(x[1]))}"><span class="nm">${warnaF?`<i style="background:${warnaF(x[0])}"></i>`:''}${esc(x[2]||x[0])}</span><span class="tr"><i style="width:${x[1]/mx*100}%${warnaF?`;background:${warnaF(x[0])}`:''}"></i></span><span class="v">${esc(fmt(x[1]))}</span></div>`).join('')}
@@ -670,9 +685,10 @@ function renderTb(){
   $('tbTitle').textContent=TBB<0?`Tabel kegiatan ${TH}`:`Tabel kegiatan ${BLN[TBB]} ${TH}`;
   $('tbHint').innerHTML=`${L.length.toLocaleString('id-ID')} kegiatan${fil?' yang cocok dengan saringan':''}${tanpa?`, termasuk ${tanpa} tanpa tanggal pasti di bagian akhir`:''}. ${npc?`<span class="pcl">${npc} baris merah perlu dicek.</span> `:''}Klik tanggal untuk membukanya di kalender.${CANAP?' Klik bagian lain baris untuk menandainya “Perlu dicek”.':''} Centang kegiatan untuk memasukkannya ke Google Kalender atau kalender iPhone Anda, atau untuk mencetak PDF hanya kegiatan itu.`;
   const nmB=b=>b?bids({bidang:b}).map(x=>x==='SEKRETARIAT BPK'?'Sekretariat BPK':x==='YCCR'?'YCCR':x.charAt(0)+x.slice(1).toLowerCase()).join(' & '):'–';
+  const HR=fil||WJ||KS?[]:Object.keys(LIBUR).filter(k=>k.startsWith(pre)).sort();let hr=0;const lbS=t=>{let x='';while(hr<HR.length&&(!t||HR[hr]<=t))x+=liburTr(HR[hr++],8);return x};
   $('tbBody').innerHTML=L.length?L.map((e,i)=>{const dt=e.tgl?new Date(e.tgl+'T00:00'):null;
     const id=idK(e),td=TANDA.has(id),ks=[PC.has(e)&&'pc',PIL.has(e._i)&&'dp',CANAP&&'klik',TBSEL===id&&'tsel'].filter(Boolean).join(' ');
-    return `<tr data-id="${esc(id)}"${ks?` class="${ks}"`:''}${CANAP?' tabindex="0"':''}><td class="pk" data-l="Pilih"><input type="checkbox" data-i="${e._i}"${PIL.has(e._i)?' checked':''} aria-label="Pilih ${esc(e.nama||'kegiatan')}"></td><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${esc(e.jam||'–')}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan">${td?'<span class="tdf">⚑ Perlu dicek</span>':''}<b>${esc(e.nama||'–')}</b>${WH.html(e.hadir)}${bisaP(e)&&sudahAda(e)?adaHTML(e):''}</td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td><td data-l="Dibuat oleh">${siapa(e)||'–'}</td><td class="r" data-l="Biaya">${e.c?rp(e.c):'–'}</td></tr>`+(CANAP&&TBSEL===id?`<tr class="tbact"><td colspan="11" data-l=""><div class="tdb"><button class="tdy${td?' hps':''}" type="button" data-td="${esc(id)}" data-on="${td?0:1}">${td?'✓ Selesai dicek (hapus tanda)':'⚑ Tandai perlu dicek'}</button><button class="reset" type="button" data-tdx>Batal</button></div></td></tr>`:'')}).join(''):'<tr><td colspan="11" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
+    return lbS(e.tgl)+`<tr data-id="${esc(id)}"${ks?` class="${ks}"`:''}${CANAP?' tabindex="0"':''}><td class="pk" data-l="Pilih"><input type="checkbox" data-i="${e._i}"${PIL.has(e._i)?' checked':''} aria-label="Pilih ${esc(e.nama||'kegiatan')}"></td><td class="no" data-l="No">${i+1}</td><td data-l="Tanggal">${dt?`<button class="tg" data-go="${e.tgl}">${dt.getDate()} ${BLN[dt.getMonth()].slice(0,3)} ${dt.getFullYear()}<small>${HARI[dt.getDay()]}</small></button>`:esc(e.tglTeks||'–')}</td><td class="jm" data-l="Jam">${esc(e.jam||'–')}</td><td data-l="Bidang"><span class="bd"><i style="background:${warna(e.bidang)}"></i>${esc(nmB(e.bidang))}</span></td><td data-l="Seksi">${esc(e.seksi||'–')}</td><td data-l="Kegiatan">${td?'<span class="tdf">⚑ Perlu dicek</span>':''}<b>${esc(e.nama||'–')}</b>${WH.html(e.hadir)}${bisaP(e)&&sudahAda(e)?adaHTML(e):''}</td><td data-l="Tempat">${esc(e.tempat||'–')}</td><td data-l="Ruang">${esc(e.ruang||'–')}</td><td data-l="Dibuat oleh">${siapa(e)||'–'}</td><td class="r" data-l="Biaya">${e.c?rp(e.c):'–'}</td></tr>`+(CANAP&&TBSEL===id?`<tr class="tbact"><td colspan="11" data-l=""><div class="tdb"><button class="tdy${td?' hps':''}" type="button" data-td="${esc(id)}" data-on="${td?0:1}">${td?'✓ Selesai dicek (hapus tanda)':'⚑ Tandai perlu dicek'}</button><button class="reset" type="button" data-tdx>Batal</button></div></td></tr>`:'')}).join('')+lbS():'<tr><td colspan="11" class="empty">Tidak ada kegiatan yang cocok. <button class="reset" id="hapus">Hapus semua saringan</button></td></tr>';
   $('tbFoot').innerHTML=L.length?`<tr><td colspan="10" data-l="">Total biaya</td><td class="r" data-l="Total biaya">${rp(tot)}</td></tr>`:'';
   TBC={L,PC,nmB};pdfInfo();
 }
@@ -735,7 +751,7 @@ function render(){
     h+=`<button class="d${dow===0?' sun':''}${iso===pilih?' sel':''}${iso===todayISO?' today':''}${lb?(lb[1]?' cb':' lib'):''}" data-d="${iso}" aria-label="${d} ${BLN[m]}${lb?`, ${lb[1]?'cuti bersama ':''}${esc(lb[0])}`:''}, ${ev.length} kegiatan${cg?', perlu dicek':''}"><span class="n">${d}</span>${cg?`<span class="wr${cg.kind.has('ruang')?' r':''}" title="Perlu dicek">!</span>`:''}${lb?`<span class="hl">${lb[1]?'Cuti bersama':esc(lb[0])}</span>`:''}<span class="dots">${ev.slice(0,8).map(e=>`<i${WH.cls(e.hadir)} style="background:${warna(e.bidang)}"></i>`).join('')}</span>${ev.length?`<span class="cnt">${ev.length} kegiatan</span>`:''}</button>`;
   }
   const tail=(7-(start+days)%7)%7;for(let i=0;i<tail;i++)h+='<div class="d out" aria-hidden="true"></div>';
-  $('cal').innerHTML=h;
+  $('cal').innerHTML=h;$('lbk').innerHTML=liburBln(y,m);
   const prefix=`${y}-${String(m+1).padStart(2,'0')}`;
   const tampil=pilih&&pilih.startsWith(prefix)?[pilih]:[...new Set([...Object.keys(byDay),...Object.keys(LIBUR)])].filter(k=>k.startsWith(prefix)).sort();
   $('agTitle').textContent=pilih&&pilih.startsWith(prefix)?`${HARI[new Date(pilih+'T00:00').getDay()]}, ${+pilih.slice(8)} ${BLN[m]}`:`Agenda ${BLN[m]}`;
