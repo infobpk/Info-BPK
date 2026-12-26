@@ -1,11 +1,13 @@
 /* Wajib hadir: label kelompok peserta rapat + daftar nama (kalender umum & Versi Harian).
-   Data kegiatan: field "hadir" = ['HARIAN','KORBID','SEKSI','KORDEK','KOORDINATOR'] (sudah dijabarkan).
+   Data kegiatan: field "hadir" = ['HARIAN','SEKSI','KORDEK','KOORDINATOR','FKPM','FKPP'] (sudah dijabarkan).
    Daftar nama: kelompok.json di folder yang sama (dibuat kalender/buat_kelompok.py dari data Struktur, tanpa WA). */
 (function () {
   // KORBID masuk HARIAN; INTI = Harian+Seksi+Kordek; Pleno Kecil = Harian+Kordek; Pleno (Besar) = semua (22 Des 2026)
-  var URUT = ['HARIAN', 'SEKSI', 'KORDEK', 'KOORDINATOR'];
-  var NAMA = { HARIAN: 'Harian', SEKSI: 'Seksi', KORDEK: 'Kordek', KOORDINATOR: 'Koordinator' };
-  var GABUNG = { INTI: ['HARIAN', 'SEKSI', 'KORDEK'], 'PLENO KECIL': ['HARIAN', 'KORDEK'], PLENO: URUT, 'PLENO BESAR': URUT };
+  // FKPM & FKPP (26 Des 2026): seluruh anggota forum, tidak termasuk PLENO, tanpa daftar nama (lihat KET)
+  var BPK = ['HARIAN', 'SEKSI', 'KORDEK', 'KOORDINATOR'], URUT = BPK.concat('FKPM', 'FKPP');
+  var NAMA = { HARIAN: 'Harian', SEKSI: 'Seksi', KORDEK: 'Kordek', KOORDINATOR: 'Koordinator', FKPM: 'FKPM', FKPP: 'FKPP' };
+  var KET = { FKPM: ['Forum Komunikasi Pewarta Mimbar', 'Semua anggota FKPM wajib hadir.'], FKPP: ['Forum Komunikasi Pengajar Pembinaan', 'Semua anggota FKPP wajib hadir.'] };
+  var GABUNG = { INTI: ['HARIAN', 'SEKSI', 'KORDEK'], 'PLENO KECIL': ['HARIAN', 'KORDEK'], PLENO: BPK, 'PLENO BESAR': BPK };
   var EJAAN = { KORBID: 'HARIAN', KOORDEK: 'KORDEK', 'KOORDINATOR DEKENAT': 'KORDEK', KOORD: 'KOORDINATOR', 'HARIAN BPK': 'HARIAN' };
   var src = (document.currentScript && document.currentScript.src) || '';
   var DASAR = src ? src.replace(/[^/]*(\?.*)?$/, '') : '';
@@ -152,6 +154,12 @@
     d.querySelector('#wh-j').textContent = NAMA[k] || k;
     d.querySelector('#wh-k').textContent = 'Memuat daftar nama…';
     d.querySelector('#wh-b').innerHTML = '';
+    if (KET[k]) {   // kelompok besar: keterangan singkat, bukan daftar nama
+      d.querySelector('#wh-k').textContent = KET[k][0];
+      d.querySelector('#wh-b').innerHTML = '<p class="whi">' + esc(KET[k][1]) + '</p><a class="whp" href="' + esc(DASAR + '../pewarta/') + '">Lihat daftar di Pewarta &amp; Pengajar</a>';
+      if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+      return;
+    }
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
     muat().then(function (D) {
       var g = D.kelompok && D.kelompok[k];
@@ -191,6 +199,7 @@
     '#wh-dlg .whh{position:sticky;top:0;background:#fff;padding:16px 18px 10px;border-bottom:1px solid #eee2cc}' +
     '#wh-dlg h2{margin:0;font-size:19px;padding-right:80px}#wh-dlg #wh-k{margin:4px 0 0;color:#6b5a5d;font-size:14px}' +
     '#wh-dlg .whx{position:absolute;top:12px;right:12px;font:inherit;font-weight:700;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid #e5d9c3;background:#fbf6f6;cursor:pointer}' +
+    '#wh-dlg .whi{margin:14px 0;font-size:15px}#wh-dlg .whp{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border-radius:10px;background:#1a56b0;color:#fff;font-weight:700;font-size:15px;text-decoration:none}#wh-dlg .whp:focus-visible{outline:3px solid #c9a227;outline-offset:2px}' +
     '#wh-dlg .whb{padding:4px 18px 18px}#wh-dlg h3{font-size:14px;margin:14px 0 4px;color:#7a1020;text-transform:uppercase;letter-spacing:.03em}' +
     '#wh-dlg ol{margin:0;padding-left:22px}#wh-dlg li{padding:4px 0;border-bottom:1px solid #f3ece0}' +
     '#wh-dlg .whn{display:block;font-weight:700}#wh-dlg .whj{display:block;font-size:13px;color:#6b5a5d}' +

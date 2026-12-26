@@ -135,6 +135,11 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   (9 koordinator dekenat + koordinator Komunitas & Perduki; ejaan baku KORDEK, bukan KOORDEK), `KOORDINATOR` (koordinator PD, Komunitas,
   Kategorial, Chapter Perduki). Gabungan: `INTI` = HARIAN+SEKSI+KORDEK; `PLENO KECIL` = HARIAN+KORDEK (Temu Pleno Kecil di Sheet diisi
   "HARIAN, KORDEK"); `PLENO` = `PLENO BESAR` = HARIAN+SEKSI+KORDEK+KOORDINATOR. Rapat tanpa isian (rapat internal bidang) diabaikan.
+- **FKPM & FKPP** (26 Des 2026, permintaan pengguna): kode `FKPM`, `FKPP` di kolom yang sama = semua anggota forum itu. Tidak termasuk
+  INTI/PLENO. Labelnya diklik = keterangan singkat + tautan `pewarta/` (`KET` di `wajib-hadir.js`), BUKAN daftar nama, jadi tidak ada di
+  `kelompok.json`. Tanpa tanda "Anda wajib hadir" (tidak ada di `member.wajib_hadir`). Kalender Admin memakai
+  `ics/harian-seksi-kordek-koordinator-fkpm-fkpp.ics`; file ics lain tetap. Nama kegiatan di Sheet ditulis tanpa "(Wajib)".
+- Kolom seksi di Sheet (26 Des 2026): satu kolom **SEKSI** di kanan BIDANG; 6 kolom seksi lama disembunyikan (tidak bisa dihapus selama Google Form tertaut).
 - `kalender.py` (skill perbarui-situs-bpk) menjabarkan kolom itu ke field `hadir` di `kalender/kegiatan.json` (urutan baku) dan TIDAK
   menganggapnya kolom seksi. Versi Harian menjabarkan sendiri dari data mentah lewat `BPKHadir.urai()`.
 - `kalender/wajib-hadir.js` (dipakai `kalender/index.html` dan Versi Harian lewat `../../kalender/wajib-hadir.js`): baris "Wajib hadir:" berisi

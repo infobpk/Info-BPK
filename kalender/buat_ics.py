@@ -15,7 +15,9 @@ import os
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 URUT = ['HARIAN', 'SEKSI', 'KORDEK', 'KOORDINATOR']
-NAMA = {'HARIAN': 'Harian', 'SEKSI': 'Seksi', 'KORDEK': 'Kordek', 'KOORDINATOR': 'Koordinator'}
+NAMA = {'HARIAN': 'Harian', 'SEKSI': 'Seksi', 'KORDEK': 'Kordek', 'KOORDINATOR': 'Koordinator', 'FKPM': 'FKPM', 'FKPP': 'FKPP'}
+# FKPM/FKPP belum punya akun: hanya ikut di kalender Admin (semua kelompok). URUT tetap 4, nama file lama jangan berubah.
+SEMUA = tuple(URUT) + ('FKPM', 'FKPP')
 WIB = D.timedelta(hours=7)
 
 
@@ -60,8 +62,8 @@ def main():
     keg.sort(key=lambda e: (e['tgl'], e.get('m') or 0, e['id']))
     cap = D.datetime.now(D.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     os.makedirs(os.path.join(DIR, 'ics'), exist_ok=True)
-    for n in range(1, len(URUT) + 1):
-        for g in itertools.combinations(URUT, n):
+    for n in range(1, len(URUT) + 2):
+        for g in (itertools.combinations(URUT, n) if n <= len(URUT) else [SEMUA]):
             L = [e for e in keg if set(g) & set(e['hadir'])]
             b = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BPK PKK KAJ//Rapat wajib//ID', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
                  'X-WR-CALNAME:Rapat Wajib BPK (' + esc(', '.join(NAMA[k] for k in g)) + ')', 'X-WR-TIMEZONE:Asia/Jakarta',
