@@ -201,7 +201,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   Hanya ADM laporan & admin situs yang membaca. Kirim ulang = baris baru; ADM menampilkan yang terbaru per PD.
 - ID dibuat admin situs di `member/laporan/` (satu per satu atau tempel dari Excel). ID Area Member yang sudah ada: kosongkan sandi = dihubungkan.
   Jangan minta kata sandi di chat dan jangan simpan daftar ID/sandi di repo.
-  **Beri kata sandi awal ke semua ID** (acak per PD atau diseragamkan) hanya mengenai ID aktif yang belum mengganti sandi awal. Akun = akun Area Member, jadi sandinya satu.
+  Akun = akun Area Member, jadi sandinya satu.
   **108 ID lama (26 Des 2026, keputusan pengguna): masuk formulir dengan sandi Area Member yang sekarang, TANPA wajib ganti** (`ganti_pada` diisi langsung).
   Wajib ganti hanya untuk ID baru, ID yang dihubungkan kemudian, atau yang sandinya diatur ulang ADM.
 - **Kalau Struktur diperbarui** (nama PD, koordinator, jadwal), perbarui juga `DEK` di `laporan.js` dari `struktur/index.html` (`[nama + ", " + paroki, koordinator, jadwal]`,
