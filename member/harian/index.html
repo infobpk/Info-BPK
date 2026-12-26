@@ -77,19 +77,18 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 .act.add small{display:block;font-weight:400;font-size:11px;opacity:.8}
 .act:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:640px){.acts{margin-left:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.act{justify-content:center;padding:6px 10px;font-size:14px;min-height:42px}.acts{grid-template-columns:repeat(3,minmax(0,1fr))}.act{padding:6px 6px;font-size:13.5px}.act.add{order:1;text-align:center}.act.add small{display:none}#cekBtn{order:2;grid-column:1/-1}}
-.months{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
-.months button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:6px}
-.months button:hover{border-color:var(--band)}
-.months button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
-.months button small{color:var(--mute);font-weight:400}.months button[aria-pressed=true] small{color:#fff;opacity:.8}
-.thn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 12px 4px 4px;margin-bottom:6px;cursor:pointer}
+.mon{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.months{flex:1;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:10px;-webkit-appearance:none;appearance:none;background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 19px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) right 13px center/6px 6px no-repeat;background-color:var(--bg);color:var(--ink);font-weight:700;font-size:16px;padding:0 32px 0 14px;cursor:pointer}
+.months:hover{border-color:var(--band)}
+.months.on{background-color:var(--band);border-color:var(--band);color:#fff}
+.months option{color:var(--ink);background:var(--bg);font-weight:400}
+.thn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 8px 4px 4px;flex:none;cursor:pointer}
 .thn.on{background:var(--band);border-color:var(--band);color:#fff}
 .thn select{border:0;background:transparent;color:inherit;font-weight:800;font-size:16px;min-height:36px;padding:0 6px;cursor:pointer;flex:none}
 .thn.on select option{color:var(--ink);background:var(--bg)}
-.thn small{margin-left:auto;font-size:13px;white-space:nowrap;opacity:.85}
+.thn small{display:none}
 .thn select:focus-visible{outline:3px solid var(--flame);outline-offset:2px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:899px){.thn{flex:none;margin:0 0 8px;width:max-content;max-width:100%}}
 .side h2{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 8px}
 .lay{margin:0 auto}
 .side{background:var(--soft);border-bottom:1px solid var(--line);padding:12px max(5vw,16px) 0;position:sticky;top:0;z-index:10}
@@ -102,11 +101,6 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
  .isi{height:100%;min-height:0;overflow-y:auto;padding:0 max(3vw,24px)}
  .isi>.foot{padding:0 0 28px;max-width:none}
  .side .h-bln{display:block}
- .side .months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding:0}
- .side .months button{border-radius:10px;padding:6px 6px;font-size:15px;flex-direction:row;gap:4px;line-height:1.2;min-height:38px;justify-content:center;align-items:baseline}
- .side .months button[data-m="-1"]{justify-content:space-between;padding:6px 12px;min-height:38px}
- .side .months button small{font-size:12px}
- .side .months button[data-m="-1"]{grid-column:1/-1}
  .side .filters{flex-direction:column;align-items:stretch;flex-wrap:nowrap;padding:16px 0 0;margin-top:16px;border-top:1px solid var(--line);border-bottom:0;background:none}
  .side .filters input,.side .filters select{flex:none;width:100%}
  .side .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -135,7 +129,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 .chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
 .chips.aktif .chip[aria-pressed=false]{opacity:.45}
 @media(max-width:600px){.filters{gap:8px}.filters input{flex:1 1 100%}.filters select{flex:1 1 0;width:0;padding:0 8px}.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.chip{padding:6px 8px;font-size:13px;gap:5px;justify-content:center}.chip i{flex:none;width:8px;height:8px}.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip .x{display:none}}
-.filters button:focus-visible,.filters input:focus-visible,.filters select:focus-visible,.months button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.filters button:focus-visible,.filters input:focus-visible,.filters select:focus-visible,.months:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 </style>
 <style>
 [hidden]{display:none!important}
@@ -166,8 +160,8 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 <aside class="side" aria-label="Bulan dan saringan">
 <div class="cari"><button type="button" id="wajib" class="whf" aria-pressed="false" title="Tampilkan hanya rapat yang punya daftar wajib hadir">Rapat wajib saya</button><input id="q" type="search" placeholder="Cari kegiatan atau tanggal…" title="Cari nama kegiatan, seksi, ruang, atau tanggal (mis. 17 Jan, 17/1, Januari, Senin)" aria-label="Cari"><button type="button" class="kals" id="kalS" aria-pressed="false" hidden>Kalender saya</button><button type="button" class="kall" id="kalL" hidden>Kalender belum muncul di Google? Sambungkan lagi</button></div>
 <h2 class="h-bln">Tahun & bulan</h2>
-<label class="thn" id="thnL"><span class="sr">Pilih tahun</span><select id="thn" aria-label="Pilih tahun"></select><small id="thnN"></small></label>
-<nav class="months" id="months" aria-label="Pilih bulan"></nav>
+<div class="mon"><label class="thn" id="thnL"><span class="sr">Pilih tahun</span><select id="thn" aria-label="Pilih tahun"></select><small id="thnN"></small></label>
+<select class="months" id="months" aria-label="Pilih bulan"></select></div>
 <section class="filters" id="filtersec" aria-label="Saring kegiatan">
 <h2 class="h-bln" style="margin:0">Saring kegiatan</h2>
 <div class="chips" id="chips" role="group" aria-label="Bidang"></div>
@@ -732,7 +726,7 @@ async function cetakPdf(){
 }
 function render(){
   const y=TH,m=bulan,th=m<0;$('thnL').classList.toggle('on',(th&&!cek&&!rk&&!tb)||(tb&&TBB<0)||(rk&&RKB<0));$('tahun').setAttribute('aria-label',`Kalender 12 bulan ${TH}`);
-  [...$('months').children].forEach(b=>b.setAttribute('aria-pressed',tb?+b.dataset.m===TBB:rk?+b.dataset.m===RKB:!cek&&+b.dataset.m===m));
+  {const v=tb?TBB:rk?RKB:cek?-1:m;$('months').value=String(v);$('months').classList.toggle('on',v>=0)}
   $('cekBtn').setAttribute('aria-pressed',cek);$('ceksec').hidden=!cek;$('rkBtn').setAttribute('aria-pressed',rk);$('rksec').hidden=!rk;$('tbBtn').setAttribute('aria-pressed',tb);$('tbsec').hidden=!tb;
   if(tb){$('tahun').hidden=true;$('mainsec').hidden=true;renderTb();return}
   if(rk){$('tahun').hidden=true;$('mainsec').hidden=true;renderRk();return}
@@ -775,7 +769,7 @@ function isiBulan(){
   $('thn').innerHTML=th.map(y=>`<option value="${y}">${y}</option>`).join('');$('thn').value=String(TH);
   $('thnN').textContent=`${(per[TH]||0).toLocaleString('id-ID')} kegiatan`;
   const cnt={};DATA.forEach(e=>{if(e.tgl&&e.tgl.startsWith(TH+'-')){const mm=+e.tgl.slice(5,7)-1;cnt[mm]=(cnt[mm]||0)+1}});
-  $('months').innerHTML=BLN.map((b,i)=>`<button aria-pressed="false" data-m="${i}">${b.slice(0,3)}<small>${cnt[i]||0}</small></button>`).join('');
+  $('months').innerHTML=`<option value="-1">Semua bulan (${per[TH]||0})</option>`+BLN.map((b,i)=>`<option value="${i}">${b} (${cnt[i]||0})</option>`).join('');
 }
 function bangunFilter(){
   isiBulan();
@@ -788,7 +782,7 @@ function bangunFilter(){
 }
 $('thn').addEventListener('change',()=>{TH=+$('thn').value;TBB=-1;RKB=-1;if(tb||rk){isiBulan();render();atas();return}cek=false;rk=false;tb=false;bulan=-1;pilih=null;isiBulan();render();atas()});
 $('thnL').addEventListener('click',e=>{if(e.target.tagName==='SELECT')return;if(tb||rk){TBB=-1;RKB=-1;render();atas();return}cek=false;rk=false;tb=false;bulan=-1;pilih=null;render();atas()});
-$('months').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(tb){const k=+b.dataset.m;TBB=TBB===k?-1:k;render();atas();return}if(rk){const k=+b.dataset.m;RKB=RKB===k?-1:k;render();atas();return}cek=false;rk=false;tb=false;bulan=+b.dataset.m;pilih=null;render();if(innerWidth>=900)atas()});
+$('months').addEventListener('change',()=>{const k=+$('months').value;if(tb)TBB=k;else if(rk)RKB=k;else{cek=false;bulan=k;pilih=null}render();atas()});
 function atas(){scrollTo(0,0);const s=document.querySelector('.isi');if(s)s.scrollTo(0,0)}
 $('cekBtn').addEventListener('click',()=>{cek=!cek;rk=false;tb=false;render();atas()});
 $('tbBtn').addEventListener('click',()=>{tb=!tb;cek=false;rk=false;render();atas()});

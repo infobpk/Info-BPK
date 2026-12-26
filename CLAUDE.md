@@ -186,6 +186,11 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - Nama libur ditulis di bawah tiap bulan (tampilan 12 bulan) dan di bawah kalender bulan di HP (`liburBln()`, `#lbk`); di Tabel jadi baris
   merah/oranye (`liburTr()`), hanya tanpa saringan, tidak dihitung sebagai kegiatan dan tidak ikut PDF.
 
+## Pilihan bulan (26 Des 2026)
+
+- Tombol 12 bulan di samping/atas kalender diganti dropdown `<select id="months">` di sebelah pilihan tahun (permintaan pengguna): "Semua bulan (n)" = -1,
+  lalu "Januari (n)" dst. Juga menyaring Tabel (`TBB`) dan Rangkuman (`RKB`). Sama di `kalender/index.html` dan Versi Harian (`member/sumber/harian-artifact.html`).
+
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
 
 - **Formulir Persetujuan Data Pewarta & Pengajar**: repo `infobpk/Persetujuan-FKPMFKPP` (sejak 19 Des 2026 ada dua):
