@@ -201,6 +201,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   Hanya ADM laporan & admin situs yang membaca. Kirim ulang = baris baru; ADM menampilkan yang terbaru per PD.
 - ID dibuat admin situs di `member/laporan/` (satu per satu atau tempel dari Excel). ID Area Member yang sudah ada: kosongkan sandi = dihubungkan.
   Jangan minta kata sandi di chat dan jangan simpan daftar ID/sandi di repo.
+  **Beri kata sandi awal ke semua ID** (acak per PD atau diseragamkan) hanya mengenai ID aktif yang belum mengganti sandi awal. Akun = akun Area Member, jadi sandinya satu.
 - **Kalau Struktur diperbarui** (nama PD, koordinator, jadwal), perbarui juga `DEK` di `laporan.js` dari `struktur/index.html` (`[nama + ", " + paroki, koordinator, jadwal]`,
   tanpa OMPKK & PD Kampus, keputusan pengguna). Kalau **nama/paroki/dekenat** PD berubah, kolom `dek`/`nama` di `laporan_akun` harus ikut diubah
   (harus sama persis), kalau tidak PD itu tidak bisa masuk. Jadwal pleno kecil baru: ubah `PLENO` (4 tanggal per tahun).
