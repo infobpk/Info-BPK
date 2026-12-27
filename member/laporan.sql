@@ -107,11 +107,11 @@ begin
   return exists (select 1 from public.laporan_akun a where a.user_id = auth.uid() and a.ganti_pada is not null);
 end $$;
 
--- Boleh mengirim: ID aktif, sandi sudah diganti, PD sesuai, paling banyak 30 kiriman per jam.
+-- Boleh mengirim: admin situs & ADM laporan untuk PD mana pun (27 Des 2026); selain itu ID aktif, sandi sudah diganti, PD sesuai, paling banyak 30 kiriman per jam.
 create or replace function public.boleh_kirim(p_dek text, p_nama text)
 returns boolean language sql volatile security definer set search_path = '' as $$
-  select exists (select 1 from public.laporan_akun a where a.user_id = auth.uid() and a.aktif and a.ganti_pada is not null and a.dek = p_dek and a.nama = p_nama)
-    and (select count(*) < 30 from public.laporan_pd l where l.oleh = auth.uid() and l.dikirim > now() - interval '1 hour')
+  select public.adm_laporan() or (exists (select 1 from public.laporan_akun a where a.user_id = auth.uid() and a.aktif and a.ganti_pada is not null and a.dek = p_dek and a.nama = p_nama)
+    and (select count(*) < 30 from public.laporan_pd l where l.oleh = auth.uid() and l.dikirim > now() - interval '1 hour'))
 $$;
 revoke all on function public.buat_akun_pd(text,text,text,text), public.atur_akun_pd(uuid,boolean,text), public.sandi_pd_diganti(), public.boleh_kirim(text,text) from public, anon;
 grant execute on function public.buat_akun_pd(text,text,text,text), public.atur_akun_pd(uuid,boolean,text), public.sandi_pd_diganti(), public.boleh_kirim(text,text) to authenticated;

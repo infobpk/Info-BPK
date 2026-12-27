@@ -79,7 +79,7 @@ async function book(d){const X=await excel(),wb=new X.Workbook(),th={style:'thin
 /* Gabungkan beberapa laporan {dek,nama,pelapor,pleno,isi} menjadi satu data Excel */
 const NO=p=>{const i=PLENO.indexOf(p);return i<0?'':String(i+1)};
 const kepala=p=>({ke:NO(p),tgl:tgl(p),pke:NO(p),ptgl:tgl(p)});
-const satu=l=>({f:{dek:l.dek,nama:l.nama,pelapor:l.pelapor,masukan:l.isi.masukan,...kepala(l.pleno)},t:l.isi.t});
+const satu=l=>({f:{dek:l.dek,nama:l.nama,pelapor:l.pelapor+(l.isi.adm?` (diisikan oleh ${l.isi.adm})`:''),masukan:l.isi.masukan,...kepala(l.pleno)},t:l.isi.t});
 /* kd = laporan Koordinator Dekenat/Komkat/Perduki saja; tanpa kd = PD, Komkat, dan Perduki saja */
 const gabung=(a,dek,pleno,kd)=>({f:{dek,...kepala(pleno)},kd,gab:a.filter(l=>/^Koordinator /.test(l.nama)==!!kd)});
 const MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';

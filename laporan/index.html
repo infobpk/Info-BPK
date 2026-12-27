@@ -40,7 +40,7 @@ section{padding-block:28px}section:nth-of-type(even){background:var(--soft)}sect
 .row .x{border:0;padding-inline:8px;text-decoration:underline;font-weight:700}.row .wide{grid-column:1/-1}
 .add{margin-top:16px}
 </style>
-<main id="masuk"><section><div class="w"><h2 id="l-judul">Pilih PD Anda</h2><p id="l-adm" hidden>Anda masuk sebagai admin situs. Pilih dekenat dan nama PD, lalu formulirnya langsung terbuka tanpa ID.</p><div class="g">
+<main id="masuk"><section><div class="w"><h2 id="l-judul">Pilih PD Anda</h2><p id="l-adm" hidden>Anda masuk sebagai ADM. Pilih dekenat dan nama PD, lalu formulirnya langsung terbuka tanpa ID PD.</p><div class="g">
 <label>Dekenat / Komunitas / Kategorial / Perduki<select id="l-dek"></select></label>
 <label>Nama PD / Komunitas / Kategorial / Perduki<select id="l-nama"></select></label></div>
 <p class="ko" id="l-ko" aria-live="polite" hidden></p>
@@ -52,7 +52,7 @@ section{padding-block:28px}section:nth-of-type(even){background:var(--soft)}sect
 <div class="bar" style="margin-top:16px"><button class="p" id="s-ok">Simpan kata sandi</button><button type="button" id="s-batal">Batal</button></div></form>
 <p class="msg" id="m-sandi" role="status" style="margin-top:12px"></p></div></section></main>
 <main id="isi" hidden>
-<section><div class="w"><div class="bar" id="adm" hidden style="margin-bottom:18px;padding:12px 14px;border:2px solid var(--act);border-radius:6px"><span style="flex:1 1 260px"><b>Mode lihat untuk admin.</b> Isian di sini tidak disimpan dan tidak bisa dikirim.</span><button id="pd-lain">Pilih PD lain</button></div><label id="i-dua" hidden style="max-width:460px;margin-bottom:18px">Laporan yang diisi<select id="i-pilih"></select></label><h2 id="i-nama"></h2><p id="i-dek"></p><p class="ko" id="i-ko"></p><label id="i-kol" hidden style="margin-top:14px">Nama koordinator<input id="f-pelapor" data-f="pelapor"></label>
+<section><div class="w"><div class="bar" id="adm" hidden style="margin-bottom:18px;padding:12px 14px;border:2px solid var(--act);border-radius:6px"><span style="flex:1 1 260px"><b>Anda mengisi sebagai ADM.</b> Laporan dikirim atas nama PD atau koordinator di bawah ini.</span><button id="pd-lain">Pilih PD lain</button></div><label id="i-dua" hidden style="max-width:460px;margin-bottom:18px">Laporan yang diisi<select id="i-pilih"></select></label><h2 id="i-nama"></h2><p id="i-dek"></p><p class="ko" id="i-ko"></p><label id="i-kol" hidden style="margin-top:14px">Nama koordinator<input id="f-pelapor" data-f="pelapor"></label>
 <div class="bar" id="i-akun" style="margin-top:14px"><button id="g-sandi">Ganti kata sandi</button><button id="keluar">Keluar</button></div>
 <div class="bar" id="k-tanya" role="alertdialog" aria-labelledby="k-teks" hidden style="margin-top:12px"><span id="k-teks"><b>Yakin mau keluar?</b> Isian tetap tersimpan di perangkat ini. Laporan yang belum dikirim tidak terlihat ADM.<span id="k-situs" hidden> Anda juga keluar dari Area Member.</span></span><button class="p" id="k-ya">Ya, keluar</button><button id="k-batal">Batal</button></div>
 <div class="g"><label>Tanggal pleno kecil<select id="f-pleno" data-f="pleno"></select></label></div></div></section>
@@ -60,13 +60,14 @@ section{padding-block:28px}section:nth-of-type(even){background:var(--soft)}sect
 <section><div class="w"><h2>H. Masukan, usulan, keluhan, kendala, pertanyaan</h2><div class="g"><label>Tulis di sini<textarea id="f-masukan" data-f="masukan" rows="5"></textarea></label></div></div></section>
 <section><div class="w"><h2>Kirim laporan</h2><p>Laporan langsung masuk ke halaman ADM BPK PKK KAJ.</p>
 <div class="bar" style="margin-top:16px"><button class="p" id="send">Kirim laporan</button><button id="xl">Unduh Excel</button><button id="reset">Hapus semua isian</button></div>
+<div id="s-tanya" class="bar" role="alertdialog" aria-labelledby="s-teks" hidden style="margin-top:12px"><span id="s-teks" style="flex:1 1 100%;font-weight:700"></span><button class="p" id="s-ya">Ya, kirim</button><button id="s-tidak">Batal</button></div>
 <p class="msg" id="m-isi" role="status" style="margin-top:12px"></p>
 <div id="sure" class="bar" hidden style="margin-top:8px"><span>Semua isian akan dihapus.</span><button class="p" id="yes">Ya, hapus semua</button><button id="no">Batal</button></div>
 </div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../member/config.js?v=202612231705"></script>
-<script src="laporan.js?v=9"></script>
+<script src="laporan.js?v=10"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -110,10 +111,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('secs').innerHTML=SEC.map((s,i)=>`<section><div class="w"><h2>${'ABCDEFG'[i]}. ${esc(s.t)}</h2><p id="d-${s.id}">${esc(s.d)}</p><div id="b-${s.id}"></div>${s.id=='a5'?'':`<div class="bar add"><button data-add="${s.id}">Tambah baris</button><button id="u-${s.id}" hidden>Batalkan hapus</button></div>`}</div></section>`).join('');
 document.head.insertAdjacentHTML('beforeend','<style>#secs section:nth-child(odd){background:var(--soft)}#secs section:nth-child(even){background:var(--bg)}#secs~section:nth-of-type(2){background:var(--bg)}#secs~section:nth-of-type(3){background:var(--soft)}</style>');
 const CFG=window.BPK_SUPABASE||{};
-$('send').onclick=async()=>{if(ADMIN||!check())return;const b=$('send'),m=$('m-isi'),{dek,nama,pelapor,pleno,masukan}=S.f,t={};
+let yakin=false;$('s-tidak').onclick=()=>{$('s-tanya').hidden=true;$('send').focus()};$('s-ya').onclick=async()=>{$('s-tanya').hidden=true;yakin=true;try{await $('send').onclick()}finally{yakin=false}};
+$('send').onclick=async()=>{if(!check())return;if(ADMIN&&!yakin){$('s-teks').textContent=`Kirim laporan atas nama ${S.f.nama} (${S.f.dek}) untuk pleno ${tgl(S.f.pleno)}? Kalau PD ini sudah pernah mengirim, kiriman ini yang akan ditampilkan.`;$('s-tanya').hidden=false;$('s-ya').focus();return}const b=$('send'),m=$('m-isi'),{dek,nama,pelapor,pleno,masukan}=S.f,t={};
  for(const s of SEC){const q=rows(bersih(S.t),s.id).map(r=>Object.fromEntries(['n',...s.c.map(c=>c[0])].filter(k=>one(r[k])).map(k=>[k,String(r[k]).trim()])));if(q.length)t[s.id]=q}
  b.disabled=true;m.textContent='Mengirim…';const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
- try{const{error}=await sb.from('laporan_pd').insert({dek,nama,pelapor:pelapor.trim(),pleno,isi:{t,masukan:(masukan||'').trim()}}).abortSignal(ac.signal);
+ try{const{error}=await sb.from('laporan_pd').insert({dek,nama,pelapor:pelapor.trim(),pleno,isi:{t,masukan:(masukan||'').trim(),...(ADMIN?{adm:ADMIN.nama}:{})}}).abortSignal(ac.signal);
   if(error)throw error;m.textContent='Laporan terkirim ke ADM pukul '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+'. Kalau ada yang perlu diperbaiki, ubah isiannya lalu kirim lagi.'}
  catch(e){m.textContent=e.code=='42501'||/row-level|JWT/i.test(e.message||'')?'Laporan ditolak. ID Anda mungkin dinonaktifkan atau perlu masuk ulang. Tekan Keluar, masuk lagi, atau hubungi ADM. Isian Anda masih tersimpan.':'Laporan belum terkirim. Periksa internet lalu tekan Kirim laporan lagi. Isian Anda masih tersimpan.'}
  finally{clearTimeout(tm);b.disabled=false}};
@@ -126,11 +128,12 @@ const klien=k=>window.supabase?.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY,{
 let sb=klien('laporan-pd-auth'),situs=false;
 /* sudah login di situs dengan ID yang terhubung ke PD: langsung pakai login itu, tanpa masuk dua kali */
 async function pakaiLoginSitus(){if(!localStorage.getItem('bpk-member-auth'))return;const c=klien('bpk-member-auth'),{data:{session:u}}=await c.auth.getSession();if(!u)return;
- const{data:mb}=await c.from('member').select('admin').eq('user_id',u.user.id).maybeSingle();if(mb?.admin){c.auth.stopAutoRefresh();ADMIN=true;return}
+ if(await cekAdm(c,u.user.id)){sb=c;situs=true;return}
  const{data:a}=await c.from('laporan_akun').select('user_id,aktif').eq('user_id',u.user.id);if(a?.some(x=>x.aktif)){sb=c;situs=true}else c.auth.stopAutoRefresh()}
-/* admin situs: melihat formulir PD mana pun tanpa ID PD. KEY kosong = tidak disimpan; pengiriman juga ditolak Supabase */
-function modeAdmin(){$('l-judul').textContent='Pilih formulir yang ingin dilihat';$('l-adm').hidden=$('adm').hidden=false;$('i-akun').hidden=true;$('send').disabled=true;lihat('masuk')}
-function lihatAdmin(){KEY='';AKUN={dek:$('l-dek').value,nama:$('l-nama').value};S=blank();$('sure').hidden=true;fill();$('m-isi').textContent='Mode lihat: tombol Kirim laporan dimatikan.';lihat('isi')}
+/* admin situs & ADM laporan: mengisi dan mengirim untuk PD mana pun tanpa ID PD (boleh_kirim di Supabase yang menjaga) */
+const cekAdm=async(c,uid)=>{const{data:m}=await c.from('member').select('admin,laporan,nama').eq('user_id',uid).maybeSingle();if(!m||!(m.admin||m.laporan))return false;ADMIN={uid,nama:m.nama||'ADM'};return true};
+function modeAdmin(){$('l-judul').textContent='Pilih formulir yang ingin diisi';$('l-adm').hidden=$('adm').hidden=false;$('g-sandi').hidden=true;$('fm').hidden=true;lihat('masuk')}
+function lihatAdmin(){AKUN={dek:$('l-dek').value,nama:$('l-nama').value};draf('laporan-pd-adm-'+ADMIN.uid+'|'+AKUN.dek+'|'+AKUN.nama);$('sure').hidden=$('s-tanya').hidden=true;fill();$('m-isi').textContent='';lihat('isi')}
 $('pd-lain').onclick=()=>{lihat('masuk');$('ulang').onclick()};
 const galat=e=>{const t=e?.message||'';return /invalid login/i.test(t)?'ID atau kata sandi salah.':/rate limit|too many/i.test(t)?'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.':/different from the old|same.*password/i.test(t)?'Kata sandi baru harus berbeda dari yang lama.':/at least|weak/i.test(t)?'Kata sandi terlalu lemah. Pakai minimal 6 karakter yang sulit ditebak.':/fetch|network/i.test(t)?'Tidak bisa terhubung. Periksa internet lalu coba lagi.':t||'Terjadi kesalahan. Coba lagi.'};
 const daftar=()=>DEK.find(x=>x[0]==$('l-dek').value)?.[1]||[];
@@ -148,6 +151,7 @@ const putus=async()=>{if(situs)try{await sb.rpc('lepas_sesi',{p_perangkat:localS
 /* pilihan = PD yang dipilih di layar masuk; kosong bila login tersimpan. Satu ID bisa punya lebih dari satu laporan (PD dan koordinator dekenat) */
 let PUNYA=[];const koor=a=>/^Koordinator /.test(a.nama),kunci=a=>a.dek+'|'+a.nama,INGAT='laporan-pilih-';
 async function buka(pilihan){const{data:{session:u}}=await sb.auth.getSession();if(!u)return lihat('masuk');
+ if(await cekAdm(sb,u.user.id)){modeAdmin();if(pilihan)lihatAdmin();return}
  const{data,error}=await sb.from('laporan_akun').select('user_id,id_login,dek,nama,aktif,ganti_pada').eq('user_id',u.user.id);if(error)throw error;
  PUNYA=(data||[]).filter(a=>a.aktif).sort((x,y)=>koor(x)-koor(y));let ing='';try{ing=localStorage.getItem(INGAT+u.user.id)}catch{}
  const a=pilihan?PUNYA.find(x=>x.dek==pilihan[0]&&x.nama==pilihan[1]):PUNYA.find(x=>kunci(x)==ing)||PUNYA[0];
@@ -156,8 +160,9 @@ async function buka(pilihan){const{data:{session:u}}=await sb.auth.getSession();
  $('s-id').value=a.id_login;try{localStorage.setItem(INGAT+a.user_id,kunci(a))}catch{}
  if(!a.ganti_pada){const{data:ok}=await sb.rpc('sandi_pd_diganti');if(!ok){$('s-ket').textContent='Ini pertama kali Anda masuk dengan kata sandi dari ADM. Buat kata sandi baru dulu sebelum mengisi laporan.';$('s-batal').textContent='Keluar';return lihat('sandi')}}
  pakai(a);lihat('isi')}
+const draf=k=>{KEY=k;S=blank();try{const q=JSON.parse(localStorage.getItem(KEY));if(q)S={f:q.f||{},t:{...blank().t,...q.t}}}catch{}};
 function pakai(a){AKUN=a;try{localStorage.setItem(INGAT+a.user_id,kunci(a))}catch{}
- KEY='laporan-pd-'+a.user_id+(PUNYA.length>1&&koor(a)?'|'+kunci(a):'');S=blank();try{const q=JSON.parse(localStorage.getItem(KEY));if(q)S={f:q.f||{},t:{...blank().t,...q.t}}}catch{}
+ draf('laporan-pd-'+a.user_id+(PUNYA.length>1&&koor(a)?'|'+kunci(a):''));
  $('i-dua').hidden=PUNYA.length<2;$('i-pilih').innerHTML=PUNYA.map(x=>`<option value="${esc(kunci(x))}">${esc(x.nama)} (${esc(x.dek)})</option>`).join('');$('i-pilih').value=kunci(a);
  $('sure').hidden=true;fill();$('m-isi').textContent=''}
 $('i-pilih').onchange=()=>pakai(PUNYA.find(x=>kunci(x)==$('i-pilih').value));
@@ -166,7 +171,7 @@ $('fm').onsubmit=async e=>{e.preventDefault();const id=$('l-id').value.trim().to
 $('fs').onsubmit=async e=>{e.preventDefault();const a=$('s-1').value;if(a.length<6){ms.textContent='Kata sandi minimal 6 karakter.';return}if(a!=$('s-2').value){ms.textContent='Kedua kata sandi tidak sama.';return}
  $('s-ok').disabled=true;ms.textContent='Menyimpan…';try{const{error}=await sb.auth.updateUser({password:a});if(error)throw error;$('s-1').value=$('s-2').value='';ms.textContent='';await buka();if(!$('isi').hidden)$('m-isi').textContent=''}catch(x){ms.textContent=galat(x)}finally{$('s-ok').disabled=false}};
 const keluar=async()=>{await putus();KEY='';AKUN=null;S=blank();$('l-id').value=$('l-sandi').value=$('l-dek').value='';$('l-dek').onchange();ms.textContent='';lihat('masuk')};
-$('keluar').onclick=()=>{$('k-situs').hidden=!situs;$('k-tanya').hidden=false;$('k-batal').focus()};$('k-batal').onclick=()=>{$('k-tanya').hidden=true;$('keluar').focus()};$('k-ya').onclick=()=>{$('k-tanya').hidden=true;keluar()};$('s-batal').onclick=()=>{$('s-1').value=$('s-2').value='';ms.textContent='';KEY?lihat('isi'):keluar()};
+$('keluar').onclick=()=>{$('k-situs').hidden=!situs;$('k-tanya').hidden=false;$('k-batal').focus()};$('k-batal').onclick=()=>{$('k-tanya').hidden=true;$('keluar').focus()};$('k-ya').onclick=async()=>{$('k-tanya').hidden=true;if(ADMIN){await putus();return location.reload()}keluar()};$('s-batal').onclick=()=>{$('s-1').value=$('s-2').value='';ms.textContent='';KEY?lihat('isi'):keluar()};
 $('g-sandi').onclick=()=>{$('s-ket').textContent='Kata sandi baru langsung berlaku.';$('s-batal').textContent='Batal';lihat('sandi')};
 if(!sb)ml.textContent='Halaman belum termuat lengkap. Periksa internet lalu muat ulang.';else pakaiLoginSitus().catch(()=>{}).then(()=>ADMIN?modeAdmin():buka()).catch(x=>{ml.textContent=galat(x)});
 }

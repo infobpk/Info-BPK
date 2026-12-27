@@ -38,7 +38,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <label>Dekenat / kelompok<select id="dek"></select></label>
 <label>Nama PD / koordinator<select id="pd"></select></label>
 <label>Cari nama PD atau koordinator<input id="cari" type="search"></label></div>
-<div class="bar" style="margin-top:18px"><button class="p" id="semua"></button><button class="p" id="semuaK"></button><button id="segar">Muat ulang</button></div>
+<div class="bar" style="margin-top:18px"><button class="p" id="semua"></button><button class="p" id="semuaK"></button><button id="segar">Muat ulang</button><button id="isi-form">Isi formulir laporan kegiatan</button></div>
 <p class="msg" id="msg" role="status" style="margin-top:12px"></p></div></section>
 <section class="soft"><div class="w"><p class="n" id="jml"></p><details><summary id="sblm"></summary><ul class="blm" id="blm"></ul></details><div id="list" style="margin-top:14px"></div></div></section>
 <section id="kord" class="soft" hidden><div class="w"><h2>ID koordinator PD</h2><p style="color:var(--mute)">Hanya admin situs yang melihat bagian ini. Satu ID untuk satu PD, dan pemiliknya wajib mengganti kata sandi saat pertama masuk.</p>
@@ -55,13 +55,13 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=202612231705"></script>
 <script src="../akses.js?v=202612271125"></script>
-<script src="../../laporan/laporan.js?v=9"></script>
+<script src="../../laporan/laporan.js?v=10"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('msg');let sb,A=[],buka=0,hapus=0;
 const jam=t=>new Date(t).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WIB';
 /* data kiriman orang luar: rapikan bentuknya dulu, tampilkan selalu lewat esc() */
-const rapi=l=>{const i=l.isi||{},t={};for(const s of SEC)t[s.id]=(Array.isArray(i.t?.[s.id])?i.t[s.id]:[]).slice(0,500).filter(r=>r&&typeof r=='object').map(r=>Object.fromEntries(['n',...s.c.map(c=>c[0])].map(k=>[k,one(typeof r[k]=='object'?'':r[k])])));return{...l,isi:{t,masukan:typeof i.masukan=='string'?i.masukan:''}}};
+const rapi=l=>{const i=l.isi||{},t={};for(const s of SEC)t[s.id]=(Array.isArray(i.t?.[s.id])?i.t[s.id]:[]).slice(0,500).filter(r=>r&&typeof r=='object').map(r=>Object.fromEntries(['n',...s.c.map(c=>c[0])].map(k=>[k,one(typeof r[k]=='object'?'':r[k])])));return{...l,isi:{t,masukan:typeof i.masukan=='string'?i.masukan:'',adm:typeof i.adm=='string'?i.adm:''}}};
 async function muat(){const out=[];for(let a=0;;a+=500){const{data,error}=await sb.from('laporan_pd').select('id,dikirim,dek,nama,pelapor,pleno,isi').order('id',{ascending:false}).range(a,a+499);if(error)throw error;out.push(...data);if(data.length<500)break}
  A=out.map(rapi);const p=$('pleno').value,ps=[...new Set([...PLENO,...A.map(l=>l.pleno)])].sort();
  $('pleno').innerHTML=ps.map(x=>`<option value="${esc(x)}">${NO(x)?`Ke-${NO(x)}: `:''}${esc(tgl(x))}</option>`).join('');$('pleno').value=p||A[0]?.pleno||PLENO[0];gambar()}
@@ -82,11 +82,12 @@ const isiPd=()=>{const k=$('dek').value,o=d=>d[1].map(x=>`<option value="${esc(d
 function gambar(){const{semua,a}=pilih(),k=$('dek').value,n=$('pd').value,ada=new Set(semua.map(l=>l.dek+'|'+l.nama)),b=DEK.filter(d=>!k||d[0]==k).flatMap(d=>d[1].filter(x=>!ada.has(d[0]+'|'+x[0])&&(!n||n==d[0]+'|'+x[0])).map(x=>[d[0],x[0],x[1]]));
  $('jml').textContent=`${semua.length} laporan masuk`;$('sblm').textContent=`${b.length} belum mengirim`;$('blm').innerHTML=b.map(x=>`<li>${esc(x[1])} (${esc(x[0])}), ${esc(x[2])}</li>`).join('');
  const z=unduhan();['semua','semuaK'].forEach((i,j)=>{$(i).hidden=!z[j];if(z[j]){$(i).textContent=z[j][0];$(i).disabled=!z[j][1]}});
- $('list').innerHTML=a.map(l=>`<div class="it"><h3>${esc(l.nama)}</h3><p>${esc(l.dek)}. Dilaporkan oleh ${esc(l.pelapor)}, ${esc(jam(l.dikirim))}${l.lama?`. Kiriman terbaru dari ${l.lama+1}`:''}</p><div class="bar"><button data-b="${l.id}" aria-expanded="${buka==l.id}">${buka==l.id?'Tutup':'Lihat'}</button><button data-x="${l.id}">Unduh Excel</button>${hapus==l.id?`<span>Hapus kiriman ini untuk selamanya?</span><button class="p" data-y="${l.id}">Ya, hapus</button><button data-h="0">Batal</button>`:`<button data-h="${l.id}">Hapus</button>`}</div>${buka==l.id?isi(l):''}</div>`).join('')||'<p>Belum ada laporan untuk pilihan ini.</p>'}
+ $('list').innerHTML=a.map(l=>`<div class="it"><h3>${esc(l.nama)}</h3><p>${esc(l.dek)}. Dilaporkan oleh ${esc(l.pelapor)}${l.isi.adm?` (diisikan oleh ${esc(l.isi.adm)})`:''}, ${esc(jam(l.dikirim))}${l.lama?`. Kiriman terbaru dari ${l.lama+1}`:''}</p><div class="bar"><button data-b="${l.id}" aria-expanded="${buka==l.id}">${buka==l.id?'Tutup':'Lihat'}</button><button data-x="${l.id}">Unduh Excel</button>${hapus==l.id?`<span>Hapus kiriman ini untuk selamanya?</span><button class="p" data-y="${l.id}">Ya, hapus</button><button data-h="0">Batal</button>`:`<button data-h="${l.id}">Hapus</button>`}</div>${buka==l.id?isi(l):''}</div>`).join('')||'<p>Belum ada laporan untuk pilihan ini.</p>'}
 const coba=async f=>{try{await f()}catch(e){m.textContent=BPKMember.pesanGalat(e)}};
 $('dek').innerHTML='<option value="">Semua</option>'+DEK.map(d=>`<option>${esc(d[0])}</option>`).join('');
 isiPd();$('dek').addEventListener('input',isiPd);
 for(const i of['pleno','dek','pd','cari'])$(i).addEventListener('input',gambar);
+$('isi-form').onclick=()=>location.href='../../laporan/';
 $('segar').onclick=()=>coba(async()=>{m.textContent='Memuat…';await muat();m.textContent='Data terbaru sudah dimuat.'});
 $('semua').onclick=()=>unduhan()[0]?.[1]?.();$('semuaK').onclick=()=>unduhan()[1]?.[1]?.();
 $('list').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
