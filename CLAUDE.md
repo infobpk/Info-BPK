@@ -223,6 +223,8 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - **SQL** `member/laporan.sql` (aman diulang): tabel `laporan_pd` (isi laporan) dan `laporan_akun` (satu ID = satu PD), kolom `member.laporan` (ADM laporan).
   Koordinator hanya bisa mengirim untuk PD-nya (`boleh_kirim`), setelah sandi awal diganti (`sandi_pd_diganti` membandingkan hash).
   Hanya ADM laporan & admin situs yang membaca. Kirim ulang = baris baru; ADM menampilkan yang terbaru per PD.
+- **Koordinator Dekenat** (27 Des 2026): pilihan pertama "Koordinator Dekenat" di 9 dekenat pada `DEK` (nama dari `kalender/kelompok.json`; perbarui kalau Kordek berganti).
+  Tetap perlu ID yang terhubung (`laporan_akun`: `dek` = dekenat, `nama` = "Koordinator Dekenat"); satu ID hanya untuk satu pilihan.
 - ID dibuat admin situs di `member/laporan/` (satu per satu atau tempel dari Excel). ID Area Member yang sudah ada: kosongkan sandi = dihubungkan.
   Jangan minta kata sandi di chat dan jangan simpan daftar ID/sandi di repo.
   Akun = akun Area Member, jadi sandinya satu.

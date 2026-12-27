@@ -33,7 +33,7 @@ header a.situs{display:inline-flex;align-items:center;min-height:44px;padding:0 
 header{background:var(--red);color:#fff;padding-block:30px 28px}header .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}header img{display:block;width:auto;height:clamp(76px,11vw,104px)}header .w>div{flex:1 1 330px}header h1{font-size:clamp(28px,4.4vw,42px)}header p{margin:8px 0 0}
 </style>
 <header><div class="w"><img src="../kalender/logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>Formulir Laporan PDPKK/<wbr>Komkat/<wbr>Perduki</h1>
-<p>Masuk dengan ID Anda. Tekan kirim laporan.</p></div><a class="situs" href="../">← Kembali</a></div></header>
+<p>Masuk dengan ID Anda. Setelah selesai mengisi, tekan tombol &lsquo;Kirim laporan&rsquo; di bagian bawah formulir.</p></div><a class="situs" href="../">← Kembali</a></div></header>
 <style>
 section{padding-block:28px}section:nth-of-type(even){background:var(--soft)}section h2+p{margin-top:4px;color:var(--mute)}section .g{margin-top:16px}
 .row{border:0;border-top:1px solid var(--line);margin:16px 0 0;padding:12px 0 0}.row .top{display:flex;justify-content:space-between;align-items:center}.row .top b{font-size:18px}.row .g{margin-top:4px}
@@ -44,6 +44,7 @@ section{padding-block:28px}section:nth-of-type(even){background:var(--soft)}sect
 <label>Dekenat / Komunitas / Kategorial / Perduki<select id="l-dek"></select></label>
 <label>Nama PD / Komunitas / Kategorial / Perduki<select id="l-nama"></select></label></div>
 <p class="ko" id="l-ko" aria-live="polite" hidden></p>
+<div class="bar" id="l-hapus" hidden style="margin-top:14px"><button type="button" id="ulang">Hapus semua pilihan</button></div>
 <form id="fm" hidden><div class="g"><label>ID<input id="l-id" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label>Kata sandi<input id="l-sandi" type="password" autocomplete="current-password"></label></div>
 <div class="bar" style="margin-top:16px"><button class="p" id="login">Masuk</button></div></form>
 <p class="msg" id="m-login" role="status" style="margin-top:12px"></p></div></section></main>
@@ -59,14 +60,14 @@ section{padding-block:28px}section:nth-of-type(even){background:var(--soft)}sect
 <div id="secs" style="display:contents"></div>
 <section><div class="w"><h2>H. Masukan, usulan, keluhan, kendala, pertanyaan</h2><div class="g"><label>Tulis di sini<textarea id="f-masukan" data-f="masukan" rows="5"></textarea></label></div></div></section>
 <section><div class="w"><h2>Kirim laporan</h2><p>Laporan langsung masuk ke halaman ADM BPK PKK KAJ.</p>
-<div class="bar" style="margin-top:16px"><button class="p" id="send">Kirim laporan</button><button id="xl">Unduh Excel</button><button id="reset">Kosongkan formulir</button></div>
+<div class="bar" style="margin-top:16px"><button class="p" id="send">Kirim laporan</button><button id="xl">Unduh Excel</button><button id="reset">Hapus semua isian</button></div>
 <p class="msg" id="m-isi" role="status" style="margin-top:12px"></p>
-<div id="sure" class="bar" hidden style="margin-top:8px"><span>Semua isian akan dihapus.</span><button class="p" id="yes">Ya, kosongkan</button><button id="no">Batal</button></div>
+<div id="sure" class="bar" hidden style="margin-top:8px"><span>Semua isian akan dihapus.</span><button class="p" id="yes">Ya, hapus semua</button><button id="no">Batal</button></div>
 </div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../member/config.js?v=202612231705"></script>
-<script src="laporan.js?v=4"></script>
+<script src="laporan.js?v=5"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -130,9 +131,10 @@ async function pakaiLoginSitus(){if(!localStorage.getItem('bpk-member-auth'))ret
 const galat=e=>{const t=e?.message||'';return /invalid login/i.test(t)?'ID atau kata sandi salah.':/rate limit|too many/i.test(t)?'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.':/different from the old|same.*password/i.test(t)?'Kata sandi baru harus berbeda dari yang lama.':/at least|weak/i.test(t)?'Kata sandi terlalu lemah. Pakai minimal 6 karakter yang sulit ditebak.':/fetch|network/i.test(t)?'Tidak bisa terhubung. Periksa internet lalu coba lagi.':t||'Terjadi kesalahan. Coba lagi.'};
 const daftar=()=>DEK.find(x=>x[0]==$('l-dek').value)?.[1]||[];
 opts('l-dek','Pilih',DEK.map(x=>[x[0]]));opts('l-nama','Pilih dekenat atau kelompok dulu',[]);$('l-nama').disabled=true;
-const ko=()=>{const x=daftar().find(m=>m[0]==$('l-nama').value);$('l-ko').hidden=$('fm').hidden=!x;$('l-ko').textContent=x?'Koordinator: '+(x[1]||'belum tercatat'):'';ml.textContent=''};
+const ko=()=>{const x=daftar().find(m=>m[0]==$('l-nama').value);$('l-ko').hidden=$('fm').hidden=!x;$('l-hapus').hidden=!$('l-dek').value;$('l-ko').textContent=x?'Koordinator: '+(x[1]||'belum tercatat'):'';ml.textContent=''};
 $('l-dek').onchange=()=>{const a=daftar();opts('l-nama',a.length?'Pilih':'Pilih dekenat atau kelompok dulu',a.map(x=>[x[0]]));$('l-nama').disabled=!a.length;ko()};
 $('l-nama').onchange=ko;
+$('ulang').onclick=()=>{$('l-id').value=$('l-sandi').value=$('l-dek').value='';$('l-dek').onchange();$('l-dek').focus()};
 const putus=async()=>{if(situs)try{await sb.rpc('lepas_sesi',{p_perangkat:localStorage.getItem('bpk-perangkat')||''})}catch{}
  try{await sb.auth.signOut({scope:'local'})}catch{}
  if(situs){try{for(const k of['bpk-member-akses','bpk-member-auth','laporan-pd-auth'])localStorage.removeItem(k)}catch{}situs=false;sb=klien('laporan-pd-auth')}};
