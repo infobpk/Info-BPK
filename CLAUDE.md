@@ -194,7 +194,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 ## Laporan PDPKK (26 Des 2026)
 
 - **Formulir** `laporan/` (login koordinator) dan **halaman ADM laporan** `member/laporan/` (lihat, unduh Excel, ID koordinator, tunjuk ADM).
-  Sengaja tidak ada di menu situs dan `noindex`. Kode bersama: `laporan/laporan.js` (daftar PD `DEK`, tanggal `PLENO`, susunan bagian `SEC`,
+  Sengaja tidak ada di menu situs dan `noindex`; satu-satunya tautan: kartu **Laporan PDPKK** di `member/admin/` (khusus admin, sesudah Formulir Pendaftaran Acara). Kode bersama: `laporan/laporan.js` (daftar PD `DEK`, tanggal `PLENO`, susunan bagian `SEC`,
   pembuat Excel lewat ExcelJS sesuai format asli). Kalau `laporan.js` berubah, naikkan `?v=` di kedua halaman.
 - Kepala formulir: `kalender/logo.png` + judul "Laporan PDPKK/Komkat/Perduki"; bagian diberi huruf A–G sesuai urutan `SEC`, H = Masukan (permintaan pengguna).
 - Bagian A–F: pilihan bulan (E sama seperti C = bulan pleno + 2 bulan sebelumnya; F sama seperti D = 3 bulan sesudahnya; permintaan pengguna) punya "Tidak ada kegiatan" (`r.m=='-'`), dikirim sebagai satu baris dengan nama "Tidak ada kegiatan". Tombol Keluar meminta konfirmasi.

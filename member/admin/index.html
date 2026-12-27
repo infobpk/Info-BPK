@@ -156,6 +156,12 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       <a class="go" href="https://infobpk.github.io/Pendaftaran-BPK/presensi/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Buka / tutup di halaman Presensi ↗</a>
       <p class="now" style="margin:8px 0 0">Formulir pendaftaran memakai akun panitia sendiri. Masuk sebagai admin panitia, lalu klik tombol <b>Tutup pendaftaran</b> / <b>Buka pendaftaran</b>.</p>
     </section>
+    <section class="card" aria-labelledby="h-l">
+      <h2 id="h-l">Laporan PDPKK</h2>
+      <p class="now">Laporan PD, Komunitas, Kategorial, dan Perduki untuk pleno kecil: lihat dan unduh laporan, atur ID koordinator, dan tunjuk ADM laporan.</p>
+      <p class="now" style="margin:0"><a href="../../laporan/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
+      <a class="go" href="../laporan/" style="display:inline-flex;align-items:center;text-decoration:none">Laporan PDPKK</a>
+    </section>
     <section class="card" aria-labelledby="h-k">
       <h2 id="h-k">Pewarta &amp; Pengajar (Versi Koordinator)</h2>
       <p class="now" id="now-k">Memeriksa data saat ini…</p>
@@ -746,6 +752,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
         $('h-p1').closest('section').remove();
         $('h-p').closest('section').remove();
         $('h-d').closest('section').remove();
+        $('h-l').closest('section').remove();
         $('h-v').closest('section').remove();
         document.querySelector('section.mem').remove();
         document.querySelector('main h1').textContent = 'Unggah data Kalender Harian';
