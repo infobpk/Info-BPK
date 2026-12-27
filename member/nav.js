@@ -11,6 +11,7 @@
        Tim FKPP    : Beranda, Kalender Kegiatan (umum), Tim FKPP
        Kalender    : Beranda, Kalender Kegiatan (umum), Pewarta & Pengajar (umum)
        Admin       : Beranda, Kalender Kegiatan, Tim FKPP, Struktur, Pewarta & Pengajar, ADM (halaman Unggah Data)
+     Tab "Laporan" (pilih-laporan/, 27 Des 2026): hanya setelah login, untuk Koordinator PD, Seksi, ADM laporan, dan admin (hakLaporan).
      Semua akun member juga mendapat "Struktur" (versi umum struktur/, tanpa jeda).
      Semua akun: nama akun yang sedang login dan tombol "Keluar" di ujung kanan.
      Menekan "Keluar" memunculkan konfirmasi dulu (Batal / Keluar).
@@ -149,8 +150,8 @@
         var a = { nama: (m.nama ? String(m.nama).trim() : '') || id.value.trim(),
           koordinator: !!(m.koordinator || m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis), harian: !!(m.harian || m.unggah_harian),
           fkpp: !!(m.fkpp || m.fkpp_tulis), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian),
-          wajib: Array.isArray(m.wajib_hadir) ? m.wajib_hadir : [] };
-        if (!a.koordinator && !a.admin && !a.wajib.length) {
+          laporan: !!(m.laporan || m.admin), wajib: Array.isArray(m.wajib_hadir) ? m.wajib_hadir : [] };
+        if (!a.koordinator && !a.admin && !a.laporan && !a.wajib.length) {
           return sb.auth.signOut({ scope: 'local' }).then(function () { gagal('ID ini belum punya akses ke halaman khusus. Hubungi admin BPK.'); });
         }
         try { localStorage.setItem('bpk-member-akses', JSON.stringify(a)); } catch (x) {}
@@ -175,10 +176,24 @@
   var UNGGAH = { path: 'member/admin/', l: 'ADM', s: 'ADM' };
   // Struktur: semua akun memakai versi umum (struktur/). Isinya sama dengan member/struktur/ (nomor WA tidak ditampilkan
   // sejak 19 Des 2026), tapi data sudah ada di halaman dan bisa di-prerender, jadi pindah halaman tanpa jeda.
+  var LAPORAN = { path: 'pilih-laporan/', l: 'Laporan', s: 'Laporan' };
   var STRUKTUR = { path: 'struktur/', l: 'Struktur', s: 'Struktur' };
   // Belum login: menu umum yang sama di semua halaman (termasuk halaman member yang sedang meminta login).
   var UMUM = [KAL_UMUM, { path: 'pewarta/', l: 'Pewarta & Pengajar', s: 'Pewarta' }, STRUKTUR];
+  // Laporan apa saja yang boleh dibuka akun ini. Hanya untuk tampilan menu; penjaga sebenarnya aturan akses di Supabase.
+  function hakLaporan(akses) {
+    var w = (akses && akses.wajib) || [], adm = !!(akses && akses.admin);
+    return { pdpkk: adm || w.indexOf('KOORDINATOR') >= 0, seksi: adm || w.indexOf('SEKSI') >= 0, adm: adm || !!(akses && akses.laporan) };
+  }
+  window.BPKHakLaporan = function () { var a = baca('bpk-member-akses'); return a && baca('bpk-member-auth') ? hakLaporan(a) : null; };
   function susunMenu(akses) {
+    var m = menuDasar(akses), h = hakLaporan(akses);
+    if (!h.pdpkk && !h.seksi && !h.adm) return m;
+    m = m.slice();
+    m.splice(akses.admin ? m.length - 1 : m.length, 0, LAPORAN);   // admin: sebelum ADM
+    return m;
+  }
+  function menuDasar(akses) {
     if (akses.admin) return [KAL_HARIAN, PEW_TIM, STRUKTUR, KOORDINATOR, UNGGAH];
     if (akses.harian && akses.fkpp) return [PEW_TIM, KAL_HARIAN, STRUKTUR];
     if (akses.harian) return [PEW_KOOR, KAL_HARIAN, STRUKTUR];

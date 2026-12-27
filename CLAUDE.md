@@ -194,10 +194,16 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 ## Laporan PDPKK (26 Des 2026)
 
 - **Formulir** `laporan/` (login koordinator) dan **halaman ADM laporan** `member/laporan/` (lihat, unduh Excel, ID koordinator, tunjuk ADM).
-  Sengaja tidak ada di menu situs dan `noindex`; satu-satunya tautan: kartu **Laporan PDPKK** di `member/admin/` (khusus admin, sesudah Formulir Pendaftaran Acara). Kode bersama: `laporan/laporan.js` (daftar PD `DEK`, tanggal `PLENO`, susunan bagian `SEC`,
+  Tidak tampil untuk umum dan `noindex`; tautannya: tab Laporan (setelah login) dan kartu **Laporan PDPKK** di `member/admin/` (khusus admin, sesudah Formulir Pendaftaran Acara). Kode bersama: `laporan/laporan.js` (daftar PD `DEK`, tanggal `PLENO`, susunan bagian `SEC`,
   pembuat Excel lewat ExcelJS sesuai format asli). Kalau `laporan.js` berubah, naikkan `?v=` di kedua halaman.
 - Kepala formulir: `kalender/logo.png` + judul "Laporan PDPKK/Komkat/Perduki"; bagian diberi huruf A–G sesuai urutan `SEC`, H = Masukan (permintaan pengguna).
 - Bagian A–F: pilihan bulan (E sama seperti C = bulan pleno + 2 bulan sebelumnya; F sama seperti D = 3 bulan sesudahnya; permintaan pengguna) punya "Tidak ada kegiatan" (`r.m=='-'`), dikirim sebagai satu baris dengan nama "Tidak ada kegiatan". Tombol Keluar meminta konfirmasi.
+- **Tab Laporan** (27 Des 2026): `nav.js` menambah tab "Laporan" → `pilih-laporan/` hanya setelah login. Hak dihitung `hakLaporan()`:
+  `wajib_hadir` KOORDINATOR → formulir PDPKK; SEKSI → **Laporan Seksi** (masih "Segera hadir", menunggu format dari pengguna); `member.laporan` → Laporan masuk;
+  admin → semuanya. Kordek/Harian/Tim FKPP tanpa kode itu tidak mendapat tab. Pengelola laporan (`member.laporan`) boleh login lewat kotak login, tetapi TIDAK boleh ke ADM situs.
+  Itu hanya tampilan; penjaga sebenarnya aturan akses Supabase. Field `laporan` ikut disimpan di `bpk-member-akses` (`nav.js` dan `akses.js`).
+- Formulir memakai login situs (`bpk-member-auth`) kalau akunnya terhubung ke PD, jadi tidak perlu masuk dua kali; kalau tidak, pakai layar masuk sendiri (`laporan-pd-auth`).
+  Keluar dari formulir dalam keadaan itu juga keluar dari Area Member.
 - **SQL** `member/laporan.sql` (aman diulang): tabel `laporan_pd` (isi laporan) dan `laporan_akun` (satu ID = satu PD), kolom `member.laporan` (ADM laporan).
   Koordinator hanya bisa mengirim untuk PD-nya (`boleh_kirim`), setelah sandi awal diganti (`sandi_pd_diganti` membandingkan hash).
   Hanya ADM laporan & admin situs yang membaca. Kirim ulang = baris baru; ADM menampilkan yang terbaru per PD.

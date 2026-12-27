@@ -53,7 +53,7 @@ section{padding-block:28px}section:nth-of-type(even){background:var(--soft)}sect
 <main id="isi" hidden>
 <section><div class="w"><h2 id="i-nama"></h2><p id="i-dek"></p><p class="ko" id="i-ko"></p><label id="i-kol" hidden style="margin-top:14px">Nama koordinator<input id="f-pelapor" data-f="pelapor"></label>
 <div class="bar" style="margin-top:14px"><button id="g-sandi">Ganti kata sandi</button><button id="keluar">Keluar</button></div>
-<div class="bar" id="k-tanya" role="alertdialog" aria-labelledby="k-teks" hidden style="margin-top:12px"><span id="k-teks"><b>Yakin mau keluar?</b> Isian tetap tersimpan di perangkat ini. Laporan yang belum dikirim tidak terlihat ADM.</span><button class="p" id="k-ya">Ya, keluar</button><button id="k-batal">Batal</button></div>
+<div class="bar" id="k-tanya" role="alertdialog" aria-labelledby="k-teks" hidden style="margin-top:12px"><span id="k-teks"><b>Yakin mau keluar?</b> Isian tetap tersimpan di perangkat ini. Laporan yang belum dikirim tidak terlihat ADM.<span id="k-situs" hidden> Anda juga keluar dari Area Member.</span></span><button class="p" id="k-ya">Ya, keluar</button><button id="k-batal">Batal</button></div>
 <div class="g"><label>Tanggal pleno kecil<select id="f-pleno" data-f="pleno"></select></label></div></div></section>
 <div id="secs" style="display:contents"></div>
 <section><div class="w"><h2>H. Masukan, usulan, keluhan, kendala, pertanyaan</h2><div class="g"><label>Tulis di sini<textarea id="f-masukan" data-f="masukan" rows="5"></textarea></label></div></div></section>
@@ -121,14 +121,20 @@ $('reset').onclick=()=>$('sure').hidden=false;$('no').onclick=()=>$('sure').hidd
 $('yes').onclick=()=>{S=blank();$('sure').hidden=true;$('m-isi').textContent='Formulir sudah kosong.';fill();save()};
 /* masuk: pilih PD, koordinator muncul, lalu ID dan kata sandi */
 const lihat=v=>{for(const x of['masuk','sandi','isi'])$(x).hidden=x!=v;scrollTo(0,0)},ml=$('m-login'),ms=$('m-sandi');
-const sb=window.supabase?.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY,{auth:{storageKey:'laporan-pd-auth',persistSession:true,autoRefreshToken:true}});
+const klien=k=>window.supabase?.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY,{auth:{storageKey:k,persistSession:true,autoRefreshToken:true}});
+let sb=klien('laporan-pd-auth'),situs=false;
+/* sudah login di situs dengan ID yang terhubung ke PD: langsung pakai login itu, tanpa masuk dua kali */
+async function pakaiLoginSitus(){if(!localStorage.getItem('bpk-member-auth'))return;const c=klien('bpk-member-auth'),{data:{session:u}}=await c.auth.getSession();if(!u)return;
+ const{data:a}=await c.from('laporan_akun').select('user_id,aktif').eq('user_id',u.user.id).maybeSingle();if(a?.aktif){sb=c;situs=true}else c.auth.stopAutoRefresh()}
 const galat=e=>{const t=e?.message||'';return /invalid login/i.test(t)?'ID atau kata sandi salah.':/rate limit|too many/i.test(t)?'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.':/different from the old|same.*password/i.test(t)?'Kata sandi baru harus berbeda dari yang lama.':/at least|weak/i.test(t)?'Kata sandi terlalu lemah. Pakai minimal 6 karakter yang sulit ditebak.':/fetch|network/i.test(t)?'Tidak bisa terhubung. Periksa internet lalu coba lagi.':t||'Terjadi kesalahan. Coba lagi.'};
 const daftar=()=>DEK.find(x=>x[0]==$('l-dek').value)?.[1]||[];
 opts('l-dek','Pilih',DEK.map(x=>[x[0]]));opts('l-nama','Pilih dekenat atau kelompok dulu',[]);$('l-nama').disabled=true;
 const ko=()=>{const x=daftar().find(m=>m[0]==$('l-nama').value);$('l-ko').hidden=$('fm').hidden=!x;$('l-ko').textContent=x?'Koordinator: '+(x[1]||'belum tercatat'):'';ml.textContent=''};
 $('l-dek').onchange=()=>{const a=daftar();opts('l-nama',a.length?'Pilih':'Pilih dekenat atau kelompok dulu',a.map(x=>[x[0]]));$('l-nama').disabled=!a.length;ko()};
 $('l-nama').onchange=ko;
-const putus=()=>sb.auth.signOut({scope:'local'}).catch(()=>{});
+const putus=async()=>{if(situs)try{await sb.rpc('lepas_sesi',{p_perangkat:localStorage.getItem('bpk-perangkat')||''})}catch{}
+ try{await sb.auth.signOut({scope:'local'})}catch{}
+ if(situs){try{for(const k of['bpk-member-akses','bpk-member-auth','laporan-pd-auth'])localStorage.removeItem(k)}catch{}situs=false;sb=klien('laporan-pd-auth')}};
 /* pilihan = PD yang dipilih di layar masuk; kosong bila login tersimpan */
 async function buka(pilihan){const{data:{session:u}}=await sb.auth.getSession();if(!u)return lihat('masuk');
  const{data:a,error}=await sb.from('laporan_akun').select('user_id,id_login,dek,nama,aktif,ganti_pada').eq('user_id',u.user.id).maybeSingle();if(error)throw error;
@@ -143,8 +149,8 @@ $('fm').onsubmit=async e=>{e.preventDefault();const id=$('l-id').value.trim().to
 $('fs').onsubmit=async e=>{e.preventDefault();const a=$('s-1').value;if(a.length<6){ms.textContent='Kata sandi minimal 6 karakter.';return}if(a!=$('s-2').value){ms.textContent='Kedua kata sandi tidak sama.';return}
  $('s-ok').disabled=true;ms.textContent='Menyimpan…';try{const{error}=await sb.auth.updateUser({password:a});if(error)throw error;$('s-1').value=$('s-2').value='';ms.textContent='';await buka();if(!$('isi').hidden)$('m-isi').textContent=''}catch(x){ms.textContent=galat(x)}finally{$('s-ok').disabled=false}};
 const keluar=async()=>{await putus();KEY='';AKUN=null;S=blank();$('l-id').value=$('l-sandi').value=$('l-dek').value='';$('l-dek').onchange();ms.textContent='';lihat('masuk')};
-$('keluar').onclick=()=>{$('k-tanya').hidden=false;$('k-batal').focus()};$('k-batal').onclick=()=>{$('k-tanya').hidden=true;$('keluar').focus()};$('k-ya').onclick=()=>{$('k-tanya').hidden=true;keluar()};$('s-batal').onclick=()=>{$('s-1').value=$('s-2').value='';ms.textContent='';KEY?lihat('isi'):keluar()};
+$('keluar').onclick=()=>{$('k-situs').hidden=!situs;$('k-tanya').hidden=false;$('k-batal').focus()};$('k-batal').onclick=()=>{$('k-tanya').hidden=true;$('keluar').focus()};$('k-ya').onclick=()=>{$('k-tanya').hidden=true;keluar()};$('s-batal').onclick=()=>{$('s-1').value=$('s-2').value='';ms.textContent='';KEY?lihat('isi'):keluar()};
 $('g-sandi').onclick=()=>{$('s-ket').textContent='Kata sandi baru langsung berlaku.';$('s-batal').textContent='Batal';lihat('sandi')};
-if(!sb)ml.textContent='Halaman belum termuat lengkap. Periksa internet lalu muat ulang.';else buka().catch(x=>{ml.textContent=galat(x)});
+if(!sb)ml.textContent='Halaman belum termuat lengkap. Periksa internet lalu muat ulang.';else pakaiLoginSitus().catch(()=>{}).then(()=>buka()).catch(x=>{ml.textContent=galat(x)});
 }
 </script></body></html>
