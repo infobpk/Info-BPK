@@ -43,7 +43,7 @@ section{border:1px solid var(--line);border-radius:14px;padding:22px;display:fle
 function gambar(){
   var h=window.BPKHakLaporan?window.BPKHakLaporan():null,k=document.getElementById('kos'),a=[];
   if(h&&(h.pdpkk||h.adm))a.push('<section><h2>Laporan PDPKK</h2><p>Laporan PD, Komunitas, Kategorial, dan Perduki untuk pleno kecil.</p><div class="b">'+
-    (h.adm?'<a href="../member/laporan/">Laporan masuk</a>':'')+(h.pdpkk?'<a href="../laporan/"'+(h.adm?' class="dua">Lihat formulir':'>Isi laporan')+'</a>':'')+'</div></section>');
+    (h.adm?'<a href="../member/laporan/">Laporan kegiatan PDPKK</a>':'')+(h.pdpkk?'<a href="../laporan/"'+(h.adm?' class="dua">Lihat formulir':'>Isi laporan')+'</a>':'')+'</div></section>');
   if(h&&h.seksi)a.push('<section><h2>Laporan Seksi</h2><p>Laporan kegiatan seksi.</p><div class="b"><span>Segera hadir</span></div></section>');
   document.getElementById('isi').innerHTML=a.join('');k.hidden=!!a.length;
   k.textContent=h?'Halaman ini belum dibuka untuk akun Anda.':'Masuk dulu dengan ID dan kata sandi Anda lewat kotak login di kanan atas.';
