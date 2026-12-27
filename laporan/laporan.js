@@ -34,35 +34,48 @@ const SEC=[
 const rows=(t,id)=>(t[id]||[]).filter(r=>Object.values(r).some(v=>String(v).trim()));
 const tgl=v=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(v||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):v||''};
 
-/* Excel dengan tata letak format asli */
+/* Excel satu lembar, judul bagian sama dengan formulir */
 let lib;const excel=()=>lib??=new Promise((ok,no)=>{if(window.ExcelJS)return ok(window.ExcelJS);const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';e.onload=()=>ok(window.ExcelJS);e.onerror=()=>{lib=null;no()};document.head.append(e)});
-async function book(d){const X=await excel(),wb=new X.Workbook(),th={style:'thin'},box={left:th,right:th,top:th,bottom:th},cam=(size,o)=>({name:'Cambria',size,bold:true,...o}),dots='……………………….';
- ['Non Rutin','Rutin'].forEach((name,sh)=>{const ws=wb.addWorksheet(name,{pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}}),wd=sh?[8.7,50.7,20,26.4,18.4,24]:[8.7,47.5,20,22,22,24];
-  wd.forEach((w,i)=>ws.getColumn(i+1).width=w);
-  const put=(a,v,font)=>{const c=ws.getCell(a);c.value=v;c.font=font;return c};
-  put('A1','LAPORAN PD / KOM / KAT PKK / PERDUKI / DEKENAT'+([d.f.dek&&d.f.nama,d.f.dek||d.f.nama].filter(Boolean).join(', ').toUpperCase().replace(/^/,': ').replace(/^: $/,'')||' '+dots),cam(sh?14:16));
-  sh?put('A2',`PLENO KECIL KE : ${d.f.pke||'.....'}, TANGGAL ${d.f.ptgl||'...........................'}`,cam(14)):put('A2',`Laporan Ke: ${d.f.ke||'.......'}, Tanggal ${d.f.tgl||'...........................'}`,cam(12,{italic:true}));
-  let y=4;
-  for(const s of SEC.filter(s=>s.sh==sh)){put('A'+y,s.x,cam(14,{italic:true}));y++;
-   for(let k=0;k<3;k++)for(let c=1;c<=6;c++){const q=ws.getCell(y+k,c),h=s.h[c-2];q.value=c==1?(k?null:'NO'):c==2?(k?null:s.h[0]):h?h[k]||null:null;q.font=cam(12);q.alignment={horizontal:'center',vertical:'middle'};q.border=box;q.fill={type:'pattern',pattern:'solid',fgColor:{argb:s.id=='a5'?(c>3?'FFFFFF00':'FFBFBFBF'):'FFD9D9D9'}}}
-   ws.mergeCells(y,1,y+2,1);ws.mergeCells(y,2,y+2,2);const m4=s.id=='a4';if(m4)for(let k=0;k<3;k++)ws.mergeCells(y+k,3,y+k,4);
-   y+=3;const q=rows(d.t,s.id),n=Math.max(s.n,q.length);
-   for(let i=0;i<n;i++,y++){const r=q[i],v=r?[i+1,r.n,...s.c.map(c=>r[c[0]])]:[];if(m4&&r)v.splice(3,0,null);let ln=1;
-    for(let c=1;c<=6;c++){const e=ws.getCell(y,c),z=String(v[c-1]??'').trim();e.value=z?(/^(0|[1-9]\d{0,8})$/.test(z)?+z:z):null;e.font={name:'Calibri',size:11};e.border=box;e.alignment={vertical:'top',wrapText:true,horizontal:c==1||typeof e.value=='number'?'center':'left'};
-     const cw=m4&&c==3?wd[2]+wd[3]:wd[c-1];ln=Math.max(ln,z.split('\n').reduce((a,p)=>a+Math.max(1,Math.ceil(p.length*1.15/cw)),0))}
-    if(m4)ws.mergeCells(y,3,y,4);if(ln>1)ws.getRow(y).height=Math.min(400,15*ln)}
-   y+=s.g}
-  if(!sh){put('A'+y,'MASUKAN / USULAN / KELUHAN / KENDALA / PERTANYAAN:',{name:'Calibri',size:14,bold:true,italic:true,underline:true});y++;
-   ws.mergeCells(y,1,y+7,6);const c=put('A'+y,d.f.masukan||null,{name:'Calibri',size:11});c.border=box;c.alignment={wrapText:true,vertical:'top'};
-   const ln=(d.f.masukan||'').split('\n').reduce((a,p)=>a+Math.max(1,Math.ceil(p.length/120)),0);if(ln>8)for(let k=0;k<8;k++)ws.getRow(y+k).height=Math.min(400,15*ln/8);
-   put('E'+(y+10),'Dilaporkan oleh :  '+(d.f.pelapor||'………………………………………..'),{name:'Calibri',size:11})}});
+/* kolom tiap bagian: urutan selalu nama, tanggal/jadwal, orang, jumlah, keterangan. [kunci, judul] */
+const KEG=j=>[['n','NAMA KEGIATAN'],['w','TANGGAL'],['p','PEMBICARA / PENGAJAR'],['h',j],['l','LOKASI KEGIATAN']];
+const KOL={a1:KEG('JUMLAH UMAT YANG HADIR'),a2:KEG('TARGET UMAT YANG HADIR'),b1:KEG('JUMLAH UMAT YANG HADIR'),b2:KEG('TARGET UMAT YANG HADIR'),
+ a3:[['n','LOKASI TEMPAT DOA'],['w','TANGGAL'],['j','JUMLAH KEHADIRAN TEAM / UMAT'],['u','NUBUATAN UMAT / TEAM'],['i','TINDAK LANJUT UMAT / TEAM']],
+ a4:[['n','TEMU KOMUNITAS BASIS'],['w','TANGGAL'],['f','FASILITATOR KOMBAS'],['h','TARGET HADIR UMAT / TEAM']],
+ a5:[['n','NAMA PD / KOMUNITAS / KATEGORIAL / PERDUKI'],['w','JADWAL TEMU DAN DOA TEAM'],['p','HARI PERSEKUTUAN DOA'],['h','RATA-RATA KEHADIRAN UMAT'],['l','RATA-RATA KEHADIRAN TEAM']]};
+/* d.gab = daftar laporan yang digabung: tiap baris diberi kolom dekenat/kelompok dan nama PD */
+async function book(d){const X=await excel(),wb=new X.Workbook(),th={style:'thin'},box={left:th,right:th,top:th,bottom:th},F=(size,bold)=>({name:'Calibri',size,bold:!!bold}),G=d.gab,KD=G?d.kd:/^Koordinator /.test(d.f.nama),JD=KD?'LAPORAN KEGIATAN KOORDINATOR '+(G?'DEKENAT / KOMKAT / PERDUKI':d.f.nama.slice(12).toUpperCase()):'LAPORAN KEGIATAN PDPKK / KOMKAT / PERDUKI';
+ const wd=G?[6,20,34,32,20,26,24,28]:[6,44,26,28,27,34],N=wd.length,skala=G?74:84,muat=537/(skala/100);
+ const jn=G?'':/^Koordinator /.test(d.f.nama)?'':{Komunitas:'Komunitas',Kategorial:'Kategorial',Perduki:'Perduki'}[d.f.dek]||'PD',kel=/^(Komunitas|Kategorial|Perduki)$/.test(d.f.dek)?'Kelompok':'Dekenat';
+ const ws=wb.addWorksheet(G?'Laporan gabungan':'Laporan kegiatan',{pageSetup:{paperSize:9,orientation:'landscape',scale:skala,margins:{left:.4,right:.4,top:.4,bottom:.4,header:.2,footer:.2}}});wd.forEach((w,i)=>ws.getColumn(i+1).width=w);
+ let y=1,isiHal=0;const H=h=>{ws.getRow(y).height=h;isiHal+=h;y++};
+ const tinggi=(z,w)=>String(z).split('\n').reduce((a,p)=>a+Math.max(1,Math.ceil(p.length*1.05/w)),0),lebar=(v,font)=>{ws.mergeCells(y,1,y,N);const c=ws.getCell(y,1);c.value=v;c.font=font;c.alignment={vertical:'middle'}};
+ lebar(JD+(G?' (GABUNGAN)':''),F(16,1));H(26);
+ for(const[a,b]of G?[['Dekenat / kelompok',d.f.dek||'Semua'],['Jumlah laporan',String(G.length)],['Pleno kecil',`Ke-${d.f.ke||'…'}, ${d.f.tgl||'…'}`]]:[[kel,d.f.dek],[jn?'Nama '+jn:'Laporan',d.f.nama],['Dilaporkan oleh',d.f.pelapor],['Pleno kecil',`Ke-${d.f.ke||'…'}, ${d.f.tgl||'…'}`]]){ws.mergeCells(y,1,y,2);ws.mergeCells(y,3,y,N);ws.getCell(y,1).value=a;ws.getCell(y,1).font=F(11,1);ws.getCell(y,3).value=b||'';ws.getCell(y,3).font=F(11);H(16)}
+ H(10);
+ /* satu bagian: judul, kepala tabel, baris. K = [kunci, judul]; kolom terakhir melebar bila kurang dari N */
+ const tabel=(judul,K,q,min=18)=>{const m=N-K.length,W=c=>c==K.length?wd.slice(c-1).reduce((a,b)=>a+b):wd[c-1];
+  const isi=(q.length?q:[{}]).map((r,i)=>{const v=K.map(([k],c)=>c?one(r[k]):q.length?String(i+1):'');return{v,t:Math.min(400,Math.max(min,3+15*Math.max(...v.map((z,c)=>z?tinggi(z,W(c+1)):1))))}});
+  const total=54+isi.reduce((a,r)=>a+r.t,0);if(isiHal+Math.min(total,54+isi[0].t+(total>muat?isi[1]?.t||0:0))>muat||(total<=muat&&isiHal+total>muat)){ws.getRow(y-1).addPageBreak();isiHal=0}
+  lebar(judul,F(13,1));H(22);
+  const baris=(v,f)=>{for(let c=1;c<=N;c++){const e=ws.getCell(y,c),z=v[c-1];e.value=z?(/^(0|[1-9]\d{0,8})$/.test(z)?+z:z):null;e.border=box;f(e,c)}if(m)ws.mergeCells(y,K.length,y,N)};
+  baris(K.map(k=>k[1]),e=>{e.font=F(11,1);e.alignment={horizontal:'center',vertical:'middle',wrapText:true};e.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFD9D9D9'}}});H(32);
+  for(const r of isi){if(isiHal+r.t>muat){ws.getRow(y-1).addPageBreak();isiHal=0}baris(r.v,(e,c)=>{e.font=F(11);e.alignment={vertical:'top',wrapText:true,horizontal:c==1||typeof e.value=='number'?'center':'left'}});H(r.t)}
+  H(12)};
+ const PD=[['dek','DEKENAT / KELOMPOK'],KD?['pelapor','NAMA KOORDINATOR']:['nama','NAMA PD / KOMKAT / PERDUKI']],NOMOR=['','NO'];
+ SEC.forEach((s,i)=>{const t='ABCDEFG'[i]+'. '+s.t,K=KOL[s.id];
+  if(!G)return tabel(t,[NOMOR,...K.map(([k,l])=>[k,s.id=='a5'&&k=='n'&&jn?'NAMA '+jn.toUpperCase():l])],rows(d.t,s.id));
+  tabel(t,[NOMOR,...PD,...K.filter(([k])=>s.id!='a5'||k!='n')],G.flatMap(l=>rows(l.isi.t,s.id).map(r=>({...r,dek:l.dek,nama:l.nama,pelapor:l.pelapor}))))});
+ const TM='H. Masukan, usulan, keluhan, kendala, pertanyaan';
+ if(G)tabel(TM,[NOMOR,...PD,['m','MASUKAN']],G.filter(l=>one(l.isi.masukan)).map(l=>({dek:l.dek,nama:l.nama,pelapor:l.pelapor,m:l.isi.masukan})));
+ else{const z=one(d.f.masukan),t=Math.min(400,Math.max(60,3+15*tinggi(z,165)));if(isiHal+22+t>muat){ws.getRow(y-1).addPageBreak();isiHal=0}
+  lebar(TM,F(13,1));H(22);ws.mergeCells(y,1,y,N);for(let c=1;c<=N;c++)ws.getCell(y,c).border=box;const c=ws.getCell(y,1);c.value=z||null;c.font=F(11);c.alignment={vertical:'top',wrapText:true};H(t)}
  return wb.xlsx.writeBuffer()}
 /* Gabungkan beberapa laporan {dek,nama,pelapor,pleno,isi} menjadi satu data Excel */
 const NO=p=>{const i=PLENO.indexOf(p);return i<0?'':String(i+1)};
 const kepala=p=>({ke:NO(p),tgl:tgl(p),pke:NO(p),ptgl:tgl(p)});
 const satu=l=>({f:{dek:l.dek,nama:l.nama,pelapor:l.pelapor,masukan:l.isi.masukan,...kepala(l.pleno)},t:l.isi.t});
-function gabung(a,dek,pleno){const t={};for(const s of SEC)t[s.id]=a.flatMap(l=>rows(l.isi.t,s.id).map(r=>s.id=='a5'?r:{...r,n:`${r.n||''} (${l.nama})`}));
- return{f:{nama:dek,...kepala(pleno),masukan:a.filter(l=>l.isi.masukan).map(l=>`${l.nama}: ${l.isi.masukan}`).join('\n')},t}}
+/* kd = laporan Koordinator Dekenat/Komkat/Perduki saja; tanpa kd = PD, Komkat, dan Perduki saja */
+const gabung=(a,dek,pleno,kd)=>({f:{dek,...kepala(pleno)},kd,gab:a.filter(l=>/^Koordinator /.test(l.nama)==!!kd)});
 const MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 function unduh(isi,nama){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([isi],{type:MIME}));a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
 async function give(d,name,m){m.textContent='Menyiapkan Excel…';try{const f=name.replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/ +/g,' ').trim()+'.xlsx';unduh(await book(d),f);m.textContent='Excel siap: '+f}catch(e){m.textContent='Excel belum terunduh. Coba lagi.'}}

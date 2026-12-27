@@ -208,7 +208,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 
 - **Formulir** `laporan/` (login koordinator) dan **halaman ADM laporan** `member/laporan/` (lihat, unduh Excel, ID koordinator, tunjuk ADM).
   Tidak tampil untuk umum dan `noindex`; tautannya: tab Laporan (setelah login) dan kartu **Laporan PDPKK** di `member/admin/` (khusus admin, sesudah Formulir Pendaftaran Acara). Kode bersama: `laporan/laporan.js` (daftar PD `DEK`, tanggal `PLENO`, susunan bagian `SEC`,
-  pembuat Excel lewat ExcelJS sesuai format asli). Kalau `laporan.js` berubah, naikkan `?v=` di kedua halaman.
+  pembuat Excel lewat ExcelJS). Kalau `laporan.js` berubah, naikkan `?v=` di kedua halaman.
 - Kepala formulir: `kalender/logo.png` + judul "Formulir Laporan PDPKK/Komkat/Perduki" (halaman ADM laporan berjudul "Laporan kegiatan PDPKK"); bagian diberi huruf A–G sesuai urutan `SEC`, H = Masukan (permintaan pengguna).
 - Bagian A–F: pilihan bulan (E sama seperti C = bulan pleno + 2 bulan sebelumnya; F sama seperti D = 3 bulan sesudahnya; permintaan pengguna) punya "Tidak ada kegiatan" (`r.m=='-'`), dikirim sebagai satu baris dengan nama "Tidak ada kegiatan". Bagian G: pilihan "Kegiatan persekutuan doa" → Ada / Tidak ada kegiatan (`r.z=='-'`), dikirim sebagai nama PD + "Tidak ada kegiatan" di kolom jadwal temu doa. Tombol Keluar meminta konfirmasi.
   Keterangan bagian A & B khusus "Koordinator Dekenat" ada di `dk` pada `SEC` (27 Des 2026); yang lain memakai `d`.
@@ -231,6 +231,9 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   pilihan "Laporan yang diisi" (`PUNYA`, `pakai()`), draf dan kiriman tiap laporan terpisah. Nonaktif/atur ulang sandi berlaku untuk ID itu, jadi untuk semua laporannya.
   Halaman ADM hanya bisa menghubungkan satu laporan per ID; laporan kedua ditambah lewat Supabase.
 - Saat tab Laporan dibuka, `hakLaporan()` perlu ditambah supaya akun Kordek yang terhubung juga mendapat tab.
+- **Format Excel** (27 Des 2026, keputusan pengguna; menggantikan format asli 2 lembar): `book()` membuat satu lembar, judul bagian A–H sama dengan formulir, kolom di `KOL`.
+  Unduhan ADM mengikuti pilihan Dekenat dan Nama PD (`unduhan()`): satu PD/koordinator = laporan itu; selain itu gabungan dengan kolom dekenat & nama PD.
+  Gabungan Koordinator (Dekenat, Komkat, Perduki) selalu terpisah dari PD/Komkat/Perduki (`gabung(a,dek,pleno,kd)`).
 - **Mode lihat admin** (27 Des 2026): admin situs yang sudah login memilih dekenat & PD di `laporan/`, formulir terbuka tanpa ID PD (`modeAdmin()`, `lihatAdmin()`).
   Isian tidak disimpan, Kirim laporan dimatikan (juga ditolak `boleh_kirim`). Untuk mencoba login koordinator, pakai jendela penyamaran.
 - ID dibuat admin situs di `member/laporan/` (satu per satu atau tempel dari Excel). ID Area Member yang sudah ada: kosongkan sandi = dihubungkan.
