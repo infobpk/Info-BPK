@@ -155,8 +155,10 @@ Member yang mendaftar dengan email biasa tetap login memakai emailnya.
 - Angka tampil di kaki Beranda: hari ini, bulan ini, total. Arahkan kursor ke angka untuk melihat jumlah per halaman.
 - SQL: `member/kunjungan.sql`.
 
-## Unduh PDF (Kalender, tab Tabel)
+## Unduh Excel & PDF (Kalender, tab Tabel)
 
 - Tombol "Unduh PDF" membuat PDF dari tabel yang sedang tampil (bulan + saringan), atau hanya kegiatan yang dicentang.
 - Pembuat PDF (jsPDF + AutoTable, lisensi MIT) disimpan di `kalender/lib/` dan baru dimuat saat tombol diklik.
-- Versi Harian, tab Tabel: tombol "Cetak PDF" mengunduh tabel yang sedang tampil (bulan + saringan), memakai pustaka yang sama. Nomor WA tidak ikut di PDF.
+- Tombol "Unduh Excel" (`kalender/unduh-excel.js`, pustaka ExcelJS di `kalender/lib/`) berisi kegiatan yang sama dengan PDF.
+- Kalender umum: semua pengunjung boleh mengunduh tanpa akun, **tanpa biaya**. Data biaya memang tidak ada di `kegiatan.json`.
+- Versi Harian, tab Tabel: "Unduh Excel" dan "Unduh PDF" **dengan biaya dan totalnya**, hanya untuk akses Harian dan Admin. Nomor WA tidak ikut.

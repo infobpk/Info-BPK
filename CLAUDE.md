@@ -170,6 +170,8 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - **Tombol "+ Tambah ke kalender saya"** (25 Des 2026): di bawah tombol Rapat wajib saya saat saringannya aktif (Kalender & Versi Harian, dari
   `wajib-hadir.js` `bukaKalender()`). Kalender langganan `kalender/ics/<kelompok>.ics` dibuat `kalender/buat_ics.py`, dijalankan otomatis oleh
   `saring_umum.py`: **push juga folder `kalender/ics/` setiap data kalender diperbarui.** Nama file ics jangan diganti (sudah dilanggan orang).
+- **Unduh Excel & PDF** (27 Des 2026, tab Tabel, `kalender/unduh-excel.js` + `kalender/lib/exceljs.min.js`): Kalender umum untuk semua orang tanpa akun, TANPA biaya;
+  Versi Harian dengan biaya + total, hanya akses Harian/Admin (dijaga RLS `data_halaman`). Jangan menambah kolom biaya, nama pengisi, atau no WA di kalender umum.
 - **Kalender pribadi** (25 Des 2026, `kalender/pribadi.js` + SQL `member/kalender-pribadi.sql`): kotak "Pilih" (agenda) / kotak centang tabel (`PIL`, sama dengan pilihan PDF) →
   bilah `#plB` → disimpan ke tabel `kalender_pribadi` lewat RPC `kalender_simpan(kunci, isi)`; tiap browser punya satu alamat kalender tetap
   `functions/v1/kalender-pilihan?p=<kode>` (Edge Function, verify_jwt=false, sumber `member/fungsi/kalender-pilihan.js`; `?k=`/`?s=` = bentuk lama, tetap dilayani).

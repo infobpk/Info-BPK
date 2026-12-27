@@ -252,6 +252,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 .pdf{display:inline-flex;align-items:center;gap:8px;min-height:40px;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700;font-size:15px;padding:0 14px;cursor:pointer}
 .pdf:hover{filter:brightness(1.12)}.pdf:disabled{opacity:.6;cursor:default}.pdf:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 .pdf svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pdf.xls{background:#1a7340}
 .tb .hint{color:var(--mute);margin:0 0 12px;font-size:14px}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table.kg{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
@@ -284,7 +285,7 @@ table.kg{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
 @media(max-width:700px){.kg tr.lbr{background:light-dark(#fdeced,#35161a)}.kg tr.lbr.cb{background:light-dark(#fff4dc,#33260f)}.kg tr.lbr td,.kg tbody tr.lbr:hover td,.kg tr.lbr.cb td,.kg tbody tr.lbr.cb:hover td{background:none}.kg tr.lbr td.pk,.kg tr.lbr td.no{display:none}}
 </style>
 <section class="tb" id="tbsec" hidden aria-label="Tabel kegiatan">
-<div class="calhead"><div class="tbh"><h2 id="tbTitle">Tabel kegiatan</h2><label class="tbs"><span class="sr">Pilih bulan</span><select id="tbBln" aria-label="Pilih bulan"></select></label></div><div class="tbakt"><button type="button" class="pdfx" id="tbPdfX" hidden>Hapus pilihan</button><button type="button" class="pdf" id="tbPdf" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span id="tbPdfT">Cetak PDF</span></button><button class="back" id="tbBack">Kembali ke kalender</button></div></div>
+<div class="calhead"><div class="tbh"><h2 id="tbTitle">Tabel kegiatan</h2><label class="tbs"><span class="sr">Pilih bulan</span><select id="tbBln" aria-label="Pilih bulan"></select></label></div><div class="tbakt"><button type="button" class="pdfx" id="tbPdfX" hidden>Hapus pilihan</button><button type="button" class="pdf xls" id="tbXls" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span id="tbXlsT">Unduh Excel</span></button><button type="button" class="pdf" id="tbPdf" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span id="tbPdfT">Unduh PDF</span></button><button class="back" id="tbBack">Kembali ke kalender</button></div></div>
 <p class="hint" id="tbHint"></p>
 <div class="tw"><table class="kg"><thead><tr><th class="pk"><input type="checkbox" id="tbAll" aria-label="Pilih semua kegiatan di tabel" title="Pilih semua"></th><th>No</th><th>Tanggal</th><th>Jam</th><th>Bidang</th><th>Seksi</th><th>Kegiatan</th><th>Tempat</th><th>Ruang</th><th>Dibuat oleh</th><th class="r">Biaya</th></tr></thead><tbody id="tbBody"></tbody><tfoot id="tbFoot"></tfoot></table></div>
 </section>
@@ -383,6 +384,7 @@ summary{cursor:pointer;font-weight:600}
 <div id="plB" role="region" aria-label="Kegiatan yang dipilih" hidden><span id="plN" aria-live="polite"></span><button type="button" id="plK">+ Tambah ke kalender</button><button type="button" id="plX">Batal</button></div>
 <script src="../../kalender/wajib-hadir.js?v=202612260940"></script>
 <script src="../../kalender/pribadi.js?v=202612251400"></script>
+<script src="../../kalender/unduh-excel.js?v=202612271800"></script>
 <script type="text/x-bpk-app" id="bpk-app">
 {
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -677,7 +679,7 @@ function renderTb(){
   const L=DATA.filter(e=>(e.tgl?e.tgl.startsWith(pre):TBB<0)&&cocok(e)).sort((a,b)=>a.tgl&&b.tgl?(a.tgl<b.tgl?-1:a.tgl>b.tgl?1:(a.m??9999)-(b.m??9999)):a.tgl?-1:b.tgl?1:0);
   const fil=sel.size||$('seksi').value||$('tempat').value||$('q').value.trim(),tot=L.reduce((s,e)=>s+(e.c||0),0),tanpa=L.filter(e=>!e.tgl).length,PC=new Set(CEK.flatMap(f=>f.items)),npc=L.filter(e=>PC.has(e)).length;
   $('tbTitle').textContent=TBB<0?`Tabel kegiatan ${TH}`:`Tabel kegiatan ${BLN[TBB]} ${TH}`;
-  $('tbHint').innerHTML=`${L.length.toLocaleString('id-ID')} kegiatan${fil?' yang cocok dengan saringan':''}${tanpa?`, termasuk ${tanpa} tanpa tanggal pasti di bagian akhir`:''}. ${npc?`<span class="pcl">${npc} baris merah perlu dicek.</span> `:''}Klik tanggal untuk membukanya di kalender.${CANAP?' Klik bagian lain baris untuk menandainya “Perlu dicek”.':''} Centang kegiatan untuk memasukkannya ke Google Kalender atau kalender iPhone Anda, atau untuk mencetak PDF hanya kegiatan itu.`;
+  $('tbHint').innerHTML=`${L.length.toLocaleString('id-ID')} kegiatan${fil?' yang cocok dengan saringan':''}${tanpa?`, termasuk ${tanpa} tanpa tanggal pasti di bagian akhir`:''}. ${npc?`<span class="pcl">${npc} baris merah perlu dicek.</span> `:''}Klik tanggal untuk membukanya di kalender.${CANAP?' Klik bagian lain baris untuk menandainya “Perlu dicek”.':''} Centang kegiatan untuk memasukkannya ke Google Kalender atau kalender iPhone Anda, atau untuk mengunduh Excel/PDF hanya kegiatan itu.`;
   const nmB=b=>b?bids({bidang:b}).map(x=>x==='SEKRETARIAT BPK'?'Sekretariat BPK':x==='YCCR'?'YCCR':x.charAt(0)+x.slice(1).toLowerCase()).join(' & '):'–';
   const HR=fil||WJ||KS?[]:Object.keys(LIBUR).filter(k=>k.startsWith(pre)).sort();let hr=0;const lbS=t=>{let x='';while(hr<HR.length&&(!t||HR[hr]<=t))x+=liburTr(HR[hr++],8);return x};
   $('tbBody').innerHTML=L.length?L.map((e,i)=>{const dt=e.tgl?new Date(e.tgl+'T00:00'):null;
@@ -689,12 +691,26 @@ function renderTb(){
 const tbPil=()=>TBC?TBC.L.filter(e=>PIL.has(e._i)):[];
 function pdfInfo(){
   bilah();const n=tbPil().length,N=TBC.L.length,a=$('tbAll');
-  $('tbPdfT').textContent=n?`Cetak PDF (${n} dipilih)`:'Cetak PDF';$('tbPdfX').hidden=!n;$('tbPdf').disabled=!N;
+  $('tbPdfT').textContent=n?`Unduh PDF (${n} dipilih)`:'Unduh PDF';$('tbXlsT').textContent=n?`Unduh Excel (${n} dipilih)`:'Unduh Excel';$('tbPdfX').hidden=!n;$('tbPdf').disabled=$('tbXls').disabled=!N;
   a.checked=!!N&&n===N;a.indeterminate=n>0&&n<N;
 }
-// Cetak PDF: isi tabel yang sedang tampil (bulan + saringan). Pustaka ada di kalender/lib/, dimuat saat tombol diklik.
+// Unduh PDF: isi tabel yang sedang tampil (bulan + saringan). Pustaka ada di kalender/lib/, dimuat saat tombol diklik.
 let TBC=null;
+const tbSar=()=>[...[...sel].map(x=>TBC.nmB(x)),$('seksi').value&&'Seksi '+$('seksi').value,$('tempat').value&&'Tempat '+$('tempat').value,WJ&&$('wajib').dataset.nama,$('q').value.trim()&&`Kata "${$('q').value.trim()}"`].filter(Boolean);
 function muatJs(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+// Unduh Excel: isi sama dengan PDF, termasuk biaya. Halaman ini hanya terbuka untuk akses Harian dan Admin.
+async function unduhExcel(){
+  if(!TBC||!TBC.L.length)return;
+  const {PC,nmB}=TBC,pil=tbPil(),L=pil.length?pil:TBC.L,judul=$('tbTitle').textContent,sar=tbSar(),npc=L.filter(e=>PC.has(e)).length,now=new Date();
+  $('tbXls').disabled=true;$('tbXlsT').textContent='Menyiapkan Excel…';
+  try{
+    await BPKExcel.unduh({judul:judul+' (versi Harian)',warna:'1D4F9C',nama:judul+' Harian'+(pil.length?' dipilih':''),
+      sub:`${L.length} kegiatan${pil.length?' yang dipilih':''}${sar.length?' · Saringan: '+sar.join(', '):''}${npc?` · ${npc} baris merah muda perlu dicek`:''} · diunduh ${now.getDate()} ${BLN[now.getMonth()]} ${now.getFullYear()}`,
+      kolom:[{t:'No',w:7,j:'no'},{t:'Hari',w:10},{t:'Tanggal',w:13,j:'tgl'},{t:'Jam',w:14},{t:'Bidang',w:18},{t:'Seksi',w:18},{t:'Kegiatan',w:42,j:'tebal'},{t:'Wajib hadir',w:24},{t:'Tempat',w:20},{t:'Ruang',w:18},{t:'Dibuat oleh',w:20},{t:'Biaya',w:18,j:'uang'}],
+      baris:L.map((e,i)=>({cek:PC.has(e),v:[i+1,e.tgl?HARI[new Date(e.tgl+'T00:00').getDay()]:'',e.tgl?BPKExcel.tgl(e.tgl):e.tglTeks,e.jam,e.bidang?nmB(e.bidang):'',e.seksi,e.nama,e.hadir&&e.hadir.length?WH.teks(e.hadir):'',e.tempat,e.ruang,e.a,e.c||null]}))});
+  }catch(err){alert('Excel gagal dibuat. Periksa koneksi internet lalu coba lagi.')}
+  finally{pdfInfo()}
+}
 async function cetakPdf(){
   if(!TBC||!TBC.L.length)return;
   const {PC,nmB}=TBC,pil=tbPil(),L=pil.length?pil:TBC.L,tot=L.reduce((s,e)=>s+(e.c||0),0),judul=$('tbTitle').textContent,b=$('tbPdf');b.disabled=true;$('tbPdfT').textContent='Menyiapkan PDF…';
@@ -702,7 +718,7 @@ async function cetakPdf(){
     if(!window.jspdf)await muatJs('../../kalender/lib/jspdf.umd.min.js');
     if(!window.jspdf.jsPDF.API.autoTable)await muatJs('../../kalender/lib/jspdf.plugin.autotable.min.js');
     const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),now=new Date(),uangT=n=>rp(n).replace(/\u00a0/g,' ');
-    const npc=L.filter(e=>PC.has(e)).length,sar=[...[...sel].map(x=>nmB(x)),$('seksi').value&&'Seksi '+$('seksi').value,$('tempat').value&&'Tempat '+$('tempat').value,WJ&&$('wajib').dataset.nama,$('q').value.trim()&&`Kata "${$('q').value.trim()}"`].filter(Boolean);
+    const npc=L.filter(e=>PC.has(e)).length,sar=tbSar();
     const sub=doc.setFontSize(10).splitTextToSize(`${L.length} kegiatan${pil.length?' yang dipilih':''} · Total biaya ${uangT(tot)}${sar.length?' · Saringan: '+sar.join(', '):''}${npc?` · ${npc} baris merah muda perlu dicek`:''}`,269);
     const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
     doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(judul+' (versi Harian)',14,16);
@@ -801,7 +817,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 window.addEventListener('bpk-kalender-ditambah',()=>{bacaAda();if(DATA.length){render();bilah()}});
 window.addEventListener('storage',e=>{if(e.key==='bpk-kalender-ditambah'||e.key===P.NAMA){bacaAda();P.segarkan();render();bilah()}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lagi]');if(!b)return;const x=DATA[+b.dataset.lagi],n=kn(x);WH.ubahCatat(d=>{d.k=d.k.filter(v=>v!==n);if(!d.x.includes(n))d.x.push(n)});PIL.add(x._i);render();bilah()});
-$('tbPdf').addEventListener('click',cetakPdf);
+$('tbPdf').addEventListener('click',cetakPdf);$('tbXls').addEventListener('click',unduhExcel);
 $('tbBack').addEventListener('click',()=>{tb=false;render()});
 $('tbBody').addEventListener('click',e=>{const a=e.target.closest('[data-td]');if(a){tandai(a.dataset.td,a.dataset.on==='1');return}
   if(e.target.closest('[data-tdx]')){TBSEL=null;renderTb();return}
@@ -903,10 +919,10 @@ $('ceksec').addEventListener('click',ev=>{const t=ev.target;
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&APOPEN){APOPEN=false;renderApr()}});
 }
 </script>
-<script src="../nav.js?v=202612271132" defer></script>
+<script src="../nav.js?v=202612271752" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
-<script src="../config.js?v=202612181124"></script>
-<script src="../akses.js?v=202612271125"></script>
+<script src="../config.js?v=202612271752"></script>
+<script src="../akses.js?v=202612271752"></script>
 <script>
 (function () {
   var sb = null, M = {}, UID = null, ISI = [];
