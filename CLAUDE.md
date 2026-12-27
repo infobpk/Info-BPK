@@ -196,7 +196,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - **Formulir** `laporan/` (login koordinator) dan **halaman ADM laporan** `member/laporan/` (lihat, unduh Excel, ID koordinator, tunjuk ADM).
   Tidak tampil untuk umum dan `noindex`; tautannya: tab Laporan (setelah login) dan kartu **Laporan PDPKK** di `member/admin/` (khusus admin, sesudah Formulir Pendaftaran Acara). Kode bersama: `laporan/laporan.js` (daftar PD `DEK`, tanggal `PLENO`, susunan bagian `SEC`,
   pembuat Excel lewat ExcelJS sesuai format asli). Kalau `laporan.js` berubah, naikkan `?v=` di kedua halaman.
-- Kepala formulir: `kalender/logo.png` + judul "Laporan PDPKK/Komkat/Perduki"; bagian diberi huruf A–G sesuai urutan `SEC`, H = Masukan (permintaan pengguna).
+- Kepala formulir: `kalender/logo.png` + judul "Formulir Laporan PDPKK/Komkat/Perduki" (halaman ADM laporan berjudul "Laporan kegiatan PDPKK"); bagian diberi huruf A–G sesuai urutan `SEC`, H = Masukan (permintaan pengguna).
 - Bagian A–F: pilihan bulan (E sama seperti C = bulan pleno + 2 bulan sebelumnya; F sama seperti D = 3 bulan sesudahnya; permintaan pengguna) punya "Tidak ada kegiatan" (`r.m=='-'`), dikirim sebagai satu baris dengan nama "Tidak ada kegiatan". Tombol Keluar meminta konfirmasi.
 - **Tab Laporan sedang DISEMBUNYIKAN, hanya admin yang melihat** (`LAPORAN_UJI = true` di `nav.js`, permintaan pengguna 27 Des 2026). Untuk membuka: ubah ke `false`,
   naikkan `?v=` nav.js di semua halaman; hanya atas permintaan pengguna.
