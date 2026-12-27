@@ -198,6 +198,8 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   pembuat Excel lewat ExcelJS sesuai format asli). Kalau `laporan.js` berubah, naikkan `?v=` di kedua halaman.
 - Kepala formulir: `kalender/logo.png` + judul "Laporan PDPKK/Komkat/Perduki"; bagian diberi huruf A–G sesuai urutan `SEC`, H = Masukan (permintaan pengguna).
 - Bagian A–F: pilihan bulan (E sama seperti C = bulan pleno + 2 bulan sebelumnya; F sama seperti D = 3 bulan sesudahnya; permintaan pengguna) punya "Tidak ada kegiatan" (`r.m=='-'`), dikirim sebagai satu baris dengan nama "Tidak ada kegiatan". Tombol Keluar meminta konfirmasi.
+- **Tab Laporan sedang DISEMBUNYIKAN, hanya admin yang melihat** (`LAPORAN_UJI = true` di `nav.js`, permintaan pengguna 27 Des 2026). Untuk membuka: ubah ke `false`,
+  naikkan `?v=` nav.js di semua halaman; hanya atas permintaan pengguna.
 - **Tab Laporan** (27 Des 2026): `nav.js` menambah tab "Laporan" → `pilih-laporan/` hanya setelah login. Hak dihitung `hakLaporan()`:
   `wajib_hadir` KOORDINATOR → formulir PDPKK; SEKSI → **Laporan Seksi** (masih "Segera hadir", menunggu format dari pengguna); `member.laporan` → Laporan masuk;
   admin → semuanya. Kordek/Harian/Tim FKPP tanpa kode itu tidak mendapat tab. Pengelola laporan (`member.laporan`) boleh login lewat kotak login, tetapi TIDAK boleh ke ADM situs.

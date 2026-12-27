@@ -36,7 +36,7 @@ section{border:1px solid var(--line);border-radius:14px;padding:22px;display:fle
 <nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../"><span class="sn-l">Beranda</span><span class="sn-s">Beranda</span></a><a href="../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../pewarta/"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="../struktur/"><span class="sn-l">Struktur</span><span class="sn-s">Struktur</span></a></div></nav>
 <header><div class="w"><img src="../kalender/logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>Laporan</h1><p>Pilih laporan sesuai tugas Anda.</p></div></div></header>
 <main class="w"><p id="kos" hidden></p><div id="isi"></div></main>
-<script src="../member/nav.js?v=202612271125" defer></script>
+<script src="../member/nav.js?v=202612271132" defer></script>
 <script src="../member/config.js?v=202612231705" defer></script>
 <script>
 /* Hanya pemilih halaman: tidak memuat data. Hak dibaca dari nav.js (hakLaporan); penjaga sebenarnya di Supabase. */
@@ -46,7 +46,7 @@ function gambar(){
     (h.adm?'<a href="../member/laporan/">Laporan masuk</a>':'')+(h.pdpkk?'<a href="../laporan/"'+(h.adm?' class="dua">Lihat formulir':'>Isi laporan')+'</a>':'')+'</div></section>');
   if(h&&h.seksi)a.push('<section><h2>Laporan Seksi</h2><p>Laporan kegiatan seksi.</p><div class="b"><span>Segera hadir</span></div></section>');
   document.getElementById('isi').innerHTML=a.join('');k.hidden=!!a.length;
-  k.textContent=h?'Belum ada laporan untuk akun ini. Hubungi admin BPK kalau seharusnya ada.':'Masuk dulu dengan ID dan kata sandi Anda lewat kotak login di kanan atas.';
+  k.textContent=h?'Halaman ini belum dibuka untuk akun Anda.':'Masuk dulu dengan ID dan kata sandi Anda lewat kotak login di kanan atas.';
 }
 document.addEventListener('DOMContentLoaded',gambar);
 addEventListener('storage',function(e){if(/^bpk-member-/.test(e.key||''))gambar()});

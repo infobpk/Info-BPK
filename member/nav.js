@@ -181,8 +181,11 @@
   // Belum login: menu umum yang sama di semua halaman (termasuk halaman member yang sedang meminta login).
   var UMUM = [KAL_UMUM, { path: 'pewarta/', l: 'Pewarta & Pengajar', s: 'Pewarta' }, STRUKTUR];
   // Laporan apa saja yang boleh dibuka akun ini. Hanya untuk tampilan menu; penjaga sebenarnya aturan akses di Supabase.
+  // LAPORAN_UJI = true: tab hanya untuk admin selama masih dikembangkan (27 Des 2026). Ubah ke false untuk membuka sesuai akses.
+  var LAPORAN_UJI = true;
   function hakLaporan(akses) {
     var w = (akses && akses.wajib) || [], adm = !!(akses && akses.admin);
+    if (LAPORAN_UJI && !adm) return { pdpkk: false, seksi: false, adm: false };
     return { pdpkk: adm || w.indexOf('KOORDINATOR') >= 0, seksi: adm || w.indexOf('SEKSI') >= 0, adm: adm || !!(akses && akses.laporan) };
   }
   window.BPKHakLaporan = function () { var a = baca('bpk-member-akses'); return a && baca('bpk-member-auth') ? hakLaporan(a) : null; };
