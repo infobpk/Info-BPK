@@ -66,7 +66,7 @@ section{padding-block:28px}section:nth-of-type(even){background:var(--soft)}sect
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../member/config.js?v=202612231705"></script>
-<script src="laporan.js?v=8"></script>
+<script src="laporan.js?v=9"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -117,7 +117,7 @@ $('send').onclick=async()=>{if(ADMIN||!check())return;const b=$('send'),m=$('m-i
   if(error)throw error;m.textContent='Laporan terkirim ke ADM pukul '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+'. Kalau ada yang perlu diperbaiki, ubah isiannya lalu kirim lagi.'}
  catch(e){m.textContent=e.code=='42501'||/row-level|JWT/i.test(e.message||'')?'Laporan ditolak. ID Anda mungkin dinonaktifkan atau perlu masuk ulang. Tekan Keluar, masuk lagi, atau hubungi ADM. Isian Anda masih tersimpan.':'Laporan belum terkirim. Periksa internet lalu tekan Kirim laporan lagi. Isian Anda masih tersimpan.'}
  finally{clearTimeout(tm);b.disabled=false}};
-$('xl').onclick=()=>check()&&give(satu({...S.f,isi:{t:bersih(S.t),masukan:S.f.masukan}}),`Laporan ${S.f.dek} ${S.f.nama}`,$('m-isi'));
+$('xl').onclick=()=>{if(!check())return;const d=satu({...S.f,isi:{t:bersih(S.t),masukan:S.f.masukan}});give(d,judulLap(d),$('m-isi'))};
 $('reset').onclick=()=>$('sure').hidden=false;$('no').onclick=()=>$('sure').hidden=true;
 $('yes').onclick=()=>{S=blank();$('sure').hidden=true;$('m-isi').textContent='Formulir sudah kosong.';fill();save()};
 /* masuk: pilih PD, koordinator muncul, lalu ID dan kata sandi */

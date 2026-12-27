@@ -55,7 +55,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=202612231705"></script>
 <script src="../akses.js?v=202612271125"></script>
-<script src="../../laporan/laporan.js?v=8"></script>
+<script src="../../laporan/laporan.js?v=9"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('msg');let sb,A=[],buka=0,hapus=0;
@@ -73,11 +73,11 @@ function pilih(){const p=$('pleno').value,k=$('dek').value,n=$('pd').value,q=$('
 const isi=l=>`<div class="isi">${SEC.map(s=>{const q=rows(l.isi.t,s.id);return q.length?`<h4>${esc(s.t)}</h4>`+q.map(r=>`<dl><dt>${esc(s.k)}</dt><dd>${esc(r.n)}</dd>${s.c.filter(c=>r[c[0]]).map(c=>`<dt>${esc(c[1])}</dt><dd>${esc(r[c[0]])}</dd>`).join('')}</dl>`).join(''):''}).join('')}${l.isi.masukan?`<h4>Masukan</h4><dl><dt>Isi</dt><dd>${esc(l.isi.masukan)}</dd></dl>`:''}</div>`;
 const koor=l=>/^Koordinator /.test(l.nama),NOMOR=()=>NO($('pleno').value)||$('pleno').value;
 /* unduhan mengikuti pilihan: satu PD/koordinator = laporan itu saja; selain itu gabungan, PD/Komkat/Perduki terpisah dari koordinator dekenat */
-function unduhan(){const{a}=pilih(),k=$('dek').value,n=$('pd').value,p=$('pleno').value,b=a.filter(l=>!koor(l)),c=a.filter(koor),kl=/^(Komunitas|Kategorial|Perduki)$/.test(k)?k:'PD '+k;
- const satuan=l=>[`Unduh Excel ${l.nama=='Koordinator Dekenat'?'Koordinator '+l.dek:l.nama}`,()=>give(satu(l),`Laporan ${l.dek} ${l.nama} pleno ${NOMOR()}`,m)];
- return n?[a[0]?satuan(a[0]):['Unduh Excel',null],null]:
- [b.length?[k?`Unduh Excel ${kl} (${b.length})`:`Unduh gabungan PD/Komkat/Perduki (${b.length})`,()=>give(gabung(b,k,p),`Laporan gabungan ${k?kl:'PD Komkat Perduki'} pleno ${NOMOR()}`,m)]:c.length?null:['Unduh Excel',null],
-  c.length?k&&c.length==1?satuan(c[0]):[`Unduh gabungan Dekenat (${c.length})`,()=>give(gabung(c,k,p,true),`Laporan gabungan Dekenat pleno ${NOMOR()}`,m)]:null]}
+function unduhan(){const{a}=pilih(),k=$('dek').value,p=$('pleno').value,b=a.filter(l=>!koor(l)),c=a.filter(koor),kl=JENIS[k]?k:'PD '+namaDek(k);
+ const file=d=>()=>give(d,`${judulLap(d)} pleno ${NOMOR()}`,m),satuan=l=>[`Unduh Excel ${l.nama=='Koordinator Dekenat'?'Koordinator '+namaDek(l.dek):l.nama}`,file(satu(l))];
+ if(!a.length)return[['Unduh Excel',null],null];
+ return[!b.length?null:b.length==1?satuan(b[0]):[k?`Unduh Excel ${kl} (${b.length})`:`Unduh gabungan PD/Komkat/Perduki (${b.length})`,file(gabung(b,k,p))],
+  !c.length?null:c.length==1?satuan(c[0]):[`Unduh gabungan Dekenat (${c.length})`,file(gabung(c,k,p,true))]]}
 const isiPd=()=>{const k=$('dek').value,o=d=>d[1].map(x=>`<option value="${esc(d[0]+'|'+x[0])}">${esc(x[0])}</option>`).join('');$('pd').innerHTML='<option value="">Semua</option>'+(k?o(DEK.find(d=>d[0]==k)):DEK.map(d=>`<optgroup label="${esc(d[0])}">${o(d)}</optgroup>`).join(''))};
 function gambar(){const{semua,a}=pilih(),k=$('dek').value,n=$('pd').value,ada=new Set(semua.map(l=>l.dek+'|'+l.nama)),b=DEK.filter(d=>!k||d[0]==k).flatMap(d=>d[1].filter(x=>!ada.has(d[0]+'|'+x[0])&&(!n||n==d[0]+'|'+x[0])).map(x=>[d[0],x[0],x[1]]));
  $('jml').textContent=`${semua.length} laporan masuk`;$('sblm').textContent=`${b.length} belum mengirim`;$('blm').innerHTML=b.map(x=>`<li>${esc(x[1])} (${esc(x[0])}), ${esc(x[2])}</li>`).join('');
@@ -91,7 +91,7 @@ $('segar').onclick=()=>coba(async()=>{m.textContent='Memuat…';await muat();m.t
 $('semua').onclick=()=>unduhan()[0]?.[1]?.();$('semuaK').onclick=()=>unduhan()[1]?.[1]?.();
 $('list').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
  if(d.b){buka=buka==d.b?0:+d.b;gambar()}
- if(d.x){const l=A.find(l=>l.id==d.x);give(satu(l),`Laporan ${l.dek} ${l.nama} pleno ${NO(l.pleno)||l.pleno}`,m)}
+ if(d.x){const l=A.find(l=>l.id==d.x);const z=satu(l);give(z,`${judulLap(z)} pleno ${NOMOR()}`,m)}
  if(d.h){hapus=+d.h;gambar()}
  if(d.y)coba(async()=>{const{data,error}=await sb.from('laporan_pd').delete().eq('id',+d.y).select('id');if(error)throw error;hapus=0;await muat();m.textContent=data.length?'Kiriman dihapus.':'Kiriman tidak ditemukan.'})});
 /* khusus admin situs: menunjuk ADM laporan */

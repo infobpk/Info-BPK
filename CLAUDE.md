@@ -234,6 +234,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - **Format Excel** (27 Des 2026, keputusan pengguna; menggantikan format asli 2 lembar): `book()` membuat satu lembar, judul bagian A–H sama dengan formulir, kolom di `KOL`.
   Unduhan ADM mengikuti pilihan Dekenat dan Nama PD (`unduhan()`): satu PD/koordinator = laporan itu; selain itu gabungan dengan kolom dekenat & nama PD.
   Gabungan Koordinator (Dekenat, Komkat, Perduki) selalu terpisah dari PD/Komkat/Perduki (`gabung(a,dek,pleno,kd)`).
+  Judul Excel & nama file mengikuti pilihan (`judulLap()`): "Laporan kegiatan PD …" / "… komunitas …" untuk satu laporan, "Laporan kegiatan Dekenat …" untuk beberapa.
 - **Mode lihat admin** (27 Des 2026): admin situs yang sudah login memilih dekenat & PD di `laporan/`, formulir terbuka tanpa ID PD (`modeAdmin()`, `lihatAdmin()`).
   Isian tidak disimpan, Kirim laporan dimatikan (juga ditolak `boleh_kirim`). Untuk mencoba login koordinator, pakai jendela penyamaran.
 - ID dibuat admin situs di `member/laporan/` (satu per satu atau tempel dari Excel). ID Area Member yang sudah ada: kosongkan sandi = dihubungkan.
