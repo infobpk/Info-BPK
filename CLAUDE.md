@@ -220,13 +220,16 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - Formulir dan halaman ADM laporan punya tombol "← Kembali" di kepala halaman: ke halaman situs sebelumnya, atau Beranda kalau dibuka langsung (permintaan pengguna).
 - Formulir memakai login situs (`bpk-member-auth`) kalau akunnya terhubung ke PD, jadi tidak perlu masuk dua kali; kalau tidak, pakai layar masuk sendiri (`laporan-pd-auth`).
   Keluar dari formulir dalam keadaan itu juga keluar dari Area Member.
-- **SQL** `member/laporan.sql` (aman diulang): tabel `laporan_pd` (isi laporan) dan `laporan_akun` (satu ID = satu PD), kolom `member.laporan` (ADM laporan).
+- **SQL** `member/laporan.sql` (aman diulang): tabel `laporan_pd` (isi laporan) dan `laporan_akun` (ID terikat pada PD-nya), kolom `member.laporan` (ADM laporan).
   Koordinator hanya bisa mengirim untuk PD-nya (`boleh_kirim`), setelah sandi awal diganti (`sandi_pd_diganti` membandingkan hash).
   Hanya ADM laporan & admin situs yang membaca. Kirim ulang = baris baru; ADM menampilkan yang terbaru per PD.
-- **Koordinator Dekenat** (27 Des 2026): pilihan pertama "Koordinator Dekenat" di 9 dekenat pada `DEK` (nama dari `kalender/kelompok.json`; perbarui kalau Kordek berganti).
-  Tetap perlu ID yang terhubung (`laporan_akun`: `dek` = dekenat, `nama` = "Koordinator Dekenat"); satu ID hanya untuk satu pilihan.
-  8 dekenat sudah dihubungkan ke ID lama (27 Des 2026, sandi sekarang, tanpa wajib ganti; persetujuan pengguna). Dekenat Pusat belum: koordinatornya memakai ID PD
-  Marcella St. Theresia Pagi, jadi perlu ID kedua. Saat tab Laporan dibuka, `hakLaporan()` perlu ditambah supaya akun Kordek yang terhubung juga mendapat tab.
+- **Koordinator Dekenat, Komkat, Perduki** (27 Des 2026): pilihan pertama di 9 dekenat ("Koordinator Dekenat"), di Komunitas ("Koordinator Komkat", untuk
+  Komunitas + Kategorial, satu orang) dan di Perduki ("Koordinator Perduki") pada `DEK` (nama dari `kalender/kelompok.json`; perbarui kalau berganti).
+  Semuanya sudah dihubungkan ke ID lama di `laporan_akun`, sandi sekarang, tanpa wajib ganti (persetujuan pengguna).
+- **Satu ID, dua laporan** (27 Des 2026): kunci `laporan_akun` = (user_id, dek, nama). ID PD Marcella St. Theresia Pagi juga untuk Koordinator Dekenat Pusat; formulir menampilkan
+  pilihan "Laporan yang diisi" (`PUNYA`, `pakai()`), draf dan kiriman tiap laporan terpisah. Nonaktif/atur ulang sandi berlaku untuk ID itu, jadi untuk semua laporannya.
+  Halaman ADM hanya bisa menghubungkan satu laporan per ID; laporan kedua ditambah lewat Supabase.
+- Saat tab Laporan dibuka, `hakLaporan()` perlu ditambah supaya akun Kordek yang terhubung juga mendapat tab.
 - **Mode lihat admin** (27 Des 2026): admin situs yang sudah login memilih dekenat & PD di `laporan/`, formulir terbuka tanpa ID PD (`modeAdmin()`, `lihatAdmin()`).
   Isian tidak disimpan, Kirim laporan dimatikan (juga ditolak `boleh_kirim`). Untuk mencoba login koordinator, pakai jendela penyamaran.
 - ID dibuat admin situs di `member/laporan/` (satu per satu atau tempel dari Excel). ID Area Member yang sudah ada: kosongkan sandi = dihubungkan.

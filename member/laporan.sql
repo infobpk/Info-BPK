@@ -50,6 +50,9 @@ create table if not exists public.laporan_akun (
   ganti_pada timestamptz,            -- kosong = sandi awal belum diganti
   dibuat     timestamptz not null default now()
 );
+-- 27 Des 2026: satu ID boleh punya lebih dari satu laporan (mis. koordinator PD yang juga Koordinator Dekenat).
+alter table public.laporan_akun drop constraint if exists laporan_akun_pkey;
+alter table public.laporan_akun add constraint laporan_akun_pkey primary key (user_id, dek, nama);
 alter table public.laporan_akun enable row level security;
 revoke all on public.laporan_akun from anon, authenticated;
 grant select (user_id, id_login, dek, nama, aktif, ganti_pada, dibuat) on public.laporan_akun to authenticated;

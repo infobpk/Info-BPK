@@ -54,7 +54,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=202612231705"></script>
 <script src="../akses.js?v=202612271125"></script>
-<script src="../../laporan/laporan.js?v=5"></script>
+<script src="../../laporan/laporan.js?v=6"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('msg');let sb,A=[],buka=0,hapus=0;
@@ -99,8 +99,8 @@ $('baru').onsubmit=e=>{e.preventDefault();$('buat').disabled=true;aman(async()=>
 const mk=$('m-kord');let K=[],atr='';
 const pil=(id,a,f)=>$(id).innerHTML=`<option value="">${f}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join('');
 async function kord(){const{data,error}=await sb.from('laporan_akun').select('user_id,id_login,dek,nama,aktif,ganti_pada').order('dek').order('nama');if(error)throw error;K=data;gk()}
-function gk(){const ada=new Set(K.map(a=>a.dek+'|'+a.nama));$('k-jml').textContent=`${DEK.reduce((n,d)=>n+d[1].filter(x=>ada.has(d[0]+'|'+x[0])).length,0)} dari ${DEK.reduce((n,d)=>n+d[1].length,0)} PD & Koordinator Dekenat sudah punya ID`;
- $('k-list').innerHTML=K.map(a=>`<div class="it"><h3>${esc(a.nama)}</h3><p>${esc(a.dek)}. ID: <b>${esc(a.id_login)}</b>. ${!a.aktif?'Nonaktif':a.ganti_pada?'Aktif':'Belum mengganti kata sandi awal'}</p><div class="bar">${atr==a.user_id?`<label>Kata sandi awal baru<input type="password" id="k-baru" autocomplete="new-password"></label><button class="p" data-r="${esc(a.user_id)}">Simpan</button><button data-a="">Batal</button>`:`<button data-a="${esc(a.user_id)}">Atur ulang kata sandi</button><button data-t="${esc(a.user_id)}">${a.aktif?'Nonaktifkan':'Aktifkan'}</button>`}</div></div>`).join('')||'<p>Belum ada ID.</p>'}
+function gk(){const ada=new Set(K.map(a=>a.dek+'|'+a.nama));$('k-jml').textContent=`${DEK.reduce((n,d)=>n+d[1].filter(x=>ada.has(d[0]+'|'+x[0])).length,0)} dari ${DEK.reduce((n,d)=>n+d[1].length,0)} PD & koordinator sudah punya ID`;
+ $('k-list').innerHTML=K.filter((a,i)=>K.findIndex(x=>x.user_id==a.user_id)==i).map(a=>`<div class="it"><h3>${K.filter(x=>x.user_id==a.user_id).map(x=>esc(x.nama)).join(' + ')}</h3><p>${esc(a.dek)}. ID: <b>${esc(a.id_login)}</b>. ${!a.aktif?'Nonaktif':a.ganti_pada?'Aktif':'Belum mengganti kata sandi awal'}</p><div class="bar">${atr==a.user_id?`<label>Kata sandi awal baru<input type="password" id="k-baru" autocomplete="new-password"></label><button class="p" data-r="${esc(a.user_id)}">Simpan</button><button data-a="">Batal</button>`:`<button data-a="${esc(a.user_id)}">Atur ulang kata sandi</button><button data-t="${esc(a.user_id)}">${a.aktif?'Nonaktifkan':'Aktifkan'}</button>`}</div></div>`).join('')||'<p>Belum ada ID.</p>'}
 pil('k-dek',DEK.map(d=>d[0]),'Pilih');pil('k-nama',[],'Pilih dekenat dulu');
 $('k-dek').onchange=()=>pil('k-nama',(DEK.find(d=>d[0]==$('k-dek').value)?.[1]||[]).map(x=>x[0]),'Pilih');
 const buat=async(id,sandi,dek,nama)=>{const{error}=await sb.rpc('buat_akun_pd',{p_id:id,p_sandi:sandi,p_dek:dek,p_nama:nama});if(error)throw error};
