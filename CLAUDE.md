@@ -22,6 +22,19 @@ Kondisi per **20 Des 2026** (kalender, pewarta, Koordinator, Tim FKPP & Struktur
 6. Setelah memperbarui kalender, wajib jalankan `python3 kalender/saring_umum.py` (menyembunyikan kegiatan internal di
    `kalender/sembunyikan.json` dari kalender umum).
 
+## WAJIB setelah setiap push: periksa versi yang terbit
+
+GitHub Pages kadang menerbitkan commit **sebelumnya**, padahal push berhasil (terjadi 26 & 27 Des 2026). Jangan bilang "sudah terbit" sebelum diperiksa:
+
+1. Tunggu 1–3 menit, lalu bandingkan commit yang terbit dengan `git rev-parse HEAD`:
+   `gh api repos/infobpk/Info-BPK/deployments --jq '.[0]|"\(.id) \(.sha)"'`, lalu
+   `gh api repos/infobpk/Info-BPK/deployments/<id>/statuses --jq '.[0].state'` harus `success`.
+   Kalau `gh` tidak ada, buka halaman yang diubah di situs dan pastikan perubahannya tampil.
+2. Kalau commit-nya masih yang lama setelah ±3 menit, picu ulang:
+   `git commit --allow-empty -m "Terbitkan ulang situs" && git push origin HEAD:main`, lalu periksa lagi dari langkah 1.
+   Jangan memakai "Re-run" di tab Actions: itu mengulang commit lama yang sama.
+3. Sebelum mulai bekerja, selalu `git fetch` dan ambil `origin/main` terbaru, karena pengguna memakai lebih dari satu akun Claude.
+
 ## Kecepatan Area Member (`member/akses.js`)
 
 - Cek akun (`member`), giliran perangkat (`klaim_sesi`) dan data halaman (`data_halaman`) dikirim bersamaan.
