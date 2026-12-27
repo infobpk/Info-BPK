@@ -44,9 +44,8 @@ section{padding-block:28px}section:nth-of-type(even){background:var(--soft)}sect
 <label>Dekenat / Komunitas / Kategorial / Perduki<select id="l-dek"></select></label>
 <label>Nama PD / Komunitas / Kategorial / Perduki<select id="l-nama"></select></label></div>
 <p class="ko" id="l-ko" aria-live="polite" hidden></p>
-<div class="bar" id="l-hapus" hidden style="margin-top:14px"><button type="button" id="ulang">Hapus semua pilihan</button></div>
 <form id="fm" hidden><div class="g"><label>ID<input id="l-id" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label>Kata sandi<input id="l-sandi" type="password" autocomplete="current-password"></label></div>
-<div class="bar" style="margin-top:16px"><button class="p" id="login">Masuk</button></div></form>
+<div class="bar" style="margin-top:16px"><button class="p" id="login">Masuk</button><button type="button" id="ulang" hidden>Hapus semua pilihan</button></div></form>
 <p class="msg" id="m-login" role="status" style="margin-top:12px"></p></div></section></main>
 <main id="sandi" hidden><section><div class="w"><h2>Ganti kata sandi</h2><p id="s-ket"></p>
 <form id="fs"><input id="s-id" autocomplete="username" hidden><div class="g"><label>Kata sandi baru (minimal 6 karakter)<input id="s-1" type="password" autocomplete="new-password"></label><label>Ulangi kata sandi baru<input id="s-2" type="password" autocomplete="new-password"></label></div>
@@ -136,7 +135,10 @@ $('pd-lain').onclick=()=>{lihat('masuk');$('ulang').onclick()};
 const galat=e=>{const t=e?.message||'';return /invalid login/i.test(t)?'ID atau kata sandi salah.':/rate limit|too many/i.test(t)?'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.':/different from the old|same.*password/i.test(t)?'Kata sandi baru harus berbeda dari yang lama.':/at least|weak/i.test(t)?'Kata sandi terlalu lemah. Pakai minimal 6 karakter yang sulit ditebak.':/fetch|network/i.test(t)?'Tidak bisa terhubung. Periksa internet lalu coba lagi.':t||'Terjadi kesalahan. Coba lagi.'};
 const daftar=()=>DEK.find(x=>x[0]==$('l-dek').value)?.[1]||[];
 opts('l-dek','Pilih',DEK.map(x=>[x[0]]));opts('l-nama','Pilih dekenat atau kelompok dulu',[]);$('l-nama').disabled=true;
-const ko=()=>{const x=daftar().find(m=>m[0]==$('l-nama').value);$('l-ko').hidden=!x;$('fm').hidden=!x||ADMIN;$('l-hapus').hidden=!$('l-dek').value;$('l-ko').textContent=x?'Koordinator: '+(x[1]||'belum tercatat'):'';ml.textContent=''};
+/* tombol hapus muncul setelah dekenat, nama PD, ID, dan kata sandi semuanya terisi */
+const penuh=()=>{$('ulang').hidden=!['l-dek','l-nama','l-id','l-sandi'].every(i=>$(i).value)};
+for(const e of['input','change'])$('fm').addEventListener(e,penuh);
+const ko=()=>{const x=daftar().find(m=>m[0]==$('l-nama').value);$('l-ko').hidden=!x;$('fm').hidden=!x||ADMIN;penuh();$('l-ko').textContent=x?'Koordinator: '+(x[1]||'belum tercatat'):'';ml.textContent=''};
 $('l-dek').onchange=()=>{const a=daftar();opts('l-nama',a.length?'Pilih':'Pilih dekenat atau kelompok dulu',a.map(x=>[x[0]]));$('l-nama').disabled=!a.length;ko()};
 $('l-nama').onchange=()=>{ko();if(ADMIN&&$('l-nama').value)lihatAdmin()};
 $('ulang').onclick=()=>{$('l-id').value=$('l-sandi').value=$('l-dek').value='';$('l-dek').onchange();$('l-dek').focus()};
