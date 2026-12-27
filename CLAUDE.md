@@ -211,6 +211,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   pembuat Excel lewat ExcelJS sesuai format asli). Kalau `laporan.js` berubah, naikkan `?v=` di kedua halaman.
 - Kepala formulir: `kalender/logo.png` + judul "Formulir Laporan PDPKK/Komkat/Perduki" (halaman ADM laporan berjudul "Laporan kegiatan PDPKK"); bagian diberi huruf A–G sesuai urutan `SEC`, H = Masukan (permintaan pengguna).
 - Bagian A–F: pilihan bulan (E sama seperti C = bulan pleno + 2 bulan sebelumnya; F sama seperti D = 3 bulan sesudahnya; permintaan pengguna) punya "Tidak ada kegiatan" (`r.m=='-'`), dikirim sebagai satu baris dengan nama "Tidak ada kegiatan". Bagian G: pilihan "Kegiatan persekutuan doa" → Ada / Tidak ada kegiatan (`r.z=='-'`), dikirim sebagai nama PD + "Tidak ada kegiatan" di kolom jadwal temu doa. Tombol Keluar meminta konfirmasi.
+  Keterangan bagian A & B khusus "Koordinator Dekenat" ada di `dk` pada `SEC` (27 Des 2026); yang lain memakai `d`.
 - **Tab Laporan sedang DISEMBUNYIKAN, hanya admin yang melihat** (`LAPORAN_UJI = true` di `nav.js`, permintaan pengguna 27 Des 2026). Untuk membuka: ubah ke `false`,
   naikkan `?v=` nav.js di semua halaman; hanya atas permintaan pengguna.
 - **Tab Laporan** (27 Des 2026): `nav.js` menambah tab "Laporan" → `pilih-laporan/` hanya setelah login. Hak dihitung `hakLaporan()`:

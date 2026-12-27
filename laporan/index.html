@@ -66,7 +66,7 @@ section{padding-block:28px}section:nth-of-type(even){background:var(--soft)}sect
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../member/config.js?v=202612231705"></script>
-<script src="laporan.js?v=6"></script>
+<script src="laporan.js?v=7"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -92,7 +92,7 @@ function draw(s){$('b-'+s.id).innerHTML=S.t[s.id].map((r,i)=>`<fieldset class="r
 const opts=(id,first,a,v)=>{$(id).innerHTML=`<option value="">${first}</option>`+a.map(([x,l])=>`<option value="${esc(x)}">${esc(l||x)}</option>`).join('');$(id).value=v||'';if($(id).selectedIndex<0)$(id).value=''};
 const members=()=>DEK.find(x=>x[0]==S.f.dek)?.[1]||[];
 function idf(){S.f.dek=AKUN.dek;S.f.nama=AKUN.nama;const ko=members().find(m=>m[0]==AKUN.nama)?.[1];if(ko)S.f.pelapor=ko;
- $('i-nama').textContent=AKUN.nama;$('i-dek').textContent=AKUN.dek;$('i-ko').textContent=ko?'Koordinator: '+ko:'';$('i-kol').hidden=!!ko;
+ $('i-nama').textContent=AKUN.nama;$('i-dek').textContent=AKUN.dek;$('i-ko').textContent=ko?'Koordinator: '+ko:'';$('i-kol').hidden=!!ko;for(const s of SEC)$('d-'+s.id).textContent=AKUN.nama=='Koordinator Dekenat'&&s.dk||s.d;
  opts('f-pleno','Pilih',PLENO.map((d,i)=>[d,`Ke-${i+1}: ${tgl(d)}`]),S.f.pleno);S.f.pleno=$('f-pleno').value}
 /* nama dan hari persekutuan doa ikut identitas */
 function grow(ganti){const a=S.t.a5||[],r={...(a.find(x=>x.n&&x.n==S.f.nama)||a[0])};delete r.q;if(ganti||r.n!=S.f.nama||!r.p)r.p=members().find(m=>m[0]==S.f.nama)?.[2]||(ganti?'':r.p||'');r.n=S.f.nama||'';S.t.a5=[r];if(ganti)draw(SEC.find(s=>s.id=='a5'))}
@@ -107,7 +107,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.add){S.t[d.add].push({});draw(SEC.find(s=>s.id==d.add));$(`${d.add}-${S.t[d.add].length-1}-${isT(SEC.find(s=>s.id==d.add))&&S.f.pleno?'m':'n'}`).focus();save()}
  if(d.del){const a=S.t[d.del],i=+d.i,old=a.splice(i,1)[0];if(!a.length)a.push({});draw(SEC.find(s=>s.id==d.del));save();
   const u=$('u-'+d.del);if(Object.values(old).some(one)){u.hidden=false;u.onclick=()=>{if(a.length==1&&!Object.values(a[0]).some(one))a.pop();a.splice(i,0,old);draw(SEC.find(s=>s.id==d.del));u.hidden=true;save()}}}});
-$('secs').innerHTML=SEC.map((s,i)=>`<section><div class="w"><h2>${'ABCDEFG'[i]}. ${esc(s.t)}</h2><p>${esc(s.d)}</p><div id="b-${s.id}"></div>${s.id=='a5'?'':`<div class="bar add"><button data-add="${s.id}">Tambah baris</button><button id="u-${s.id}" hidden>Batalkan hapus</button></div>`}</div></section>`).join('');
+$('secs').innerHTML=SEC.map((s,i)=>`<section><div class="w"><h2>${'ABCDEFG'[i]}. ${esc(s.t)}</h2><p id="d-${s.id}">${esc(s.d)}</p><div id="b-${s.id}"></div>${s.id=='a5'?'':`<div class="bar add"><button data-add="${s.id}">Tambah baris</button><button id="u-${s.id}" hidden>Batalkan hapus</button></div>`}</div></section>`).join('');
 document.head.insertAdjacentHTML('beforeend','<style>#secs section:nth-child(odd){background:var(--soft)}#secs section:nth-child(even){background:var(--bg)}#secs~section:nth-of-type(2){background:var(--bg)}#secs~section:nth-of-type(3){background:var(--soft)}</style>');
 const CFG=window.BPK_SUPABASE||{};
 $('send').onclick=async()=>{if(ADMIN||!check())return;const b=$('send'),m=$('m-isi'),{dek,nama,pelapor,pleno,masukan}=S.f,t={};
