@@ -204,6 +204,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   `wajib_hadir` KOORDINATOR → formulir PDPKK; SEKSI → **Laporan Seksi** (masih "Segera hadir", menunggu format dari pengguna); `member.laporan` → Laporan masuk;
   admin → semuanya. Kordek/Harian/Tim FKPP tanpa kode itu tidak mendapat tab. Pengelola laporan (`member.laporan`) boleh login lewat kotak login, tetapi TIDAK boleh ke ADM situs.
   Itu hanya tampilan; penjaga sebenarnya aturan akses Supabase. Field `laporan` ikut disimpan di `bpk-member-akses` (`nav.js` dan `akses.js`).
+- Formulir dan halaman ADM laporan punya tombol "← Kembali ke situs" (ke Beranda) di kepala halaman.
 - Formulir memakai login situs (`bpk-member-auth`) kalau akunnya terhubung ke PD, jadi tidak perlu masuk dua kali; kalau tidak, pakai layar masuk sendiri (`laporan-pd-auth`).
   Keluar dari formulir dalam keadaan itu juga keluar dari Area Member.
 - **SQL** `member/laporan.sql` (aman diulang): tabel `laporan_pd` (isi laporan) dan `laporan_akun` (satu ID = satu PD), kolom `member.laporan` (ADM laporan).
