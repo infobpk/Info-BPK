@@ -65,3 +65,6 @@ function gabung(a,dek,pleno){const t={};for(const s of SEC)t[s.id]=a.flatMap(l=>
 const MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 function unduh(isi,nama){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([isi],{type:MIME}));a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
 async function give(d,name,m){m.textContent='Menyiapkan Excel…';try{const f=name.replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/ +/g,' ').trim()+'.xlsx';unduh(await book(d),f);m.textContent='Excel siap: '+f}catch(e){m.textContent='Excel belum terunduh. Coba lagi.'}}
+/* Tombol "Kembali": ke halaman situs sebelumnya; kalau dibuka langsung (mis. dari WhatsApp), ke Beranda (href tombol) */
+document.querySelector('a.situs')?.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;let r;try{r=new URL(document.referrer)}catch{return}
+ if(r.origin!=location.origin||r.pathname==location.pathname)return;e.preventDefault();history.length>1?history.back():location.href=r.href});
