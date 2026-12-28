@@ -271,6 +271,7 @@ Hapus butir di bawah ini kalau sudah selesai:
 - Laporan disambungkan ke kegiatan lewat tanggal + jam mulai + nama + seksi. Kalau itu berubah di Sheet, laporan lama tetap ada di ADM dengan keterangan, dan kegiatannya dianggap belum dilaporkan.
 - Permintaan pengguna 28 Des 2026, 16.42: semua isian wajib kecuali Hasil, Kendala, Usulan; Rencana pengganti wajib "(boleh diisi: belum ada rencana pengganti)"; Unduh Excel ADM mengikuti periode, seksi, status, dan kotak cari
   (`tampil()`); Akun pengisi: pilih seksi dulu, akun mengikuti pengurusnya (`URUS`/`pengurus()` di `seksi.js`, dari `kalender/kelompok.json`). Seksi baru di kalender: tambahkan ke `NAMA_SEKSI` dan `URUS`.
+- Tanggal di formulir hanya sampai hari pengisian; tanggal mendatang tidak muncul (permintaan pengguna 28 Des 2026). Selama `SEKSI_UJI`, admin punya kotak centang "Tampilkan juga tanggal mendatang" untuk mencoba.
 - **MASA COBA: hanya admin situs yang bisa melihat dan mengisi** (permintaan pengguna 28 Des 2026). Untuk membuka, hanya atas permintaan pengguna: `SEKSI_UJI` → `false` di `seksi.js`, `adm_seksi()` di SQL → `m.admin or m.laporan`,
   lalu hubungkan akun ketua tiap seksi di halaman ADM (jabatan di tab "User ID", kolom I) dan buka tab Laporan. Rencana pengguna: tiap seksi masuk dengan ID & kata sandi dan hanya mengisi kegiatan seksinya.
 

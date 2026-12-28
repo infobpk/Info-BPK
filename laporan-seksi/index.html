@@ -17,7 +17,8 @@
 <div class="bar" style="margin-top:14px"><button id="keluar">Keluar</button></div>
 <div class="bar" id="k-tanya" role="alertdialog" aria-labelledby="k-teks" hidden style="margin-top:12px"><span id="k-teks"><b>Yakin mau keluar?</b> Isian yang belum dikirim tetap tersimpan di perangkat ini.<span id="k-situs" hidden> Anda juga keluar dari Area Member.</span></span><button class="p" id="k-ya">Ya, keluar</button><button id="k-batal">Batal</button></div>
 <div class="g" style="margin-top:18px"><label id="p-sek">Seksi<select id="f-seksi"></select></label><label>Tanggal kegiatan<select id="f-tgl"></select></label><label class="lebar">Nama kegiatan<select id="f-nama"></select></label>
-<label id="p-st">Daftar kegiatan<select id="f-st"><option value="blm">Perlu dilaporkan</option><option value="sdh">Sudah dilaporkan</option><option value="nanti">Belum tiba tanggalnya</option><option value="">Semua kegiatan</option></select></label></div></div></section>
+<label id="p-st">Daftar kegiatan<select id="f-st"><option value="blm">Perlu dilaporkan</option><option value="sdh">Sudah dilaporkan</option><option value="">Semua kegiatan</option></select></label></div>
+<label id="p-dpn" hidden style="margin-top:16px"><input type="checkbox" id="f-dpn">Tampilkan juga tanggal mendatang <span class="mute">(hanya admin, untuk mencoba)</span></label></div></section>
 <section class="soft"><div class="w"><p class="n" id="jml" aria-live="polite"></p><div id="list"></div></div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
@@ -33,25 +34,25 @@ const galat=e=>{const t=e?.message||'';return/invalid login/i.test(t)?'ID atau k
 /* draf per akun dan kegiatan, hanya di perangkat ini */
 const kd=id=>'laporan-seksi-'+UID+'|'+id,draf=id=>{try{return JSON.parse(localStorage.getItem(kd(id)))}catch{return null}},simpan=()=>{if(B)try{localStorage.setItem(kd(B.id),JSON.stringify({st:B.st,d:B.d}))}catch{}},buangDraf=id=>{try{localStorage.removeItem(kd(id))}catch{}};
 const cariK=id=>K.find(k=>kunciLap(k)==id);
-const bisa=k=>ADM||k.tgl<=hariIni();
-/* kegiatan yang boleh dilihat akun ini, mengikuti pilihan seksi */
-const milik=()=>{const s=$('f-seksi').value;return K.filter(k=>s?k.seksi.includes(s):ADM||k.seksi.some(x=>PUNYA.includes(x)))};
+/* kegiatan yang boleh dilihat akun ini, mengikuti pilihan seksi; hanya sampai hari pengisian (kecuali admin mencentang untuk mencoba) */
+const saya=()=>{const s=$('f-seksi').value;return K.filter(k=>s?k.seksi.includes(s):ADM||k.seksi.some(x=>PUNYA.includes(x)))};
+const milik=()=>{const h=hariIni();return saya().filter(k=>$('f-dpn').checked||k.tgl<=h)};
 /* pilihan tanggal = hanya tanggal yang ada kegiatannya; satu kegiatan pada tanggal itu langsung terpilih */
 function isiTgl(){const v=$('f-tgl').value,u=new Map();for(const k of milik()){const b=k.tgl.slice(0,7);if(!u.has(b))u.set(b,new Map());const d=u.get(b);d.set(k.tgl,(d.get(k.tgl)||0)+1)}
- $('f-tgl').innerHTML='<option value="">Pilih tanggal</option>'+[...u].map(([b,d])=>`<optgroup label="${esc(bulan(b))}">${[...d].map(([t,n])=>`<option value="${t}">${esc(hariTgl(t))}${n>1?` (${n} kegiatan)`:''}</option>`).join('')}</optgroup>`).join('');$('f-tgl').value=v;if($('f-tgl').selectedIndex<0)$('f-tgl').value='';isiNama()}
+ $('f-tgl').disabled=!u.size;$('f-tgl').innerHTML=`<option value="">${u.size?'Pilih tanggal':'Belum ada kegiatan'}</option>`+[...u].map(([b,d])=>`<optgroup label="${esc(bulan(b))}">${[...d].map(([t,n])=>`<option value="${t}">${esc(hariTgl(t))}${n>1?` (${n} kegiatan)`:''}</option>`).join('')}</optgroup>`).join('');$('f-tgl').value=v;if($('f-tgl').selectedIndex<0)$('f-tgl').value='';isiNama()}
 function isiNama(){const t=$('f-tgl').value,a=t?milik().filter(k=>k.tgl==t):[];$('f-nama').disabled=!t;
  $('f-nama').innerHTML=a.length==1?'':`<option value="">${t?`Semua kegiatan tanggal ini (${a.length})`:'Pilih tanggal dulu'}</option>`;
  $('f-nama').innerHTML+=a.map(k=>`<option value="${esc(kunciLap(k))}">${esc(k.nama)}${a.length>1&&k.jam?', '+esc(k.jam):''}</option>`).join('');$('p-st').hidden=!!t}
-function daftar(){const d=$('f-tgl').value,n=$('f-nama').value,t=$('f-st').value,h=hariIni();
+function daftar(){const d=$('f-tgl').value,n=$('f-nama').value,t=$('f-st').value,h=$('f-dpn').checked?'9999':hariIni();
  if(d)return milik().filter(k=>k.tgl==d&&(!n||kunciLap(k)==n));
- return milik().filter(k=>{const ada=U.has(kunciLap(k)),lewat=k.tgl<=h;return B?.id==kunciLap(k)||(t=='blm'?lewat&&!ada:t=='sdh'?ada:t=='nanti'?!lewat&&!ada:true)})}
+ return milik().filter(k=>{const ada=U.has(kunciLap(k)),lewat=k.tgl<=h;return B?.id==kunciLap(k)||(t=='blm'?lewat&&!ada:t=='sdh'?ada:true)})}
 function gambar(){const a=daftar(),d=$('f-tgl').value,t=d?'':$('f-st').value;let b='';
- $('jml').textContent=d?hariTgl(d):`${a.length} kegiatan${{blm:' perlu dilaporkan',sdh:' sudah dilaporkan',nanti:' belum tiba tanggalnya'}[t]||''}`;
+ $('jml').textContent=d?hariTgl(d):`${a.length} kegiatan${{blm:' perlu dilaporkan',sdh:' sudah dilaporkan'}[t]||''}`;
  $('list').innerHTML=a.slice(0,300).map(k=>{const id=kunciLap(k),l=U.get(id),bl=k.tgl.slice(0,7),buka=B?.id==id,h=!d&&bl!=b?`<h2 class="bl">${esc(bulan(b=bl))}</h2>`:'';
   return h+`<article class="it" data-id="${esc(id)}"><h3>${esc(k.nama)}</h3><p>${esc(hariTgl(k.tgl))}${k.jam?', '+esc(k.jam):''}${k.tempat?'. '+esc(k.tempat):''}. ${esc(namaSemua(k.seksi))}</p>
   ${l?`<p class="st ${l.status=='tidak'?'tdk':'ya'}">${l.status=='tidak'?'Tidak terlaksana':'Terlaksana'}. Dilaporkan ${esc(l.pelapor)}, ${esc(jamKirim(l.dikirim))}</p>`:''}
-  <div class="bar">${!bisa(k)?`<span class="mute">Bisa dilaporkan mulai ${esc(tgl(k.tgl))}</span>`:l&&!buka?`<button data-l="1" aria-expanded="${lihat==id}">${lihat==id?'Tutup':'Lihat laporan'}</button><button data-u="1">Ubah laporan</button>`:`<button data-st="terlaksana" aria-pressed="${buka&&B.st=='terlaksana'}">Terlaksana</button><button data-st="tidak" aria-pressed="${buka&&B.st=='tidak'}">Tidak terlaksana</button>${!buka&&draf(id)?'<span class="mute">Ada isian yang belum dikirim</span>':''}`}</div>
-  ${l&&lihat==id&&!buka?isiLap(l):''}${buka?form(k):''}</article>`}).join('')+(a.length>300?'<p class="it">Hanya 300 kegiatan pertama yang tampil. Pilih seksi atau tanggal untuk mempersempit.</p>':'')||`<p class="it">${t=='blm'?'Tidak ada kegiatan yang perlu dilaporkan saat ini.':'Tidak ada kegiatan untuk pilihan ini.'}</p>`}
+  <div class="bar">${l&&!buka?`<button data-l="1" aria-expanded="${lihat==id}">${lihat==id?'Tutup':'Lihat laporan'}</button><button data-u="1">Ubah laporan</button>`:`<button data-st="terlaksana" aria-pressed="${buka&&B.st=='terlaksana'}">Terlaksana</button><button data-st="tidak" aria-pressed="${buka&&B.st=='tidak'}">Tidak terlaksana</button>${!buka&&draf(id)?'<span class="mute">Ada isian yang belum dikirim</span>':''}`}</div>
+  ${l&&lihat==id&&!buka?isiLap(l):''}${buka?form(k):''}</article>`}).join('')+(a.length>300?'<p class="it">Hanya 300 kegiatan pertama yang tampil. Pilih seksi atau tanggal untuk mempersempit.</p>':'')||`<p class="it">${!milik().length&&saya().length?'Belum ada kegiatan yang tanggalnya sudah tiba. Kegiatan pertama: '+esc(tgl(saya()[0].tgl))+'.':t=='blm'?'Tidak ada kegiatan yang perlu dilaporkan saat ini.':'Tidak ada kegiatan untuk pilihan ini.'}</p>`}
 const bar1=(j,r,i)=>`<div class="br"><label>Keterangan<input data-r="${j}" data-i="${i}" data-k="k" value="${esc(r.k)}"></label><label>Jumlah (Rp)<input data-r="${j}" data-i="${i}" data-k="j" inputmode="numeric" value="${r.j?ribu(angka(r.j)):''}"></label><button type="button" data-hr="${j}" data-i="${i}" aria-label="Hapus baris ${i+1}">Hapus</button></div>`;
 const total=()=>{const a=jumlah(B.d.masuk),b=jumlah(B.d.keluar);return`<dt>Total pemasukan</dt><dd>${rp(a)}</dd><dt>Total pengeluaran</dt><dd>${rp(b)}</dd><dt>Selisih</dt><dd>${rp(a-b)}</dd>`};
 function form(k){const d=B.d,f=([n,t,j,w,h])=>{const a=`data-f="${n}" id="x-${n}"`;return`<label class="${j=='+'?'wide':''}">${t}${h||!w?` <span class="mute">${h||'(boleh kosong)'}</span>`:''}${j=='+'?`<textarea rows="3" ${a}>${esc(d[n])}</textarea>`:`<input ${a} ${j=='d'?'type="date"':j=='#'?'inputmode="numeric"':''} value="${esc(d[n])}">`}</label>`};
@@ -94,6 +95,7 @@ $('list').addEventListener('input',e=>{const x=e.target,d=x.dataset;if(!B)return
  x.classList.remove('bad');simpan()});
 $('list').addEventListener('submit',e=>{e.preventDefault();kirim()});
 for(const i of['f-seksi','f-tgl','f-nama','f-st'])$(i).addEventListener('input',()=>{B=null;lihat='';if(i=='f-seksi')isiTgl();if(i=='f-tgl')isiNama();gambar()});
+$('f-dpn').onchange=()=>{B=null;lihat='';isiTgl();gambar()};
 /* masuk: pakai login situs kalau ada; kalau tidak, login sendiri (kunci yang sama dengan formulir laporan PD) */
 async function siap(){const{data:{session:u}}=await sb.auth.getSession();if(!u)return false;UID=u.user.id;
  const[a,b]=await Promise.all([sb.from('member').select('admin,laporan,nama').eq('user_id',UID).maybeSingle(),sb.from('laporan_seksi_akun').select('seksi').eq('user_id',UID)]);if(a.error||b.error)throw a.error||b.error;
@@ -101,10 +103,9 @@ async function siap(){const{data:{session:u}}=await sb.auth.getSession();if(!u)r
  $('masuk').hidden=true;$('isi').hidden=false;$('i-nama').textContent=a.data?.nama||'Laporan Kegiatan Seksi';
  if(!ADM&&!PUNYA.length){$('i-ket').textContent=''+(SEKSI_UJI?'Laporan kegiatan seksi belum dibuka.':'Akun ini belum terhubung ke seksi mana pun. Hubungi ADM laporan.')+'';document.querySelectorAll('#isi .g,#isi .soft').forEach(e=>e.hidden=true);m.textContent='';return true}
  const[k,l]=await Promise.all([kegiatan('../'),ambilLaporan(sb)]);K=k;U=terbaru(l);
- $('i-ket').textContent=ADM?'Anda masuk sebagai ADM: bisa mengisi untuk semua seksi, juga sebelum tanggal kegiatannya.':'Seksi: '+PUNYA.map(namaSeksi).join(', ');
- const s=ADM?[...new Set(K.flatMap(k=>k.seksi))].sort((x,y)=>namaSeksi(x).localeCompare(namaSeksi(y))):PUNYA,saya=ADM?K:K.filter(k=>k.seksi.some(x=>PUNYA.includes(x)));
- $('f-seksi').innerHTML='<option value="">Semua</option>'+s.map(x=>`<option value="${esc(x)}">${esc(namaSeksi(x))}</option>`).join('');$('p-sek').hidden=s.length<2;isiTgl();
- if(!saya.some(k=>k.tgl<=hariIni()&&!U.has(kunciLap(k))))$('f-st').value='';
+ $('i-ket').textContent=ADM?'Anda masuk sebagai ADM: bisa mengisi untuk semua seksi.':'Seksi: '+PUNYA.map(namaSeksi).join(', ');
+ const s=ADM?[...new Set(K.flatMap(k=>k.seksi))].sort((x,y)=>namaSeksi(x).localeCompare(namaSeksi(y))):PUNYA;$('p-dpn').hidden=!(ADM&&SEKSI_UJI);
+ $('f-seksi').innerHTML='<option value="">Semua</option>'+s.map(x=>`<option value="${esc(x)}">${esc(namaSeksi(x))}</option>`).join('');$('p-sek').hidden=s.length<2;isiTgl();if(!milik().some(k=>!U.has(kunciLap(k))))$('f-st').value='';
  m.textContent='';gambar();return true}
 $('fm').onsubmit=async e=>{e.preventDefault();const id=$('l-id').value.trim().toLowerCase(),p=$('l-sandi').value;if(!id||!p){m.textContent='Isi ID dan kata sandi.';return}$('login').disabled=true;m.textContent='Memeriksa…';
  try{const{error}=await sb.auth.signInWithPassword({email:id.includes('@')?id:CFG.ID_EMAIL.replace('{id}',id),password:p});if(error)throw error;$('l-sandi').value='';await siap()}catch(x){m.textContent=galat(x)}finally{$('login').disabled=false}};
