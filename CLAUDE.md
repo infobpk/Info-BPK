@@ -250,6 +250,19 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   (harus sama persis), kalau tidak PD itu tidak bisa masuk. Jadwal pleno kecil baru: ubah `PLENO` (4 tanggal per tahun).
 - Bulan kegiatan: "sudah terlaksana" = bulan pleno + 2 bulan sebelumnya; "rencana" = 3 bulan sesudahnya; sebulan penuh (keputusan pengguna).
 
+### Laporan: belum selesai (serah terima 28 Des 2026)
+
+Pekerjaan Laporan dipindahkan pengguna ke akun Claude lain. Semua kode sudah di `main` dan SQL sudah terpasang di Supabase (`member/laporan.sql` sama dengan yang terpasang).
+Hapus butir di bawah ini kalau sudah selesai:
+
+1. **Buka tab Laporan**: tunggu permintaan pengguna. Ubah `LAPORAN_UJI` ke `false`, tambah hak untuk Koordinator Dekenat/Komkat/Perduki di `hakLaporan()`, naikkan `?v=` nav.js di semua halaman.
+   Akun tanda `KORDEK` tidak semuanya terhubung ke formulir (ada akun umum `kordek`), jadi jangan menampilkan tombol yang berujung ditolak.
+2. **Laporan Seksi**: menunggu contoh format, jadwal pelaporan, dan pengelola dari pengguna. Kartunya di `pilih-laporan/` masih "Segera hadir".
+3. **Menunggu jawaban pengguna**: (a) keterangan bagian B Koordinator Dekenat ditulis "non rutin" mengikuti judulnya, padahal pengguna menulis "rutin";
+   (b) laporan Koordinator Komkat & Perduki ikut unduhan gabungan Dekenat.
+4. **Laporan percobaan** di `laporan_pd` (26 & 27 Des 2026): dihapus pengguna sendiri lewat halaman Laporan kegiatan. Jangan dihapus tanpa diminta.
+5. **Cara menguji**: pakai data tiruan (Playwright + database tiruan di luar repo). Jangan mengirim laporan percobaan ke Supabase asli.
+
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
 
 - **Formulir Persetujuan Data Pewarta & Pengajar**: repo `infobpk/Persetujuan-FKPMFKPP` (sejak 19 Des 2026 ada dua):
