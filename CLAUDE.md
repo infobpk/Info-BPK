@@ -209,9 +209,9 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 ## Laporan PDPKK (26 Des 2026)
 
 - **Formulir** `laporan/` (login koordinator) dan **halaman ADM laporan** `member/laporan/` (lihat, unduh Excel, ID koordinator, tunjuk ADM).
-  Tidak tampil untuk umum dan `noindex`; tautannya: tab Laporan (setelah login) dan kartu **Laporan PDPKK** di `member/admin/` (khusus admin, sesudah Formulir Pendaftaran Acara). Kode bersama: `laporan/laporan.js` (daftar PD `DEK`, tanggal `PLENO`, susunan bagian `SEC`,
+  Tidak tampil untuk umum dan `noindex`; tautannya: tab Laporan (setelah login) dan kartu **Laporan Kegiatan PDPKK/Komkat/Perduki** di `member/admin/` (khusus admin, sesudah Formulir Pendaftaran Acara). Kode bersama: `laporan/laporan.js` (daftar PD `DEK`, tanggal `PLENO`, susunan bagian `SEC`,
   pembuat Excel lewat ExcelJS). Kalau `laporan.js` berubah, naikkan `?v=` di kedua halaman.
-- Kepala formulir: `kalender/logo.png` + judul "Formulir Laporan PDPKK/Komkat/Perduki" (halaman ADM laporan berjudul "Laporan kegiatan PDPKK"); bagian diberi huruf A–G sesuai urutan `SEC`, H = Masukan (permintaan pengguna).
+- Kepala formulir: `kalender/logo.png` + judul "Formulir Laporan Kegiatan PDPKK/Komkat/Perduki" (halaman ADM: "Laporan Kegiatan PDPKK/Komkat/Perduki"; seksi: "(Formulir) Laporan Kegiatan Seksi"; judul huruf besar tiap kata, tombol & keterangan hanya di awal kalimat, permintaan pengguna 28 Des 2026); bagian diberi huruf A–G sesuai urutan `SEC`, H = Masukan (permintaan pengguna).
 - Bagian A–F: pilihan bulan (E sama seperti C = bulan pleno + 2 bulan sebelumnya; F sama seperti D = 3 bulan sesudahnya; permintaan pengguna) punya "Tidak ada kegiatan" (`r.m=='-'`), dikirim sebagai satu baris dengan nama "Tidak ada kegiatan". Bagian G: pilihan "Kegiatan persekutuan doa" → Ada / Tidak ada kegiatan (`r.z=='-'`), dikirim sebagai nama PD + "Tidak ada kegiatan" di kolom jadwal temu doa. Tombol Keluar meminta konfirmasi.
   Keterangan bagian A & B khusus "Koordinator Dekenat" ada di `dk` pada `SEC` (27 Des 2026); yang lain memakai `d`.
 - **Tab Laporan sedang DISEMBUNYIKAN, hanya admin yang melihat** (`LAPORAN_UJI = true` di `nav.js`, permintaan pengguna 27 Des 2026). Untuk membuka: ubah ke `false`,
@@ -237,7 +237,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   Unduhan ADM mengikuti pilihan Dekenat dan Nama PD (`unduhan()`): satu PD/koordinator = laporan itu; selain itu gabungan dengan kolom dekenat & nama PD.
   Gabungan Koordinator Dekenat (9 dekenat saja) terpisah dari PD/Komkat/Perduki (`gabung(a,dek,pleno,kd)`). Laporan Koordinator Komkat dan Koordinator Perduki
   masing-masing satu file dengan tombol sendiri (keputusan pengguna 28 Des 2026).
-  Judul Excel & nama file mengikuti pilihan (`judulLap()`): "Laporan kegiatan PD …" / "… komunitas …" untuk satu laporan, "Laporan kegiatan Dekenat …" untuk beberapa.
+  Judul Excel & nama file mengikuti pilihan (`judulLap()`): "Laporan Kegiatan PD …" / "… Komunitas …" untuk satu laporan, "Laporan Kegiatan Dekenat …" untuk beberapa.
 - **ADM mengisi formulir** (27 Des 2026, permintaan pengguna; menggantikan mode lihat): admin situs dan ADM laporan (`member.laporan`) memilih dekenat & PD mana pun di `laporan/`
   tanpa ID PD, lalu bisa mengirim setelah konfirmasi (`cekAdm()`, `modeAdmin()`, `lihatAdmin()`; dijaga `boleh_kirim`). Nama pengirimnya disimpan di `isi.adm` dan tampil sebagai
   "(diisikan oleh …)" di halaman ADM dan Excel. Untuk mencoba login koordinator, pakai jendela penyamaran.

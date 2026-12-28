@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<title>Laporan Seksi - ADM</title>
+<title>Laporan Kegiatan Seksi - ADM</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" sizes="64x64" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="../../laporan-seksi/seksi.css?v=1">
 </head><body>
-<header><div class="w"><div><h1>Laporan Seksi</h1><p>Khusus pengelola laporan.</p></div><a class="situs" href="../../">← Kembali</a></div></header>
+<header><div class="w"><div><h1>Laporan Kegiatan Seksi</h1><p>Khusus pengelola laporan.</p></div><a class="situs" href="../../">← Kembali</a></div></header>
 <main><section><div class="w"><div class="g">
 <label>Bulan / periode<select id="per"></select></label><label>Seksi<select id="sek"></select></label>
 <label>Status<select id="st"><option value="">Semua</option><option value="terlaksana">Terlaksana</option><option value="tidak">Tidak terlaksana</option><option value="blm">Belum dilaporkan</option></select></label>
 <label>Cari kegiatan atau pelapor<input id="cari" type="search"></label></div>
-<div class="bar" style="margin-top:18px"><button class="p" id="xl">Unduh Excel</button><button id="segar">Muat ulang</button><button id="isi-form">Isi formulir Laporan Seksi</button></div>
+<div class="bar" style="margin-top:18px"><button class="p" id="xl">Unduh Excel</button><button id="segar">Muat ulang</button><button id="isi-form">Isi formulir laporan kegiatan seksi</button></div>
 <p class="msg" id="msg" role="status" style="margin-top:12px"></p></div></section>
 <section class="soft"><div class="w"><h2>Rekap per seksi</h2><p class="mute" style="margin-top:4px">Kegiatan yang tanggalnya sudah lewat atau sudah dilaporkan. Mengikuti pilihan periode dan seksi.</p><div class="tb"><table id="rek"></table></div></div></section>
 <section><div class="w"><p class="n" id="jml"></p><div id="list" style="margin-top:14px"></div></div></section>
@@ -21,7 +21,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=202612231705"></script>
 <script src="../akses.js?v=202612271125"></script>
-<script src="../../laporan/laporan.js?v=11"></script>
+<script src="../../laporan/laporan.js?v=12"></script>
 <script src="../../laporan-seksi/seksi.js?v=2"></script>
 <script>
 {
@@ -40,7 +40,7 @@ const coba=async(f,o=m)=>{try{await f()}catch(e){o.textContent=BPKMember.pesanGa
 for(const i of['per','sek','st','cari'])$(i).addEventListener('input',gambar);
 $('isi-form').onclick=()=>location.href='../../laporan-seksi/';
 $('segar').onclick=()=>coba(async()=>{m.textContent='Memuat…';await muat();m.textContent='Data terbaru sudah dimuat.'});
-$('xl').onclick=()=>coba(async()=>{const{l,b,t}=tampil(),j='Laporan '+($('sek').value?'Seksi ':'')+pilihan(),f=namaFile(j);m.textContent='Menyiapkan Excel…';try{unduh(await bukuSeksi(j,l,b,rekap(l,b),t),f)}catch{m.textContent='Excel belum terunduh. Coba lagi.';return}m.textContent='Excel siap: '+f});
+$('xl').onclick=()=>coba(async()=>{const{l,b,t}=tampil(),j='Laporan Kegiatan '+($('sek').value?'Seksi ':'')+pilihan().replace(/^semua seksi/,'Semua Seksi'),f=namaFile(j);m.textContent='Menyiapkan Excel…';try{unduh(await bukuSeksi(j,l,b,rekap(l,b),t),f)}catch{m.textContent='Excel belum terunduh. Coba lagi.';return}m.textContent='Excel siap: '+f});
 $('list').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.b){buka=buka==d.b?'':d.b;gambar()}if('h'in d){hapus=d.h;gambar()}
  if(d.y)coba(async()=>{const{data,error}=await sb.from('laporan_seksi').delete().eq('id',+d.y).select('id');if(error)throw error;hapus='';await muat();m.textContent=data.length?'Kiriman dihapus.':'Kiriman tidak ditemukan.'})});
 /* khusus admin situs: akun mana mengisi seksi mana */
@@ -58,6 +58,6 @@ async function akun(){const[a,b]=await Promise.all([sb.from('member').select('us
 const atur=async(u,s,y)=>{const{error}=await sb.rpc('atur_seksi_akun',{p_user:u,p_seksi:s,p_boleh:y});if(error)throw error;await akun()};
 $('a-tambah').onclick=()=>coba(async()=>{const u=$('a-akun').value,s=$('a-sek').value;if(!u||!s||u=='*'){ma.textContent='Pilih seksi dan akun dulu.';return}await atur(u,s,true);ma.textContent='Akun pengisi '+namaSeksi(s)+' sekarang '+sebut(M.find(x=>x.user_id==u))+'.'},ma);
 $('a-list').addEventListener('click',e=>{const d=e.target.dataset;if(d.u)coba(async()=>{await atur(d.u,d.s,false);ma.textContent='Akun dilepas dari '+namaSeksi(d.s)+'.'},ma)});
-BPKMember.mulai({hal:'laporan',judul:'Laporan Seksi (ADM)',akar:'../../',siap:async x=>{sb=x.sb;if(!pengelola(x.member)){document.querySelector('main').innerHTML='<section><div class="w"><p class="n">Laporan Seksi belum dibuka. Untuk sementara hanya admin situs yang bisa melihatnya.</p></div></section>';return}await muat();if(x.member.admin){$('akun').hidden=false;await akun()}}});
+BPKMember.mulai({hal:'laporan',judul:'Laporan Kegiatan Seksi (ADM)',akar:'../../',siap:async x=>{sb=x.sb;if(!pengelola(x.member)){document.querySelector('main').innerHTML='<section><div class="w"><p class="n">Laporan kegiatan seksi belum dibuka. Untuk sementara hanya admin situs yang bisa melihatnya.</p></div></section>';return}await muat();if(x.member.admin){$('akun').hidden=false;await akun()}}});
 }
 </script></body></html>

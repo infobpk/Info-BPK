@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<title>Formulir Laporan Seksi</title>
+<title>Formulir Laporan Kegiatan Seksi</title>
 <meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="seksi.css?v=1">
 </head><body>
-<header><div class="w"><img src="../kalender/logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>Formulir Laporan Seksi</h1>
+<header><div class="w"><img src="../kalender/logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>Formulir Laporan Kegiatan Seksi</h1>
 <p>Pilih tanggal kegiatan, nama kegiatannya muncul otomatis. Lalu pilih Terlaksana atau Tidak terlaksana, lengkapi, dan kirim.</p></div><a class="situs" href="../">← Kembali</a></div></header>
 <main id="masuk" hidden><section><div class="w"><h2>Masuk</h2><p class="mute">Pakai ID dan kata sandi Area Member Anda.</p>
 <form id="fm"><div class="g" style="margin-top:16px"><label>ID<input id="l-id" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label>Kata sandi<input id="l-sandi" type="password" autocomplete="current-password"></label></div>
@@ -22,7 +22,7 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../member/config.js?v=202612231705"></script>
-<script src="../laporan/laporan.js?v=11"></script>
+<script src="../laporan/laporan.js?v=12"></script>
 <script src="seksi.js?v=2"></script>
 <script>
 {
@@ -98,8 +98,8 @@ for(const i of['f-seksi','f-tgl','f-nama','f-st'])$(i).addEventListener('input',
 async function siap(){const{data:{session:u}}=await sb.auth.getSession();if(!u)return false;UID=u.user.id;
  const[a,b]=await Promise.all([sb.from('member').select('admin,laporan,nama').eq('user_id',UID).maybeSingle(),sb.from('laporan_seksi_akun').select('seksi').eq('user_id',UID)]);if(a.error||b.error)throw a.error||b.error;
  ADM=pengelola(a.data);PUNYA=b.data.map(x=>x.seksi);
- $('masuk').hidden=true;$('isi').hidden=false;$('i-nama').textContent=a.data?.nama||'Laporan Seksi';
- if(!ADM&&!PUNYA.length){$('i-ket').textContent=''+(SEKSI_UJI?'Laporan Seksi belum dibuka.':'Akun ini belum terhubung ke seksi mana pun. Hubungi ADM laporan.')+'';document.querySelectorAll('#isi .g,#isi .soft').forEach(e=>e.hidden=true);m.textContent='';return true}
+ $('masuk').hidden=true;$('isi').hidden=false;$('i-nama').textContent=a.data?.nama||'Laporan Kegiatan Seksi';
+ if(!ADM&&!PUNYA.length){$('i-ket').textContent=''+(SEKSI_UJI?'Laporan kegiatan seksi belum dibuka.':'Akun ini belum terhubung ke seksi mana pun. Hubungi ADM laporan.')+'';document.querySelectorAll('#isi .g,#isi .soft').forEach(e=>e.hidden=true);m.textContent='';return true}
  const[k,l]=await Promise.all([kegiatan('../'),ambilLaporan(sb)]);K=k;U=terbaru(l);
  $('i-ket').textContent=ADM?'Anda masuk sebagai ADM: bisa mengisi untuk semua seksi, juga sebelum tanggal kegiatannya.':'Seksi: '+PUNYA.map(namaSeksi).join(', ');
  const s=ADM?[...new Set(K.flatMap(k=>k.seksi))].sort((x,y)=>namaSeksi(x).localeCompare(namaSeksi(y))):PUNYA,saya=ADM?K:K.filter(k=>k.seksi.some(x=>PUNYA.includes(x)));

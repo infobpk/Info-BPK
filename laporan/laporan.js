@@ -43,16 +43,16 @@ const KOL={a1:KEG('JUMLAH UMAT YANG HADIR'),a2:KEG('TARGET UMAT YANG HADIR'),b1:
  a4:[['n','TEMU KOMUNITAS BASIS'],['w','TANGGAL'],['f','FASILITATOR KOMBAS'],['h','TARGET HADIR UMAT / TEAM']],
  a5:[['n','NAMA PD / KOMUNITAS / KATEGORIAL / PERDUKI'],['w','JADWAL TEMU DAN DOA TEAM'],['p','HARI PERSEKUTUAN DOA'],['h','RATA-RATA KEHADIRAN UMAT'],['l','RATA-RATA KEHADIRAN TEAM']]};
 /* judul Excel dan nama file mengikuti isi: satu PD/komkat/Perduki/koordinator, satu dekenat atau kelompok, atau semuanya */
-const JENIS={Komunitas:'komunitas',Kategorial:'kategorial',Perduki:'Perduki'},namaDek=k=>JENIS[k]||/^Dekenat /.test(k)?k:'Dekenat '+k;
-function judulLap(d){const k=d.f.dek,n=d.f.nama,L='Laporan kegiatan ';
- if(d.gab)return L+(d.kd?'Koordinator '+(k?namaDek(k):'Dekenat'):k?namaDek(k):'PD, Komunitas, Kategorial dan Perduki');
+const JENIS={Komunitas:'Komunitas',Kategorial:'Kategorial',Perduki:'Perduki'},namaDek=k=>JENIS[k]||/^Dekenat /.test(k)?k:'Dekenat '+k;
+function judulLap(d){const k=d.f.dek,n=d.f.nama,L='Laporan Kegiatan ';
+ if(d.gab)return L+(d.kd?'Koordinator '+(k?namaDek(k):'Dekenat'):k?namaDek(k):'PD, Komunitas, Kategorial, dan Perduki');
  if(n=='Koordinator Dekenat')return L+'Koordinator '+namaDek(k);
  const j=JENIS[k]||'PD';return L+(/^Koordinator /.test(n)||n.toLowerCase().startsWith(j.toLowerCase()+' ')?'':j+' ')+n}
 /* d.gab = daftar laporan yang digabung: tiap baris diberi kolom dekenat/kelompok dan nama PD */
 async function book(d){const X=await excel(),wb=new X.Workbook(),th={style:'thin'},box={left:th,right:th,top:th,bottom:th},F=(size,bold)=>({name:'Calibri',size,bold:!!bold}),G=d.gab,KD=G?d.kd:/^Koordinator /.test(d.f.nama);
  const wd=G?[6,20,34,32,20,26,24,28]:[6,44,26,28,27,34],N=wd.length,skala=G?74:84,muat=537/(skala/100);
  const jn=G?'':/^Koordinator /.test(d.f.nama)?'':{Komunitas:'Komunitas',Kategorial:'Kategorial',Perduki:'Perduki'}[d.f.dek]||'PD',kel=/^(Komunitas|Kategorial|Perduki)$/.test(d.f.dek)?'Kelompok':'Dekenat';
- const ws=wb.addWorksheet(G?'Laporan gabungan':'Laporan kegiatan',{pageSetup:{paperSize:9,orientation:'landscape',scale:skala,margins:{left:.4,right:.4,top:.4,bottom:.4,header:.2,footer:.2}}});wd.forEach((w,i)=>ws.getColumn(i+1).width=w);
+ const ws=wb.addWorksheet(G?'Laporan Gabungan':'Laporan Kegiatan',{pageSetup:{paperSize:9,orientation:'landscape',scale:skala,margins:{left:.4,right:.4,top:.4,bottom:.4,header:.2,footer:.2}}});wd.forEach((w,i)=>ws.getColumn(i+1).width=w);
  let y=1,isiHal=0;const H=h=>{ws.getRow(y).height=h;isiHal+=h;y++};
  const tinggi=(z,w)=>String(z).split('\n').reduce((a,p)=>a+Math.max(1,Math.ceil(p.length*1.05/w)),0),lebar=(v,font)=>{ws.mergeCells(y,1,y,N);const c=ws.getCell(y,1);c.value=v;c.font=font;c.alignment={vertical:'middle'}};
  lebar(judulLap(d),F(16,1));H(26);

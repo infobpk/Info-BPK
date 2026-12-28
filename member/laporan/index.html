@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<title>Laporan kegiatan PDPKK - ADM</title>
+<title>Laporan Kegiatan PDPKK/Komkat/Perduki - ADM</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" sizes="64x64" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap">
@@ -32,7 +32,7 @@ button:disabled{opacity:.45;cursor:not-allowed}[hidden]{display:none!important}s
 .isi{margin-top:14px}.isi h4{margin:16px 0 4px;font-size:16px}.isi dl{margin:0 0 10px;padding:8px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(110px,220px) 1fr;gap:2px 14px}.isi dt{color:var(--mute)}.isi dd{margin:0;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--act);text-decoration:underline}.blm{columns:260px;margin:8px 0 0;padding-left:20px}
 </style></head><body>
-<header><div class="w"><div><h1>Laporan kegiatan PDPKK</h1><p>Khusus ADM laporan.</p></div><a class="situs" href="../../">← Kembali</a></div></header>
+<header><div class="w"><div><h1>Laporan Kegiatan PDPKK/<wbr>Komkat/<wbr>Perduki</h1><p>Khusus ADM laporan.</p></div><a class="situs" href="../../">← Kembali</a></div></header>
 <main><section><div class="w"><div class="g">
 <label>Pleno kecil<select id="pleno"></select></label>
 <label>Dekenat / kelompok<select id="dek"></select></label>
@@ -55,7 +55,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=202612231705"></script>
 <script src="../akses.js?v=202612271125"></script>
-<script src="../../laporan/laporan.js?v=11"></script>
+<script src="../../laporan/laporan.js?v=12"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('msg');let sb,A=[],buka=0,hapus=0;
@@ -124,6 +124,6 @@ $('k-unduh').onclick=()=>coba(async()=>{const X=await excel(),wb=new X.Workbook(
  for(const d of DEK)for(const x of d[1])if(!ada.has(d[0]+'|'+x[0]))w.addRow([d[0],x[0],x[1]]);unduh(await wb.xlsx.writeBuffer(),'Daftar ID koordinator.xlsx')});
 $('k-list').addEventListener('click',async e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('a'in d){atr=d.a;gk();return}const u=d.r||d.t,a=K.find(x=>x.user_id==u);
  try{const{error}=await sb.rpc('atur_akun_pd',{p_user:u,p_aktif:d.t?!a.aktif:null,p_sandi:d.r?$('k-baru').value:null});if(error)throw error;atr='';mk.textContent=d.r?`Kata sandi awal ${a.id_login} sudah diganti. Berikan langsung ke orangnya.`:`ID ${a.id_login} ${a.aktif?'dinonaktifkan':'diaktifkan'}.`;await kord()}catch(x){mk.textContent='Belum tersimpan: '+x.message}});
-BPKMember.mulai({hal:'laporan',judul:'Laporan PDPKK (ADM)',akar:'../../',siap:async x=>{sb=x.sb;await muat();if(x.member.admin){$('orang').hidden=$('kord').hidden=false;await anggota();await kord()}}});
+BPKMember.mulai({hal:'laporan',judul:'Laporan Kegiatan PDPKK/Komkat/Perduki (ADM)',akar:'../../',siap:async x=>{sb=x.sb;await muat();if(x.member.admin){$('orang').hidden=$('kord').hidden=false;await anggota();await kord()}}});
 }
 </script></body></html>
