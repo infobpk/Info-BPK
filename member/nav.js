@@ -71,7 +71,8 @@
       'html body .sitenav .sn-login button:focus-visible{outline:2px solid #fff;outline-offset:1px}' +
       '.sn-login-pesan{position:fixed;z-index:1000;max-width:min(300px,calc(100vw - 16px));background:#fff;color:#8a0f19;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.28);padding:10px 12px;font:600 14px/1.35 "Plus Jakarta Sans",system-ui,sans-serif}' +
       '.sn-login-pesan[hidden]{display:none}' +
-      '@media(max-width:1099px){html body .sitenav .sn-login input{width:150px}html body .sitenav form.sn-login.sn-lebar{position:absolute;right:0;left:0;top:0;bottom:0;z-index:2;justify-content:flex-end;padding:0 max(5vw,12px)}html body .sitenav form.sn-login.sn-lebar input{width:auto;flex:1 1 0;max-width:200px}}' +
+      // 16px: di bawah itu Safari iPhone memperbesar halaman saat kotak disentuh, lalu halaman tertinggal bergeser.
+      '@media(max-width:1099px){html body .sitenav .sn-login input{width:150px;font-size:16px}html body .sitenav form.sn-login.sn-lebar{position:absolute;right:0;left:0;top:0;bottom:0;z-index:2;justify-content:flex-end;padding:0 max(5vw,12px)}html body .sitenav form.sn-login.sn-lebar input{width:auto;flex:1 1 0;max-width:200px}}' +
       '@media(max-width:600px){html body .sitenav form.sn-login{padding-left:4px}html body .sitenav .sn-login input{width:64px;padding:0 8px}' +
       'html body .sitenav form.sn-login.sn-lebar{position:absolute;right:0;left:0;top:0;bottom:0;z-index:2;justify-content:flex-end;padding:0 max(5vw,12px)}' +
       'html body .sitenav form.sn-login.sn-lebar input{width:auto;flex:1 1 0;max-width:180px}}' +
