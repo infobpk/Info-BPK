@@ -253,7 +253,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 
 ### Laporan: belum selesai (serah terima 28 Des 2026)
 
-Pengguna berencana memindahkan pekerjaan Laporan ke akun Claude lain, tetapi untuk sementara masih dilanjutkan di akun semula. Semua kode sudah di `main` dan SQL sudah terpasang di Supabase (`member/laporan.sql` sama dengan yang terpasang).
+Pekerjaan Laporan dipindahkan pengguna ke akun Claude lain (28 Des 2026, sore). Semua kode sudah di `main` dan SQL sudah terpasang di Supabase (`member/laporan.sql` sama dengan yang terpasang).
 Hapus butir di bawah ini kalau sudah selesai:
 
 1. **Buka tab Laporan**: tunggu permintaan pengguna. Ubah `LAPORAN_UJI` ke `false`, tambah hak untuk Koordinator Dekenat/Komkat/Perduki di `hakLaporan()`, naikkan `?v=` nav.js di semua halaman.
