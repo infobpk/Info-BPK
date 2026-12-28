@@ -23,9 +23,9 @@ const jamKirim=t=>new Date(t).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',da
 const hariTgl=v=>{const[y,b,d]=v.split('-').map(Number);return new Date(y,b-1,d).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 const bulan=v=>{const[y,b]=v.split('-').map(Number);return new Date(y,b-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'})};
 const angka=v=>{const s=String(v??'').replace(/\D/g,'').slice(0,12);return s?+s:0},ribu=n=>Number(n||0).toLocaleString('id-ID'),rp=n=>(n<0?'-':'')+'Rp'+ribu(Math.abs(n));
-/* Isian. [kunci, judul, jenis, wajib]: '' teks, '#' angka, '+' teks panjang, 'd' tanggal */
-const KOL_YA=[['tgl','Tanggal pelaksanaan','d',1],['lokasi','Lokasi','',1],['pembicara','Romo / pembicara / pengajar',''],['hadir','Jumlah umat yang hadir','#',1],['tim','Jumlah team / panitia','#'],['uraian','Jalannya kegiatan','+',1],['hasil','Hasil / buah kegiatan','+'],['kendala','Kendala','+'],['lanjut','Usulan / tindak lanjut','+']];
-const KOL_TDK=[['sebab','Sebab tidak terlaksana','+',1],['ganti','Rencana pengganti','+']];
+/* Isian. [kunci, judul, jenis, wajib, keterangan di formulir]: '' teks, '#' angka, '+' teks panjang, 'd' tanggal */
+const KOL_YA=[['tgl','Tanggal pelaksanaan','d',1],['lokasi','Lokasi','',1,'(bisa diganti)'],['pembicara','Romo / pembicara / pengajar','',1],['hadir','Jumlah umat yang hadir','#',1],['tim','Jumlah team / panitia','#',1],['uraian','Jalannya kegiatan','+',1],['hasil','Hasil / buah kegiatan','+'],['kendala','Kendala','+'],['lanjut','Usulan / tindak lanjut','+']];
+const KOL_TDK=[['sebab','Sebab tidak terlaksana','+',1],['ganti','Rencana pengganti','+',1,'(boleh diisi: belum ada rencana pengganti)']];
 const kolom=st=>st=='tidak'?KOL_TDK:KOL_YA;
 const baris=a=>(Array.isArray(a)?a:[]).slice(0,200).filter(r=>r&&typeof r=='object').map(r=>({k:one(typeof r.k=='object'?'':r.k),j:angka(typeof r.j=='object'?'':r.j)})).filter(r=>r.k||r.j);
 const jumlah=a=>baris(a).reduce((t,r)=>t+r.j,0);
@@ -41,24 +41,39 @@ const isiLap=l=>{const q=(t,a)=>a.length?`<dt>${t}</dt><dd>${a.map(r=>esc(r.k||'
 const mundur=(p,n)=>{const[y,b]=p.split('-').map(Number),d=new Date(y,b-1-n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const dalam=(t,v)=>!v||(v[0]=='b'?t.startsWith(v.slice(2)):[0,1,2].some(n=>t.startsWith(mundur(v.slice(2),n))));
 const opsiPeriode=K=>`<option value="">Semua bulan</option><optgroup label="Periode pleno kecil">${PLENO.map((p,i)=>`<option value="p:${p}">Pleno ke-${i+1}: ${bulan(mundur(p,2)).replace(/ \d+$/,'')} s.d. ${bulan(p)}</option>`).join('')}</optgroup><optgroup label="Per bulan">${[...new Set(K.map(k=>k.tgl.slice(0,7)))].sort().map(b=>`<option value="b:${b}">${bulan(b)}</option>`).join('')}</optgroup>`;
-/* Excel: L = laporan, B = kegiatan yang belum dilaporkan, R = rekap per seksi */
-async function bukuSeksi(judul,L,B,R){const X=await excel(),wb=new X.Workbook(),th={style:'thin'},box={left:th,right:th,top:th,bottom:th};
+/* Excel: L = laporan, B = kegiatan yang belum dilaporkan, R = rekap per seksi, st = status yang dipilih (kosong = semua lembar) */
+async function bukuSeksi(judul,L,B,R,st=''){const X=await excel(),wb=new X.Workbook(),th={style:'thin'},box={left:th,right:th,top:th,bottom:th};
  const lembar=(nama,K,q,jml)=>{const w=wb.addWorksheet(nama,{pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0},views:[{state:'frozen',ySplit:3}]});K.forEach((k,i)=>w.getColumn(i+1).width=k[1]);
   w.getCell(1,1).value=judul;w.getCell(1,1).font={bold:true,size:15};
   const h=w.getRow(3);K.forEach((k,i)=>{const c=h.getCell(i+1);c.value=k[0];c.font={bold:true};c.border=box;c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFD9D9D9'}}});h.height=32;
   const tulis=(v,tebal)=>{const r=w.addRow(v);let n=1;K.forEach((k,i)=>{const c=r.getCell(i+1),z=c.value;c.border=box;c.font={bold:!!tebal};c.alignment={vertical:'top',wrapText:true,horizontal:typeof z=='number'?'right':'left'};if(k[2])c.numFmt='#,##0';if(z)n=Math.max(n,String(z).split('\n').reduce((a,p)=>a+Math.max(1,Math.ceil(p.length*1.1/k[1])),0))});r.height=Math.min(400,4+15*n)};
   q.forEach(v=>tulis(v));if(jml&&q.length)tulis(K.map((k,i)=>i?k[2]?q.reduce((a,v)=>a+(+v[i]||0),0):'':'JUMLAH'),1);w.pageSetup.printTitlesRow='3:3'};
  const ya=L.filter(l=>l.status!='tidak'),tdk=L.filter(l=>l.status=='tidak');
- lembar('Rekap',[['SEKSI',34],['KEGIATAN',12,1],['TERLAKSANA',13,1],['TIDAK TERLAKSANA',14,1],['BELUM DILAPORKAN',14,1],['PEMASUKAN (Rp)',18,1],['PENGELUARAN (Rp)',18,1],['SELISIH (Rp)',18,1]],R.map(r=>[r.nama,r.n,r.ya,r.tdk,r.blm,r.masuk,r.keluar,r.masuk-r.keluar]));
- lembar('Terlaksana',[['TANGGAL KALENDER',18],['SEKSI',22],['NAMA KEGIATAN',34],...KOL_YA.map(c=>[c[1].toUpperCase(),c[2]=='+'?38:c[2]=='#'?12:20,c[2]=='#']),['PEMASUKAN (Rp)',16,1],['PENGELUARAN (Rp)',16,1],['SELISIH (Rp)',16,1],['PELAPOR',22]],
+ if(!st)lembar('Rekap',[['SEKSI',34],['KEGIATAN',12,1],['TERLAKSANA',13,1],['TIDAK TERLAKSANA',14,1],['BELUM DILAPORKAN',14,1],['PEMASUKAN (Rp)',18,1],['PENGELUARAN (Rp)',18,1],['SELISIH (Rp)',18,1]],R.map(r=>[r.nama,r.n,r.ya,r.tdk,r.blm,r.masuk,r.keluar,r.masuk-r.keluar]));
+ if(!st||st=='terlaksana')lembar('Terlaksana',[['TANGGAL KALENDER',18],['SEKSI',22],['NAMA KEGIATAN',34],...KOL_YA.map(c=>[c[1].toUpperCase(),c[2]=='+'?38:c[2]=='#'?12:20,c[2]=='#']),['PEMASUKAN (Rp)',16,1],['PENGELUARAN (Rp)',16,1],['SELISIH (Rp)',16,1],['PELAPOR',22]],
   ya.map(l=>[tgl(l.tgl),namaSemua(l.seksi),l.nama,...KOL_YA.map(c=>c[2]=='#'?(l.isi[c[0]]?angka(l.isi[c[0]]):''):nilai(c[2],l.isi[c[0]])),jumlah(l.isi.masuk),jumlah(l.isi.keluar),jumlah(l.isi.masuk)-jumlah(l.isi.keluar),l.pelapor]),1);
- lembar('Rincian biaya',[['TANGGAL KALENDER',18],['SEKSI',22],['NAMA KEGIATAN',38],['JENIS',14],['KETERANGAN',44],['PEMASUKAN (Rp)',18,1],['PENGELUARAN (Rp)',18,1]],ya.flatMap(l=>[['masuk','Pemasukan'],['keluar','Pengeluaran']].flatMap(([k,t])=>l.isi[k].map(r=>[tgl(l.tgl),namaSemua(l.seksi),l.nama,t,r.k,k=='masuk'?r.j:'',k=='keluar'?r.j:'']))),1);
- lembar('Tidak terlaksana',[['TANGGAL KALENDER',18],['SEKSI',24],['NAMA KEGIATAN',40],['SEBAB TIDAK TERLAKSANA',50],['RENCANA PENGGANTI',40],['PELAPOR',24]],tdk.map(l=>[tgl(l.tgl),namaSemua(l.seksi),l.nama,l.isi.sebab,l.isi.ganti,l.pelapor]));
- lembar('Belum dilaporkan',[['TANGGAL KALENDER',18],['JAM',14],['SEKSI',28],['NAMA KEGIATAN',50],['TEMPAT',34]],B.map(k=>[tgl(k.tgl),k.jam,namaSemua(k.seksi),k.nama,k.tempat]));
+ if(!st||st=='terlaksana')lembar('Rincian biaya',[['TANGGAL KALENDER',18],['SEKSI',22],['NAMA KEGIATAN',38],['JENIS',14],['KETERANGAN',44],['PEMASUKAN (Rp)',18,1],['PENGELUARAN (Rp)',18,1]],ya.flatMap(l=>[['masuk','Pemasukan'],['keluar','Pengeluaran']].flatMap(([k,t])=>l.isi[k].map(r=>[tgl(l.tgl),namaSemua(l.seksi),l.nama,t,r.k,k=='masuk'?r.j:'',k=='keluar'?r.j:'']))),1);
+ if(!st||st=='tidak')lembar('Tidak terlaksana',[['TANGGAL KALENDER',18],['SEKSI',24],['NAMA KEGIATAN',40],['SEBAB TIDAK TERLAKSANA',50],['RENCANA PENGGANTI',40],['PELAPOR',24]],tdk.map(l=>[tgl(l.tgl),namaSemua(l.seksi),l.nama,l.isi.sebab,l.isi.ganti,l.pelapor]));
+ if(!st||st=='blm')lembar('Belum dilaporkan',[['TANGGAL KALENDER',18],['JAM',14],['SEKSI',28],['NAMA KEGIATAN',50],['TEMPAT',34]],B.map(k=>[tgl(k.tgl),k.jam,namaSemua(k.seksi),k.nama,k.tempat]));
  return wb.xlsx.writeBuffer()}
 /* rekap per seksi; kegiatan bersama dihitung di baris gabungannya sendiri supaya biaya tidak terhitung dua kali */
 function rekap(L,B){const u=new Map(),r=a=>{const k=[...a].sort().join('+');if(!u.has(k))u.set(k,{nama:namaSemua(a),n:0,ya:0,tdk:0,blm:0,masuk:0,keluar:0});return u.get(k)};
  for(const l of L){const x=r(l.seksi);x.n++;if(l.status=='tidak')x.tdk++;else{x.ya++;x.masuk+=jumlah(l.isi.masuk);x.keluar+=jumlah(l.isi.keluar)}}
  for(const k of B){const x=r(k.seksi);x.n++;x.blm++}
  return[...u.values()].sort((a,b)=>a.nama.localeCompare(b.nama))}
+/* Pengurus tiap seksi menurut kalender/kelompok.json: kode seksi => [awal judul grup, pola jabatan] */
+const URUS={'EV - AKADEMIK':['Bidang Evangelisasi',/Akademik/],'EV - KEP/BLKEP':['Bidang Evangelisasi',/KEP/],'EV - KELASI':['Bidang Evangelisasi',/Kelasi/],'EV - OUTREACH':['Bidang Evangelisasi',/Outreach/],'FKPE':['Bidang Evangelisasi',/FKPE/],'EV - LITBANG':['Bidang Evangelisasi',/Litbang/],'EV - SEKRETARIS':['Bidang Evangelisasi',/^Sekretaris/],
+'FKPM':['Bidang Pembinaan',/FKPM/],'FKPP':['Bidang Pembinaan',/FKPP/],'FKP3':['Bidang Pembinaan',/FKP3/],'SPBI':['Bidang Pembinaan',/SPBI/],'PEMB - LITBANG':['Bidang Pembinaan',/Litbang/],
+'PENGELOLAAN PD':['Bidang Pengembangan',/Pembinaan PD/],'KOMBAS':['Bidang Pengembangan',/Komunitas Basis/],'DOA SYAFAAT':['Bidang Pengembangan',/Syafaat/],
+'SOSMAS':['Bidang Pelayanan',/Sosial/],'KITE YCCR':['Bidang Pelayanan',/Kite/i],'FORTUNAS':['Bidang Pelayanan',/Fortunas/],'LAETITIA ADIYUSWO':['Bidang Pelayanan',/Laetitia/],'DIGITAL MINISTRY':['Bidang Pelayanan',/Media Ministry/],'PPKKPS':['Bidang Pelayanan',/PPKKPS/],
+'SEKRETARIAT BPK':['Pengurus Harian',/^Sekretaris/],
+'YCCR':['Bidang Kepemudaan',/^(Wakil Koordinator|Sekretaris & Bendahara Kepemudaan)$/],'YCCR - FKPM':['Bidang Kepemudaan',/FKPM/],'YCCR - FKPP':['Bidang Kepemudaan',/FKPP/],'YCCR - PEMB PD':['Bidang Kepemudaan',/Seksi Pembinaan/],'YCCR - YCCR WORSHIP':['Bidang Kepemudaan',/Worship/]};
+const suku=s=>new Set(samakan(s).replace(/[^\p{L}\p{N} ]+/gu,' ').split(' ').filter(Boolean));
+/* nama akun sering lebih pendek dari nama di Struktur ("Purnomo" = John Purnomo Budihardjo): cocok kalau semua kata yang satu ada di yang lain */
+const senama=(a,b)=>{let x=suku(a),y=suku(b);if(x.size>y.size)[x,y]=[y,x];return x.size>0&&[...x].every(k=>y.has(k))};
+/* akun pengurus sebuah seksi, urut jabatan: [{akun, jab}]. kel = isi kelompok.json, M = daftar member */
+function pengurus(kode,kel,M){const o=[],u=URUS[kode],B=M.filter(a=>(a.wajib_hadir||[]).some(x=>x=='SEKSI'||x=='HARIAN'));
+ if(/^YCCR/.test(kode)){const y=M.find(a=>samakan(a.nama)=='yccr');if(y)o.push({akun:y,jab:'akun YCCR'})}
+ if(u)for(const k of['HARIAN','SEKSI'])for(const g of kel?.kelompok?.[k]?.grup||[])if(g.j.startsWith(u[0]))for(const[jab,nama]of g.p)if(u[1].test(jab)){const a=B.find(a=>samakan(a.nama)==samakan(nama))||B.find(a=>senama(a.nama,nama));if(a&&!o.some(x=>x.akun==a))o.push({akun:a,jab})}
+ return o}
 const namaFile=s=>s.replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/ +/g,' ').trim()+'.xlsx';

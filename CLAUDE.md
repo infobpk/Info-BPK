@@ -217,7 +217,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - **Tab Laporan sedang DISEMBUNYIKAN, hanya admin yang melihat** (`LAPORAN_UJI = true` di `nav.js`, permintaan pengguna 27 Des 2026). Untuk membuka: ubah ke `false`,
   naikkan `?v=` nav.js di semua halaman; hanya atas permintaan pengguna.
 - **Tab Laporan** (27 Des 2026): `nav.js` menambah tab "Laporan" → `pilih-laporan/` hanya setelah login. Hak dihitung `hakLaporan()`:
-  `wajib_hadir` KOORDINATOR → formulir PDPKK; SEKSI → **Laporan Seksi** (masih "Segera hadir", menunggu format dari pengguna); `member.laporan` → Laporan masuk;
+  `wajib_hadir` KOORDINATOR → formulir PDPKK; SEKSI → **Laporan Seksi** (lihat bagiannya di bawah); `member.laporan` → Laporan masuk;
   admin → semuanya. Kordek/Harian/Tim FKPP tanpa kode itu tidak mendapat tab. Pengelola laporan (`member.laporan`) boleh login lewat kotak login, tetapi TIDAK boleh ke ADM situs.
   Itu hanya tampilan; penjaga sebenarnya aturan akses Supabase. Field `laporan` ikut disimpan di `bpk-member-akses` (`nav.js` dan `akses.js`).
 - Formulir dan halaman ADM laporan punya tombol "← Kembali" di kepala halaman: ke halaman situs sebelumnya, atau Beranda kalau dibuka langsung (permintaan pengguna).
@@ -269,6 +269,8 @@ Hapus butir di bawah ini kalau sudah selesai:
 - Kegiatan dari `kalender/kegiatan.json`; pilih tanggal → nama kegiatan terisi otomatis. Terlaksana = laporan + rincian pemasukan/pengeluaran; Tidak terlaksana = sebabnya. Kegiatan internal
   yang disembunyikan dari kalender umum tidak ikut. Kode seksi dibuat `pecah()` dari kolom seksi & bidang; kegiatan gabungan boleh dilaporkan salah satu seksinya.
 - Laporan disambungkan ke kegiatan lewat tanggal + jam mulai + nama + seksi. Kalau itu berubah di Sheet, laporan lama tetap ada di ADM dengan keterangan, dan kegiatannya dianggap belum dilaporkan.
+- Permintaan pengguna 28 Des 2026, 16.42: semua isian wajib kecuali Hasil, Kendala, Usulan; Rencana pengganti wajib "(boleh diisi: belum ada rencana pengganti)"; Unduh Excel ADM mengikuti periode, seksi, status, dan kotak cari
+  (`tampil()`); Akun pengisi: pilih seksi dulu, akun mengikuti pengurusnya (`URUS`/`pengurus()` di `seksi.js`, dari `kalender/kelompok.json`). Seksi baru di kalender: tambahkan ke `NAMA_SEKSI` dan `URUS`.
 - **MASA COBA: hanya admin situs yang bisa melihat dan mengisi** (permintaan pengguna 28 Des 2026). Untuk membuka, hanya atas permintaan pengguna: `SEKSI_UJI` → `false` di `seksi.js`, `adm_seksi()` di SQL → `m.admin or m.laporan`,
   lalu hubungkan akun ketua tiap seksi di halaman ADM (jabatan di tab "User ID", kolom I) dan buka tab Laporan. Rencana pengguna: tiap seksi masuk dengan ID & kata sandi dan hanya mengisi kegiatan seksinya.
 

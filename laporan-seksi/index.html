@@ -23,7 +23,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../member/config.js?v=202612231705"></script>
 <script src="../laporan/laporan.js?v=11"></script>
-<script src="seksi.js?v=1"></script>
+<script src="seksi.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('msg'),CFG=window.BPK_SUPABASE||{};
@@ -54,7 +54,7 @@ function gambar(){const a=daftar(),d=$('f-tgl').value,t=d?'':$('f-st').value;let
   ${l&&lihat==id&&!buka?isiLap(l):''}${buka?form(k):''}</article>`}).join('')+(a.length>300?'<p class="it">Hanya 300 kegiatan pertama yang tampil. Pilih seksi atau tanggal untuk mempersempit.</p>':'')||`<p class="it">${t=='blm'?'Tidak ada kegiatan yang perlu dilaporkan saat ini.':'Tidak ada kegiatan untuk pilihan ini.'}</p>`}
 const bar1=(j,r,i)=>`<div class="br"><label>Keterangan<input data-r="${j}" data-i="${i}" data-k="k" value="${esc(r.k)}"></label><label>Jumlah (Rp)<input data-r="${j}" data-i="${i}" data-k="j" inputmode="numeric" value="${r.j?ribu(angka(r.j)):''}"></label><button type="button" data-hr="${j}" data-i="${i}" aria-label="Hapus baris ${i+1}">Hapus</button></div>`;
 const total=()=>{const a=jumlah(B.d.masuk),b=jumlah(B.d.keluar);return`<dt>Total pemasukan</dt><dd>${rp(a)}</dd><dt>Total pengeluaran</dt><dd>${rp(b)}</dd><dt>Selisih</dt><dd>${rp(a-b)}</dd>`};
-function form(k){const d=B.d,f=([n,t,j,w])=>{const a=`data-f="${n}" id="x-${n}"`;return`<label class="${j=='+'?'wide':''}">${t}${w?'':' <span class="mute">(boleh kosong)</span>'}${j=='+'?`<textarea rows="3" ${a}>${esc(d[n])}</textarea>`:`<input ${a} ${j=='d'?'type="date"':j=='#'?'inputmode="numeric"':''} value="${esc(d[n])}">`}</label>`};
+function form(k){const d=B.d,f=([n,t,j,w,h])=>{const a=`data-f="${n}" id="x-${n}"`;return`<label class="${j=='+'?'wide':''}">${t}${h||!w?` <span class="mute">${h||'(boleh kosong)'}</span>`:''}${j=='+'?`<textarea rows="3" ${a}>${esc(d[n])}</textarea>`:`<input ${a} ${j=='d'?'type="date"':j=='#'?'inputmode="numeric"':''} value="${esc(d[n])}">`}</label>`};
  return`<form class="fm" novalidate><div class="g">${kolom(B.st).map(f).join('')}</div>${B.st=='tidak'?'':`
  <fieldset><legend>Biaya kegiatan</legend><label><input type="checkbox" id="x-nol"${d.nol?' checked':''}>Kegiatan ini tanpa pemasukan dan pengeluaran</label>${d.nol?'':`
  <div style="margin-top:14px"><b>Pemasukan</b> <span class="mute">(kas BPK, kolekte, kontribusi peserta, donatur)</span>${d.masuk.map((r,i)=>bar1('masuk',r,i)).join('')}<div class="bar"><button type="button" data-tr="masuk">Tambah pemasukan</button></div></div>

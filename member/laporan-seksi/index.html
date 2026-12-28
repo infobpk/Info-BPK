@@ -15,39 +15,48 @@
 <p class="msg" id="msg" role="status" style="margin-top:12px"></p></div></section>
 <section class="soft"><div class="w"><h2>Rekap per seksi</h2><p class="mute" style="margin-top:4px">Kegiatan yang tanggalnya sudah lewat atau sudah dilaporkan. Mengikuti pilihan periode dan seksi.</p><div class="tb"><table id="rek"></table></div></div></section>
 <section><div class="w"><p class="n" id="jml"></p><div id="list" style="margin-top:14px"></div></div></section>
-<section class="soft" id="akun" hidden><div class="w"><h2>Akun pengisi per seksi</h2><p class="mute" style="margin-top:4px">Hanya admin situs yang melihat bagian ini. Satu seksi satu akun: memilih akun baru menggantikan akun yang lama. Akun hanya bisa mengisi dan melihat laporan seksinya sendiri.</p>
-<div class="g" style="margin-top:14px"><label>Akun<select id="a-akun"></select></label><label>Seksi<select id="a-sek"></select></label></div><div class="bar" style="margin-top:12px"><button class="p" id="a-tambah">Simpan akun pengisi</button></div>
+<section class="soft" id="akun" hidden><div class="w"><h2>Akun pengisi per seksi</h2><p class="mute" style="margin-top:4px">Hanya admin situs yang melihat bagian ini. Pilih seksi dulu, lalu akunnya mengikuti pengurus seksi itu. Satu seksi satu akun: memilih akun baru menggantikan akun yang lama. Akun hanya bisa mengisi dan melihat laporan seksinya sendiri.</p>
+<div class="g" style="margin-top:14px"><label>Seksi<select id="a-sek"></select></label><label>Akun<select id="a-akun"></select></label></div><div class="bar" style="margin-top:12px"><button class="p" id="a-tambah">Simpan akun pengisi</button></div>
 <p class="msg" id="m-akun" role="status" style="margin-top:12px"></p><div id="a-list"></div></div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=202612231705"></script>
 <script src="../akses.js?v=202612271125"></script>
 <script src="../../laporan/laporan.js?v=11"></script>
-<script src="../../laporan-seksi/seksi.js?v=1"></script>
+<script src="../../laporan-seksi/seksi.js?v=2"></script>
 <script>
 {
-const $=i=>document.getElementById(i),m=$('msg');let sb,K=[],L=[],buka='',hapus='',M=[],P=[];
+const $=i=>document.getElementById(i),m=$('msg');let sb,K=[],L=[],buka='',hapus='',M=[],P=[],KEL=null,semuaAkun=false;
 async function muat(){const[k,l]=await Promise.all([kegiatan('../../'),ambilLaporan(sb)]);K=k;L=[...terbaru(l).values()];const p=$('per').value,s=$('sek').value,kode=[...new Set([...K,...L].flatMap(x=>x.seksi))].sort((x,y)=>namaSeksi(x).localeCompare(namaSeksi(y)));
- $('per').innerHTML=opsiPeriode([...K,...L]);$('per').value=p;const o=kode.map(x=>`<option value="${esc(x)}">${esc(namaSeksi(x))}</option>`).join('');$('sek').innerHTML='<option value="">Semua</option>'+o;$('sek').value=s;$('a-sek').innerHTML='<option value="">Pilih</option>'+o;gambar()}
+ $('per').innerHTML=opsiPeriode([...K,...L]);$('per').value=p;const o=kode.map(x=>`<option value="${esc(x)}">${esc(namaSeksi(x))}</option>`).join('');$('sek').innerHTML='<option value="">Semua</option>'+o;$('sek').value=s;const v=$('a-sek').value;$('a-sek').innerHTML='<option value="">Pilih</option>'+o;$('a-sek').value=v;gambar()}
 function pilih(){const p=$('per').value,s=$('sek').value,h=hariIni(),ok=x=>dalam(x.tgl,p)&&(!s||x.seksi.includes(s)),ada=new Set(L.map(kunciLap)),l=L.filter(ok).sort((x,y)=>x.tgl.localeCompare(y.tgl)||x.id-y.id);return{l,b:K.filter(k=>ok(k)&&k.tgl<=h&&!ada.has(kunciLap(k)))}}
-function gambar(){const{l,b}=pilih(),t=$('st').value,q=samakan($('cari').value),ku=new Set(K.map(kunciLap)),cocok=x=>!q||samakan(x.nama+' '+(x.pelapor||'')).includes(q),R=rekap(l,b),j=k=>R.reduce((a,r)=>a+r[k],0);
+/* yang tampil di daftar = yang diunduh: periode, seksi, status, dan kotak cari */
+function tampil(){const{l,b}=pilih(),t=$('st').value,q=samakan($('cari').value),cocok=x=>!q||samakan(x.nama+' '+(x.pelapor||'')).includes(q);return{t,l:t=='blm'?[]:l.filter(x=>(!t||x.status==t)&&cocok(x)),b:t&&t!='blm'?[]:b.filter(cocok)}}
+const pilihan=()=>{const s=$('sek').value,p=$('per').value,t=$('st').value,q=one($('cari').value);return[s?namaSeksi(s):'semua seksi',p&&$('per').selectedOptions[0].textContent.replace(':',''),t&&$('st').selectedOptions[0].textContent,q&&'cari '+q].filter(Boolean).join(', ')};
+function gambar(){const{l,b}=pilih(),z=tampil(),ku=new Set(K.map(kunciLap)),R=rekap(l,b),j=k=>R.reduce((a,r)=>a+r[k],0);
  $('rek').innerHTML='<thead><tr><th>Seksi</th><th>Kegiatan</th><th>Terlaksana</th><th>Tidak terlaksana</th><th>Belum dilaporkan</th><th>Pemasukan</th><th>Pengeluaran</th><th>Selisih</th></tr></thead><tbody>'+(R.map(r=>`<tr><td>${esc(r.nama)}</td><td>${r.n}</td><td>${r.ya}</td><td>${r.tdk}</td><td>${r.blm}</td><td>${rp(r.masuk)}</td><td>${rp(r.keluar)}</td><td>${rp(r.masuk-r.keluar)}</td></tr>`).join('')||'<tr><td colspan="8">Belum ada kegiatan yang lewat atau dilaporkan.</td></tr>')+(R.length>1?`<tr><th>Jumlah</th><th>${j('n')}</th><th>${j('ya')}</th><th>${j('tdk')}</th><th>${j('blm')}</th><th>${rp(j('masuk'))}</th><th>${rp(j('keluar'))}</th><th>${rp(j('masuk')-j('keluar'))}</th></tr>`:'')+'</tbody>';
- const a=[...(t=='blm'?[]:l.filter(x=>(!t||x.status==t)&&cocok(x))),...(t&&t!='blm'?[]:b.filter(cocok))].sort((x,y)=>x.tgl.localeCompare(y.tgl));$('jml').textContent=`${a.length} kegiatan`;
+ const a=[...z.l,...z.b].sort((x,y)=>x.tgl.localeCompare(y.tgl));$('jml').textContent=`${a.length} kegiatan`;$('xl').textContent=`Unduh Excel ${pilihan()} (${a.length})`;$('xl').disabled=!a.length;
  $('list').innerHTML=a.slice(0,500).map(x=>`<div class="it"><h3>${esc(x.nama)}</h3><p>${esc(hariTgl(x.tgl))}. ${esc(namaSemua(x.seksi))}</p>${!x.id?'<p class="st">Belum dilaporkan</p>':`<p class="st ${x.status=='tidak'?'tdk':'ya'}">${x.status=='tidak'?'Tidak terlaksana':'Terlaksana, pengeluaran '+rp(jumlah(x.isi.keluar))}</p><p>Dilaporkan ${esc(x.pelapor)}, ${esc(jamKirim(x.dikirim))}${x.lama?`. Kiriman terbaru dari ${x.lama+1}`:''}${ku.has(kunciLap(x))?'':'. Tanggal atau nama kegiatan ini sudah berubah di kalender'}</p><div class="bar"><button data-b="${x.id}" aria-expanded="${buka==x.id}">${buka==x.id?'Tutup':'Lihat'}</button>${hapus==x.id?`<span>Hapus kiriman ini untuk selamanya?</span><button class="p" data-y="${x.id}">Ya, hapus</button><button data-h="">Batal</button>`:`<button data-h="${x.id}">Hapus</button>`}</div>${buka==x.id?isiLap(x):''}`}</div>`).join('')+(a.length>500?'<p class="it">Hanya 500 kegiatan pertama yang tampil. Excel tetap berisi semuanya.</p>':'')||'<p>Belum ada laporan untuk pilihan ini.</p>'}
 const coba=async(f,o=m)=>{try{await f()}catch(e){o.textContent=BPKMember.pesanGalat(e)}};
 for(const i of['per','sek','st','cari'])$(i).addEventListener('input',gambar);
 $('isi-form').onclick=()=>location.href='../../laporan-seksi/';
 $('segar').onclick=()=>coba(async()=>{m.textContent='Memuat…';await muat();m.textContent='Data terbaru sudah dimuat.'});
-$('xl').onclick=()=>coba(async()=>{const{l,b}=pilih(),s=$('sek').value,p=$('per').value,j=`Laporan ${s?'Seksi '+namaSeksi(s):'semua Seksi'}${p?' - '+$('per').selectedOptions[0].textContent:''}`,f=namaFile(j);m.textContent='Menyiapkan Excel…';try{unduh(await bukuSeksi(j,l,b,rekap(l,b)),f)}catch{m.textContent='Excel belum terunduh. Coba lagi.';return}m.textContent='Excel siap: '+f});
+$('xl').onclick=()=>coba(async()=>{const{l,b,t}=tampil(),j='Laporan '+($('sek').value?'Seksi ':'')+pilihan(),f=namaFile(j);m.textContent='Menyiapkan Excel…';try{unduh(await bukuSeksi(j,l,b,rekap(l,b),t),f)}catch{m.textContent='Excel belum terunduh. Coba lagi.';return}m.textContent='Excel siap: '+f});
 $('list').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.b){buka=buka==d.b?'':d.b;gambar()}if('h'in d){hapus=d.h;gambar()}
  if(d.y)coba(async()=>{const{data,error}=await sb.from('laporan_seksi').delete().eq('id',+d.y).select('id');if(error)throw error;hapus='';await muat();m.textContent=data.length?'Kiriman dihapus.':'Kiriman tidak ditemukan.'})});
 /* khusus admin situs: akun mana mengisi seksi mana */
 const ma=$('m-akun'),sebut=a=>`${a.nama||''} (${BPKMember.namaTampil(a.email)})`.trim();
-async function akun(){const[a,b]=await Promise.all([sb.from('member').select('user_id,email,nama').order('nama'),sb.from('laporan_seksi_akun').select('user_id,seksi')]);if(a.error||b.error)throw a.error||b.error;M=a.data;P=b.data;const v=$('a-akun').value;
- $('a-akun').innerHTML='<option value="">Pilih</option>'+M.map(x=>`<option value="${esc(x.user_id)}">${esc(sebut(x))}</option>`).join('');$('a-akun').value=v;
+/* pilihan akun mengikuti seksi: pengurusnya saja; kalau pengurusnya tidak ditemukan, semua akun */
+function isiAkun(){const s=$('a-sek').value,x=$('a-akun'),kini=P.find(p=>p.seksi==s)?.user_id||'',u=s?pengurus(s,KEL,M):[],op=(a,j)=>`<option value="${esc(a.user_id)}">${esc(sebut(a))}${j?', '+esc(j):''}</option>`;x.disabled=!s;
+ if(!s){x.innerHTML='<option value="">Pilih seksi dulu</option>';return}
+ const semua=semuaAkun||!u.length,lain=M.find(a=>a.user_id==kini&&!u.some(p=>p.akun==a));
+ x.innerHTML='<option value="">Pilih</option>'+(semua?M.map(a=>op(a)).join(''):u.map(p=>op(p.akun,p.jab)).join('')+(lain?op(lain,'akun pengisi sekarang'):'')+'<option value="*">Tampilkan semua akun…</option>');x.value=kini}
+$('a-sek').onchange=()=>{semuaAkun=false;ma.textContent='';isiAkun();if($('a-sek').value&&!pengurus($('a-sek').value,KEL,M).length)ma.textContent='Pengurus seksi ini tidak ditemukan di data Struktur, jadi semua akun ditampilkan.'};
+$('a-akun').onchange=()=>{if($('a-akun').value=='*'){semuaAkun=true;isiAkun();$('a-akun').focus()}};
+async function akun(){const[a,b]=await Promise.all([sb.from('member').select('user_id,email,nama,wajib_hadir').order('nama'),sb.from('laporan_seksi_akun').select('user_id,seksi')]);if(a.error||b.error)throw a.error||b.error;M=a.data;P=b.data;if(!KEL)try{KEL=await(await fetch('../../kalender/kelompok.json')).json()}catch{}isiAkun();
  const kode=[...new Set([...K.flatMap(k=>k.seksi),...P.map(p=>p.seksi)])].sort((x,y)=>namaSeksi(x).localeCompare(namaSeksi(y)));
  $('a-list').innerHTML=kode.map(s=>{const o=P.filter(p=>p.seksi==s).map(p=>M.find(x=>x.user_id==p.user_id)).filter(Boolean);return`<div class="it"><h3>${esc(namaSeksi(s))}</h3><div class="bar">${o.map(x=>`<span class="chip">${esc(sebut(x))}<button data-u="${esc(x.user_id)}" data-s="${esc(s)}" aria-label="Lepas ${esc(x.nama)} dari ${esc(namaSeksi(s))}">Lepas</button></span>`).join('')||'<span class="msg">Belum ada akun pengisi</span>'}</div></div>`}).join('')}
 const atur=async(u,s,y)=>{const{error}=await sb.rpc('atur_seksi_akun',{p_user:u,p_seksi:s,p_boleh:y});if(error)throw error;await akun()};
-$('a-tambah').onclick=()=>coba(async()=>{const u=$('a-akun').value,s=$('a-sek').value;if(!u||!s){ma.textContent='Pilih akun dan seksi dulu.';return}await atur(u,s,true);ma.textContent='Akun pengisi '+namaSeksi(s)+' sekarang '+sebut(M.find(x=>x.user_id==u))+'.'},ma);
+$('a-tambah').onclick=()=>coba(async()=>{const u=$('a-akun').value,s=$('a-sek').value;if(!u||!s||u=='*'){ma.textContent='Pilih seksi dan akun dulu.';return}await atur(u,s,true);ma.textContent='Akun pengisi '+namaSeksi(s)+' sekarang '+sebut(M.find(x=>x.user_id==u))+'.'},ma);
 $('a-list').addEventListener('click',e=>{const d=e.target.dataset;if(d.u)coba(async()=>{await atur(d.u,d.s,false);ma.textContent='Akun dilepas dari '+namaSeksi(d.s)+'.'},ma)});
 BPKMember.mulai({hal:'laporan',judul:'Laporan Seksi (ADM)',akar:'../../',siap:async x=>{sb=x.sb;if(!pengelola(x.member)){document.querySelector('main').innerHTML='<section><div class="w"><p class="n">Laporan Seksi belum dibuka. Untuk sementara hanya admin situs yang bisa melihatnya.</p></div></section>';return}await muat();if(x.member.admin){$('akun').hidden=false;await akun()}}});
 }
