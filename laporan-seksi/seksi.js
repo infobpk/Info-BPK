@@ -12,6 +12,9 @@ function pecah(k){const b=one(k.bidang).toUpperCase();return[...new Set(one(k.se
  if(b=='YCCR'&&!/^YCCR/.test(s))s='YCCR - '+s;return s}).filter(Boolean))].sort()}
 /* MASA COBA (28 Des 2026): hanya admin situs. Ubah ke false bersama adm_seksi() di member/laporan-seksi.sql. */
 const SEKSI_UJI=true,pengelola=m=>!!(m&&(m.admin||(!SEKSI_UJI&&m.laporan)));
+const NAMA_BIDANG={EVANGELISASI:'Evangelisasi',PEMBINAAN:'Pembinaan',PENGEMBANGAN:'Pengembangan',PELAYANAN:'Pelayanan',DANA:'Dana',YCCR:'Kepemudaan / YCCR','SEKRETARIAT BPK':'Sekretariat BPK'};
+/* "EVANGELISASI & PEMBINAAN" => dua kode bidang; kegiatan gabungan ikut di kedua bidang */
+const pecahBidang=b=>[...new Set(one(b).toUpperCase().split(/\s*&\s*/).map(x=>x.trim()).filter(Boolean))].sort(),namaBidang=k=>NAMA_BIDANG[k]||k,semuaBidang=b=>pecahBidang(b).map(namaBidang).join(' & ')||'-';
 const samakan=s=>one(s).toLowerCase().replace(/\s+/g,' ');
 /* satu laporan cocok dengan satu kegiatan hanya kalau kunci DAN daftar seksinya sama */
 const kunciLap=l=>l.kunci+'#'+[...l.seksi].sort().join('+');
@@ -43,24 +46,28 @@ const dalam=(t,v)=>!v||(v[0]=='b'?t.startsWith(v.slice(2)):[0,1,2].some(n=>t.sta
 const opsiPeriode=K=>`<option value="">Semua bulan</option><optgroup label="Periode pleno kecil">${PLENO.map((p,i)=>`<option value="p:${p}">Pleno ke-${i+1}: ${bulan(mundur(p,2)).replace(/ \d+$/,'')} s.d. ${bulan(p)}</option>`).join('')}</optgroup><optgroup label="Per bulan">${[...new Set(K.map(k=>k.tgl.slice(0,7)))].sort().map(b=>`<option value="b:${b}">${bulan(b)}</option>`).join('')}</optgroup>`;
 /* Excel: L = laporan, B = kegiatan yang belum dilaporkan, R = rekap per seksi, st = status yang dipilih (kosong = semua lembar) */
 async function bukuSeksi(judul,L,B,R,st=''){const X=await excel(),wb=new X.Workbook(),th={style:'thin'},box={left:th,right:th,top:th,bottom:th};
- const lembar=(nama,K,q,jml)=>{const w=wb.addWorksheet(nama,{pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0},views:[{state:'frozen',ySplit:3}]});K.forEach((k,i)=>w.getColumn(i+1).width=k[1]);
+ const lembar=(nama,K,q,jml)=>{const w=wb.addWorksheet(nama,{pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.3,right:.3,top:.4,bottom:.5,header:.2,footer:.2}},headerFooter:{oddFooter:'&L'+nama+'&RHalaman &P dari &N'},views:[{state:'frozen',ySplit:3}]});K.forEach((k,i)=>w.getColumn(i+1).width=k[1]);
   w.getCell(1,1).value=judul;w.getCell(1,1).font={bold:true,size:15};
-  const h=w.getRow(3);K.forEach((k,i)=>{const c=h.getCell(i+1);c.value=k[0];c.font={bold:true};c.border=box;c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFD9D9D9'}}});h.height=32;
+  const h=w.getRow(3);K.forEach((k,i)=>{const c=h.getCell(i+1);c.value=k[0];c.font={bold:true};c.border=box;c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFD9D9D9'}}});h.height=4+16*Math.max(...K.map(k=>{let n=1,p=0;for(const t of k[0].split(' ')){if(p&&p+1+t.length*1.35>k[1]-1){n++;p=0}p+=(p?1:0)+t.length*1.35}return n}));
   const tulis=(v,tebal)=>{const r=w.addRow(v);let n=1;K.forEach((k,i)=>{const c=r.getCell(i+1),z=c.value;c.border=box;c.font={bold:!!tebal};c.alignment={vertical:'top',wrapText:true,horizontal:typeof z=='number'?'right':'left'};if(k[2])c.numFmt='#,##0';if(z)n=Math.max(n,String(z).split('\n').reduce((a,p)=>a+Math.max(1,Math.ceil(p.length*1.1/k[1])),0))});r.height=Math.min(400,4+15*n)};
   q.forEach(v=>tulis(v));if(jml&&q.length)tulis(K.map((k,i)=>i?k[2]?q.reduce((a,v)=>a+(+v[i]||0),0):'':'JUMLAH'),1);w.pageSetup.printTitlesRow='3:3'};
  const ya=L.filter(l=>l.status!='tidak'),tdk=L.filter(l=>l.status=='tidak');
- if(!st)lembar('Rekap',[['SEKSI',34],['KEGIATAN',12,1],['TERLAKSANA',13,1],['TIDAK TERLAKSANA',14,1],['BELUM DILAPORKAN',14,1],['PEMASUKAN (Rp)',18,1],['PENGELUARAN (Rp)',18,1],['SELISIH (Rp)',18,1]],R.map(r=>[r.nama,r.n,r.ya,r.tdk,r.blm,r.masuk,r.keluar,r.masuk-r.keluar]));
- if(!st||st=='terlaksana')lembar('Terlaksana',[['TANGGAL KALENDER',18],['SEKSI',22],['NAMA KEGIATAN',34],...KOL_YA.map(c=>[c[1].toUpperCase(),c[2]=='+'?38:c[2]=='#'?12:20,c[2]=='#']),['PEMASUKAN (Rp)',16,1],['PENGELUARAN (Rp)',16,1],['SELISIH (Rp)',16,1],['PELAPOR',22]],
-  ya.map(l=>[tgl(l.tgl),namaSemua(l.seksi),l.nama,...KOL_YA.map(c=>c[2]=='#'?(l.isi[c[0]]?angka(l.isi[c[0]]):''):nilai(c[2],l.isi[c[0]])),jumlah(l.isi.masuk),jumlah(l.isi.keluar),jumlah(l.isi.masuk)-jumlah(l.isi.keluar),l.pelapor]),1);
- if(!st||st=='terlaksana')lembar('Rincian biaya',[['TANGGAL KALENDER',18],['SEKSI',22],['NAMA KEGIATAN',38],['JENIS',14],['KETERANGAN',44],['PEMASUKAN (Rp)',18,1],['PENGELUARAN (Rp)',18,1]],ya.flatMap(l=>[['masuk','Pemasukan'],['keluar','Pengeluaran']].flatMap(([k,t])=>l.isi[k].map(r=>[tgl(l.tgl),namaSemua(l.seksi),l.nama,t,r.k,k=='masuk'?r.j:'',k=='keluar'?r.j:'']))),1);
- if(!st||st=='tidak')lembar('Tidak terlaksana',[['TANGGAL KALENDER',18],['SEKSI',24],['NAMA KEGIATAN',40],['SEBAB TIDAK TERLAKSANA',50],['RENCANA PENGGANTI',40],['PELAPOR',24]],tdk.map(l=>[tgl(l.tgl),namaSemua(l.seksi),l.nama,l.isi.sebab,l.isi.ganti,l.pelapor]));
- if(!st||st=='blm')lembar('Belum dilaporkan',[['TANGGAL KALENDER',18],['JAM',14],['SEKSI',28],['NAMA KEGIATAN',50],['TEMPAT',34]],B.map(k=>[tgl(k.tgl),k.jam,namaSemua(k.seksi),k.nama,k.tempat]));
+ if(!st)lembar('Rekap',[['BIDANG',26],['SEKSI',34],['KEGIATAN',12,1],['TERLAKSANA',15,1],['TIDAK TERLAKSANA',15,1],['BELUM DILAPORKAN',15,1],['PEMASUKAN (Rp)',18,1],['PENGELUARAN (Rp)',18,1],['SELISIH (Rp)',18,1]],R.map(r=>[r.bidang,r.nama,r.n,r.ya,r.tdk,r.blm,r.masuk,r.keluar,r.masuk-r.keluar]),1);
+ /* laporan terlaksana dibagi dua lembar supaya terbaca di kertas A4: pelaksanaan & biaya, lalu uraiannya */
+ const kap=(l,k)=>nilai(kolom(l.status).find(c=>c[0]==k)[2],l.isi[k]),tk=l=>tgl(l.tgl)+(l.isi.tgl&&l.isi.tgl!=l.tgl?`\n(dilaksanakan ${tgl(l.isi.tgl)})`:''),n0=v=>v?angka(v):'';
+ if(!st||st=='terlaksana')lembar('Terlaksana',[['TANGGAL',18],['BIDANG',18],['SEKSI',20],['NAMA KEGIATAN',30],['LOKASI',20],['ROMO / PEMBICARA / PENGAJAR',20],['UMAT HADIR',10,1],['TEAM / PANITIA',11,1],['PEMASUKAN (Rp)',15,1],['PENGELUARAN (Rp)',16,1],['SELISIH (Rp)',14,1],['PELAPOR',18]],
+  ya.map(l=>[tk(l),semuaBidang(l.bidang),namaSemua(l.seksi),l.nama,kap(l,'lokasi'),kap(l,'pembicara'),n0(l.isi.hadir),n0(l.isi.tim),jumlah(l.isi.masuk),jumlah(l.isi.keluar),jumlah(l.isi.masuk)-jumlah(l.isi.keluar),l.pelapor]),1);
+ if(!st||st=='terlaksana')lembar('Uraian kegiatan',[['TANGGAL',18],['SEKSI',20],['NAMA KEGIATAN',30],['JALANNYA KEGIATAN',42],['HASIL / BUAH KEGIATAN',34],['KENDALA',30],['USULAN / TINDAK LANJUT',32]],
+  ya.map(l=>[tk(l),namaSemua(l.seksi),l.nama,...['uraian','hasil','kendala','lanjut'].map(k=>kap(l,k))]));
+ if(!st||st=='terlaksana')lembar('Rincian biaya',[['TANGGAL KALENDER',18],['BIDANG',22],['SEKSI',22],['NAMA KEGIATAN',38],['JENIS',14],['KETERANGAN',44],['PEMASUKAN (Rp)',18,1],['PENGELUARAN (Rp)',18,1]],ya.flatMap(l=>[['masuk','Pemasukan'],['keluar','Pengeluaran']].flatMap(([k,t])=>l.isi[k].map(r=>[tgl(l.tgl),semuaBidang(l.bidang),namaSemua(l.seksi),l.nama,t,r.k,k=='masuk'?r.j:'',k=='keluar'?r.j:'']))),1);
+ if(!st||st=='tidak')lembar('Tidak terlaksana',[['TANGGAL KALENDER',18],['BIDANG',22],['SEKSI',24],['NAMA KEGIATAN',36],['SEBAB TIDAK TERLAKSANA',50],['RENCANA PENGGANTI',40],['PELAPOR',24]],tdk.map(l=>[tgl(l.tgl),semuaBidang(l.bidang),namaSemua(l.seksi),l.nama,l.isi.sebab,l.isi.ganti,l.pelapor]));
+ if(!st||st=='blm')lembar('Belum dilaporkan',[['TANGGAL KALENDER',18],['JAM',14],['BIDANG',24],['SEKSI',28],['NAMA KEGIATAN',50],['TEMPAT',34]],B.map(k=>[tgl(k.tgl),k.jam,semuaBidang(k.bidang),namaSemua(k.seksi),k.nama,k.tempat]));
  return wb.xlsx.writeBuffer()}
-/* rekap per seksi; kegiatan bersama dihitung di baris gabungannya sendiri supaya biaya tidak terhitung dua kali */
-function rekap(L,B){const u=new Map(),r=a=>{const k=[...a].sort().join('+');if(!u.has(k))u.set(k,{nama:namaSemua(a),n:0,ya:0,tdk:0,blm:0,masuk:0,keluar:0});return u.get(k)};
- for(const l of L){const x=r(l.seksi);x.n++;if(l.status=='tidak')x.tdk++;else{x.ya++;x.masuk+=jumlah(l.isi.masuk);x.keluar+=jumlah(l.isi.keluar)}}
- for(const k of B){const x=r(k.seksi);x.n++;x.blm++}
- return[...u.values()].sort((a,b)=>a.nama.localeCompare(b.nama))}
+/* rekap per bidang dan seksi; kegiatan bersama dihitung di baris gabungannya sendiri supaya biaya tidak terhitung dua kali */
+function rekap(L,B){const u=new Map(),r=(a,b)=>{b=semuaBidang(b);const k=b+'|'+[...a].sort().join('+');if(!u.has(k))u.set(k,{bidang:b,nama:namaSemua(a),n:0,ya:0,tdk:0,blm:0,masuk:0,keluar:0});return u.get(k)};
+ for(const l of L){const x=r(l.seksi,l.bidang);x.n++;if(l.status=='tidak')x.tdk++;else{x.ya++;x.masuk+=jumlah(l.isi.masuk);x.keluar+=jumlah(l.isi.keluar)}}
+ for(const k of B){const x=r(k.seksi,k.bidang);x.n++;x.blm++}
+ return[...u.values()].sort((a,b)=>a.bidang.localeCompare(b.bidang)||a.nama.localeCompare(b.nama))}
 /* Pengurus tiap seksi menurut kalender/kelompok.json: kode seksi => [awal judul grup, pola jabatan] */
 const URUS={'EV - AKADEMIK':['Bidang Evangelisasi',/Akademik/],'EV - KEP/BLKEP':['Bidang Evangelisasi',/KEP/],'EV - KELASI':['Bidang Evangelisasi',/Kelasi/],'EV - OUTREACH':['Bidang Evangelisasi',/Outreach/],'FKPE':['Bidang Evangelisasi',/FKPE/],'EV - LITBANG':['Bidang Evangelisasi',/Litbang/],'EV - SEKRETARIS':['Bidang Evangelisasi',/^Sekretaris/],
 'FKPM':['Bidang Pembinaan',/FKPM/],'FKPP':['Bidang Pembinaan',/FKPP/],'FKP3':['Bidang Pembinaan',/FKP3/],'SPBI':['Bidang Pembinaan',/SPBI/],'PEMB - LITBANG':['Bidang Pembinaan',/Litbang/],

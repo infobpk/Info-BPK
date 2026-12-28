@@ -26,9 +26,10 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-size:18px;font-weight:80
 .br{display:grid;grid-template-columns:1fr minmax(110px,190px) auto;gap:10px;align-items:end;margin-top:8px}.br button{padding-inline:12px}
 .tot{display:grid;grid-template-columns:1fr auto;gap:4px 16px;max-width:420px;margin:18px 0 0;font-weight:700}.tot dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 .isi dl{margin:12px 0 0;display:grid;grid-template-columns:minmax(110px,240px) 1fr;gap:4px 14px}.isi dt{color:var(--mute)}.isi dd{margin:0;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
-.tb{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal}
+.tb{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--act);text-decoration:underline}
 .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:6px;padding-left:12px;font-weight:700}.chip button{border:0;text-decoration:underline;padding-inline:10px}
 @media(max-width:520px){.br{grid-template-columns:1fr auto;padding-bottom:10px;border-bottom:1px solid var(--line)}.br label:first-child{grid-column:1/-1}.isi dl{grid-template-columns:1fr}.isi dd{margin-bottom:6px}.fm{padding:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(min-width:700px){.g .lebar{grid-column:span 2}}
+.tb th{white-space:normal;vertical-align:bottom;line-height:1.25}.tb td:nth-child(2){min-width:150px}.tb th,.tb td{padding-inline:8px}
