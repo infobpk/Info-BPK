@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Formulir Laporan Seksi</title>
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="seksi.css?v=1">
+</head><body>
+<header><div class="w"><img src="../kalender/logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"><div><h1>Formulir Laporan Seksi</h1>
+<p>Pilih tanggal kegiatan, nama kegiatannya muncul otomatis. Lalu pilih Terlaksana atau Tidak terlaksana, lengkapi, dan kirim.</p></div><a class="situs" href="../">← Kembali</a></div></header>
+<main id="masuk" hidden><section><div class="w"><h2>Masuk</h2><p class="mute">Pakai ID dan kata sandi Area Member Anda.</p>
+<form id="fm"><div class="g" style="margin-top:16px"><label>ID<input id="l-id" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label>Kata sandi<input id="l-sandi" type="password" autocomplete="current-password"></label></div>
+<div class="bar" style="margin-top:16px"><button class="p" id="login">Masuk</button></div></form></div></section></main>
+<div class="w"><p class="msg" id="msg" role="status" style="margin-top:16px">Memuat…</p></div>
+<main id="isi" hidden>
+<section><div class="w"><h2 id="i-nama"></h2><p id="i-ket" class="mute" style="margin-top:4px"></p>
+<div class="bar" style="margin-top:14px"><button id="keluar">Keluar</button></div>
+<div class="bar" id="k-tanya" role="alertdialog" aria-labelledby="k-teks" hidden style="margin-top:12px"><span id="k-teks"><b>Yakin mau keluar?</b> Isian yang belum dikirim tetap tersimpan di perangkat ini.<span id="k-situs" hidden> Anda juga keluar dari Area Member.</span></span><button class="p" id="k-ya">Ya, keluar</button><button id="k-batal">Batal</button></div>
+<div class="g" style="margin-top:18px"><label id="p-sek">Seksi<select id="f-seksi"></select></label><label>Tanggal kegiatan<select id="f-tgl"></select></label><label class="lebar">Nama kegiatan<select id="f-nama"></select></label>
+<label id="p-st">Daftar kegiatan<select id="f-st"><option value="blm">Perlu dilaporkan</option><option value="sdh">Sudah dilaporkan</option><option value="nanti">Belum tiba tanggalnya</option><option value="">Semua kegiatan</option></select></label></div></div></section>
+<section class="soft"><div class="w"><p class="n" id="jml" aria-live="polite"></p><div id="list"></div></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script src="../member/config.js?v=202612231705"></script>
+<script src="../laporan/laporan.js?v=11"></script>
+<script src="seksi.js?v=1"></script>
+<script>
+{
+const $=i=>document.getElementById(i),m=$('msg'),CFG=window.BPK_SUPABASE||{};
+const klien=k=>window.supabase?.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY,{auth:{storageKey:k,persistSession:true,autoRefreshToken:true}});
+let sb,situs=false,UID='',ADM=false,PUNYA=[],K=[],U=new Map(),B=null,lihat='',tanya=false;   // B = kegiatan yang sedang diisi {id,st,d}
+const galat=e=>{const t=e?.message||'';return/invalid login/i.test(t)?'ID atau kata sandi salah.':/rate limit|too many/i.test(t)?'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.':/fetch|network/i.test(t)?'Tidak bisa terhubung. Periksa internet lalu coba lagi.':t||'Terjadi kesalahan. Coba lagi.'};
+/* draf per akun dan kegiatan, hanya di perangkat ini */
+const kd=id=>'laporan-seksi-'+UID+'|'+id,draf=id=>{try{return JSON.parse(localStorage.getItem(kd(id)))}catch{return null}},simpan=()=>{if(B)try{localStorage.setItem(kd(B.id),JSON.stringify({st:B.st,d:B.d}))}catch{}},buangDraf=id=>{try{localStorage.removeItem(kd(id))}catch{}};
+const cariK=id=>K.find(k=>kunciLap(k)==id);
+const bisa=k=>ADM||k.tgl<=hariIni();
+/* kegiatan yang boleh dilihat akun ini, mengikuti pilihan seksi */
+const milik=()=>{const s=$('f-seksi').value;return K.filter(k=>s?k.seksi.includes(s):ADM||k.seksi.some(x=>PUNYA.includes(x)))};
+/* pilihan tanggal = hanya tanggal yang ada kegiatannya; satu kegiatan pada tanggal itu langsung terpilih */
+function isiTgl(){const v=$('f-tgl').value,u=new Map();for(const k of milik()){const b=k.tgl.slice(0,7);if(!u.has(b))u.set(b,new Map());const d=u.get(b);d.set(k.tgl,(d.get(k.tgl)||0)+1)}
+ $('f-tgl').innerHTML='<option value="">Pilih tanggal</option>'+[...u].map(([b,d])=>`<optgroup label="${esc(bulan(b))}">${[...d].map(([t,n])=>`<option value="${t}">${esc(hariTgl(t))}${n>1?` (${n} kegiatan)`:''}</option>`).join('')}</optgroup>`).join('');$('f-tgl').value=v;if($('f-tgl').selectedIndex<0)$('f-tgl').value='';isiNama()}
+function isiNama(){const t=$('f-tgl').value,a=t?milik().filter(k=>k.tgl==t):[];$('f-nama').disabled=!t;
+ $('f-nama').innerHTML=a.length==1?'':`<option value="">${t?`Semua kegiatan tanggal ini (${a.length})`:'Pilih tanggal dulu'}</option>`;
+ $('f-nama').innerHTML+=a.map(k=>`<option value="${esc(kunciLap(k))}">${esc(k.nama)}${a.length>1&&k.jam?', '+esc(k.jam):''}</option>`).join('');$('p-st').hidden=!!t}
+function daftar(){const d=$('f-tgl').value,n=$('f-nama').value,t=$('f-st').value,h=hariIni();
+ if(d)return milik().filter(k=>k.tgl==d&&(!n||kunciLap(k)==n));
+ return milik().filter(k=>{const ada=U.has(kunciLap(k)),lewat=k.tgl<=h;return B?.id==kunciLap(k)||(t=='blm'?lewat&&!ada:t=='sdh'?ada:t=='nanti'?!lewat&&!ada:true)})}
+function gambar(){const a=daftar(),d=$('f-tgl').value,t=d?'':$('f-st').value;let b='';
+ $('jml').textContent=d?hariTgl(d):`${a.length} kegiatan${{blm:' perlu dilaporkan',sdh:' sudah dilaporkan',nanti:' belum tiba tanggalnya'}[t]||''}`;
+ $('list').innerHTML=a.slice(0,300).map(k=>{const id=kunciLap(k),l=U.get(id),bl=k.tgl.slice(0,7),buka=B?.id==id,h=!d&&bl!=b?`<h2 class="bl">${esc(bulan(b=bl))}</h2>`:'';
+  return h+`<article class="it" data-id="${esc(id)}"><h3>${esc(k.nama)}</h3><p>${esc(hariTgl(k.tgl))}${k.jam?', '+esc(k.jam):''}${k.tempat?'. '+esc(k.tempat):''}. ${esc(namaSemua(k.seksi))}</p>
+  ${l?`<p class="st ${l.status=='tidak'?'tdk':'ya'}">${l.status=='tidak'?'Tidak terlaksana':'Terlaksana'}. Dilaporkan ${esc(l.pelapor)}, ${esc(jamKirim(l.dikirim))}</p>`:''}
+  <div class="bar">${!bisa(k)?`<span class="mute">Bisa dilaporkan mulai ${esc(tgl(k.tgl))}</span>`:l&&!buka?`<button data-l="1" aria-expanded="${lihat==id}">${lihat==id?'Tutup':'Lihat laporan'}</button><button data-u="1">Ubah laporan</button>`:`<button data-st="terlaksana" aria-pressed="${buka&&B.st=='terlaksana'}">Terlaksana</button><button data-st="tidak" aria-pressed="${buka&&B.st=='tidak'}">Tidak terlaksana</button>${!buka&&draf(id)?'<span class="mute">Ada isian yang belum dikirim</span>':''}`}</div>
+  ${l&&lihat==id&&!buka?isiLap(l):''}${buka?form(k):''}</article>`}).join('')+(a.length>300?'<p class="it">Hanya 300 kegiatan pertama yang tampil. Pilih seksi atau tanggal untuk mempersempit.</p>':'')||`<p class="it">${t=='blm'?'Tidak ada kegiatan yang perlu dilaporkan saat ini.':'Tidak ada kegiatan untuk pilihan ini.'}</p>`}
+const bar1=(j,r,i)=>`<div class="br"><label>Keterangan<input data-r="${j}" data-i="${i}" data-k="k" value="${esc(r.k)}"></label><label>Jumlah (Rp)<input data-r="${j}" data-i="${i}" data-k="j" inputmode="numeric" value="${r.j?ribu(angka(r.j)):''}"></label><button type="button" data-hr="${j}" data-i="${i}" aria-label="Hapus baris ${i+1}">Hapus</button></div>`;
+const total=()=>{const a=jumlah(B.d.masuk),b=jumlah(B.d.keluar);return`<dt>Total pemasukan</dt><dd>${rp(a)}</dd><dt>Total pengeluaran</dt><dd>${rp(b)}</dd><dt>Selisih</dt><dd>${rp(a-b)}</dd>`};
+function form(k){const d=B.d,f=([n,t,j,w])=>{const a=`data-f="${n}" id="x-${n}"`;return`<label class="${j=='+'?'wide':''}">${t}${w?'':' <span class="mute">(boleh kosong)</span>'}${j=='+'?`<textarea rows="3" ${a}>${esc(d[n])}</textarea>`:`<input ${a} ${j=='d'?'type="date"':j=='#'?'inputmode="numeric"':''} value="${esc(d[n])}">`}</label>`};
+ return`<form class="fm" novalidate><div class="g">${kolom(B.st).map(f).join('')}</div>${B.st=='tidak'?'':`
+ <fieldset><legend>Biaya kegiatan</legend><label><input type="checkbox" id="x-nol"${d.nol?' checked':''}>Kegiatan ini tanpa pemasukan dan pengeluaran</label>${d.nol?'':`
+ <div style="margin-top:14px"><b>Pemasukan</b> <span class="mute">(kas BPK, kolekte, kontribusi peserta, donatur)</span>${d.masuk.map((r,i)=>bar1('masuk',r,i)).join('')}<div class="bar"><button type="button" data-tr="masuk">Tambah pemasukan</button></div></div>
+ <div style="margin-top:18px"><b>Pengeluaran</b> <span class="mute">(konsumsi, tempat, transportasi, stipendium)</span>${d.keluar.map((r,i)=>bar1('keluar',r,i)).join('')}<div class="bar"><button type="button" data-tr="keluar">Tambah pengeluaran</button></div></div>
+ <dl class="tot" id="x-tot">${total()}</dl>`}</fieldset>`}
+ <div class="bar" style="margin-top:20px"><button class="p" type="submit" id="kirim">Kirim laporan</button><button type="button" data-tutup="1">Tutup</button>${tanya?'':'<button type="button" data-kosong="1">Kosongkan isian</button>'}</div>
+ ${tanya?'<div class="bar" role="alertdialog"><span>Semua isian kegiatan ini akan dihapus.</span><button type="button" class="p" data-ya="1">Ya, kosongkan</button><button type="button" data-tidak="1">Batal</button></div>':''}
+ <p class="msg" id="m-f" role="status" style="margin-top:12px"></p></form>`}
+const kosong=k=>({tgl:k.tgl,lokasi:k.tempat,masuk:[{}],keluar:[{}]});
+function mulai(id,st){const k=cariK(id),x=draf(id),l=U.get(id);let d;if(x?.d)d=x.d;else if(l){d={...kosong(k),...l.isi};if(l.status!='tidak'){d.nol=!l.isi.masuk.length&&!l.isi.keluar.length}}else d=kosong(k);
+ for(const j of['masuk','keluar'])if(!Array.isArray(d[j])||!d[j].length)d[j]=[{}];
+ B={id,st:st||x?.st||(l?.status??'terlaksana'),d};tanya=false;gambar();fokus(kolom(B.st)[0][0])}
+const fokus=n=>$('x-'+n)?.focus({preventScroll:false});
+function periksa(){document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));const bad=kolom(B.st).filter(c=>c[3]&&!one(B.d[c[0]])).map(c=>$('x-'+c[0]));let t='';
+ if(B.st!='tidak'){if(one(B.d.tgl)>hariIni()&&!ADM){bad.push($('x-tgl'));t='Tanggal pelaksanaan belum lewat.'}
+  if(!B.d.nol){for(const j of['masuk','keluar'])B.d[j].forEach((r,i)=>{const e=n=>document.querySelector(`[data-r=${j}][data-i="${i}"][data-k=${n}]`);if(one(r.k)&&!angka(r.j))bad.push(e('j'));if(!one(r.k)&&angka(r.j))bad.push(e('k'))});
+   if(!jumlah(B.d.masuk)&&!jumlah(B.d.keluar)&&!bad.length){$('m-f').textContent='Isi biaya kegiatan, atau centang bahwa kegiatan ini tanpa pemasukan dan pengeluaran.';$('x-nol').focus();return false}}}
+ if(!bad.length)return true;bad.forEach(e=>e.classList.add('bad'));bad[0].focus();$('m-f').textContent=t||`Lengkapi ${bad.length} kolom yang bergaris merah.`;return false}
+async function kirim(){if(!periksa())return;const k=cariK(B.id),st=B.st,d=B.d,isi={};for(const[n,,j]of kolom(st))if(one(d[n]))isi[n]=j=='#'?angka(d[n]):one(d[n]).slice(0,8000);
+ if(st!='tidak'){isi.masuk=d.nol?[]:baris(d.masuk);isi.keluar=d.nol?[]:baris(d.keluar)}
+ const b=$('kirim');b.disabled=true;$('m-f').textContent='Mengirim…';const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
+ try{const{error}=await sb.from('laporan_seksi').insert({kunci:k.kunci,seksi:k.seksi,bidang:k.bidang.slice(0,120),tgl:k.tgl,nama:k.nama,status:st,isi}).abortSignal(ac.signal);if(error)throw error;
+  const id=B.id;buangDraf(id);B=null;lihat='';m.textContent=`Laporan "${k.nama}" terkirim.`;try{U=terbaru(await ambilLaporan(sb))}catch{m.textContent+=' Muat ulang halaman untuk melihatnya.'}gambar();m.scrollIntoView({block:'center'})}
+ catch(e){b.disabled=false;$('m-f').textContent=e.code=='42501'||/row-level|JWT/i.test(e.message||'')?'Laporan ditolak. Akun Anda mungkin belum terhubung ke seksi ini atau perlu masuk ulang. Isian Anda masih tersimpan.':'Laporan belum terkirim. Periksa internet lalu tekan Kirim laporan lagi. Isian Anda masih tersimpan.'}
+ finally{clearTimeout(tm)}}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,id=b.closest('[data-id]').dataset.id;
+ if(d.st){if(B?.id==id){B.st=d.st;simpan();gambar();fokus(kolom(B.st)[0][0])}else mulai(id,d.st)}
+ if(d.u)mulai(id);if(d.l){lihat=lihat==id?'':id;gambar()}
+ if(d.tutup){B=null;gambar()}
+ if(d.tr){B.d[d.tr].push({});simpan();gambar();document.querySelector(`[data-r=${d.tr}][data-i="${B.d[d.tr].length-1}"]`).focus()}
+ if(d.hr){B.d[d.hr].splice(+d.i,1);if(!B.d[d.hr].length)B.d[d.hr].push({});simpan();gambar()}
+ if(d.kosong){tanya=true;gambar();document.querySelector('[data-tidak]').focus()}if(d.tidak){tanya=false;gambar()}
+ if(d.ya){buangDraf(id);tanya=false;B.d=kosong(cariK(id));gambar()}});
+$('list').addEventListener('input',e=>{const x=e.target,d=x.dataset;if(!B)return;if(x.id=='x-nol'){B.d.nol=x.checked;simpan();gambar();$('x-nol').focus();return}
+ if(d.f){if(kolom(B.st).find(c=>c[0]==d.f)[2]=='#')x.value=x.value.replace(/\D/g,'').slice(0,7);B.d[d.f]=x.value}
+ if(d.r){if(d.k=='j'){const n=angka(x.value);x.value=n?ribu(n):''}B.d[d.r][d.i][d.k]=x.value;$('x-tot').innerHTML=total()}
+ x.classList.remove('bad');simpan()});
+$('list').addEventListener('submit',e=>{e.preventDefault();kirim()});
+for(const i of['f-seksi','f-tgl','f-nama','f-st'])$(i).addEventListener('input',()=>{B=null;lihat='';if(i=='f-seksi')isiTgl();if(i=='f-tgl')isiNama();gambar()});
+/* masuk: pakai login situs kalau ada; kalau tidak, login sendiri (kunci yang sama dengan formulir laporan PD) */
+async function siap(){const{data:{session:u}}=await sb.auth.getSession();if(!u)return false;UID=u.user.id;
+ const[a,b]=await Promise.all([sb.from('member').select('admin,laporan,nama').eq('user_id',UID).maybeSingle(),sb.from('laporan_seksi_akun').select('seksi').eq('user_id',UID)]);if(a.error||b.error)throw a.error||b.error;
+ ADM=pengelola(a.data);PUNYA=b.data.map(x=>x.seksi);
+ $('masuk').hidden=true;$('isi').hidden=false;$('i-nama').textContent=a.data?.nama||'Laporan Seksi';
+ if(!ADM&&!PUNYA.length){$('i-ket').textContent=''+(SEKSI_UJI?'Laporan Seksi belum dibuka.':'Akun ini belum terhubung ke seksi mana pun. Hubungi ADM laporan.')+'';document.querySelectorAll('#isi .g,#isi .soft').forEach(e=>e.hidden=true);m.textContent='';return true}
+ const[k,l]=await Promise.all([kegiatan('../'),ambilLaporan(sb)]);K=k;U=terbaru(l);
+ $('i-ket').textContent=ADM?'Anda masuk sebagai ADM: bisa mengisi untuk semua seksi, juga sebelum tanggal kegiatannya.':'Seksi: '+PUNYA.map(namaSeksi).join(', ');
+ const s=ADM?[...new Set(K.flatMap(k=>k.seksi))].sort((x,y)=>namaSeksi(x).localeCompare(namaSeksi(y))):PUNYA,saya=ADM?K:K.filter(k=>k.seksi.some(x=>PUNYA.includes(x)));
+ $('f-seksi').innerHTML='<option value="">Semua</option>'+s.map(x=>`<option value="${esc(x)}">${esc(namaSeksi(x))}</option>`).join('');$('p-sek').hidden=s.length<2;isiTgl();
+ if(!saya.some(k=>k.tgl<=hariIni()&&!U.has(kunciLap(k))))$('f-st').value='';
+ m.textContent='';gambar();return true}
+$('fm').onsubmit=async e=>{e.preventDefault();const id=$('l-id').value.trim().toLowerCase(),p=$('l-sandi').value;if(!id||!p){m.textContent='Isi ID dan kata sandi.';return}$('login').disabled=true;m.textContent='Memeriksa…';
+ try{const{error}=await sb.auth.signInWithPassword({email:id.includes('@')?id:CFG.ID_EMAIL.replace('{id}',id),password:p});if(error)throw error;$('l-sandi').value='';await siap()}catch(x){m.textContent=galat(x)}finally{$('login').disabled=false}};
+$('keluar').onclick=()=>{$('k-situs').hidden=!situs;$('k-tanya').hidden=false;$('k-batal').focus()};$('k-batal').onclick=()=>{$('k-tanya').hidden=true;$('keluar').focus()};
+$('k-ya').onclick=async()=>{if(situs)try{await sb.rpc('lepas_sesi',{p_perangkat:localStorage.getItem('bpk-perangkat')||''})}catch{}try{await sb.auth.signOut({scope:'local'})}catch{}if(situs)try{for(const k of['bpk-member-akses','bpk-member-auth'])localStorage.removeItem(k)}catch{}location.reload()};
+(async()=>{if(!window.supabase)throw new Error('Halaman belum termuat lengkap. Periksa internet lalu muat ulang.');
+ if(localStorage.getItem('bpk-member-auth')){sb=klien('bpk-member-auth');situs=true;if(await siap())return;sb.auth.stopAutoRefresh();situs=false}
+ sb=klien('laporan-pd-auth');if(!await siap()){m.textContent='';$('masuk').hidden=false}})().catch(x=>{m.textContent=galat(x)});
+}
+</script></body></html>

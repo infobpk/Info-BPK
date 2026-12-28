@@ -258,10 +258,19 @@ Hapus butir di bawah ini kalau sudah selesai:
 
 1. **Buka tab Laporan**: tunggu permintaan pengguna. Ubah `LAPORAN_UJI` ke `false`, tambah hak untuk Koordinator Dekenat/Komkat/Perduki di `hakLaporan()`, naikkan `?v=` nav.js di semua halaman.
    Akun tanda `KORDEK` tidak semuanya terhubung ke formulir (ada akun umum `kordek`), jadi jangan menampilkan tombol yang berujung ditolak.
-2. **Laporan Seksi**: menunggu contoh format, jadwal pelaporan, dan pengelola dari pengguna. Kartunya di `pilih-laporan/` masih "Segera hadir".
-3. Keterangan bagian B Koordinator Dekenat sudah dipastikan "non rutin" (28 Des 2026).
-4. **Laporan percobaan** di `laporan_pd` (26 & 27 Des 2026): masih dipakai pengguna untuk mencoba (28 Des 2026). Jangan dihapus tanpa diminta.
-5. **Cara menguji**: pakai data tiruan (Playwright + database tiruan di luar repo). Jangan mengirim laporan percobaan ke Supabase asli.
+2. **Laporan Seksi**: masa coba, hanya admin situs (lihat bagian di bawah). Menunggu pengguna: buka untuk seksi, dan akun pengisi Shekinah Support.
+3. **Laporan percobaan** di `laporan_pd` (26 & 27 Des 2026): masih dipakai pengguna untuk mencoba (28 Des 2026). Jangan dihapus tanpa diminta.
+4. **Cara menguji**: pakai data tiruan (Playwright + database tiruan di luar repo). Jangan mengirim laporan percobaan ke Supabase asli.
+
+### Laporan Seksi (28 Des 2026)
+
+- Formulir `laporan-seksi/`, halaman ADM `member/laporan-seksi/`, kode bersama `laporan-seksi/seksi.js` + `seksi.css` (naikkan `?v=` di kedua halaman), memakai juga `laporan/laporan.js`.
+  SQL `member/laporan-seksi.sql`: tabel `laporan_seksi` (satu baris per kiriman, terbaru yang tampil) dan `laporan_seksi_akun` (satu seksi = satu akun, keputusan pengguna).
+- Kegiatan dari `kalender/kegiatan.json`; pilih tanggal → nama kegiatan terisi otomatis. Terlaksana = laporan + rincian pemasukan/pengeluaran; Tidak terlaksana = sebabnya. Kegiatan internal
+  yang disembunyikan dari kalender umum tidak ikut. Kode seksi dibuat `pecah()` dari kolom seksi & bidang; kegiatan gabungan boleh dilaporkan salah satu seksinya.
+- Laporan disambungkan ke kegiatan lewat tanggal + jam mulai + nama + seksi. Kalau itu berubah di Sheet, laporan lama tetap ada di ADM dengan keterangan, dan kegiatannya dianggap belum dilaporkan.
+- **MASA COBA: hanya admin situs yang bisa melihat dan mengisi** (permintaan pengguna 28 Des 2026). Untuk membuka, hanya atas permintaan pengguna: `SEKSI_UJI` → `false` di `seksi.js`, `adm_seksi()` di SQL → `m.admin or m.laporan`,
+  lalu hubungkan akun ketua tiap seksi di halaman ADM (jabatan di tab "User ID", kolom I) dan buka tab Laporan. Rencana pengguna: tiap seksi masuk dengan ID & kata sandi dan hanya mengisi kegiatan seksinya.
 
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
 

@@ -44,7 +44,8 @@ function gambar(){
   var h=window.BPKHakLaporan?window.BPKHakLaporan():null,k=document.getElementById('kos'),a=[];
   if(h&&(h.pdpkk||h.adm))a.push('<section><h2>Laporan PDPKK</h2><p>Laporan kegiatan PD, Komunitas, Kategorial dan Perduki untuk pleno kecil.</p><div class="b">'+
     (h.adm?'<a href="../member/laporan/">Lihat laporan kegiatan</a>':'')+(h.pdpkk||h.adm?'<a href="../laporan/"'+(h.adm?' class="dua">Isi formulir laporan kegiatan':'>Isi formulir laporan kegiatan')+'</a>':'')+'</div></section>');
-  if(h&&h.seksi)a.push('<section><h2>Laporan Seksi</h2><p>Laporan kegiatan seksi.</p><div class="b"><span>Segera hadir</span></div></section>');
+  if(h&&(h.seksi||h.adm))a.push('<section><h2>Laporan Seksi</h2><p>Laporan setiap kegiatan seksi di kalender: terlaksana atau tidak, beserta biayanya.</p><div class="b">'+
+    (h.adm?'<a href="../member/laporan-seksi/">Lihat Laporan Seksi</a>':'')+'<a href="../laporan-seksi/"'+(h.adm?' class="dua"':'')+'>Isi formulir Laporan Seksi</a></div></section>');
   document.getElementById('isi').innerHTML=a.join('');k.hidden=!!a.length;
   k.textContent=h?'Halaman ini belum dibuka untuk akun Anda.':'Masuk dulu dengan ID dan kata sandi Anda lewat kotak login di kanan atas.';
 }
