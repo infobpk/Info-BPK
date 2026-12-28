@@ -45,7 +45,7 @@ const KOL={a1:KEG('JUMLAH UMAT YANG HADIR'),a2:KEG('TARGET UMAT YANG HADIR'),b1:
 /* judul Excel dan nama file mengikuti isi: satu PD/komkat/Perduki/koordinator, satu dekenat atau kelompok, atau semuanya */
 const JENIS={Komunitas:'komunitas',Kategorial:'kategorial',Perduki:'Perduki'},namaDek=k=>JENIS[k]||/^Dekenat /.test(k)?k:'Dekenat '+k;
 function judulLap(d){const k=d.f.dek,n=d.f.nama,L='Laporan kegiatan ';
- if(d.gab)return L+(d.kd?'Koordinator '+(k?namaDek(k):'Dekenat, Komkat dan Perduki'):k?namaDek(k):'PD, Komunitas, Kategorial dan Perduki');
+ if(d.gab)return L+(d.kd?'Koordinator '+(k?namaDek(k):'Dekenat'):k?namaDek(k):'PD, Komunitas, Kategorial dan Perduki');
  if(n=='Koordinator Dekenat')return L+'Koordinator '+namaDek(k);
  const j=JENIS[k]||'PD';return L+(/^Koordinator /.test(n)||n.toLowerCase().startsWith(j.toLowerCase()+' ')?'':j+' ')+n}
 /* d.gab = daftar laporan yang digabung: tiap baris diberi kolom dekenat/kelompok dan nama PD */
@@ -80,8 +80,8 @@ async function book(d){const X=await excel(),wb=new X.Workbook(),th={style:'thin
 const NO=p=>{const i=PLENO.indexOf(p);return i<0?'':String(i+1)};
 const kepala=p=>({ke:NO(p),tgl:tgl(p),pke:NO(p),ptgl:tgl(p)});
 const satu=l=>({f:{dek:l.dek,nama:l.nama,pelapor:l.pelapor+(l.isi.adm?` (diisikan oleh ${l.isi.adm})`:''),masukan:l.isi.masukan,...kepala(l.pleno)},t:l.isi.t});
-/* kd = laporan Koordinator Dekenat/Komkat/Perduki saja; tanpa kd = PD, Komkat, dan Perduki saja */
-const gabung=(a,dek,pleno,kd)=>({f:{dek,...kepala(pleno)},kd,gab:a.filter(l=>/^Koordinator /.test(l.nama)==!!kd)});
+/* kd = laporan Koordinator Dekenat saja; tanpa kd = PD, Komkat, dan Perduki saja. Koordinator Komkat dan Perduki tidak pernah digabung */
+const gabung=(a,dek,pleno,kd)=>({f:{dek,...kepala(pleno)},kd,gab:a.filter(l=>kd?l.nama=='Koordinator Dekenat':!/^Koordinator /.test(l.nama))});
 const MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 function unduh(isi,nama){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([isi],{type:MIME}));a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
 async function give(d,name,m){m.textContent='Menyiapkan Excel…';try{const f=name.replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/ +/g,' ').trim()+'.xlsx';unduh(await book(d),f);m.textContent='Excel siap: '+f}catch(e){m.textContent='Excel belum terunduh. Coba lagi.'}}

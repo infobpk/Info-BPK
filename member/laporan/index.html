@@ -38,7 +38,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <label>Dekenat / kelompok<select id="dek"></select></label>
 <label>Nama PD / koordinator<select id="pd"></select></label>
 <label>Cari nama PD atau koordinator<input id="cari" type="search"></label></div>
-<div class="bar" style="margin-top:18px"><button class="p" id="semua"></button><button class="p" id="semuaK"></button><button id="segar">Muat ulang</button><button id="isi-form">Isi formulir laporan kegiatan</button></div>
+<div class="bar" style="margin-top:18px"><button class="p" id="semua"></button><button class="p" id="semuaK"></button><button class="p" id="semuaKm"></button><button class="p" id="semuaKp"></button><button id="segar">Muat ulang</button><button id="isi-form">Isi formulir laporan kegiatan</button></div>
 <p class="msg" id="msg" role="status" style="margin-top:12px"></p></div></section>
 <section class="soft"><div class="w"><p class="n" id="jml"></p><details><summary id="sblm"></summary><ul class="blm" id="blm"></ul></details><div id="list" style="margin-top:14px"></div></div></section>
 <section id="kord" class="soft" hidden><div class="w"><h2>ID koordinator PD</h2><p style="color:var(--mute)">Hanya admin situs yang melihat bagian ini. Satu ID untuk satu PD, dan pemiliknya wajib mengganti kata sandi saat pertama masuk.</p>
@@ -55,7 +55,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=202612231705"></script>
 <script src="../akses.js?v=202612271125"></script>
-<script src="../../laporan/laporan.js?v=10"></script>
+<script src="../../laporan/laporan.js?v=11"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('msg');let sb,A=[],buka=0,hapus=0;
@@ -71,17 +71,17 @@ function pilih(){const p=$('pleno').value,k=$('dek').value,n=$('pd').value,q=$('
  const no=l=>{const i=DEK.findIndex(d=>d[0]==l.dek);return i<0?999:i};
  return{semua:[...u.values()],a:[...u.values()].filter(l=>!q||(l.nama+' '+l.pelapor).toLowerCase().includes(q)).sort((x,y)=>no(x)-no(y)||x.nama.localeCompare(y.nama))}}
 const isi=l=>`<div class="isi">${SEC.map(s=>{const q=rows(l.isi.t,s.id);return q.length?`<h4>${esc(s.t)}</h4>`+q.map(r=>`<dl><dt>${esc(s.k)}</dt><dd>${esc(r.n)}</dd>${s.c.filter(c=>r[c[0]]).map(c=>`<dt>${esc(c[1])}</dt><dd>${esc(r[c[0]])}</dd>`).join('')}</dl>`).join(''):''}).join('')}${l.isi.masukan?`<h4>Masukan</h4><dl><dt>Isi</dt><dd>${esc(l.isi.masukan)}</dd></dl>`:''}</div>`;
-const koor=l=>/^Koordinator /.test(l.nama),NOMOR=()=>NO($('pleno').value)||$('pleno').value;
-/* unduhan mengikuti pilihan: satu PD/koordinator = laporan itu saja; selain itu gabungan, PD/Komkat/Perduki terpisah dari koordinator dekenat */
-function unduhan(){const{a}=pilih(),k=$('dek').value,p=$('pleno').value,b=a.filter(l=>!koor(l)),c=a.filter(koor),kl=JENIS[k]?k:'PD '+namaDek(k);
+const TB=['semua','semuaK','semuaKm','semuaKp'],koor=l=>/^Koordinator /.test(l.nama),NOMOR=()=>NO($('pleno').value)||$('pleno').value;
+/* unduhan mengikuti pilihan: satu PD/koordinator = laporan itu saja; selain itu gabungan, PD/Komkat/Perduki terpisah dari koordinator dekenat; Koordinator Komkat dan Koordinator Perduki masing-masing satu file */
+function unduhan(){const{a}=pilih(),k=$('dek').value,p=$('pleno').value,b=a.filter(l=>!koor(l)),c=a.filter(l=>l.nama=='Koordinator Dekenat'),sendiri=n=>{const l=a.find(l=>l.nama==n);return l?satuan(l):null},kl=JENIS[k]?k:'PD '+namaDek(k);
  const file=d=>()=>give(d,`${judulLap(d)} pleno ${NOMOR()}`,m),satuan=l=>[`Unduh Excel ${l.nama=='Koordinator Dekenat'?'Koordinator '+namaDek(l.dek):l.nama}`,file(satu(l))];
  if(!a.length)return[['Unduh Excel',null],null];
  return[!b.length?null:b.length==1?satuan(b[0]):[k?`Unduh Excel ${kl} (${b.length})`:`Unduh gabungan PD/Komkat/Perduki (${b.length})`,file(gabung(b,k,p))],
-  !c.length?null:c.length==1?satuan(c[0]):[`Unduh gabungan Dekenat (${c.length})`,file(gabung(c,k,p,true))]]}
+  !c.length?null:c.length==1?satuan(c[0]):[`Unduh gabungan Dekenat (${c.length})`,file(gabung(c,k,p,true))],sendiri('Koordinator Komkat'),sendiri('Koordinator Perduki')]}
 const isiPd=()=>{const k=$('dek').value,o=d=>d[1].map(x=>`<option value="${esc(d[0]+'|'+x[0])}">${esc(x[0])}</option>`).join('');$('pd').innerHTML='<option value="">Semua</option>'+(k?o(DEK.find(d=>d[0]==k)):DEK.map(d=>`<optgroup label="${esc(d[0])}">${o(d)}</optgroup>`).join(''))};
 function gambar(){const{semua,a}=pilih(),k=$('dek').value,n=$('pd').value,ada=new Set(semua.map(l=>l.dek+'|'+l.nama)),b=DEK.filter(d=>!k||d[0]==k).flatMap(d=>d[1].filter(x=>!ada.has(d[0]+'|'+x[0])&&(!n||n==d[0]+'|'+x[0])).map(x=>[d[0],x[0],x[1]]));
  $('jml').textContent=`${semua.length} laporan masuk`;$('sblm').textContent=`${b.length} belum mengirim`;$('blm').innerHTML=b.map(x=>`<li>${esc(x[1])} (${esc(x[0])}), ${esc(x[2])}</li>`).join('');
- const z=unduhan();['semua','semuaK'].forEach((i,j)=>{$(i).hidden=!z[j];if(z[j]){$(i).textContent=z[j][0];$(i).disabled=!z[j][1]}});
+ const z=unduhan();TB.forEach((i,j)=>{$(i).hidden=!z[j];if(z[j]){$(i).textContent=z[j][0];$(i).disabled=!z[j][1]}});
  $('list').innerHTML=a.map(l=>`<div class="it"><h3>${esc(l.nama)}</h3><p>${esc(l.dek)}. Dilaporkan oleh ${esc(l.pelapor)}${l.isi.adm?` (diisikan oleh ${esc(l.isi.adm)})`:''}, ${esc(jam(l.dikirim))}${l.lama?`. Kiriman terbaru dari ${l.lama+1}`:''}</p><div class="bar"><button data-b="${l.id}" aria-expanded="${buka==l.id}">${buka==l.id?'Tutup':'Lihat'}</button><button data-x="${l.id}">Unduh Excel</button>${hapus==l.id?`<span>Hapus kiriman ini untuk selamanya?</span><button class="p" data-y="${l.id}">Ya, hapus</button><button data-h="0">Batal</button>`:`<button data-h="${l.id}">Hapus</button>`}</div>${buka==l.id?isi(l):''}</div>`).join('')||'<p>Belum ada laporan untuk pilihan ini.</p>'}
 const coba=async f=>{try{await f()}catch(e){m.textContent=BPKMember.pesanGalat(e)}};
 $('dek').innerHTML='<option value="">Semua</option>'+DEK.map(d=>`<option>${esc(d[0])}</option>`).join('');
@@ -89,7 +89,7 @@ isiPd();$('dek').addEventListener('input',isiPd);
 for(const i of['pleno','dek','pd','cari'])$(i).addEventListener('input',gambar);
 $('isi-form').onclick=()=>location.href='../../laporan/';
 $('segar').onclick=()=>coba(async()=>{m.textContent='Memuat…';await muat();m.textContent='Data terbaru sudah dimuat.'});
-$('semua').onclick=()=>unduhan()[0]?.[1]?.();$('semuaK').onclick=()=>unduhan()[1]?.[1]?.();
+TB.forEach((i,j)=>$(i).onclick=()=>unduhan()[j]?.[1]?.());
 $('list').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
  if(d.b){buka=buka==d.b?0:+d.b;gambar()}
  if(d.x){const l=A.find(l=>l.id==d.x);const z=satu(l);give(z,`${judulLap(z)} pleno ${NOMOR()}`,m)}

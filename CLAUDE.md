@@ -235,7 +235,8 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - Saat tab Laporan dibuka, `hakLaporan()` perlu ditambah supaya akun Kordek yang terhubung juga mendapat tab.
 - **Format Excel** (27 Des 2026, keputusan pengguna; menggantikan format asli 2 lembar): `book()` membuat satu lembar, judul bagian A–H sama dengan formulir, kolom di `KOL`.
   Unduhan ADM mengikuti pilihan Dekenat dan Nama PD (`unduhan()`): satu PD/koordinator = laporan itu; selain itu gabungan dengan kolom dekenat & nama PD.
-  Gabungan Koordinator (Dekenat, Komkat, Perduki) selalu terpisah dari PD/Komkat/Perduki (`gabung(a,dek,pleno,kd)`).
+  Gabungan Koordinator Dekenat (9 dekenat saja) terpisah dari PD/Komkat/Perduki (`gabung(a,dek,pleno,kd)`). Laporan Koordinator Komkat dan Koordinator Perduki
+  masing-masing satu file dengan tombol sendiri (keputusan pengguna 28 Des 2026).
   Judul Excel & nama file mengikuti pilihan (`judulLap()`): "Laporan kegiatan PD …" / "… komunitas …" untuk satu laporan, "Laporan kegiatan Dekenat …" untuk beberapa.
 - **ADM mengisi formulir** (27 Des 2026, permintaan pengguna; menggantikan mode lihat): admin situs dan ADM laporan (`member.laporan`) memilih dekenat & PD mana pun di `laporan/`
   tanpa ID PD, lalu bisa mengirim setelah konfirmasi (`cekAdm()`, `modeAdmin()`, `lihatAdmin()`; dijaga `boleh_kirim`). Nama pengirimnya disimpan di `isi.adm` dan tampil sebagai
@@ -258,8 +259,7 @@ Hapus butir di bawah ini kalau sudah selesai:
 1. **Buka tab Laporan**: tunggu permintaan pengguna. Ubah `LAPORAN_UJI` ke `false`, tambah hak untuk Koordinator Dekenat/Komkat/Perduki di `hakLaporan()`, naikkan `?v=` nav.js di semua halaman.
    Akun tanda `KORDEK` tidak semuanya terhubung ke formulir (ada akun umum `kordek`), jadi jangan menampilkan tombol yang berujung ditolak.
 2. **Laporan Seksi**: menunggu contoh format, jadwal pelaporan, dan pengelola dari pengguna. Kartunya di `pilih-laporan/` masih "Segera hadir".
-3. **Menunggu jawaban pengguna**: laporan Koordinator Komkat & Perduki sekarang ikut unduhan gabungan Dekenat; belum dikonfirmasi.
-   (Keterangan bagian B Koordinator Dekenat sudah dipastikan "non rutin", 28 Des 2026.)
+3. Keterangan bagian B Koordinator Dekenat sudah dipastikan "non rutin" (28 Des 2026).
 4. **Laporan percobaan** di `laporan_pd` (26 & 27 Des 2026): masih dipakai pengguna untuk mencoba (28 Des 2026). Jangan dihapus tanpa diminta.
 5. **Cara menguji**: pakai data tiruan (Playwright + database tiruan di luar repo). Jangan mengirim laporan percobaan ke Supabase asli.
 
