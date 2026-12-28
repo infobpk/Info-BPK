@@ -32,16 +32,16 @@ button,input,select{font:inherit;color:inherit}
 .top p{margin:6px 0 0;opacity:.9;max-width:62ch}
 .brand{flex-wrap:wrap}.brand>div:not(.acts){flex:1 1 180px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
-.act{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:1.2}
+.act{border:1px solid #fff;background:#fff;color:var(--band);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:1.2}
 .act b{background:var(--flame);color:#1d1012;border-radius:999px;padding:1px 8px;font-size:13px}
-.act[aria-pressed=true]{background:#fff;color:var(--band);border-color:#fff}
+.act[aria-pressed=true]{background:var(--band);color:#fff;border-color:#fff}
 .ver{font-size:.42em;font-weight:600;letter-spacing:0;opacity:.85;white-space:nowrap;vertical-align:middle}
-#rkBtn[aria-pressed=true],#tbBtn[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--band)}
+#rkBtn[aria-pressed=true],#tbBtn[aria-pressed=true]{background:var(--band);border-color:#fff;color:#fff}
 #cekBtn{background:#d92d20;border-color:#d92d20;color:#fff}#cekBtn b{background:#fff;color:#d92d20}
 #cekBtn:hover{background:#b42318;border-color:#b42318}
 #cekBtn[aria-pressed=true]{background:#fff;border-color:#fff;color:#d92d20}#cekBtn[aria-pressed=true] b{background:#d92d20;color:#fff}
-#cekBtn.nol{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}#cekBtn.nol b{background:rgba(255,255,255,.22);color:#fff}#cekBtn.nol:hover{background:rgba(255,255,255,.12)}
-#cekBtn.nol[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--band)}#cekBtn.nol[aria-pressed=true] b{background:var(--band);color:#fff}
+#cekBtn.nol{background:#fff;border-color:#fff;color:var(--band)}#cekBtn.nol b{background:var(--band);color:#fff}#cekBtn.nol:hover{background:#e8eefb}
+#cekBtn.nol[aria-pressed=true]{background:var(--band);border-color:#fff;color:#fff}#cekBtn.nol[aria-pressed=true] b{background:#fff;color:var(--band)}
 .act.add{background:var(--flame);border-color:var(--flame);color:#1d1012}
 .act.add small{display:block;font-weight:400;font-size:11px;opacity:.8}
 .act:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -252,11 +252,20 @@ table.kg{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
 #lbk{display:none}@media(max-width:520px){#lbk:not(:empty){display:flex;font-size:14px;margin-top:10px}}
 .kg tr.lbr td,.kg tbody tr.lbr:hover td{background:light-dark(#fdeced,#35161a);color:var(--red);font-weight:600}.kg tr.lbr.cb td,.kg tbody tr.lbr.cb:hover td{background:light-dark(#fff4dc,#33260f);color:light-dark(#a86200,#f4a417)}.kg tr.lbr.cb .tg{color:inherit}
 @media(max-width:700px){.kg tr.lbr{background:light-dark(#fdeced,#35161a)}.kg tr.lbr.cb{background:light-dark(#fff4dc,#33260f)}.kg tr.lbr td,.kg tbody tr.lbr:hover td,.kg tr.lbr.cb td,.kg tbody tr.lbr.cb:hover td{background:none}.kg tr.lbr td.pk,.kg tr.lbr td.no{display:none}}
+/* Tabel di laptop: hanya satu gulir, mulai tepat di bawah baris tombol Unduh (29 Des 2026) */
+@media(min-width:900px) and (min-height:480px){
+.isi:has(>#tbsec:not([hidden])){overflow:hidden;overflow:clip}
+#tbsec:not([hidden]){display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding-top:16px;padding-bottom:0}
+#tbsec>.calhead{flex:none;margin-bottom:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#tbsec>.tbg{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:24px}
+#tbsec .hint{margin:10px 0}
+#tbsec .tw{overflow:visible;max-height:none;width:fit-content;min-width:100%;box-sizing:border-box;border-radius:0}
+}
 </style>
 <section class="tb" id="tbsec" hidden aria-label="Tabel kegiatan">
 <div class="calhead"><div class="tbh"><h2 id="tbTitle">Tabel kegiatan</h2><label class="tbs"><span class="sr">Pilih bulan</span><select id="tbBln" aria-label="Pilih bulan"></select></label></div><div class="tbakt"><button type="button" class="pdfx" id="tbPdfX" hidden>Hapus pilihan</button><button type="button" class="pdf xls" id="tbXls" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span id="tbXlsT">Unduh Excel</span></button><button type="button" class="pdf" id="tbPdf" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span id="tbPdfT">Unduh PDF</span></button><button class="back" id="tbBack">Kembali ke kalender</button></div></div>
-<p class="hint" id="tbHint"></p>
-<div class="tw"><table class="kg"><thead><tr><th class="pk"><input type="checkbox" id="tbAll" aria-label="Pilih semua kegiatan di tabel" title="Pilih semua"></th><th>No</th><th>Tanggal</th><th>Jam</th><th>Bidang</th><th>Seksi</th><th>Kegiatan</th><th>Tempat</th><th>Ruang</th><th>Dibuat oleh</th><th class="r">Biaya</th></tr></thead><tbody id="tbBody"></tbody><tfoot id="tbFoot"></tfoot></table></div>
+<div class="tbg"><p class="hint" id="tbHint"></p>
+<div class="tw"><table class="kg"><thead><tr><th class="pk"><input type="checkbox" id="tbAll" aria-label="Pilih semua kegiatan di tabel" title="Pilih semua"></th><th>No</th><th>Tanggal</th><th>Jam</th><th>Bidang</th><th>Seksi</th><th>Kegiatan</th><th>Tempat</th><th>Ruang</th><th>Dibuat oleh</th><th class="r">Biaya</th></tr></thead><tbody id="tbBody"></tbody><tfoot id="tbFoot"></tfoot></table></div></div>
 </section>
 <section class="rk" id="rksec" hidden aria-label="Rangkuman dan grafik" aria-live="polite">
 <div class="calhead"><div class="tbh"><h2 id="rkTitle">Rangkuman</h2><label class="tbs"><span class="sr">Pilih bulan</span><select id="rkSel" aria-label="Pilih bulan"></select></label></div><button class="back" id="rkBack">Kembali ke kalender</button></div>
@@ -768,7 +777,7 @@ function bangunFilter(){
 $('thn').addEventListener('change',()=>{TH=+$('thn').value;TBB=-1;RKB=-1;if(tb||rk){isiBulan();render();atas();return}cek=false;rk=false;tb=false;bulan=-1;pilih=null;isiBulan();render();atas()});
 $('thnL').addEventListener('click',e=>{if(e.target.tagName==='SELECT')return;if(tb||rk){TBB=-1;RKB=-1;render();atas();return}cek=false;rk=false;tb=false;bulan=-1;pilih=null;render();atas()});
 $('months').addEventListener('change',()=>{const k=+$('months').value;if(tb)TBB=k;else if(rk)RKB=k;else{cek=false;bulan=k;pilih=null}render();atas()});
-function atas(){scrollTo(0,0);const s=document.querySelector('.isi');if(s)s.scrollTo(0,0)}
+function atas(){scrollTo(0,0);const s=document.querySelector('.isi');if(s)s.scrollTo(0,0);const g=document.querySelector('#tbsec .tbg');if(g)g.scrollTo(0,0)}
 $('cekBtn').addEventListener('click',()=>{cek=!cek;rk=false;tb=false;render();atas()});
 $('tbBtn').addEventListener('click',()=>{tb=!tb;cek=false;rk=false;render();atas()});
 $('rkSel').addEventListener('change',()=>{RKB=+$('rkSel').value;render();atas()});
