@@ -32,16 +32,16 @@ button,input,select{font:inherit;color:inherit}
 .top p{margin:6px 0 0;opacity:.9;max-width:62ch}
 .brand{flex-wrap:wrap}.brand>div:not(.acts){flex:1 1 180px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
-.act{border:1px solid #fff;background:#fff;color:var(--band);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:1.2}
+.act{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:1.2}
 .act b{background:var(--flame);color:#1d1012;border-radius:999px;padding:1px 8px;font-size:13px}
-.act[aria-pressed=true]{background:var(--band);color:#fff;border-color:#fff}
+.act[aria-pressed=true]{background:#fff;color:var(--band);border-color:#fff}
 .ver{font-size:.42em;font-weight:600;letter-spacing:0;opacity:.85;white-space:nowrap;vertical-align:middle}
-#rkBtn[aria-pressed=true],#tbBtn[aria-pressed=true]{background:var(--band);border-color:#fff;color:#fff}
+#rkBtn[aria-pressed=true],#tbBtn[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--band)}
 #cekBtn{background:#d92d20;border-color:#d92d20;color:#fff}#cekBtn b{background:#fff;color:#d92d20}
 #cekBtn:hover{background:#b42318;border-color:#b42318}
 #cekBtn[aria-pressed=true]{background:#fff;border-color:#fff;color:#d92d20}#cekBtn[aria-pressed=true] b{background:#d92d20;color:#fff}
-#cekBtn.nol{background:#fff;border-color:#fff;color:var(--band)}#cekBtn.nol b{background:var(--band);color:#fff}#cekBtn.nol:hover{background:#e8eefb}
-#cekBtn.nol[aria-pressed=true]{background:var(--band);border-color:#fff;color:#fff}#cekBtn.nol[aria-pressed=true] b{background:#fff;color:var(--band)}
+#cekBtn.nol{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}#cekBtn.nol b{background:rgba(255,255,255,.22);color:#fff}#cekBtn.nol:hover{background:rgba(255,255,255,.12)}
+#cekBtn.nol[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--band)}#cekBtn.nol[aria-pressed=true] b{background:var(--band);color:#fff}
 .act.add{background:var(--flame);border-color:var(--flame);color:#1d1012}
 .act.add small{display:block;font-weight:400;font-size:11px;opacity:.8}
 .act:focus-visible{outline:3px solid #fff;outline-offset:2px}
