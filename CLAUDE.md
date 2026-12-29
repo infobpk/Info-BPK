@@ -99,6 +99,8 @@ Berlaku di `kalender/index.html` DAN `member/sumber/harian-artifact.html` (lalu 
   di Rangkuman dan Perlu dicek tetap ada.
 - **Warna tombol**: Kalender umum = hitam saat tidak aktif, emas saat aktif (satu tombol). Versi Harian = biru garis putih saat tidak aktif, **putih = sedang dibuka**;
   Perlu dicek merah, putih saat dibuka. Sempat dibalik lalu dikembalikan; jangan dibalik lagi.
+- HP (<= 640 px), Kalender umum: tombol Lihat Tabel sejajar kotak cari untuk semua akun (`.cari.sejajar`, `susun()`). KECUALI Versi Harian:
+  susunannya tetap (permintaan pengguna 29 Des 2026).
 - HP: Unduh Excel & Unduh PDF sebaris (`.tbakt` grid 2 kolom).
 - **Huruf semua kotak isian/pilihan minimal 16 px di HP**, termasuk kotak login `nav.js`. Di bawah itu Safari dan Chrome di iPhone memperbesar halaman saat disentuh,
   lalu halaman tertinggal bergeser.

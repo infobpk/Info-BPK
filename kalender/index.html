@@ -127,6 +127,8 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 <style>
 .cari{padding:0 max(5vw,16px) 10px;background:var(--band)}.cari .whf{display:block;width:100%;min-height:44px;margin:0 0 10px}.cari input{display:block;width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}.cari input:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 @media(min-width:821px){.cari{padding:20px 16px 0;background:none}}
+/* HP: Lihat Tabel sejajar kotak cari untuk semua akun; Versi Harian tidak (29 Des 2026) */
+@media(max-width:640px){.cari.sejajar{display:flex;flex-wrap:wrap;gap:0 8px}.cari.sejajar #tbBtn{flex:none;padding:8px 14px;white-space:nowrap}.cari.sejajar input{flex:1 1 0;width:0;min-width:0;text-overflow:ellipsis}.cari.sejajar .whf,.cari.sejajar .kals,.cari.sejajar .kall{flex:1 0 100%}.acts:empty{display:none}}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--soft)}
 .filters input,.filters select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
 .msel{position:relative}.msb{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px 0 12px;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;text-align:left}
@@ -623,6 +625,9 @@ $('cal').addEventListener('click',e=>{const b=e.target.closest('button.d');if(!b
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.hidden){buka(false);B.focus()}});}
 document.addEventListener('click',e=>{if(e.target.id==='semua'){pilih=null;render()}if(e.target.id==='hapus'){sel.clear();WJ=false;KS=false;$('wajib').setAttribute('aria-pressed','false');isiSeksi();$('q').value='';SEK.clear();isiSeksi();$('tempat').value='';$('bidangL').querySelectorAll('input').forEach(c=>c.checked=false);bidangLabel();render()}});
 WH.pasangTombol($('wajib'));$('wajib').hidden=!WH.bolehTombol();
+{const T=$('tbBtn'),A=T.parentNode,C=document.querySelector('.cari'),Q=$('q'),PH=Q.placeholder,mq=matchMedia('(max-width:640px)');
+ const susun=()=>{const on=mq.matches;C.classList.toggle('sejajar',on);on?C.insertBefore(T,Q):A.appendChild(T);Q.placeholder=on?'Cari kegiatan…':PH};
+ susun();mq.addEventListener('change',susun)}
 $('wajib').addEventListener('click',function(){WJ=!WJ;this.setAttribute('aria-pressed',WJ);render()});
 fetch('kegiatan.json').then(r=>r.json()).then(d=>{
   DATA=d;DATA.forEach((e,i)=>e._i=i);P.muat(DATA);bilah();siapSeksi(DATA);bangunFilter();
