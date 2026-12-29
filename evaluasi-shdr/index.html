@@ -202,7 +202,7 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
 <div class="kartu" id="q5">
 <div class="isi" id="k-t5">
 <label class="judul" for="t5"><span class="no">5.</span> Pendampingan apa yang diberikan PD setelah SHDR, dan apa yang biasanya membuat peserta lanjut atau tidak lanjut?&nbsp;<span class="wajib" id="w5">*</span></label>
-<p class="ket">Mohon tidak menyebut nama peserta.</p>
+<p class="ket"><b>Contoh pendampingan:</b> pertemuan lanjutan, kelompok kecil, disapa lewat WA atau dikunjungi, diajak ikut pelayanan.<br><b>Contoh alasan lanjut atau tidak:</b> merasa diterima, ada teman sebaya, jadwal tidak cocok, tempat terlalu jauh, tidak ada yang menyapa.<br>Mohon tidak menyebut nama peserta.</p>
 <textarea id="t5" rows="5" maxlength="3000"></textarea>
 <div class="galat">Kolom ini wajib diisi.</div>
 </div>
@@ -210,22 +210,58 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
 
 <div class="kartu" id="q6">
 <fieldset class="isi" id="k-q6">
-<legend><span class="no">6.</span> Seberapa relevan SHDR saat ini sebagai pintu masuk ke PD?&nbsp;<span class="wajib">*</span></legend>
+<legend><span class="no">6.</span> Dalam bentuk apa PD Anda biasanya mengadakan SHDR?&nbsp;<span class="wajib">*</span></legend>
+<p class="ket">Mingguan = satu sesi tiap minggu. Weekend = semua sesi dalam satu akhir pekan.</p>
+<div class="pilihan">
+<label><input type="radio" name="bentuk" value="Mingguan"> Mingguan</label>
+<label><input type="radio" name="bentuk" value="Weekend"> Weekend</label>
+<label><input type="radio" name="bentuk" value="Mingguan dan weekend"> Mingguan dan weekend</label>
+<label><input type="radio" name="bentuk" value="Belum pernah mengadakan"> Belum pernah mengadakan</label>
+</div>
+<div class="galat">Silakan pilih salah satu.</div>
+</fieldset>
+</div>
+
+<div class="kartu" id="q7">
+<fieldset class="isi" id="k-q7">
+<legend><span class="no">7.</span> Dibandingkan SHDR mingguan, bagaimana SHDR weekend dalam membawa peserta aktif hadir di PD?&nbsp;<span class="wajib">*</span></legend>
+<div class="pilihan">
+<label><input type="radio" name="weekend" value="Lebih berhasil"> Lebih berhasil</label>
+<label><input type="radio" name="weekend" value="Sama saja"> Sama saja</label>
+<label><input type="radio" name="weekend" value="Kurang berhasil"> Kurang berhasil</label>
+<label><input type="radio" name="weekend" value="Belum bisa menilai"> Belum bisa menilai</label>
+</div>
+<div class="galat">Silakan pilih salah satu.</div>
+</fieldset>
+</div>
+
+<div class="kartu" id="q8">
+<div class="isi" id="k-t8">
+<label class="judul" for="t8"><span class="no">8.</span> Apa kelebihan dan kendala SHDR weekend?&nbsp;<span class="wajib" id="w8">*</span></label>
+<p class="ket">Misalnya waktu, biaya, tempat, jumlah peserta, kedalaman materi, atau suasana doa. Boleh kosong kalau belum bisa menilai.</p>
+<textarea id="t8" rows="5" maxlength="3000"></textarea>
+<div class="galat">Kolom ini wajib diisi.</div>
+</div>
+</div>
+
+<div class="kartu" id="q9">
+<fieldset class="isi" id="k-q9">
+<legend><span class="no">9.</span> Seberapa relevan SHDR saat ini sebagai pintu masuk ke PD?&nbsp;<span class="wajib">*</span></legend>
 <div class="angka lima"><label><input type="radio" name="relevan" value="1">1</label><label><input type="radio" name="relevan" value="2">2</label><label><input type="radio" name="relevan" value="3">3</label><label><input type="radio" name="relevan" value="4">4</label><label><input type="radio" name="relevan" value="5">5</label></div><div class="ujung"><span>1 = tidak relevan</span><span>5 = sangat relevan</span></div>
 <div class="galat">Silakan pilih angka 1–5.</div>
 </fieldset>
-<div class="isi lanjut" id="k-alasan6">
-<label for="alasan6">Apa alasannya?&nbsp;<span class="wajib">*</span></label>
-<textarea id="alasan6" rows="4" maxlength="3000"></textarea>
+<div class="isi lanjut" id="k-alasan9">
+<label for="alasan9">Apa alasannya?&nbsp;<span class="wajib">*</span></label>
+<textarea id="alasan9" rows="4" maxlength="3000"></textarea>
 <div class="galat">Alasan wajib diisi.</div>
 </div>
 </div>
 
-<div class="kartu" id="q7">
-<div class="isi" id="k-t7">
-<label class="judul" for="t7"><span class="no">7.</span> Apa yang perlu dipertahankan, diubah, atau dihentikan dari SHDR?&nbsp;<span class="wajib" id="w7">*</span></label>
-<p class="ket">Misalnya materi, durasi, cara penyampaian, atau pendampingan sesudahnya.</p>
-<textarea id="t7" rows="5" maxlength="3000"></textarea>
+<div class="kartu" id="q10">
+<div class="isi" id="k-t10">
+<label class="judul" for="t10"><span class="no">10.</span> Apa yang perlu dipertahankan, diubah, atau dihentikan dari SHDR?&nbsp;<span class="wajib" id="w10">*</span></label>
+<p class="ket">Misalnya materi, durasi, cara penyampaian, sharing kelompok, atau pendampingan sesudahnya.</p>
+<textarea id="t10" rows="5" maxlength="3000"></textarea>
 <div class="galat">Kolom ini wajib diisi.</div>
 </div>
 </div>
@@ -271,12 +307,14 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
   function teks(id){ return $('#'+id).value.trim(); }
   function lama(){ return ['2024','Sebelum 2024','Belum pernah'].indexOf(nilai('terakhir'))>=0; }
   function pernah(){ return nilai('terakhir')!=='Belum pernah'; }
+  function menilai(){ return nilai('weekend')!=='Belum bisa menilai'; }
   function atur(){
     $('#k-pdLain').hidden = pd.value!==LAIN;
     $('#lanjut1').hidden = !lama();
     var j=jalur();
     [].forEach.call(f.querySelectorAll('input[name=jalur]'),function(i){ i.disabled = !i.checked && j.length>=2; });
     $('#k-jalurLain').hidden = j.indexOf('Lainnya')<0;
+    $('#w8').hidden = !menilai();
     $('#w5').hidden = !pernah();   // belum pernah mengadakan SHDR: no. 5 boleh kosong
   }
   function bersih(e){ var k=e.target.closest('.isi'); if(k) k.classList.remove('salah'); }
@@ -298,9 +336,12 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
     tandai('k-jalurLain', jalur().indexOf('Lainnya')<0 || teks('jalurLain').length>=2);
     tandai('k-q4', !!nilai('bertahan'));
     tandai('k-t5', !pernah() || teks('t5').length>=2);
-    tandai('k-q6', !!nilai('relevan'));
-    tandai('k-alasan6', teks('alasan6').length>=2);
-    tandai('k-t7', teks('t7').length>=2);
+    tandai('k-q6', !!nilai('bentuk'));
+    tandai('k-q7', !!nilai('weekend'));
+    tandai('k-t8', !menilai() || teks('t8').length>=2);
+    tandai('k-q9', !!nilai('relevan'));
+    tandai('k-alasan9', teks('alasan9').length>=2);
+    tandai('k-t10', teks('t10').length>=2);
     return salah;
   }
   function galat(t){ pesan.className='err'; pesan.textContent=t; window.scrollTo(0,0); }
@@ -330,8 +371,11 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
       bertahan_ket: /^\d+$/.test(b) ? null : b,
       pendampingan: teks('t5') || null,
       relevansi: Number(nilai('relevan')),
-      alasan_relevansi: teks('alasan6'),
-      usulan: teks('t7')
+      bentuk_shdr: nilai('bentuk'),
+      hasil_weekend: nilai('weekend'),
+      catatan_weekend: teks('t8') || null,
+      alasan_relevansi: teks('alasan9'),
+      usulan: teks('t10')
     };
     var sb=klien(); if(!sb){ galat('Formulir belum tersambung ke database. Mohon hubungi admin.'); return; }
     var btn=$('#kirim'); btn.disabled=true; btn.textContent='Mengirim…';

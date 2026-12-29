@@ -52,3 +52,14 @@ create policy "kirim evaluasi shdr" on public.evaluasi_shdr
 create or replace view public.evaluasi_shdr_terbaru with (security_invoker = true) as
 select distinct on (lower(btrim(pd))) * from public.evaluasi_shdr order by lower(btrim(pd)), dikirim desc;
 revoke all on public.evaluasi_shdr_terbaru from anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 29 Des 2026 (2): pertanyaan SHDR weekend (no. 6-8). Aman diulang.
+alter table public.evaluasi_shdr
+  add column if not exists bentuk_shdr text check (bentuk_shdr in ('Mingguan','Weekend','Mingguan dan weekend','Belum pernah mengadakan')),
+  add column if not exists hasil_weekend text check (hasil_weekend in ('Lebih berhasil','Sama saja','Kurang berhasil','Belum bisa menilai')),
+  add column if not exists catatan_weekend text check (char_length(catatan_weekend) <= 3000);
+grant insert (bentuk_shdr, hasil_weekend, catatan_weekend) on public.evaluasi_shdr to anon, authenticated;
+create or replace view public.evaluasi_shdr_terbaru with (security_invoker = true) as
+select distinct on (lower(btrim(pd))) * from public.evaluasi_shdr order by lower(btrim(pd)), dikirim desc;
+revoke all on public.evaluasi_shdr_terbaru from anon, authenticated;
