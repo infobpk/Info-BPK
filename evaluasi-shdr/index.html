@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluasi SHDR (Seminar Hidup Dalam Roh) – BPK PKK KAJ</title>
+<meta name="description" content="Kuesioner untuk Koordinator PDPKK, Komkat, dan Perduki tentang relevansi SHDR.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Evaluasi SHDR (Seminar Hidup Dalam Roh) – BPK PKK KAJ">
+<meta property="og:description" content="Kuesioner untuk Koordinator PDPKK, Komkat, dan Perduki tentang relevansi SHDR.">
+<meta property="og:url" content="https://infobpk.my.id/evaluasi-shdr/">
+<meta property="og:image" content="https://infobpk.my.id/pratinjau.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo BPK PKK KAJ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../favicon-512.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--biru:#1d1012;--emas:#c9a227;--latar:#fbf3f3;--garis:#eadfe0;--teks:#1d1012;--redup:#6d5a5c;--merah:#b3121f;--hijau:#067647}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+.atas{background:#1d1012;color:#fff;padding:0 16px}
+.atas .in{max-width:720px;margin:0 auto;min-height:52px;display:flex;align-items:center;font-weight:700}
+.atas b{color:var(--emas)}
+.kartu.kop{border-top:5px solid var(--emas);border-radius:16px;overflow:hidden;padding-bottom:16px}
+.kop .banner{display:flex;justify-content:center;align-items:center;gap:clamp(20px,6vw,48px);padding:16px 0;background:#fff;margin:-18px -18px 16px;border-bottom:1px solid var(--garis)}
+.kop .banner img{height:clamp(84px,16vw,120px);width:auto}
+.kop .gk{margin:0 0 6px;color:var(--redup);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.kop h1{margin:0;font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15}
+main{max-width:720px;margin:0 auto;padding:18px 16px 48px}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:18px 18px 20px;margin-bottom:14px}
+.kartu.info{font-size:.95rem;color:var(--redup)}
+.no{display:inline-block;min-width:1.6em;font-weight:700;color:var(--biru)}
+label.judul,legend{display:block;font-weight:600;margin:0 0 10px;padding:0}
+fieldset{border:0;margin:0;padding:0}
+.wajib{color:var(--merah)}
+.ket{font-size:.85rem;color:var(--redup);margin:-4px 0 10px}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=url],input[type=number],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--garis);border-radius:8px;background:#fff;color:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--emas);outline-offset:1px;border-color:var(--emas)}
+.pilihan{display:flex;gap:10px;flex-wrap:wrap}
+.pilihan label{flex:1 1 140px;display:flex;align-items:center;gap:8px;border:1px solid var(--garis);border-radius:8px;padding:10px 12px;cursor:pointer}
+.pilihan input{width:18px;height:18px;accent-color:var(--biru)}
+.pilihan label:has(input:checked){border-color:var(--biru);background:#fbf3f3}
+.sosmed{display:flex;gap:8px;margin-bottom:8px}
+.sosmed button{flex:0 0 auto}
+button{font:inherit;cursor:pointer;border-radius:8px}
+.kecil{background:#fff;border:1px solid var(--garis);padding:8px 12px;color:var(--biru)}
+.foto-pratinjau{display:block;max-width:160px;max-height:200px;border-radius:8px;border:1px solid var(--garis);margin-top:10px;object-fit:cover}
+input[type=file]{font:inherit;max-width:100%}
+.hapus{background:#fff;border:1px solid var(--garis);padding:0 12px;color:var(--merah)}
+.kirim{width:100%;background:var(--biru);color:#fff;border:0;padding:14px;font-weight:700;font-size:1.05rem}
+.kirim:disabled{opacity:.6;cursor:wait}
+.galat{color:var(--merah);font-size:.88rem;margin-top:6px;display:none}
+.salah .galat{display:block}
+.salah input,.salah select,.salah textarea{border-color:var(--merah)}
+#pesan{display:none;padding:12px 14px;border-radius:8px;margin-bottom:14px}
+#pesan.err{display:block;background:#fef3f2;border:1px solid #fecdca;color:var(--merah)}
+#selesai{display:none;text-align:center}
+#selesai h2{color:var(--hijau);margin-top:4px}
+[hidden]{display:none!important}
+select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 14px;align-items:end}
+.isi+.isi,.isi+.duo,.lanjut{margin-top:18px}
+.duo .isi+.isi{margin-top:0}
+.isi>label{display:block;font-weight:600;margin:0 0 8px}
+.satuan{display:flex;align-items:center;gap:10px}
+.satuan span{flex:0 0 auto;color:var(--redup)}
+.angka{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+.angka.lima{grid-template-columns:repeat(5,1fr)}
+.angka label{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--garis);border-radius:8px;cursor:pointer;font-weight:600}
+.angka input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.angka label:has(input:checked){background:var(--biru);border-color:var(--biru);color:#fff}
+.angka label:has(input:focus-visible){outline:2px solid var(--emas);outline-offset:2px}
+.ujung{display:flex;justify-content:space-between;font-size:.85rem;color:var(--redup);margin-top:6px}
+.angka+.pilihan{margin-top:10px}
+.pilihan label:has(input:disabled){opacity:.45;cursor:not-allowed}
+.isi.salah .galat{display:block}
+.kartu:not(.salah) .isi:not(.salah) .galat{display:none}
+@media(max-width:520px){.angka:not(.lima){grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<header class="atas"><div class="in"><span><b>BPK PKK KAJ</b> · Evaluasi SHDR</span></div></header>
+<main>
+<div class="kartu kop">
+<div class="banner"><img src="logo-bpk.png" alt="Logo BPK PKK KAJ" width="571" height="400"></div>
+<p class="gk">Formulir Evaluasi</p>
+<h1>Seminar Hidup Dalam Roh (SHDR)</h1>
+</div>
+<div id="pesan" role="alert"></div>
+
+<form id="f" novalidate>
+<div class="kartu info">Formulir ini diisi oleh Koordinator, mewakili tim PDPKK / Komkat / Perduki, untuk mengevaluasi apakah SHDR masih relevan sebagai pintu masuk ke persekutuan doa karismatik. Angka boleh berupa perkiraan. Tanda <span class="wajib">*</span> berarti wajib diisi.</div>
+
+<div class="kartu" id="q0">
+<div class="isi" id="k-dek">
+<label for="dek">Dekenat / Komkat / Perduki&nbsp;<span class="wajib">*</span></label>
+<select id="dek"><option value="">— Pilih —</option></select>
+<div class="galat">Silakan pilih Dekenat / Komkat / Perduki.</div>
+</div>
+<div class="isi" id="k-pd">
+<label for="pd">Nama PD / Komkat / Perduki&nbsp;<span class="wajib">*</span></label>
+<select id="pd" disabled></select>
+<div class="galat">Silakan pilih nama PD / Komkat / Perduki.</div>
+</div>
+<div class="isi" id="k-pdLain" hidden>
+<label for="pdLain">Tulis nama PD / Komkat / Perduki&nbsp;<span class="wajib">*</span></label>
+<input type="text" id="pdLain" maxlength="150">
+<div class="galat">Nama wajib diisi.</div>
+</div>
+<div class="duo">
+<div class="isi" id="k-tim">
+<label for="tim">Jumlah anggota tim&nbsp;<span class="wajib">*</span></label>
+<div class="satuan"><input type="number" id="tim" inputmode="numeric" min="0" step="1"><span>orang</span></div>
+<div class="galat">Isi dengan angka 1–500.</div>
+</div>
+<div class="isi" id="k-hadir">
+<label for="hadir">Jumlah rata-rata kehadiran umat saat ini&nbsp;<span class="wajib">*</span></label>
+<div class="satuan"><input type="number" id="hadir" inputmode="numeric" min="0" step="1"><span>orang</span></div>
+<div class="galat">Isi dengan angka 0–5000.</div>
+</div>
+<div class="isi" id="k-usiaTim">
+<label for="usiaTim">Usia rata-rata tim&nbsp;<span class="wajib">*</span></label>
+<div class="satuan"><input type="number" id="usiaTim" inputmode="numeric" min="0" step="1"><span>tahun</span></div>
+<div class="galat">Isi dengan angka 10–99.</div>
+</div>
+<div class="isi" id="k-usiaUmat">
+<label for="usiaUmat">Usia rata-rata umat&nbsp;<span class="wajib">*</span></label>
+<div class="satuan"><input type="number" id="usiaUmat" inputmode="numeric" min="0" step="1"><span>tahun</span></div>
+<div class="galat">Isi dengan angka 10–99.</div>
+</div>
+</div>
+</div>
+
+<div class="kartu" id="q1">
+<fieldset class="isi" id="k-q1">
+<legend><span class="no">1.</span> Kapan terakhir kali PD Anda mengadakan SHDR?&nbsp;<span class="wajib">*</span></legend>
+<div class="pilihan">
+<label><input type="radio" name="terakhir" value="2026"> 2026</label>
+<label><input type="radio" name="terakhir" value="2025"> 2025</label>
+<label><input type="radio" name="terakhir" value="2024"> 2024</label>
+<label><input type="radio" name="terakhir" value="Sebelum 2024"> Sebelum 2024</label>
+<label><input type="radio" name="terakhir" value="Belum pernah"> Belum pernah</label>
+</div>
+<div class="galat">Silakan pilih salah satu.</div>
+</fieldset>
+<div id="lanjut1" hidden><div class="isi lanjut" id="k-alasan1">
+<label for="alasan1">Sudah lebih dari 2 tahun atau belum pernah, apa alasannya?&nbsp;<span class="wajib">*</span></label>
+<textarea id="alasan1" rows="4" maxlength="3000"></textarea>
+<div class="galat">Alasan wajib diisi.</div>
+</div></div>
+</div>
+
+<div class="kartu" id="q2">
+<fieldset class="isi" id="k-q2">
+<legend><span class="no">2.</span> Dari 10 anggota tim aktif PD Anda saat ini, kira-kira berapa yang mulai terlibat sesudah mengikuti SHDR?&nbsp;<span class="wajib">*</span></legend>
+<div class="angka"><label><input type="radio" name="dari_shdr" value="0">0</label><label><input type="radio" name="dari_shdr" value="1">1</label><label><input type="radio" name="dari_shdr" value="2">2</label><label><input type="radio" name="dari_shdr" value="3">3</label><label><input type="radio" name="dari_shdr" value="4">4</label><label><input type="radio" name="dari_shdr" value="5">5</label><label><input type="radio" name="dari_shdr" value="6">6</label><label><input type="radio" name="dari_shdr" value="7">7</label><label><input type="radio" name="dari_shdr" value="8">8</label><label><input type="radio" name="dari_shdr" value="9">9</label><label><input type="radio" name="dari_shdr" value="10">10</label></div>
+<div class="galat">Silakan pilih angka 0–10.</div>
+</fieldset>
+</div>
+
+<div class="kartu" id="q3">
+<fieldset class="isi" id="k-q3">
+<legend><span class="no">3.</span> Lewat jalur apa umat baru paling banyak bergabung dalam 2 tahun terakhir?&nbsp;<span class="wajib">*</span></legend>
+<p class="ket">Pilih maksimal 2.</p>
+<div class="pilihan">
+<label><input type="checkbox" name="jalur" value="SHDR"> SHDR</label>
+<label><input type="checkbox" name="jalur" value="Ajakan teman atau keluarga"> Ajakan teman atau keluarga</label>
+<label><input type="checkbox" name="jalur" value="Datang langsung ke PD"> Datang langsung ke PD</label>
+<label><input type="checkbox" name="jalur" value="KRK atau acara besar"> KRK atau acara besar</label>
+<label><input type="checkbox" name="jalur" value="Media sosial"> Media sosial</label>
+<label><input type="checkbox" name="jalur" value="Kegiatan paroki"> Kegiatan paroki</label>
+<label><input type="checkbox" name="jalur" value="Lainnya"> Lainnya</label>
+</div>
+<div class="galat">Pilih minimal satu.</div>
+</fieldset>
+<div class="isi lanjut" id="k-jalurLain" hidden>
+<label for="jalurLain">Sebutkan jalur lainnya&nbsp;<span class="wajib">*</span></label>
+<input type="text" id="jalurLain" maxlength="200">
+<div class="galat">Jalur lainnya wajib diisi.</div>
+</div>
+</div>
+
+<div class="kartu" id="q4">
+<fieldset class="isi" id="k-q4">
+<legend><span class="no">4.</span> Dari 10 peserta SHDR terakhir, kira-kira berapa yang masih aktif hadir di PD 6 bulan kemudian?&nbsp;<span class="wajib">*</span></legend>
+<div class="angka"><label><input type="radio" name="bertahan" value="0">0</label><label><input type="radio" name="bertahan" value="1">1</label><label><input type="radio" name="bertahan" value="2">2</label><label><input type="radio" name="bertahan" value="3">3</label><label><input type="radio" name="bertahan" value="4">4</label><label><input type="radio" name="bertahan" value="5">5</label><label><input type="radio" name="bertahan" value="6">6</label><label><input type="radio" name="bertahan" value="7">7</label><label><input type="radio" name="bertahan" value="8">8</label><label><input type="radio" name="bertahan" value="9">9</label><label><input type="radio" name="bertahan" value="10">10</label></div>
+<div class="pilihan">
+<label><input type="radio" name="bertahan" value="Tidak tahu"> Tidak tahu</label>
+<label><input type="radio" name="bertahan" value="Tidak ada peserta"> Tidak ada peserta</label>
+</div>
+<div class="galat">Silakan pilih salah satu.</div>
+</fieldset>
+</div>
+
+<div class="kartu" id="q5">
+<div class="isi" id="k-t5">
+<label class="judul" for="t5"><span class="no">5.</span> Pendampingan apa yang diberikan PD setelah SHDR, dan apa yang biasanya membuat peserta lanjut atau tidak lanjut?&nbsp;<span class="wajib" id="w5">*</span></label>
+<p class="ket">Mohon tidak menyebut nama peserta.</p>
+<textarea id="t5" rows="5" maxlength="3000"></textarea>
+<div class="galat">Kolom ini wajib diisi.</div>
+</div>
+</div>
+
+<div class="kartu" id="q6">
+<fieldset class="isi" id="k-q6">
+<legend><span class="no">6.</span> Seberapa relevan SHDR saat ini sebagai pintu masuk ke PD?&nbsp;<span class="wajib">*</span></legend>
+<div class="angka lima"><label><input type="radio" name="relevan" value="1">1</label><label><input type="radio" name="relevan" value="2">2</label><label><input type="radio" name="relevan" value="3">3</label><label><input type="radio" name="relevan" value="4">4</label><label><input type="radio" name="relevan" value="5">5</label></div><div class="ujung"><span>1 = tidak relevan</span><span>5 = sangat relevan</span></div>
+<div class="galat">Silakan pilih angka 1–5.</div>
+</fieldset>
+<div class="isi lanjut" id="k-alasan6">
+<label for="alasan6">Apa alasannya?&nbsp;<span class="wajib">*</span></label>
+<textarea id="alasan6" rows="4" maxlength="3000"></textarea>
+<div class="galat">Alasan wajib diisi.</div>
+</div>
+</div>
+
+<div class="kartu" id="q7">
+<div class="isi" id="k-t7">
+<label class="judul" for="t7"><span class="no">7.</span> Apa yang perlu dipertahankan, diubah, atau dihentikan dari SHDR?&nbsp;<span class="wajib" id="w7">*</span></label>
+<p class="ket">Misalnya materi, durasi, cara penyampaian, atau pendampingan sesudahnya.</p>
+<textarea id="t7" rows="5" maxlength="3000"></textarea>
+<div class="galat">Kolom ini wajib diisi.</div>
+</div>
+</div>
+
+<button type="submit" class="kirim" id="kirim">Kirim</button>
+</form>
+
+<div class="kartu" id="tutup" hidden style="text-align:center">
+<h2 style="margin-top:4px">Formulir sudah ditutup</h2>
+<p>Terima kasih atas perhatian Anda. Formulir ini sedang tidak menerima jawaban.</p>
+</div>
+
+<div class="kartu" id="selesai">
+<h2>Terima kasih!</h2>
+<p>Jawaban Anda sudah kami terima.</p>
+<button type="button" class="kecil" id="lagi">Isi untuk PD lain</button>
+</div>
+</main>
+
+<script id="data-pd" type="application/json">[["DEKENAT PUSAT", ["Hati Kudus (Kramat)", "Kristus Raja (Pejompongan)", "St. Theresia - Malam (Menteng)", "Marcella St. Theresia - Pagi (Menteng)", "St. Ignatius Loyola (Jalan Malang)", "St. Maria Diangkat ke Surga (Katedral)", "St. Paskalis - Malam (Cempaka Putih)", "St. Faustina - Pagi (Cempaka Putih)"]], ["DEKENAT UTARA", ["St. Fransiskus Xaverius (Tanjung Priok)", "Golgota Stella Maris (Pluit)", "Haleluya St. Lukas (Sunter)", "Salib Suci (Cilincing)", "St. Alfonsus (Pademangan)", "St. Yakobus (Malam) (Kelapa Gading)", "St. Yakobus (Pagi) (Kelapa Gading)", "St. Yakobus (Lansia) (Kelapa Gading)", "Don Bosco (Danau Sunter)", "Regina Caeli (Pantai Indah Kapuk)"]], ["DEKENAT SELATAN", ["Gema Cinta St. Fransiskus Asisi (Tebet)", "Gratia Plena (Malam) (Blok Q)", "Keluarga Kudus (Pasar Minggu)", "Ratu Rosari (Jagakarsa)", "Sedes Sapientiae (Pagi) (Blok Q)", "St. Stefanus (Malam) (Cilandak)", "St. Stefanus (Pagi) (Cilandak)", "St. Yohanes Penginjil (Blok B)"]], ["DEKENAT TIMUR", ["Maria Bunda Penolong Abadi (Malam) (Rawamangun)", "Maria Bunda Pemersatu (Pagi) (Rawamangun)", "Sabda Allah St. Yoseph (Matraman)", "St. Aloysius Gonzaga (Cijantung)", "St. Anna (Duren Sawit)", "St. Gabriel (Pulo Gebang)", "St. Robertus Bellarminus (Cililitan)", "Duc in Altum (Cilangkap)", "St. Antonius Padua (Bidaracina)", "St. Bonaventura (Pulomas)"]], ["DEKENAT BARAT I", ["Bunda Hati Kudus (Kemakmuran)", "Damai Kristus (Kampung Duri)", "Kristus Salvator (Malam) (Slipi)", "Kristus Salvator (Pagi) (Slipi)", "Maria Bunda Perantara (Cideng)", "St. Maria De Fatima (Toasebio)", "St. Petrus & Paulus (Mangga Besar)"]], ["DEKENAT BARAT II", ["Bethlehem (Bojong Indah)", "Maria Bunda Karmel (Tomang)", "Maria Kusuma Karmel (Meruya)", "Maria Mater Carmeli (Tomang)", "St. Maria Imakulata (Kalideres)", "St. Fransiskus Asisi (Tomang)", "St. Andreas (Kedoya)", "St. Kristoforus (Grogol)", "St. Matias Rasul (Kosambi Baru)", "St. Philipus Rasul (Kapuk)", "St. Thomas Rasul (Bojong Indah)", "Trinitas (Cengkareng)"]], ["DEKENAT BEKASI", ["Kalvari (Lubang Buaya)", "St. Albertus (Harapan Indah)", "St. Arnoldus Janssen (Bekasi)", "St. Bartolomeus (Taman Galaxi)", "St. Clara (Bekasi Utara)", "St. Leo Agung (Jatiwaringin)", "Ibu Teresa (Cikarang)", "St. Yohanes Salib (Kampung Sawah)", "Sinar Sabda Allah (Kranji)", "St. Stanislaus Kostka (Kranggan)"]], ["DEKENAT TANGERANG-1", ["St. Agustinus (Karawaci)", "St. Bernadet (Pinang)", "St. Helena (Curug)", "St. Odilia (Citra Raya)", "St. Perawan Maria Tak Bernoda (Tangerang)", "St. Gregorius Agung (Kotabumi)", "PW Brigita (Suvarna)", "Yoselina (Pinang)"]], ["DEKENAT TANGERANG-2", ["Rasul Barnabas (Pamulang)", "St. Laurensius (Alam Sutera)", "St. Maria Regina (Bintaro Jaya)", "St. Matius Penginjil (Bintaro)", "St. Monica (Serpong)", "St. Nikodemus (Ciputat)", "Beatus Sum (Villa Melati Mas)"]], ["Komunitas", ["Amazing Grace (Komunitas)", "Efata (Komunitas)", "Fons Vitae (Komunitas)", "Gratia (Komunitas)", "Kairos (Komunitas)", "Keluarga Kasih Yesus (Komunitas)", "Keluarga Kudus Allah (Komunitas)", "Project 37 (Komunitas)", "Bintang Efrata (Komunitas)", "Familia Benedicta (Komunitas)", "St. Thomas (Komunitas)", "Mayo (Komunitas)", "Soundbless (Komunitas)"]], ["Kategorial", ["Emanuel - Pluit (Kategorial)", "Gloria (Kategorial)", "St. Lukas (Medis) (Kategorial)", "Mateo Ricci (Kategorial)", "Elizabeth Ministry (Kategorial)"]], ["Perduki", ["Perduki Chapter Barat", "Perduki Chapter Bekasi", "Perduki Chapter Profesional Muda", "Perduki Chapter Pusat", "Perduki Chapter Selatan 1", "Perduki Chapter Selatan 2", "Perduki Chapter Tangerang", "Perduki Chapter Timur", "Perduki Chapter Utara 1", "Perduki Chapter Utara 2"]]]</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../member/config.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, f=$('#f'), pd=$('#pd'), pesan=$('#pesan'), LAIN='Lainnya (tulis sendiri)';
+  var dek=$('#dek'), DAFTAR={};
+  function opsi(sel,v,t){ var o=document.createElement('option'); o.value=v; o.textContent=t; sel.appendChild(o); }
+  JSON.parse($('#data-pd').textContent).forEach(function(g){
+    // "DEKENAT BARAT II" -> "Dekenat Barat II"
+    var n=g[0].replace(/[A-Z]{3,}/g,function(w){ return w.charAt(0)+w.slice(1).toLowerCase(); });
+    DAFTAR[n]=g[1]; opsi(dek,n,n);
+  });
+  // Nama PD mengikuti Dekenat / Komkat / Perduki yang dipilih
+  function isiPD(){
+    pd.innerHTML=''; pd.disabled=!dek.value;
+    opsi(pd,'',dek.value?'— Pilih —':'Pilih Dekenat / Komkat / Perduki dulu');
+    if(dek.value){ DAFTAR[dek.value].forEach(function(n){ opsi(pd,n,n); }); opsi(pd,LAIN,LAIN); }
+    $('#k-pd').classList.remove('salah');
+  }
+  dek.addEventListener('change',isiPD);
+  function nilai(n){ var r=f.querySelector('input[name="'+n+'"]:checked'); return r?r.value:''; }
+  function jalur(){ return [].map.call(f.querySelectorAll('input[name=jalur]:checked'),function(i){return i.value}); }
+  function teks(id){ return $('#'+id).value.trim(); }
+  function lama(){ return ['2024','Sebelum 2024','Belum pernah'].indexOf(nilai('terakhir'))>=0; }
+  function pernah(){ return nilai('terakhir')!=='Belum pernah'; }
+  function atur(){
+    $('#k-pdLain').hidden = pd.value!==LAIN;
+    $('#lanjut1').hidden = !lama();
+    var j=jalur();
+    [].forEach.call(f.querySelectorAll('input[name=jalur]'),function(i){ i.disabled = !i.checked && j.length>=2; });
+    $('#k-jalurLain').hidden = j.indexOf('Lainnya')<0;
+    $('#w5').hidden = !pernah();   // belum pernah mengadakan SHDR: no. 5 boleh kosong
+  }
+  function bersih(e){ var k=e.target.closest('.isi'); if(k) k.classList.remove('salah'); }
+  f.addEventListener('change',function(e){ atur(); bersih(e); });
+  f.addEventListener('input',bersih);
+
+  function periksa(){
+    var salah=[];
+    function tandai(id,ok){ $('#'+id).classList.toggle('salah',!ok); if(!ok) salah.push(id); }
+    function angka(id,a,b){ var v=teks(id), n=Number(v); tandai('k-'+id, /^\d+$/.test(v) && n>=a && n<=b); }
+    tandai('k-dek', !!dek.value);
+    tandai('k-pd', !!pd.value);
+    tandai('k-pdLain', pd.value!==LAIN || teks('pdLain').length>=2);
+    angka('tim',1,500); angka('hadir',0,5000); angka('usiaTim',10,99); angka('usiaUmat',10,99);
+    tandai('k-q1', !!nilai('terakhir'));
+    tandai('k-alasan1', !lama() || teks('alasan1').length>=2);
+    tandai('k-q2', !!nilai('dari_shdr'));
+    tandai('k-q3', jalur().length>0);
+    tandai('k-jalurLain', jalur().indexOf('Lainnya')<0 || teks('jalurLain').length>=2);
+    tandai('k-q4', !!nilai('bertahan'));
+    tandai('k-t5', !pernah() || teks('t5').length>=2);
+    tandai('k-q6', !!nilai('relevan'));
+    tandai('k-alasan6', teks('alasan6').length>=2);
+    tandai('k-t7', teks('t7').length>=2);
+    return salah;
+  }
+  function galat(t){ pesan.className='err'; pesan.textContent=t; window.scrollTo(0,0); }
+  function klien(){
+    var c=window.BPK_SUPABASE||{};
+    if(!window.supabase||!c.SUPABASE_URL||!c.SUPABASE_KEY) return null;
+    return window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY,{auth:{persistSession:false}});
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); pesan.className=''; pesan.textContent='';
+    var salah=periksa();
+    if(salah.length){ var k=$('#'+salah[0]); k.scrollIntoView({behavior:'smooth',block:'center'}); var i=k.querySelector('input,select,textarea'); if(i) i.focus({preventScroll:true}); return; }
+    var j=jalur(), b=nilai('bertahan'), data={
+      dekenat: dek.value,
+      pd: pd.value===LAIN ? teks('pdLain') : pd.value,
+      pd_di_daftar: pd.value!==LAIN,
+      jumlah_tim: Number(teks('tim')),
+      rata_kehadiran: Number(teks('hadir')),
+      usia_tim: Number(teks('usiaTim')),
+      usia_umat: Number(teks('usiaUmat')),
+      terakhir_shdr: nilai('terakhir'),
+      alasan_tidak_mengadakan: lama() ? teks('alasan1') : null,
+      dari_shdr: Number(nilai('dari_shdr')),
+      jalur: j,
+      jalur_lain: j.indexOf('Lainnya')>=0 ? teks('jalurLain') : null,
+      bertahan: /^\d+$/.test(b) ? Number(b) : null,
+      bertahan_ket: /^\d+$/.test(b) ? null : b,
+      pendampingan: teks('t5') || null,
+      relevansi: Number(nilai('relevan')),
+      alasan_relevansi: teks('alasan6'),
+      usulan: teks('t7')
+    };
+    var sb=klien(); if(!sb){ galat('Formulir belum tersambung ke database. Mohon hubungi admin.'); return; }
+    var btn=$('#kirim'); btn.disabled=true; btn.textContent='Mengirim…';
+    function gagal(err){ btn.disabled=false; btn.textContent='Kirim'; galat('Maaf, jawaban belum terkirim. Periksa koneksi internet lalu coba lagi.'); console.error(err); }
+    sb.from('evaluasi_shdr').insert(data).then(function(r){
+      if(r.error && (r.error.code==='42501' || /row-level security/i.test(r.error.message||''))){ btn.disabled=false; btn.textContent='Kirim'; tampilTutup(); return; }
+      if(r.error){ gagal(r.error); return; }
+      btn.disabled=false; btn.textContent='Kirim';
+      f.style.display='none'; $('#selesai').style.display='block'; window.scrollTo(0,0);
+    }, gagal);
+  });
+  function tampilTutup(){ f.style.display='none'; $('#selesai').style.display='none'; $('#tutup').hidden=false; window.scrollTo(0,0); }
+  // Buka/tutup: Supabase > pengaturan > evaluasi_shdr_buka (ya/tidak)
+  (function(){ var sb=klien(); if(sb) sb.rpc('evaluasi_shdr_buka').then(function(r){ if(!r.error && r.data===false) tampilTutup(); }, function(){}); })();
+  $('#lagi').onclick=function(){ f.reset(); isiPD(); atur(); $('#selesai').style.display='none'; f.style.display=''; window.scrollTo(0,0); };
+  isiPD(); atur();
+})();
+</script>
+</body>
+</html>

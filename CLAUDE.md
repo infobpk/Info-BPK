@@ -320,6 +320,9 @@ Hapus butir di bawah ini kalau sudah selesai:
   Persetujuan-2 (formulir lama) https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-2/ (tabel `persetujuan_pewarta2`,
   view `persetujuan_pewarta2_terbaru`). Link root tanpa nomor sudah dihapus. Riwayat SQL: `member/persetujuan.sql`.
   Lihat `CLAUDE.md` di repo itu.
+- **Evaluasi SHDR** (29 Des 2026): ada di repo ini, `evaluasi-shdr/` → https://infobpk.my.id/evaluasi-shdr/ (alamat pilihan pengguna, bukan di repo Persetujuan). Tanpa login, `noindex`,
+  tidak ditautkan dari Beranda/menu. Diisi Koordinator PD: dekenat → nama PD (dropdown berantai, blok `#data-pd`, sama dengan Persetujuan-2; Komunitas & Kategorial tetap terpisah), data PD, 7 pertanyaan.
+  Jawaban di Supabase InfoBPKPKKKAJ tabel `evaluasi_shdr`, view `evaluasi_shdr_terbaru` (terbaru per PD). Buka/tutup: `pengaturan.evaluasi_shdr_buka` (ya/tidak). SQL: `member/evaluasi-shdr.sql`. Jawaban tidak boleh masuk repo.
 - **Pendaftaran & Presensi acara**: repo `infobpk/Pendaftaran-BPK`, Supabase proyek **Pendaftaran BPK**
   (ref `jryqiolpuaaujwrgddjk`, terpisah). Lihat `CLAUDE.md` di repo itu.
 - `member/admin/` punya kartu **Formulir Persetujuan-1** (21 Des 2026: status, jumlah jawaban, tombol Tutup/Buka lewat
