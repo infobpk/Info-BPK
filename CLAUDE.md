@@ -110,7 +110,10 @@ Berlaku di `kalender/index.html` DAN `member/sumber/harian-artifact.html` (lalu 
   `../pewarta/foto/...`. Ganti foto = ganti file itu saja, kedua halaman ikut berubah. Naikkan `?v=` foto di `av()` (Struktur), lalu jalankan `buat_struktur.py`.
 - Yang dipakai adalah foto **terbaru**: foto formulir > folder Drive "Foto Koordinator" (18 Des 2026) > foto pengurus (18 Des 2026) > foto lama pewarta (12 Des 2026).
 - Cocokkan orang lewat nama dan pastikan dengan nomor WA (data RAHASIA), jangan dari wajah. Nama di dua halaman sering beda panjangnya.
-- Orang yang menolak izin publik di Formulir Persetujuan-1 (pertanyaannya mencakup foto) jangan ditambahi foto baru di Pewarta. Jangan tulis namanya di repo.
+- **Pilihan pengguna** (29 Des 2026) mengalahkan aturan di atas: Lilik Krisiawati, Krisnanda, John Purnomo Budihardjo, Rita Wijaya, dan Septy Mellia memakai foto
+  pewarta 12 Des; Ignatius Susanto memakai foto pengurus. Jangan diganti kecuali ada foto baru dari orangnya atau permintaan pengguna.
+- Foto orang yang menjawab Tidak di izin publik (Formulir Persetujuan-1) **tetap ditampilkan** (keputusan pengguna 29 Des 2026); medsos & email mereka tetap disembunyikan.
+  Jangan tulis namanya di repo.
 - Setelah menambah foto untuk nama yang belum punya, isi juga peta `<script id="foto">` di `member/fkpp/index.html`.
 
 ## Data Tim FKPP (`fkpp`)
