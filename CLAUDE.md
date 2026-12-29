@@ -107,7 +107,9 @@ Berlaku di `kalender/index.html` DAN `member/sumber/harian-artifact.html` (lalu 
 ## Foto orang yang sama di Pewarta dan Struktur (29 Des 2026, permintaan pengguna)
 
 - Orang yang ada di dua halaman memakai **satu file**: `pewarta/foto/<slug>.jpg`; `const F` di `member/sumber/struktur-artifact.html` menunjuk ke
-  `../pewarta/foto/...`. Ganti foto = ganti file itu saja, kedua halaman ikut berubah. Naikkan `?v=` foto di `av()` (Struktur), lalu jalankan `buat_struktur.py`.
+  `../pewarta/foto/...`. Ganti foto = ganti file itu saja, kedua halaman ikut berubah. **Setiap ada foto yang diganti, naikkan `?v=` foto**
+  (sekarang `202612290745`; cari `?v=2026` di dekat `esc(p.ph)`, `esc(w.ph)`, `FOTO[`, dan `av()`) di `pewarta/index.html`, `member/fkpp/index.html`,
+  `member/sumber/fkpp-artifact.html`, dan `member/sumber/struktur-artifact.html`, lalu jalankan `buat_struktur.py` dan `buat_halaman_member.py`. Kalau tidak, browser tetap menampilkan foto lama.
 - Yang dipakai adalah foto **terbaru**: foto formulir > folder Drive "Foto Koordinator" (18 Des 2026) > foto pengurus (18 Des 2026) > foto lama pewarta (12 Des 2026).
 - Cocokkan orang lewat nama dan pastikan dengan nomor WA (data RAHASIA), jangan dari wajah. Nama di dua halaman sering beda panjangnya.
 - **Pilihan pengguna** (29 Des 2026) mengalahkan aturan di atas: Lilik Krisiawati, Krisnanda, John Purnomo Budihardjo, Rita Wijaya, dan Septy Mellia memakai foto
