@@ -117,8 +117,6 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 .top{border-bottom:1px solid var(--line)}
 .side .filters{flex-direction:column;align-items:stretch;padding:16px;border-bottom:0}
 .side .filters input,.side .filters select,.side .filters .msel{flex:none;width:100%}
-.side .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.side .chip{padding:6px 10px;font-size:13px}.side .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.side .chip i{flex:none}
 }
 </style>
 <div class="wrap">
@@ -141,13 +139,9 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 .msl{max-height:min(50vh,320px);overflow:auto;overscroll-behavior:contain;padding-top:4px}
 .msl label{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:8px;cursor:pointer;font-size:15px}.msl label:hover{background:var(--soft)}
 .filters .msl input,.side .filters .msl input{width:18px;height:18px;min-height:0;padding:0;border:0;flex:none;accent-color:var(--red);margin:0}.msl span{flex:1;min-width:0}.msl small{margin-left:auto;color:var(--mute);font-size:12px}
+.msl i{width:10px;height:10px;border-radius:50%;flex:none}
 .filters input{flex:1 1 220px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px}
-.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
-.chips.aktif .chip[aria-pressed=false]{opacity:.45}
-@media(max-width:600px){.filters{gap:8px}.filters input{flex:1 1 100%}.filters select{flex:1 1 0;width:0;padding:0 8px}.filters .msel{flex:1 1 0;min-width:0}.msb{padding:0 6px 0 8px}.msp{width:min(320px,92vw)}.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.chip{padding:6px 8px;font-size:13px;gap:5px;justify-content:center}.chip i{flex:none;width:8px;height:8px}.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip .x{display:none}}
+@media(max-width:600px){.filters{gap:8px}.filters input{flex:1 1 100%}.filters select{flex:1 1 0;width:0;padding:0 8px}.filters .msel{flex:1 1 0;min-width:0}.filters #bidangW{flex:1 1 100%}.msb{padding:0 6px 0 8px}.msp{width:min(320px,92vw)}}
 .filters button:focus-visible,.filters input:focus-visible,.filters select:focus-visible,.months:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 </style>
 <style>
@@ -176,7 +170,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 </style>
 
 <section class="filters" id="filtersec" aria-label="Saring kegiatan"><h2 class="sl">Saring kegiatan</h2>
-<div class="chips" id="chips" role="group" aria-label="Bidang"></div>
+<div class="msel" id="bidangW"><button type="button" id="bidang" class="msb" aria-haspopup="true" aria-expanded="false" aria-controls="bidangP"><span id="bidangT">Semua bidang</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="msp" id="bidangP" hidden role="group" aria-label="Pilih bidang (boleh lebih dari satu)"><div class="msh"><span>Pilih satu atau lebih</span><button type="button" id="bidangX">Kosongkan</button></div><div class="msl" id="bidangL"></div></div></div>
 
 <div class="msel" id="seksiW"><button type="button" id="seksi" class="msb" aria-haspopup="true" aria-expanded="false" aria-controls="seksiP"><span id="seksiT">Semua seksi</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="msp" id="seksiP" hidden role="group" aria-label="Pilih seksi (boleh lebih dari satu)"><div class="msh"><span>Pilih satu atau lebih</span><button type="button" id="seksiX">Kosongkan</button></div><div class="msl" id="seksiL"></div></div></div>
 <select id="tempat" aria-label="Tempat"><option value="">Semua tempat</option></select>
@@ -559,13 +553,20 @@ function isiSeksi(){
   $('seksiL').innerHTML=ss.map(x=>`<label><input type="checkbox" value="${esc(x)}"${SEK.has(x)?' checked':''}><span>${esc(x)}</span><small>${n[x]||0}</small></label>`).join('')||'<p style="padding:8px;color:var(--mute);margin:0">Tidak ada seksi.</p>';
   seksiLabel();
 }
+/* Pilihan bidang: dropdown, boleh lebih dari satu (29 Des 2026) */
+function bidangLabel(){const a=[...sel].map(nmBid);$('bidangT').textContent=!a.length?'Semua bidang':a.length===1?a[0]:`${a.length} bidang`;$('bidang').classList.toggle('on',a.length>0);$('bidang').title=a.length?'Bidang: '+a.join(', '):'';$('bidangX').hidden=!a.length}
+const nmBid=b=>b==='SEKRETARIAT BPK'?'Sekretariat BPK':b==='YCCR'?b:b.charAt(0)+b.slice(1).toLowerCase();
+function isiBidang(bid){
+  $('bidangL').innerHTML=bid.map(b=>`<label><input type="checkbox" value="${esc(b)}"${sel.has(b)?' checked':''}><i style="background:${warna(b)}"></i><span>${esc(nmBid(b))}</span><small>${DATA.filter(e=>bids(e).includes(b)).length}</small></label>`).join('');
+  bidangLabel();
+}
 function bangunFilter(){
   isiBulan();
   const uniq=k=>[...new Set(DATA.map(e=>e[k]).filter(Boolean))].sort();
   isiSeksi();
   $('tempat').innerHTML+=uniq('tempat').map(s=>`<option>${esc(s)}</option>`).join('');
   const bid=[...new Set(DATA.flatMap(e=>e.bidang?bids(e):[]))].sort().sort((a,b)=>(b==='SEKRETARIAT BPK')-(a==='SEKRETARIAT BPK'));
-  $('chips').innerHTML=bid.map(b=>`<button class="chip" aria-pressed="false" data-b="${esc(b)}"><i style="background:${warna(b)}"></i><span>${label(b)}</span></button>`).join('');
+  isiBidang(bid);
   $('legend').innerHTML=bid.map(b=>`<span class="lb"><i style="background:${warna(b)}"></i>${label(b)}</span>`).join('')+'<span><i style="background:var(--red);border-radius:2px"></i>Libur nasional</span><span><i style="background:#f4a417;border-radius:2px"></i>Cuti bersama</span>';
 }
 $('months').addEventListener('change',()=>{const k=+$('months').value;if(tb)TBB=k;else{bulan=k;pilih=null}render();atas()});
@@ -605,7 +606,13 @@ el.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[
 el.addEventListener('touchcancel',selesai,{passive:true})})();
 $('nextM').addEventListener('click',()=>geser(1));
 $('cal').addEventListener('click',e=>{const b=e.target.closest('button.d');if(!b)return;pilih=pilih===b.dataset.d?null:b.dataset.d;render()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));$('chips').classList.toggle('aktif',sel.size>0);isiSeksi();render()});
+{const B=$('bidang'),P=$('bidangP');
+ const buka=on=>{P.hidden=!on;B.setAttribute('aria-expanded',on)};
+ B.addEventListener('click',()=>buka(P.hidden));
+ $('bidangL').addEventListener('change',e=>{const c=e.target;if(c.type!=='checkbox')return;c.checked?sel.add(c.value):sel.delete(c.value);bidangLabel();isiSeksi();render()});
+ $('bidangX').addEventListener('click',()=>{sel.clear();$('bidangL').querySelectorAll('input').forEach(c=>c.checked=false);bidangLabel();isiSeksi();render()});
+ document.addEventListener('click',e=>{if(!P.hidden&&!e.target.closest('#bidangW'))buka(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.hidden){buka(false);B.focus()}});}
 ['q','tempat'].forEach(id=>$(id).addEventListener('input',render));
 {const B=$('seksi'),P=$('seksiP');
  const buka=on=>{P.hidden=!on;B.setAttribute('aria-expanded',on)};
@@ -614,7 +621,7 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  $('seksiX').addEventListener('click',()=>{SEK.clear();$('seksiL').querySelectorAll('input').forEach(c=>c.checked=false);seksiLabel();render()});
  document.addEventListener('click',e=>{if(!P.hidden&&!e.target.closest('#seksiW'))buka(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.hidden){buka(false);B.focus()}});}
-document.addEventListener('click',e=>{if(e.target.id==='semua'){pilih=null;render()}if(e.target.id==='hapus'){sel.clear();WJ=false;KS=false;$('wajib').setAttribute('aria-pressed','false');$('chips').classList.remove('aktif');isiSeksi();$('q').value='';SEK.clear();isiSeksi();$('tempat').value='';[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed','false'));render()}});
+document.addEventListener('click',e=>{if(e.target.id==='semua'){pilih=null;render()}if(e.target.id==='hapus'){sel.clear();WJ=false;KS=false;$('wajib').setAttribute('aria-pressed','false');isiSeksi();$('q').value='';SEK.clear();isiSeksi();$('tempat').value='';$('bidangL').querySelectorAll('input').forEach(c=>c.checked=false);bidangLabel();render()}});
 WH.pasangTombol($('wajib'));$('wajib').hidden=!WH.bolehTombol();
 $('wajib').addEventListener('click',function(){WJ=!WJ;this.setAttribute('aria-pressed',WJ);render()});
 fetch('kegiatan.json').then(r=>r.json()).then(d=>{

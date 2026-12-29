@@ -235,6 +235,11 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - Tombol 12 bulan di samping/atas kalender diganti dropdown `<select id="months">` di sebelah pilihan tahun (permintaan pengguna): "Semua bulan (n)" = -1,
   lalu "Januari (n)" dst. Juga menyaring Tabel (`TBB`) dan Rangkuman (`RKB`). Sama di `kalender/index.html` dan Versi Harian (`member/sumber/harian-artifact.html`).
 
+## Pilihan bidang (29 Des 2026)
+
+- Tombol-tombol bidang diganti satu dropdown `#bidang` (permintaan pengguna, supaya tidak ramai): boleh pilih lebih dari satu, dengan titik warna dan jumlah kegiatan
+  (`isiBidang()`, `bidangLabel()`, pilihan disimpan di `sel`). Sama di `kalender/index.html` dan Versi Harian (`member/sumber/harian-artifact.html`). Di HP dropdown ini sebaris penuh, di atas Seksi dan Tempat.
+
 ## Laporan PDPKK (26 Des 2026)
 
 - **Formulir** `laporan/` (login koordinator) dan **halaman ADM laporan** `member/laporan/` (lihat, unduh Excel, ID koordinator, tunjuk ADM).
