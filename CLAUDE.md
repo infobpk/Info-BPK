@@ -3,7 +3,7 @@
 Baca file ini dan **`PANDUAN.md`** sebelum mengubah apa pun. Balas pengguna dalam **Bahasa Indonesia**, langkah jelas dan
 bertahap (pengguna memakai Mac, GitHub Desktop, Finder).
 
-Kondisi per **20 Des 2026** (kalender, pewarta, Koordinator, Tim FKPP & Struktur terakhir diperbarui 28 Des 2026, 15.11 WIB untuk pewarta, Koordinator & Tim FKPP; 25 Des 2026, 16.34 untuk kalender & Struktur).
+Kondisi per **29 Des 2026**: kalender, Versi Harian, pewarta, Koordinator & Tim FKPP terakhir diperbarui 29 Des 2026, 07.03 WIB; data Struktur 25 Des 2026, 16.34 WIB.
 
 ## Aturan utama
 
@@ -88,6 +88,30 @@ GitHub Pages kadang menerbitkan commit **sebelumnya**, padahal push berhasil (te
   Di grafik Admin ada grup pilihan "Halaman khusus". Kalau `kunjungan.js` berubah, naikkan juga `?v=` di `hitungKunjungan()`.
 - Halaman Admin (`member/admin/`): kartu **Pengunjung situs**, khusus akun admin (dihapus untuk non-admin): kotak Hari ini /
   7 hari / Bulan ini / Total, pilihan halaman, grafik batang per hari (30 hari) atau per bulan (12 bulan), tooltip, tabel angka.
+
+## Tampilan Kalender & Versi Harian (29 Des 2026, keputusan pengguna)
+
+Berlaku di `kalender/index.html` DAN `member/sumber/harian-artifact.html` (lalu bangun ulang Versi Harian).
+
+- **Tabel di laptop hanya satu gulir**, mulai tepat di bawah baris tombol Unduh: yang bergulir `.tbg` (keterangan + tabel), `.isi` dikunci, judul kolom
+  menempel. Lebar >= 821 px (umum) / >= 900 px (Harian) dan tinggi >= 480 px. `atas()` juga mengembalikan `.tbg` ke atas.
+- Tombol di kepala halaman bertuliskan **Lihat Tabel / Lihat Kalender** di kedua versi. Link "Kembali ke kalender" di Tabel disembunyikan (`#tbBack`), di laptop dan HP;
+  di Rangkuman dan Perlu dicek tetap ada.
+- **Warna tombol**: Kalender umum = hitam saat tidak aktif, emas saat aktif (satu tombol). Versi Harian = biru garis putih saat tidak aktif, **putih = sedang dibuka**;
+  Perlu dicek merah, putih saat dibuka. Sempat dibalik lalu dikembalikan; jangan dibalik lagi.
+- HP: Unduh Excel & Unduh PDF sebaris (`.tbakt` grid 2 kolom).
+- **Huruf semua kotak isian/pilihan minimal 16 px di HP**, termasuk kotak login `nav.js`. Di bawah itu Safari dan Chrome di iPhone memperbesar halaman saat disentuh,
+  lalu halaman tertinggal bergeser.
+- Teks bidang/seksi yang panjang harus boleh turun baris di HP (jangan `nowrap`). Uji lebar 320-440 px dengan huruf asli Plus Jakarta Sans.
+
+## Foto orang yang sama di Pewarta dan Struktur (29 Des 2026, permintaan pengguna)
+
+- Orang yang ada di dua halaman memakai **satu file**: `pewarta/foto/<slug>.jpg`; `const F` di `member/sumber/struktur-artifact.html` menunjuk ke
+  `../pewarta/foto/...`. Ganti foto = ganti file itu saja, kedua halaman ikut berubah. Naikkan `?v=` foto di `av()` (Struktur), lalu jalankan `buat_struktur.py`.
+- Yang dipakai adalah foto **terbaru**: foto formulir > folder Drive "Foto Koordinator" (18 Des 2026) > foto pengurus (18 Des 2026) > foto lama pewarta (12 Des 2026).
+- Cocokkan orang lewat nama dan pastikan dengan nomor WA (data RAHASIA), jangan dari wajah. Nama di dua halaman sering beda panjangnya.
+- Orang yang menolak izin publik di Formulir Persetujuan-1 (pertanyaannya mencakup foto) jangan ditambahi foto baru di Pewarta. Jangan tulis namanya di repo.
+- Setelah menambah foto untuk nama yang belum punya, isi juga peta `<script id="foto">` di `member/fkpp/index.html`.
 
 ## Data Tim FKPP (`fkpp`)
 
