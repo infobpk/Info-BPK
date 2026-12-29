@@ -312,6 +312,12 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 
   // --- Formulir Persetujuan-1 & -2 (buka/tutup) ---
   // Persetujuan-2 (formulir lama) memakai fungsi bernama lama; Persetujuan-1 memakai fungsi bernomor 1.
+  // Orang dihitung per nama; selisihnya dengan jumlah kiriman = kiriman ulang dari nama yang sama.
+  function teksJumlah(d) {
+    var ulang = d.jawaban - d.orang;
+    return d.orang + ' orang sudah mengisi' + (ulang > 0 ? ' (' + d.jawaban + ' kiriman, termasuk ' + ulang + ' kiriman ulang)' : '') +
+      (d.terakhir ? ', terakhir ' + waktu(d.terakhir) : '') + '.';
+  }
   function kartuPersetujuan(sfx, nama, fBuka, fAtur, fJumlah, fHasil, kolom) {
     var buka = null;
     async function cek() {
@@ -321,7 +327,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       $('now-' + sfx).innerHTML = buka ? 'Status: <b style="color:var(--ok)">TERBUKA</b>, menerima jawaban.' : 'Status: <b style="color:var(--red)">DITUTUP</b>, tidak menerima jawaban.';
       var b = $('b-' + sfx); b.disabled = false; b.textContent = buka ? 'Tutup formulir' : 'Buka formulir';
       var j = await sb.rpc(fJumlah);
-      if (!j.error && j.data) $('jml-' + sfx).textContent = 'Jawaban masuk: ' + j.data.jawaban + ' (dari ' + j.data.orang + ' nama)' + (j.data.terakhir ? ', terakhir ' + waktu(j.data.terakhir) : '') + '.';
+      if (!j.error && j.data) $('jml-' + sfx).textContent = teksJumlah(j.data);
     }
     $('b-' + sfx).addEventListener('click', async function () {
       if (buka === null) return;
