@@ -230,6 +230,9 @@ label:has(> .f-on){color:var(--ink);font-weight:700}
 .tabs a .fn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:8px;border-radius:999px;background:var(--fon-bg);color:var(--fon-ink);font-size:12px;font-weight:800;line-height:1;flex:none}
 .tabs a[aria-current=page] .fn{background:#fff;color:#1d5fd6}
 .pub .tabs a[aria-current=page] .fn{color:#241b00}
+/* HP: teks tombol pendek; Data PD/Komkat/Perduki sejajar Hubungi Kami */
+@media(max-width:600px){.tabs a .lpt{display:none}.tabs a{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:10px 6px;font-size:14px}.tabs a .fn{margin-left:5px;min-width:20px;height:20px;padding:0 5px}}
+@media(max-width:350px){.tabs{gap:6px}.tabs a{padding:10px 4px;font-size:12.5px}}
 .fv{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--mute);text-underline-offset:3px}
 .fv:hover,.fv:focus-visible{color:var(--blue);text-decoration-color:var(--blue)}
 .nmw{display:flex;align-items:center;gap:10px}
@@ -283,7 +286,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 <div class="wrap">
   <header class="hdr"><div class="logos"><img src="../../pewarta/logo/fkpm.png" alt="Logo FKPM BPK PKK KAJ"><img src="../../pewarta/logo/fkpp.png" alt="Logo FKPP BPK PKK KAJ"></div><h1>Data Pewarta &amp; Pengajar <span class="lengkap">(Versi Koordinator)</span></h1></header>
   <div class="stamp" id="stamp"></div>
-  <aside class="side" id="side"><label class="gsrch"><span class="gsl">Cari</span><input id="gq" type="search" placeholder="Nama, perutusan, dekenat, paroki…" autocomplete="off"></label><nav class="tabs" aria-label="Tampilan"><a href="#pewarta" id="t-pw">Daftar pewarta &amp; pengajar</a><a href="#profil-pewarta" id="t-pwp">Profil pewarta &amp; pengajar</a><a href="#kompetensi" id="t-komp">Kompetensi pengajar</a><hr class="tsep" aria-hidden="true"><a href="#koordinator" id="t-kd">Data PD/Komkat/Perduki</a><a href="#hubungi" id="t-hub">Hubungi Kami</a></nav><div id="sidef"></div></aside>
+  <aside class="side" id="side"><label class="gsrch"><span class="gsl">Cari</span><input id="gq" type="search" placeholder="Nama, perutusan, dekenat, paroki…" autocomplete="off"></label><nav class="tabs" aria-label="Tampilan"><a href="#pewarta" id="t-pw"><span>Daftar<span class="lpt"> pewarta &amp; pengajar</span></span></a><a href="#profil-pewarta" id="t-pwp"><span>Profil<span class="lpt"> pewarta &amp; pengajar</span></span></a><a href="#kompetensi" id="t-komp">Kompetensi pengajar</a><hr class="tsep" aria-hidden="true"><a href="#koordinator" id="t-kd">Data PD/Komkat/Perduki</a><a href="#hubungi" id="t-hub">Hubungi Kami</a></nav><div id="sidef"></div></aside>
 
   <section id="v-profil">
   <div class="picker">
