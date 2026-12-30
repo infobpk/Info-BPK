@@ -3,7 +3,7 @@
 Baca file ini dan **`PANDUAN.md`** sebelum mengubah apa pun. Balas pengguna dalam **Bahasa Indonesia**, langkah jelas dan
 bertahap (pengguna memakai Mac, GitHub Desktop, Finder).
 
-Kondisi per **29 Des 2026**: kalender, Versi Harian, pewarta, Koordinator & Tim FKPP terakhir diperbarui 29 Des 2026, 07.03 WIB; data Struktur 25 Des 2026, 16.34 WIB.
+Kondisi per **30 Des 2026**: pewarta, Koordinator & Tim FKPP terakhir diperbarui 30 Des 2026, 13.50 WIB; kalender & Versi Harian 29 Des 2026, 07.03 WIB; data Struktur 25 Des 2026, 16.34 WIB.
 
 ## Aturan utama
 
