@@ -140,13 +140,13 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       <div class="tb"><button class="go" id="b-p1" type="button" disabled>…</button><button class="go dua" id="h-p1btn" type="button">Lihat hasil</button></div>
       <div class="msg" id="m-p1" role="status"></div>
     </section>
-    <section class="card" aria-labelledby="h-p">
-      <h2 id="h-p">Formulir Persetujuan-2 (Data Pewarta &amp; Pengajar)</h2>
-      <p class="now" id="now-p">Memeriksa status formulir…</p>
-      <p class="now" id="jml-p" style="margin-top:-8px"></p>
-      <p class="now" style="margin:0"><a href="https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-2/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
-      <div class="tb"><button class="go" id="b-p" type="button" disabled>…</button><button class="go dua" id="h-pbtn" type="button">Lihat hasil</button></div>
-      <div class="msg" id="m-p" role="status"></div>
+    <section class="card" aria-labelledby="h-es">
+      <h2 id="h-es">Formulir Evaluasi SHDR</h2>
+      <p class="now" id="now-es">Memeriksa status formulir…</p>
+      <p class="now" id="jml-es" style="margin-top:-8px"></p>
+      <p class="now" style="margin:0"><a href="../../evaluasi-shdr/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
+      <div class="tb"><button class="go" id="b-es" type="button" disabled>…</button><button class="go dua" id="h-esbtn" type="button">Lihat hasil</button></div>
+      <div class="msg" id="m-es" role="status"></div>
     </section>
     <section class="card" aria-labelledby="h-d">
       <h2 id="h-d">Formulir Pendaftaran Acara</h2>
@@ -310,15 +310,15 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     });
   }
 
-  // --- Formulir Persetujuan-1 & -2 (buka/tutup) ---
-  // Persetujuan-2 (formulir lama) memakai fungsi bernama lama; Persetujuan-1 memakai fungsi bernomor 1.
+  // --- Formulir Persetujuan-1 & Evaluasi SHDR (buka/tutup, hasil) ---
+  // Persetujuan-2 ditutup dan kartunya diganti Evaluasi SHDR (31 Des 2026).
   // Orang dihitung per nama; selisihnya dengan jumlah kiriman = kiriman ulang dari nama yang sama.
-  function teksJumlah(d) {
+  function teksJumlah(d, satuan) {
     var ulang = d.jawaban - d.orang;
-    return d.orang + ' orang sudah mengisi' + (ulang > 0 ? ' (' + d.jawaban + ' kiriman, termasuk ' + ulang + ' kiriman ulang)' : '') +
+    return d.orang + ' ' + (satuan || 'orang') + ' sudah mengisi' + (ulang > 0 ? ' (' + d.jawaban + ' kiriman, termasuk ' + ulang + ' kiriman ulang)' : '') +
       (d.terakhir ? ', terakhir ' + waktu(d.terakhir) : '') + '.';
   }
-  function kartuPersetujuan(sfx, nama, fBuka, fAtur, fJumlah, fHasil, kolom) {
+  function kartuPersetujuan(sfx, nama, fBuka, fAtur, fJumlah, fHasil, kolom, satuan) {
     var buka = null;
     async function cek() {
       var r = await sb.rpc(fBuka);
@@ -327,7 +327,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       $('now-' + sfx).innerHTML = buka ? 'Status: <b style="color:var(--ok)">TERBUKA</b>, menerima jawaban.' : 'Status: <b style="color:var(--red)">DITUTUP</b>, tidak menerima jawaban.';
       var b = $('b-' + sfx); b.disabled = false; b.textContent = buka ? 'Tutup formulir' : 'Buka formulir';
       var j = await sb.rpc(fJumlah);
-      if (!j.error && j.data) $('jml-' + sfx).textContent = teksJumlah(j.data);
+      if (!j.error && j.data) $('jml-' + sfx).textContent = teksJumlah(j.data, satuan);
     }
     $('b-' + sfx).addEventListener('click', async function () {
       if (buka === null) return;
@@ -339,7 +339,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       msg('m-' + sfx, mau ? 'Formulir sudah DIBUKA.' : 'Formulir sudah DITUTUP.', 'ok');
       await cek();
     });
-    $('h-' + sfx + 'btn').addEventListener('click', function () { lihatHasil(nama, fHasil, kolom, this); });
+    $('h-' + sfx + 'btn').addEventListener('click', function () { lihatHasil(nama, fHasil, kolom, this, satuan); });
     return cek;
   }
   // Kolom tabel hasil: [judul, nama kolom, fungsi tampilan (opsional)]
@@ -349,27 +349,32 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   var KOL1 = [['Dikirim', 'dikirim', waktu], ['Perutusan', 'pd'], ['Nama', 'nama'], ['Foto', 'foto', function (v) { return v ? 'ada' : ''; }], ['Nama di daftar', 'nama_di_daftar', yaTidak],
     ['Izin publik', 'izin_publik', yaTidak], ['Media sosial', 'sosmed', daftar], ['Email', 'email'],
     ['Izin koordinator', 'izin_koordinator', yaTidak], ['No HP (WA)', 'whatsapp'], ['Tanggal lahir', 'tanggal_lahir', tgl], ['Usia', 'usia'], ['Catatan', 'catatan']];
-  var KOL2 = [['Dikirim', 'dikirim', waktu], ['Perutusan', 'pd'], ['Nama', 'nama'], ['Foto', 'foto', function (v) { return v ? 'ada' : ''; }],
-    ['Izin publik', 'izin_publik', yaTidak], ['Media sosial', 'sosmed', daftar], ['Email', 'email'],
-    ['Izin koordinator', 'izin_koordinator', yaTidak], ['No HP (WA)', 'whatsapp'], ['Tanggal lahir', 'tanggal_lahir', tgl], ['Usia', 'usia'],
-    ['Ada perubahan', 'ada_perubahan', yaTidak], ['Perubahan', 'perubahan']];
+  // Evaluasi SHDR; tanda ke-4 = kolom teks panjang (dibuat lebar)
+  var KOLES = [['Dikirim', 'dikirim', waktu], ['Dekenat / kelompok', 'dekenat'], ['PD', 'pd'], ['Jumlah tim', 'jumlah_tim'], ['Rata-rata kehadiran', 'rata_kehadiran'],
+    ['Usia tim', 'usia_tim'], ['Usia umat', 'usia_umat'], ['1. SHDR terakhir', 'terakhir_shdr'], ['1. Alasan tidak mengadakan', 'alasan_tidak_mengadakan', null, 1],
+    ['2. Tim dari SHDR (per 10)', 'dari_shdr'], ['3. Jalur umat baru', 'jalur', daftar, 1], ['3. Jalur lainnya', 'jalur_lain'],
+    ['4. Masih aktif (per 10)', 'bertahan'], ['4. Keterangan', 'bertahan_ket'], ['5. Pendampingan', 'pendampingan', null, 1],
+    ['6. Bentuk SHDR', 'bentuk_shdr'], ['7. SHDR weekend', 'hasil_weekend'], ['8. Kelebihan & kendala weekend', 'catatan_weekend', null, 1],
+    ['9. Relevansi (1-5)', 'relevansi'], ['9. Alasan', 'alasan_relevansi', null, 1], ['10. Usulan', 'usulan', null, 1]];
   var HASIL = { nama: '', kolom: [], baris: [] };
   function selHasil(k, x) { var v = x[k[1]]; return k[2] ? k[2](v) : (v === null || v === undefined ? '' : String(v)); }
   function gambarHasil() {
     var q = $('hasil-c').value.trim().toLowerCase();
     var rows = HASIL.baris.filter(function (x) { return !q || HASIL.kolom.some(function (k) { return selHasil(k, x).toLowerCase().indexOf(q) >= 0; }); });
-    $('hasil-n').textContent = HASIL.baris.length + ' nama (jawaban terakhir tiap nama)' + (q ? ', ' + rows.length + ' cocok dengan pencarian' : '') + '.';
+    $('hasil-n').textContent = HASIL.baris.length + ' ' + (HASIL.satuan || 'nama') + ' (jawaban terakhir tiap ' + (HASIL.satuan || 'nama') + ')' + (q ? ', ' + rows.length + ' cocok dengan pencarian' : '') + '.';
     $('hasil-t').innerHTML = '<thead><tr><th>No</th>' + HASIL.kolom.map(function (k) { return '<th>' + esc(k[0]) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       (rows.length ? rows.map(function (x, i) {
-        return '<tr><td>' + (i + 1) + '</td>' + HASIL.kolom.map(function (k) { return '<td' + (k[1] === 'perubahan' || k[1] === 'sosmed' ? ' class="w"' : '') + '>' + (k[1] === 'foto' && x.foto ? '<button type="button" class="lf" data-foto="' + esc(x.foto) + '" data-nama="' + esc(x.nama) + '">Lihat foto</button>' : esc(selHasil(k, x))) + '</td>'; }).join('') + '</tr>';
+        return '<tr><td>' + (i + 1) + '</td>' + HASIL.kolom.map(function (k) { return '<td' + (k[1] === 'perubahan' || k[1] === 'sosmed' || k[3] ? ' class="w"' : '') + '>' + (k[1] === 'foto' && x.foto ? '<button type="button" class="lf" data-foto="' + esc(x.foto) + '" data-nama="' + esc(x.nama) + '">Lihat foto</button>' : esc(selHasil(k, x))) + '</td>'; }).join('') + '</tr>';
       }).join('') : '<tr><td colspan="' + (HASIL.kolom.length + 1) + '" class="n">Belum ada jawaban.</td></tr>') + '</tbody>';
   }
-  async function lihatHasil(nama, fHasil, kolom, tombol) {
+  async function lihatHasil(nama, fHasil, kolom, tombol, satuan) {
     tombol.disabled = true; var t0 = tombol.textContent; tombol.textContent = 'Memuat…';
     var r = await sb.rpc(fHasil);
     tombol.disabled = false; tombol.textContent = t0;
     if (r.error) { alert('Hasil belum bisa dibuka: ' + r.error.message); return; }
-    HASIL = { nama: nama, kolom: kolom, baris: r.data || [] }; msg('hasil-dm', '');
+    HASIL = { nama: nama, kolom: kolom, baris: r.data || [], satuan: satuan || 'nama' }; msg('hasil-dm', '');
+    $('hasil-d').hidden = !URL_DRIVE || !!satuan;   // foto hanya ada di Persetujuan-1
+    $('hasil-c').placeholder = satuan ? 'Cari dekenat, PD, jawaban…' : 'Cari nama, PD, email, nomor…';
     $('hasil-j').textContent = 'Hasil ' + nama;
     $('hasil-c').value = '';
     gambarHasil();
@@ -435,7 +440,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   function selExcel(k, x) {
     var v = x[k[1]];
     if (v === null || v === undefined || v === '') return '';
-    if (k[1] === 'usia') return Number(v);
+    if (k[1] === 'usia' || typeof v === 'number') return Number(v);
     if (k[1] === 'dikirim') {
       var d = new Date(new Date(v).toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
       var p = function (n) { return String(n).padStart(2, '0'); };
@@ -465,7 +470,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   });
 
   var statusPersetujuan1 = kartuPersetujuan('p1', 'Formulir Persetujuan-1', 'persetujuan1_buka', 'atur_persetujuan1', 'jumlah_persetujuan1', 'hasil_persetujuan1', KOL1);
-  var statusPersetujuan = kartuPersetujuan('p', 'Formulir Persetujuan-2', 'persetujuan_buka', 'atur_persetujuan', 'jumlah_persetujuan', 'hasil_persetujuan2', KOL2);
+  var statusEvaluasiShdr = kartuPersetujuan('es', 'Formulir Evaluasi SHDR', 'evaluasi_shdr_buka', 'atur_evaluasi_shdr', 'jumlah_evaluasi_shdr', 'hasil_evaluasi_shdr', KOLES, 'PD');
 
   // --- Formulir Pendaftaran (status saja; buka/tutup di halaman Presensi) ---
   async function statusPendaftaran() {
@@ -756,7 +761,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
         $('h-k').closest('section').remove();
         $('h-f').closest('section').remove();
         $('h-p1').closest('section').remove();
-        $('h-p').closest('section').remove();
+        $('h-es').closest('section').remove();
         $('h-d').closest('section').remove();
         $('h-l').closest('section').remove();
         $('h-v').closest('section').remove();
@@ -768,7 +773,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       }
       await status();
       statusPersetujuan1();
-      statusPersetujuan();
+      statusEvaluasiShdr();
       statusPendaftaran();
       kunjungan();
       var r = await sb.from('member').select('*').order('email');

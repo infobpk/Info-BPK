@@ -63,3 +63,48 @@ grant insert (bentuk_shdr, hasil_weekend, catatan_weekend) on public.evaluasi_sh
 create or replace view public.evaluasi_shdr_terbaru with (security_invoker = true) as
 select distinct on (lower(btrim(pd))) * from public.evaluasi_shdr order by lower(btrim(pd)), dikirim desc;
 revoke all on public.evaluasi_shdr_terbaru from anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 31 Des 2026: kartu Evaluasi SHDR di halaman ADM (status, buka/tutup, lihat hasil). Khusus admin. Aman diulang.
+create or replace function public.atur_evaluasi_shdr(p_buka boolean)
+returns boolean language plpgsql security definer set search_path = ''
+as $$
+begin
+  if not exists (select 1 from public.member m where m.user_id = auth.uid() and m.admin) then
+    raise exception 'Hanya admin yang boleh membuka/menutup formulir' using errcode = '42501';
+  end if;
+  insert into public.pengaturan (kunci, nilai, keterangan)
+  values ('evaluasi_shdr_buka', case when p_buka then 'ya' else 'tidak' end,
+          'Formulir Evaluasi SHDR: ya = menerima isian; tidak = ditutup')
+  on conflict (kunci) do update set nilai = excluded.nilai;
+  return p_buka;
+end
+$$;
+
+create or replace function public.jumlah_evaluasi_shdr()
+returns json language plpgsql stable security definer set search_path = ''
+as $$
+begin
+  if not exists (select 1 from public.member m where m.user_id = auth.uid() and m.admin) then
+    raise exception 'Hanya admin' using errcode = '42501';
+  end if;
+  return json_build_object(
+    'jawaban', (select count(*) from public.evaluasi_shdr),
+    'orang',   (select count(*) from public.evaluasi_shdr_terbaru),
+    'terakhir',(select max(dikirim) from public.evaluasi_shdr));
+end
+$$;
+
+create or replace function public.hasil_evaluasi_shdr()
+returns json language plpgsql stable security definer set search_path = ''
+as $$
+begin
+  if not exists (select 1 from public.member m where m.user_id = auth.uid() and m.admin) then
+    raise exception 'Hanya admin' using errcode = '42501';
+  end if;
+  return coalesce((select json_agg(t order by t.dikirim desc) from public.evaluasi_shdr_terbaru t), '[]'::json);
+end
+$$;
+
+revoke all on function public.atur_evaluasi_shdr(boolean), public.jumlah_evaluasi_shdr(), public.hasil_evaluasi_shdr() from public, anon;
+grant execute on function public.atur_evaluasi_shdr(boolean), public.jumlah_evaluasi_shdr(), public.hasil_evaluasi_shdr() to authenticated;
