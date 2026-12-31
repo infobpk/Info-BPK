@@ -54,7 +54,10 @@ GitHub Pages kadang menerbitkan commit **sebelumnya**, padahal push berhasil (te
 - **Tombol Masuk (31 Des 2026, permintaan pengguna)** menggantikan kotak ID yang dijelaskan di bawah: `pasangLogin()` membuat tombol `.sn-login` di ujung kanan menu dan panel `#sn-panel` (ID, kata sandi, tampilkan kata sandi). Alur masuknya tetap sama.
 - **Kontak admin** (lupa kata sandi) = daftar Hubungi Kami di `pewarta/#hubungi` (keputusan pengguna); ditautkan dari panel Masuk dan layar login member.
 - **Tim FKPP: foto di Data PD** (koordinator PD, koordinator dekenat, FKPPD/FKPMD) memakai foto halaman Struktur: jalankan `python3 member/foto_fkpp.py` setiap foto di Struktur bertambah.
-- Kegiatan PDPKK, Data PD, dan jadwal di Struktur SENGAJA tetap di tiga tempat (keputusan pengguna 31 Des 2026).
+- Kegiatan PDPKK, Data PD, dan jadwal di Struktur SENGAJA tetap TAMPIL di tiga tempat, tetapi **sumber jadwalnya satu: Sheet Tim FKPP tab "6. Data PD" kolom G** (keputusan pengguna 31 Des 2026).
+  Setiap "perbarui data pewarta": `python3 member/samakan_jadwal.py sheet6.json ~/work/rahasia/data-struktur.json` (data-struktur.json = isi baris `struktur` di Supabase) → `buat_struktur.py` → `kalender/buat_pdpkk.py`
+  → naikkan `laporan.js?v=` kalau DEK berubah → tulis baris `struktur` ke Supabase. Jadwal kosong di sheet tidak menghapus yang lama; laporkan ke pengguna. Penulisan baku: "Senin, pk 19.00", "Selasa III, pk 10.00".
+- Ejaan baku: David Eko Yuwono, Mariana Yenny Pantouw, Ina Anastasia, Linda Valentina Budiman (31 Des 2026).
 - **Tim FKPP: kotak cari** ikut ke tab Daftar, Profil, dan Pewarta & pengajar (`samaCari()`), mencari nama, PD, dekenat, paroki. Buka profil dari klik nama lewat `bukaProfil()`.
 - **HP: Daftar pewarta** (`pewarta/`, Versi Koordinator) tampil 20 nama + tombol "Tampilkan … nama lagi" (`nW`, `#wlagi`), saringan dilipat di tombol **Saring** (`#fsar`). Laptop tetap semua nama.
 - **Evaluasi SHDR** menyimpan isian sementara di browser (`bpk-evaluasi-shdr-draf`), dihapus setelah terkirim atau 14 hari.

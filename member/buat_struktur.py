@@ -88,7 +88,7 @@ def bangun(data_path):
                   '<script src="../member/config.js?v=%s" defer></script>\n'
                   '<script src="../member/kunjungan.js?v=%s" data-hal="struktur" defer></script>\n</body>' % (VERSI, VERSI, VERSI), 1)
     # Pemeriksaan: tidak boleh ada nomor telepon di versi umum.
-    sisa = [x for x in re.findall(r'\+6[12][\d ]{6,}|\(0\d{2}\)|\b\d{9,}\b', s) if x != VERSI]
+    sisa = [x for x in re.findall(r'\+6[12][\d ]{6,}|\(0\d{2}\)|\b\d{9,}\b', re.sub(r'\?v=\d{12}\b', '', s)) if x != VERSI]
     assert not sisa, 'masih ada nomor di versi umum: %r' % sisa[:5]
     os.makedirs(os.path.dirname(UMUM), exist_ok=True)
     open(UMUM, 'w', encoding='utf-8').write(s)
@@ -121,7 +121,7 @@ def bangun(data_path):
               '});\n'
               '</script>\n') % {'v': VERSI}
     m = m.replace('</body>', loader + '</body>', 1)
-    assert not [x for x in re.findall(r'\+6[12][\d ]{6,}|\b\d{9,}\b', m) if x != VERSI]
+    assert not [x for x in re.findall(r'\+6[12][\d ]{6,}|\b\d{9,}\b', re.sub(r'\?v=\d{12}\b', '', m)) if x != VERSI]
     os.makedirs(os.path.dirname(MEMBER), exist_ok=True)
     open(MEMBER, 'w', encoding='utf-8').write(m)
     print('ditulis:', os.path.relpath(MEMBER, AKAR), len(m), 'byte')
