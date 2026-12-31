@@ -542,7 +542,7 @@
 
   // Kontak di bagian bawah semua halaman yang punya menu (31 Des 2026). Nomor WA hanya ada di Hubungi Kami (pewarta/#hubungi).
   function pasangKontak() {
-    if (document.getElementById('bpk-kontak') || sini() === jalur(akar + 'member/admin/')) return;
+    if (document.getElementById('bpk-kontak') || sini() === jalur(akar + 'member/admin/') || sini() === jalur(akar + 'member/harian/')) return;   // Versi Harian: tanpa kontak (permintaan pengguna)
     var st = document.createElement('style');
     st.textContent = '#bpk-kontak{flex:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 18px;padding:4px 16px 14px;font:500 15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;clear:both}' +
       '#bpk-kontak a{display:inline-flex;align-items:center;min-height:40px;color:light-dark(#b3121f,#ff8a91);font-weight:700;text-decoration:underline;text-underline-offset:3px}#bpk-kontak a:focus-visible{outline:3px solid #c9a227;outline-offset:2px}@media print{#bpk-kontak{display:none}}';
