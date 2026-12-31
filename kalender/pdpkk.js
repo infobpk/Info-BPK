@@ -1,7 +1,7 @@
 /* Pembantu data PDPKK/Komkat/Perduki (kalender/pdpkk.json), dipakai Beranda dan kalender/pdpkk/. Naikkan ?v= di keduanya kalau berubah. */
 window.BPKPD = {
-  // Temu doa rutin pada tanggal d (Date). ke = minggu ke berapa saja; [] = minggunya tidak diketahui, tidak ditampilkan di tanggal.
-  // PD yang sedang seminar di tanggal itu tidak dihitung lagi sebagai temu doa rutin.
+  // Pertemuan rutin pada tanggal d (Date). ke = minggu ke berapa saja; [] = minggunya tidak diketahui, tidak ditampilkan di tanggal.
+  // PD yang sedang seminar di tanggal itu tidak dihitung lagi sebagai pertemuan rutin.
   rutin: function (D, d, iso, dek) {
     var sm = {}; D.seminar.forEach(function (x) { x.t.forEach(function (t) { if (t.tgl === iso) sm[x.pd] = 1; }); });
     return D.rutin.filter(function (p) {

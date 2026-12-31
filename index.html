@@ -138,7 +138,7 @@ h2{margin:0 0 14px;font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spaci
 <main class="wrap main p-bpk" id="main">
   <div class="pilih" role="group" aria-label="Pilih kegiatan"><button type="button" data-p="bpk" aria-pressed="true">Kegiatan BPK</button><button type="button" data-p="pd" aria-pressed="false">PDPKK/<wbr>Komkat/<wbr>Perduki</button></div>
   <section aria-labelledby="h-today"><div class="jd"><h2 id="h-today">Kegiatan hari ini</h2><select id="dek" aria-label="Pilih dekenat atau kelompok PDPKK/Komkat/Perduki"><option value="">Semua dekenat dan kelompok</option></select></div><div id="today"><p class="none">Memuat kegiatan…</p></div></section>
-  <section aria-labelledby="h-next"><div class="jd"><h2 id="h-next">Kegiatan terdekat</h2></div><div id="next"><p class="none">Memuat kegiatan…</p></div><p class="cat">Temu doa menurut jadwal rutin tiap PD. Pada hari libur, jadwal bisa berubah.</p><a class="all bpk" href="kalender/">Lihat semua kegiatan BPK →</a><a class="all pd" href="kalender/pdpkk/">Lihat semua kegiatan PDPKK →</a></section>
+  <section aria-labelledby="h-next"><div class="jd"><h2 id="h-next">Kegiatan terdekat</h2></div><div id="next"><p class="none">Memuat kegiatan…</p></div><p class="cat">Pertemuan rutin menurut jadwal tiap PD. Pada hari libur, jadwal bisa berubah.</p><a class="all bpk" href="kalender/">Lihat semua kegiatan BPK →</a><a class="all pd" href="kalender/pdpkk/">Lihat semua kegiatan PDPKK →</a></section>
 </main>
 
 <style>
@@ -150,7 +150,7 @@ footer .kj-i{width:16px;height:16px;flex:none;background:currentColor;-webkit-ma
 </style>
 <footer><div class="wrap"><span>BPK PKK KAJ · Data kegiatan mengikuti Kalender Kegiatan.</span><span id="kunjungan" class="kj" hidden></span></div></footer>
 
-<script src="kalender/pdpkk.js?v=202612311730"></script>
+<script src="kalender/pdpkk.js?v=202612311745"></script>
 <script>
 {
 const WARNA={'EVANGELISASI':'#b3121f','PEMBINAAN':'#f4a417','PELAYANAN':'#1f7a4d','PENGEMBANGAN':'#2b5fb4','SEKRETARIAT BPK':'#6b3fa0','YCCR':'#e0568a'};
@@ -183,12 +183,12 @@ function gambar(){
   const berikut=nx?` Berikutnya: <a href="kalender/?tgl=${nx.tgl}">${HARI[pd(nx.tgl).getDay()]}, ${pd(nx.tgl).getDate()} ${BLN[pd(nx.tgl).getMonth()]}</a> (${sisa(nx.tgl).toLowerCase()}).`:'';
   let kP=GAGAL;
   if(PD){const s=BPKPD.seminar(PD,T,dek),r=BPKPD.rutin(PD,t0,T,dek),n=semua||r.length<=6?r.length:5;
-    kP=s.map(evS).join('')+r.slice(0,n).map(evP).join('')+(r.length>6?`<button type="button" class="lagi" id="semua">${semua?'Tampilkan lebih sedikit':`Lihat semua ${r.length} temu doa hari ini`}</button>`:'');
-    if(!s.length&&!r.length)kP=kos('Tidak ada temu doa rutin hari ini.')}
+    kP=s.map(evS).join('')+r.slice(0,n).map(evP).join('')+(r.length>6?`<button type="button" class="lagi" id="semua">${semua?'Tampilkan lebih sedikit':`Lihat semua ${r.length} pertemuan rutin hari ini`}</button>`:'');
+    if(!s.length&&!r.length)kP=kos('Tidak ada pertemuan rutin hari ini.')}
   $('today').innerHTML=kepala+`<div class="papan"><div class="br kp"><div class="s bpk">Kegiatan BPK</div><div class="s pd">${KPD}</div></div><div class="br"><div class="s bpk">${B?hariIni.map(evB).join('')||kos('Tidak ada kegiatan BPK hari ini.'+berikut):GAGAL}</div><div class="s pd">${kP}</div></div></div>`;
   let ada=false;
   const baris=[1,2,3,4,5,6,7].map(i=>{const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i),k=iso(d),b=nanti.filter(e=>e.tgl===k),s=PD?BPKPD.seminar(PD,k,dek):[],r=PD?BPKPD.rutin(PD,d,k,dek).length:0,l=libHTML(k);if(b.length)ada=true;
-    return `<div class="br t${b.length||l?'':' xb'}${s.length||r?'':' xp'}"><a class="hr" href="kalender/?tgl=${k}" title="Buka tanggal ini di Kalender"><b>${d.getDate()}</b><span>${HARI[d.getDay()]}</span><small>${BLN[d.getMonth()].slice(0,3)} ${d.getFullYear()}</small><em>${sisa(k)}</em></a><div class="s bpk">${l}${b.map(evB).join('')||(B?kos('Tidak ada kegiatan BPK.'):GAGAL)}</div><div class="s pd">${s.map(evS).join('')}${r?`<a class="lagi" href="kalender/pdpkk/?hari=${d.getDay()}${dek?'&dek='+encodeURIComponent(dek):''}">${r} temu doa rutin</a>`:s.length?'':PD?kos('Tidak ada temu doa rutin.'):GAGAL}</div></div>`}).join('');
+    return `<div class="br t${b.length||l?'':' xb'}${s.length||r?'':' xp'}"><a class="hr" href="kalender/?tgl=${k}" title="Buka tanggal ini di Kalender"><b>${d.getDate()}</b><span>${HARI[d.getDay()]}</span><small>${BLN[d.getMonth()].slice(0,3)} ${d.getFullYear()}</small><em>${sisa(k)}</em></a><div class="s bpk">${l}${b.map(evB).join('')||(B?kos('Tidak ada kegiatan BPK.'):GAGAL)}</div><div class="s pd">${s.map(evS).join('')}${r?`<a class="lagi" href="kalender/pdpkk/?hari=${d.getDay()}${dek?'&dek='+encodeURIComponent(dek):''}">${r} pertemuan rutin</a>`:s.length?'':PD?kos('Tidak ada pertemuan rutin.'):GAGAL}</div></div>`}).join('');
   $('next').innerHTML=`${ada||!B?'':`<p class="none sembunyi b" style="margin-bottom:12px">Tidak ada kegiatan BPK dalam 7 hari ke depan.${berikut}</p>`}<div class="papan"><div class="br t kp"><div></div><div class="s bpk">Kegiatan BPK</div><div class="s pd">${KPD}</div></div>${baris}</div>`;
   const q=$('semua');if(q)q.onclick=()=>{semua=!semua;gambar();$('semua').focus()};
 }
@@ -200,7 +200,7 @@ ambil('kalender/kegiatan.json').then(d=>{B=d.filter(e=>e.tgl)},()=>{B=false}).th
 ambil('kalender/pdpkk.json').then(d=>{PD=d;$('dek').insertAdjacentHTML('beforeend',BPKPD.dekenat(d).map(x=>`<option>${esc(x)}</option>`).join(''))},()=>{PD=false}).then(gambar);
 }
 </script>
-<script src="member/nav.js?v=202612311713" defer></script>
+<script src="member/nav.js?v=202612311745" defer></script>
 <script src="member/config.js?v=202612192051" defer></script>
 <script src="member/kunjungan.js?v=202612211205" data-hal="beranda" defer></script>
 </body>

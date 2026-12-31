@@ -10,7 +10,7 @@
        Harian      : Beranda, Pewarta & Pengajar, Kalender Kegiatan
        Tim FKPP    : Beranda, Kalender Kegiatan (umum), Tim FKPP
        Kalender    : Beranda, Kalender Kegiatan (umum), Pewarta & Pengajar (umum)
-       Admin       : Beranda, Kalender Kegiatan, Tim FKPP, Struktur, Pewarta & Pengajar, ADM (halaman Unggah Data)
+       Admin       : Beranda, Kalender Kegiatan, Tim FKPP, Struktur, Pewarta & Pengajar, Layanan (berisi Laporan, ADM, dll.; 31 Des 2026)
      Tab "Laporan" (pilih-laporan/, 27 Des 2026): hanya setelah login, untuk Koordinator PD, Seksi, ADM laporan, dan admin (hakLaporan).
      Semua akun member juga mendapat "Struktur" (versi umum struktur/, tanpa jeda).
      Semua akun: nama akun yang sedang login dan tombol "Keluar" di ujung kanan.
@@ -190,11 +190,21 @@
     return { pdpkk: adm || w.indexOf('KOORDINATOR') >= 0, seksi: adm || w.indexOf('SEKSI') >= 0, adm: adm || !!(akses && akses.laporan) };
   }
   window.BPKHakLaporan = function () { var a = baca('bpk-member-akses'); return a && baca('bpk-member-auth') ? hakLaporan(a) : null; };
+  // Tab Layanan (layanan/): LAYANAN_UJI = true: hanya admin (31 Des 2026, permintaan pengguna). Untuk admin, tab ini menggantikan tab Laporan & ADM.
+  var LAYANAN_UJI = true;
+  var LAYANAN = { path: 'layanan/', l: 'Layanan', s: 'Layanan' };
+  function hakLayanan(akses) {
+    if (!akses || (LAYANAN_UJI && !akses.admin)) return null;
+    var h = hakLaporan(akses), w = akses.wajib || [], adm = !!akses.admin;
+    return { admin: adm, koordinator: adm || w.indexOf('KOORDINATOR') >= 0, pdpkk: h.pdpkk, seksi: h.seksi, hasil: h.adm, presensi: adm };
+  }
+  window.BPKHakLayanan = function () { return baca('bpk-member-auth') ? hakLayanan(baca('bpk-member-akses')) : null; };
   function susunMenu(akses) {
     var m = menuDasar(akses), h = hakLaporan(akses);
+    if (hakLayanan(akses)) return m.filter(function (L) { return L !== UNGGAH; }).concat(LAYANAN);
     if (!h.pdpkk && !h.seksi && !h.adm) return m;
     m = m.slice();
-    m.splice(akses.admin ? m.length - 1 : m.length, 0, LAPORAN);   // admin: sebelum ADM
+    m.push(LAPORAN);
     return m;
   }
   function menuDasar(akses) {
@@ -324,7 +334,7 @@
         var a = document.createElement('a');
         a.href = akar + L.path;
         a.setAttribute('data-sn-mbr', '');
-        if (sini === jalur(akar + L.path) || (L.s === 'Kalender' && sini === jalur(akar + 'kalender/pdpkk/'))) a.setAttribute('aria-current', 'page');
+        if (sini === jalur(akar + L.path) || (L.s === 'Kalender' && sini === jalur(akar + 'kalender/pdpkk/')) || (L === LAYANAN && (sini === jalur(akar + 'member/admin/') || sini === jalur(akar + 'pilih-laporan/')))) a.setAttribute('aria-current', 'page');
         a.innerHTML = '<span class="sn-l">' + L.l + '</span><span class="sn-s">' + L.s + '</span>';
         if (akhir) nav.insertBefore(a, akhir); else nav.appendChild(a);
       });

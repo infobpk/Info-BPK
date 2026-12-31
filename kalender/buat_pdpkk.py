@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Membuat kalender/pdpkk.json: temu doa rutin & seminar PDPKK/Komkat/Perduki (tanpa data pribadi).
+"""Membuat kalender/pdpkk.json: pertemuan rutin & seminar PDPKK/Komkat/Perduki (tanpa data pribadi).
 
   python3 kalender/buat_pdpkk.py [--sp sp.json --perutusan perutusan.json] [--jam jam.json] [--hari-ini YYYY-MM-DD]
 
 - Rutin   : dari DEK di laporan/laporan.js (jadwal PD, sama dengan Struktur). Nama koordinator TIDAK ikut.
 - Seminar : tab "8. SP" (jenis & PD) digabung dengan tab "7. Data Perutusan" (tanggal tiap sesi), hasil get_values {"values": [...]}.
             Nama pengajar TIDAK ikut. Tanpa kedua file ini, seminar yang lama dipertahankan.
-- Jam     : sama dengan jam temu doa PD. Seminar weekend: tulis jam dari surat perutusan di --jam, {"066-SHDR": "09.00"}.
+- Jam     : sama dengan jam pertemuan rutin PD. Seminar weekend: tulis jam dari surat perutusan di --jam, {"066-SHDR": "09.00"}.
 """
 import argparse, datetime, json, os, re, sys
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

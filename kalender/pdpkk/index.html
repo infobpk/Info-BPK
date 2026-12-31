@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kegiatan PDPKK/Komkat/Perduki – BPK PKK KAJ</title>
-<meta name="description" content="Jadwal temu doa rutin dan seminar PDPKK, Komkat, dan Perduki di Keuskupan Agung Jakarta.">
+<meta name="description" content="Jadwal pertemuan rutin dan seminar PDPKK, Komkat, dan Perduki di Keuskupan Agung Jakarta.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kegiatan PDPKK/Komkat/Perduki">
-<meta property="og:description" content="Jadwal temu doa rutin dan seminar PDPKK, Komkat, dan Perduki di Keuskupan Agung Jakarta.">
+<meta property="og:description" content="Jadwal pertemuan rutin dan seminar PDPKK, Komkat, dan Perduki di Keuskupan Agung Jakarta.">
 <meta property="og:image" content="https://infobpk.my.id/pratinjau.jpg?v=1">
 <link rel="icon" type="image/png" sizes="64x64" href="../../favicon.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -84,8 +84,8 @@ footer .kj{display:inline-flex;align-items:center;gap:6px}
 footer .kj b{color:var(--ink);font-weight:700}
 footer .kj-i{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
-<footer><div class="wrap"><span>BPK PKK KAJ · Jadwal rutin bisa berubah pada hari libur. Pastikan ke PD masing-masing.</span></div></footer>
-<script src="../pdpkk.js?v=202612311730"></script>
+<footer><div class="wrap"><span>BPK PKK KAJ · Jadwal PDPKK, Komkat, dan Perduki.</span></div></footer>
+<script src="../pdpkk.js?v=202612311745"></script>
 <script>
 {
 const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
@@ -101,7 +101,7 @@ function gambar(){
     $('isi').innerHTML=a.map(x=>`<section class="sm"><h2>${esc(x.n)} (${esc(x.k)})</h2><p>${esc(x.pd)} · ${esc(x.dek)}</p><ul>${x.t.map(t=>`<li${t.tgl<T?' class="lewat"':''}>${t.s?`<small>${esc(t.s)}</small>`:''}${tg(t.tgl)}${t.j?`, ${esc(t.j)}`:''}</li>`).join('')}</ul></section>`).join('')||`<p class="n">Belum ada seminar yang akan datang${dek?' di kelompok ini':''}.</p>`;return}
   const a=D.rutin.filter(p=>!dek||p.dek===dek),u=(x,y)=>(parseFloat(x.j)||99)-(parseFloat(y.j)||99),h=a.filter(p=>p.h===hr).sort(u),z=a.filter(p=>p.h<0);
   $('isi').innerHTML=`<div class="hari" role="group" aria-label="Pilih hari">${[1,2,3,4,5,6,0].map(i=>`<button type="button" data-h="${i}" aria-pressed="${i===hr}">${HARI[i]}</button>`).join('')}</div>`+
-    (h.length?`<p class="n">${h.length} PDPKK/Komkat/Perduki pada hari ${HARI[hr]}</p><ul class="dft">${h.map(kartu).join('')}</ul>`:`<p class="n">Tidak ada temu doa rutin hari ${HARI[hr]}${dek?' di kelompok ini':''}.</p>`)+
+    (h.length?`<p class="n">${h.length} PDPKK/Komkat/Perduki pada hari ${HARI[hr]}<br>Pada hari libur, jadwal bisa berubah. Pastikan ke PD masing-masing.</p><ul class="dft">${h.map(kartu).join('')}</ul>`:`<p class="n">Tidak ada pertemuan rutin hari ${HARI[hr]}${dek?' di kelompok ini':''}.</p>`)+
     (z.length?`<p class="n" style="margin-top:26px">Harinya belum ada di data: ${z.map(p=>esc(p.n)).join('; ')}</p>`:'');
 }
 document.querySelectorAll('.sub button').forEach(b=>b.onclick=()=>{sub=b.dataset.s;history.replaceState(null,'',location.pathname+location.search+(sub==='seminar'?'#seminar':''));gambar()});
@@ -111,7 +111,7 @@ gambar();
 fetch('../pdpkk.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;const L=BPKPD.dekenat(d);$('dek').insertAdjacentHTML('beforeend',L.map(x=>`<option>${esc(x)}</option>`).join(''));if(L.includes(U.get('dek'))){dek=U.get('dek');$('dek').value=dek}gambar()}).catch(()=>{$('isi').innerHTML='<p class="n">Jadwal gagal dimuat. Muat ulang halaman ini.</p>'});
 }
 </script>
-<script src="../../member/nav.js?v=202612311713" defer></script>
+<script src="../../member/nav.js?v=202612311745" defer></script>
 <script src="../../member/config.js?v=202612231705" defer></script>
 <script src="../../member/kunjungan.js?v=202612211205" data-hal="kalender" defer></script>
 </body>

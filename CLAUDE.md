@@ -322,9 +322,10 @@ Hapus butir di bawah ini kalau sudah selesai:
   (`--sp`, `--perutusan` = hasil get_values). **Jalankan ulang setiap memperbarui data pewarta, dan setiap `DEK` berubah.** Baca keluarannya: baris SP belum lengkap, tanggal tak terbaca, jam belum ada → laporkan ke pengguna.
   Jam seminar = jam temu doa PD; seminar weekend: jam dari surat perutusan lewat `--jam {"066-SHDR":"09.00"}` (keputusan pengguna). Jadwal "Sebulan 1x" tanpa minggu tidak ditaruh di tanggal tertentu.
   `kalender/pdpkk.js` dipakai kedua halaman; naikkan `?v=` di Beranda dan `kalender/pdpkk/` kalau berubah.
-- **Tab Layanan (rencana, SENGAJA BELUM ditampilkan, permintaan pengguna 31 Des 2026)**: Tema Pewartaan (daftar menyusul dari pengguna), Formulir (Pendaftaran yang dibuka; Evaluasi SHDR untuk koordinator, Evaluasi Pengajaran Seminar & Pewarta Mimbar untuk umum),
-  Laporan & Hasil (admin + orang yang ditunjuk), Presensi (admin + orang yang ditunjuk), Adm (admin). Menu tanpa akses tidak ditampilkan (bukan abu-abu). Sampai dibuka, tab Laporan & ADM tetap seperti sebelumnya.
-  Kalau dibuka, di HP kotak login pindah ke baris di atas tab supaya 5 tab muat.
+- **Tab Layanan** (`layanan/`, 31 Des 2026): **hanya admin** (`LAYANAN_UJI = true` di `nav.js`, permintaan pengguna); untuk admin menggantikan tab Laporan & ADM. Hak dihitung `hakLayanan()`. Menu tanpa akses tidak ditampilkan (bukan abu-abu).
+  Belum tersedia: Tema Pewartaan (daftar menyusul dari pengguna), Evaluasi Pengajaran Seminar & Evaluasi Pewarta Mimbar (untuk umum). Hasil & Presensi nanti juga untuk orang yang ditunjuk. Pendaftaran hanya tampil kalau sedang dibuka (`info_acara`).
+  Kata yang dipakai di situs: "pertemuan rutin", bukan "temu doa rutin" (keputusan pengguna).
+  Kalau dibuka untuk umum, di HP kotak login pindah ke baris di atas tab supaya 5 tab muat.
 
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
 
