@@ -52,6 +52,7 @@ GitHub Pages kadang menerbitkan commit **sebelumnya**, padahal push berhasil (te
   (`kalender/`), Pewarta & Pengajar (`pewarta/`), **Struktur (`struktur/`, umum tanpa password)**.
   Link bawaan di HTML disembunyikan dan diganti daftar `UMUM` (sejak 20 Des 2026).
 - **Tombol Masuk (31 Des 2026, permintaan pengguna)** menggantikan kotak ID yang dijelaskan di bawah: `pasangLogin()` membuat tombol `.sn-login` di ujung kanan menu dan panel `#sn-panel` (ID, kata sandi, tampilkan kata sandi). Alur masuknya tetap sama.
+- **Admin: satu tab pewarta saja, yaitu Tim FKPP** (31 Des 2026, permintaan pengguna). Versi Koordinator tetap ada di `member/koordinator/`, tanpa tab untuk admin.
 - **Kontak admin** (lupa kata sandi) = daftar Hubungi Kami di `pewarta/#hubungi` (keputusan pengguna); ditautkan dari panel Masuk dan layar login member.
 - **Tim FKPP: foto di Data PD** (koordinator PD, koordinator dekenat, FKPPD/FKPMD) memakai foto halaman Struktur: jalankan `python3 member/foto_fkpp.py` setiap foto di Struktur bertambah.
 - Kegiatan PDPKK, Data PD, dan jadwal di Struktur SENGAJA tetap TAMPIL di tiga tempat, tetapi **sumber jadwalnya satu: Sheet Tim FKPP tab "6. Data PD" kolom G** (keputusan pengguna 31 Des 2026).

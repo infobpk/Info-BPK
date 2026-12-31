@@ -10,7 +10,7 @@
        Harian      : Beranda, Pewarta & Pengajar, Kalender Kegiatan
        Tim FKPP    : Beranda, Kalender Kegiatan (umum), Tim FKPP
        Kalender    : Beranda, Kalender Kegiatan (umum), Pewarta & Pengajar (umum)
-       Admin       : Beranda, Kalender Kegiatan, Tim FKPP, Struktur, Pewarta & Pengajar, Layanan (berisi Laporan dll.; 31 Des 2026), ADM (halaman Unggah Data)
+       Admin       : Beranda, Kalender Kegiatan, Tim FKPP, Struktur, Layanan (berisi Laporan dll.; 31 Des 2026), ADM (halaman Unggah Data)
      Tab "Laporan" (pilih-laporan/, 27 Des 2026): hanya setelah login, untuk Koordinator PD, Seksi, ADM laporan, dan admin (hakLaporan).
      Semua akun member juga mendapat "Struktur" (versi umum struktur/, tanpa jeda).
      Semua akun: nama akun yang sedang login dan tombol "Keluar" di ujung kanan.
@@ -170,7 +170,6 @@
   var KAL_HARIAN = { path: 'member/harian/', l: 'Kalender Kegiatan', s: 'Kalender' };
   var PEW_KOOR = { path: 'member/koordinator/', l: 'Pewarta & Pengajar', s: 'Pewarta' };
   var PEW_TIM = { path: 'member/fkpp/', l: 'Tim FKPP', s: 'Tim FKPP' };
-  var KOORDINATOR = { path: 'member/koordinator/', l: 'Pewarta & Pengajar', s: 'Pewarta' };
   var UNGGAH = { path: 'member/admin/', l: 'ADM', s: 'ADM' };
   // Struktur: semua akun memakai versi umum (struktur/). Isinya sama dengan member/struktur/ (nomor WA tidak ditampilkan
   // sejak 19 Des 2026), tapi data sudah ada di halaman dan bisa di-prerender, jadi pindah halaman tanpa jeda.
@@ -205,7 +204,7 @@
     return m;
   }
   function menuDasar(akses) {
-    if (akses.admin) return [KAL_HARIAN, PEW_TIM, STRUKTUR, KOORDINATOR, UNGGAH];
+    if (akses.admin) return [KAL_HARIAN, PEW_TIM, STRUKTUR, UNGGAH];   // tab Pewarta & Pengajar disembunyikan, cukup Tim FKPP (31 Des 2026, permintaan pengguna)
     if (akses.harian && akses.fkpp) return [PEW_TIM, KAL_HARIAN, STRUKTUR];
     if (akses.harian) return [PEW_KOOR, KAL_HARIAN, STRUKTUR];
     if (akses.fkpp) return [KAL_UMUM, PEW_TIM, STRUKTUR];
