@@ -184,32 +184,13 @@ html.pub .tabs a[aria-current=page]{background:#cca006;border-color:#b38c00;colo
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logos img{filter:invert(1)}}
 :root[data-theme=dark] .logos img{filter:invert(1)}
 @media(max-width:600px){.lengkap{white-space:normal}.hdr h1{min-width:0;overflow-wrap:anywhere}.hdr{gap:12px;align-items:flex-start}.logos{gap:6px}.logos img{height:64px}}
-.hk-box{background:var(--bg);color:var(--ink);border-radius:18px;width:100%;max-width:440px;max-height:88vh;overflow:auto;padding:20px 22px 22px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
-.hk-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
-.hk-list li+li{border-top:1px solid var(--line)}
-.hk-list button{font:inherit;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;min-height:48px;border:0;background:none;color:var(--ink);font-weight:700;font-size:16px;cursor:pointer;text-align:left}
-.hk-list button:hover,.hk-list button:focus-visible{background:var(--blue-soft);color:var(--blue)}
-.hk-list i{font-style:normal;font-size:20px;color:var(--mute)}
-.hkm{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.4)}
-.hkm[hidden]{display:none}
-#v-hub .picker[hidden],#hhint[hidden]{display:none}
-.hkm-box{background:var(--bg);color:var(--ink);border-radius:16px;width:100%;max-width:400px;max-height:85vh;overflow:auto;padding:16px 18px 18px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
-.hkm-box .hk-top h2{font-size:19px}
-.hkm-box .hk-x{width:36px;height:36px;font-size:16px}
-.hkm-box li{padding:8px 0}
-.fgrp .hk-pick{gap:8px}.fgrp .hk-pick button{font-size:17px;padding:14px 8px}
-.hk-t{margin:0 0 6px;font-size:22px;font-weight:800}
-.hk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.hk-top h2{margin:0;font-size:22px;font-weight:800}
-.hk-x{font:inherit;font-size:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-.hk-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hk-pick button{font:inherit;font-weight:800;font-size:20px;padding:22px 10px;border-radius:14px;border:1px solid var(--blue-line);background:var(--blue-soft);color:var(--blue);cursor:pointer}
-.hk-pick button:hover{background:var(--blue);color:#fff}
-.hk-back{font:inherit;font-weight:700;font-size:14px;border:0;background:none;color:var(--blue);cursor:pointer;padding:4px 0;margin-bottom:6px}
 .hk h3{margin:14px 0 6px;font-size:15px;color:var(--mute);font-weight:700}
 .hk ul{list-style:none;margin:0;padding:0}
 .hk li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .hk li:first-child{border-top:0}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start;max-width:920px}
+@media(max-width:899px){.hub{margin-top:16px}}
+.hub section{border:1px solid var(--line);border-radius:14px;padding:16px 18px 10px}.hub h2{margin:0 0 4px;font-size:22px;font-weight:800}
 .hk li .nm2{font-weight:700}.hk li .nm2 small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
 .hk li .ph2{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .hage{font-size:.6em;font-weight:500;opacity:.9;margin-left:10px;white-space:nowrap}
@@ -286,7 +267,6 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 <nav class="sitenav" aria-label="Navigasi situs"><div class="sn-in"><a class="sn-home" href="../"><span class="sn-l">Beranda</span><span class="sn-s">Beranda</span></a><a href="../kalender/"><span class="sn-l">Kalender Kegiatan</span><span class="sn-s">Kalender</span></a><a href="../pewarta/" aria-current="page"><span class="sn-l">Pewarta &amp; Pengajar</span><span class="sn-s">Pewarta</span></a><a href="../struktur/"><span class="sn-l">Struktur</span><span class="sn-s">Struktur</span></a></div></nav>
 
 <div class="pzm" id="pzm" hidden role="dialog" aria-modal="true" aria-label="Foto diperbesar"><figure><img id="pzm-img" alt=""><figcaption id="pzm-cap"></figcaption><button type="button" class="pzm-x" id="pzm-x">Tutup</button></figure></div>
-<div class="hkm" id="hkm" hidden><div class="hkm-box hk" role="dialog" aria-modal="true" aria-labelledby="hkm-h"><div class="hk-top"><h2 id="hkm-h">Hubungi</h2><button type="button" class="hk-x" id="hkm-x" aria-label="Tutup">✕</button></div><div id="hlist"></div></div></div>
 
 <div class="wrap">
   <header class="hdr"><div class="logos"><img src="logo/fkpm.png" alt="Logo FKPM BPK PKK KAJ"><img src="logo/fkpp.png" alt="Logo FKPP BPK PKK KAJ"></div><h1>Data Pewarta &amp; Pengajar</h1></header>
@@ -331,10 +311,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   </section>
 
   <section id="v-hub" hidden>
-    <div class="picker">
-      <ul class="wide hk-list" id="hpick"><li><button type="button" data-k="FKPM"><span>FKPM</span><i>›</i></button></li><li><button type="button" data-k="FKPP"><span>FKPP</span><i>›</i></button></li></ul>
-    </div>
-    <p class="sub" id="hhint" style="margin-top:14px">Pilih FKPM atau FKPP untuk melihat nama yang bisa dihubungi.</p>
+    <div class="hub hk" id="hlist"></div>
   </section>
 
   <section id="v-kd" hidden>
@@ -694,8 +671,8 @@ $('dq').addEventListener('input', renderD);
 ['dd', 'dp', 'dh'].forEach((id) => $(id).addEventListener('change', renderD));
 
 const MQ = matchMedia('(min-width:900px)');
-const FILT = ['v-komp', 'v-pwp', 'v-kd', 'v-pw', 'v-hub'].map((id) => { const sec = $(id); const els = [...sec.children].filter((x) => x.matches('.picker, .nav') && !(id === 'v-pwp' && x.matches('.nav'))); return { id, sec, els: els.map((el) => { const ph = document.createComment('f'); el.before(ph); return { el, ph }; }) }; });
-const TABOF = {'v-pw': 't-pw', 'v-pwp': 't-pwp', 'v-komp': 't-komp', 'v-kd': 't-kd', 'v-hub': 't-hub'};
+const FILT = ['v-komp', 'v-pwp', 'v-kd', 'v-pw'].map((id) => { const sec = $(id); const els = [...sec.children].filter((x) => x.matches('.picker, .nav') && !(id === 'v-pwp' && x.matches('.nav'))); return { id, sec, els: els.map((el) => { const ph = document.createComment('f'); el.before(ph); return { el, ph }; }) }; });
+const TABOF = {'v-pw': 't-pw', 'v-pwp': 't-pwp', 'v-komp': 't-komp', 'v-kd': 't-kd'};
 let fOpen = false;   // saat halaman baru dibuka, filter tertutup
 function placeF() {
   FILT.forEach((f) => {
@@ -718,10 +695,7 @@ function placeF() {
 }
 document.querySelector('.side .tabs').addEventListener('click', (e) => {
   const a = e.target.closest('a'); if (!a) return;
-  if (!MQ.matches) {   // HP: tab Hubungi Kami bisa dibuka-tutup
-    if (a.id === 't-hub' && a.getAttribute('aria-current') === 'page') { e.preventDefault(); const pk = document.querySelector('#v-hub .picker'), off = !pk.hidden; pk.hidden = off; $('hhint').hidden = off; a.classList.toggle('hoff', off); }
-    return;
-  }
+  if (!MQ.matches || a.id === 't-hub') return;   // Hubungi Kami tidak punya saringan
   if (a.getAttribute('aria-current') === 'page') { e.preventDefault(); fOpen = !fOpen; placeF(); }
   else fOpen = true;
 });
@@ -731,22 +705,15 @@ const HK = {
   FKPM: [['', [['Prihandana', '+62 812 9514 077'], ['Purnomo', '+62 811 133 366']]]],
   FKPP: [['', [['Ignatius', '+62 818 887 666']]], ['Tim FKPP', [['Abel', '+62 878 8880 0019', 'Tangerang 1 & 2'], ['Gunawan HP', '+62 811 987 050', 'Timur'], ['Hendry Yoga', '+62 816 709 232', 'Selatan & Pusat'], ['Ignatius', '+62 818 887 666', 'Komkat & Perduki'], ['Novita Hamdan', '+62 818 107 288', 'Bekasi & Utara'], ['Patricya Mok', '+62 812 8310 910', 'Barat 1 & 2']]]],
 };
-function renderH() {}
-function hkOpen(k) {
-  $('hkm-h').textContent = 'Hubungi ' + k;
-  $('hlist').innerHTML = HK[k].map(([h, L]) => (h ? `<h3>${esc(h)}</h3>` : '') + `<ul>${L.map(([n, hp, ar]) => `<li><span class="nm2">${esc(n)}${ar ? `<small>${esc(ar)}</small>` : ''}</span><span style="display:flex;align-items:center;gap:10px"><span class="ph2">${esc(hp)}</span>${waOne(hp, 0, [hp])}</span></li>`).join('')}</ul>`).join('');
-  $('hkm').hidden = false; $('hkm-x').focus();
+// Semua kontak langsung tampil, tanpa klik FKPM/FKPP dulu (31 Des 2026, permintaan pengguna)
+function renderH() {
+  $('hlist').innerHTML = Object.keys(HK).map((k) => `<section><h2>${esc(k)}</h2>` + HK[k].map(([h, L]) => (h ? `<h3>${esc(h)}</h3>` : '') + `<ul>${L.map(([n, hp, ar]) => `<li><span class="nm2">${esc(n)}${ar ? `<small>${esc(ar)}</small>` : ''}</span><span style="display:flex;align-items:center;gap:10px"><span class="ph2">${esc(hp)}</span>${waOne(hp, 0, [hp])}</span></li>`).join('')}</ul>`).join('') + '</section>').join('');
 }
-const hkClose = () => { $('hkm').hidden = true; };
-$('hpick').addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (b) hkOpen(b.dataset.k); });
-$('hkm-x').addEventListener('click', hkClose);
-$('hkm').addEventListener('click', (e) => { if (e.target.id === 'hkm') hkClose(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('hkm').hidden) hkClose(); });
 
 
 function route(first) {
   const h = first && location.hash !== '#hubungi' ? '#pewarta' : location.hash, k = h === '#kompetensi', kd = h === '#koordinator', hb = h === '#hubungi', pp = h === '#profil-pewarta' || h === '#profil', w = !k && !kd && !pp && !hb;
-  $('v-komp').hidden = !k; $('v-pw').hidden = !w; $('v-pwp').hidden = !pp; $('v-kd').hidden = !kd; $('v-hub').hidden = !hb; if (!hb) { const pk = document.querySelector('#v-hub .picker'); if (pk) pk.hidden = false; $('hhint').hidden = false; $('t-hub').classList.remove('hoff'); } $('v-profil').hidden = true;
+  $('v-komp').hidden = !k; $('v-pw').hidden = !w; $('v-pwp').hidden = !pp; $('v-kd').hidden = !kd; $('v-hub').hidden = !hb; $('v-profil').hidden = true;
   $('t-hub').setAttribute('aria-current', hb ? 'page' : 'false');
   $('t-kd').setAttribute('aria-current', kd ? 'page' : 'false');
   $('t-komp').setAttribute('aria-current', k ? 'page' : 'false');
@@ -788,6 +755,6 @@ route(true);
 }
 </script>
 <script src="../member/nav.js?v=202612312109" defer></script>
-<script src="../member/config.js?v=202612312109" defer></script>
-<script src="../member/kunjungan.js?v=202612312109" data-hal="pewarta" defer></script>
+<script src="../member/config.js?v=202612312116" defer></script>
+<script src="../member/kunjungan.js?v=202612312116" data-hal="pewarta" defer></script>
 </body></html>
