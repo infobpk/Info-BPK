@@ -83,6 +83,7 @@ td a.tel{color:var(--ink);white-space:nowrap}
 .kpis span{font-size:13px;color:var(--mute)}
 .names{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:14px 16px;background:var(--panel);border-radius:12px;border:1px solid var(--line)}
 .names:empty{display:none}
+.tabs .hpt{display:none}@media(max-width:600px){.tabs .lpt{display:none}.tabs .hpt{display:inline}}
 @media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.tabs a{flex:none;padding:10px 14px}}
 @media(max-width:600px){.bar{grid-template-columns:6em minmax(0,1fr) 5.6em;gap:8px}}
 .daynav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
@@ -244,7 +245,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   <div class="lay">
   <aside class="side">
   <div class="sstick"><div class="gsrch"><label for="gq">Cari</label><input id="gq" type="search" autocomplete="off" placeholder="Cari…"></div>
-  <nav class="tabs" aria-label="Tampilan"><a href="#kompetensi" id="t-komp">Daftar pengajar</a><div class="kside" id="fb-komp" hidden><div class="picker" id="fp-komp"></div></div><a href="#profil" id="t-profil">Profil pengajar</a><div class="kside" id="fb-profil" hidden><div class="picker" id="fp-profil"></div></div><a href="#koordinator-dekenat" id="t-kdek" hidden>Koordinator Dekenat</a><a href="#koordinator-pd" id="t-koor" hidden>Koordinator PD</a><a href="#statistik" id="t-stat">Statistik</a><a href="#jumlah" id="t-jml">Pewarta &amp; pengajar</a><div class="kside" id="fb-jml" hidden><div class="picker" id="fp-jml"></div></div><a href="#seminar" id="t-sem">Seminar</a><div class="kside" id="fb-sem" hidden><div class="picker" id="fp-sem"></div></div><a href="#data-pd" id="t-dpd">Data PD</a><div class="kside" id="fb-dpd" hidden><div class="picker" id="fp-dpd"></div></div><a href="#jadwal" id="t-jdw">Jadwal hari ini</a><a href="#tambah" id="t-add" hidden>Tambah perutusan</a></nav>
+  <nav class="tabs" aria-label="Tampilan"><a href="#kompetensi" id="t-komp"><span>Daftar <span class="lpt">pengajar</span><span class="hpt">nama</span></span></a><div class="kside" id="fb-komp" hidden><div class="picker" id="fp-komp"></div></div><a href="#profil" id="t-profil"><span>Profil<span class="lpt"> pengajar</span></span></a><div class="kside" id="fb-profil" hidden><div class="picker" id="fp-profil"></div></div><a href="#koordinator-dekenat" id="t-kdek" hidden>Koordinator Dekenat</a><a href="#koordinator-pd" id="t-koor" hidden>Koordinator PD</a><a href="#statistik" id="t-stat">Statistik</a><a href="#jumlah" id="t-jml">Pewarta &amp; pengajar</a><div class="kside" id="fb-jml" hidden><div class="picker" id="fp-jml"></div></div><a href="#seminar" id="t-sem">Seminar</a><div class="kside" id="fb-sem" hidden><div class="picker" id="fp-sem"></div></div><a href="#data-pd" id="t-dpd">Data PD</a><div class="kside" id="fb-dpd" hidden><div class="picker" id="fp-dpd"></div></div><a href="#jadwal" id="t-jdw">Jadwal hari ini</a><a href="#tambah" id="t-add" hidden>Tambah perutusan</a></nav>
   </aside>
   <div class="main">
   <div class="yrrow"><label class="yr">Tahun<select id="yr"></select></label><p class="count" id="yrnote" hidden></p></div>
