@@ -321,7 +321,7 @@ Hapus butir di bawah ini kalau sudah selesai:
   view `persetujuan_pewarta2_terbaru`). Link root tanpa nomor sudah dihapus. Riwayat SQL: `member/persetujuan.sql`.
   Lihat `CLAUDE.md` di repo itu.
 - **Evaluasi SHDR** (29 Des 2026): ada di repo ini, `evaluasi-shdr/` → https://infobpk.my.id/evaluasi-shdr/ (alamat pilihan pengguna, bukan di repo Persetujuan). Tanpa login, `noindex`,
-  tidak ditautkan dari Beranda/menu. Diisi Koordinator PD: dekenat → nama PD (dropdown berantai, blok `#data-pd`, sama dengan Persetujuan-2; Komunitas & Kategorial tetap terpisah), data PD, 10 pertanyaan (no. 6–8 tentang SHDR weekend = SHDR yang dipadatkan dalam satu akhir pekan).
+  tidak ditautkan dari Beranda/menu. Diisi Koordinator PD: dekenat → nama PD (dropdown berantai, blok `#data-pd`, sama dengan Persetujuan-2; Komunitas & Kategorial tetap terpisah), data PD, 10 pertanyaan (no. 6–8 tentang SHDR weekend = semua sesi dalam satu atau dua akhir pekan; no. 1, 3, 6, 7 dropdown, no. 3 = jalur utama + jalur kedua, urutan di kolom `jalur`; 31 Des 2026).
   Jawaban di Supabase InfoBPKPKKKAJ tabel `evaluasi_shdr`, view `evaluasi_shdr_terbaru` (terbaru per PD). Buka/tutup: `pengaturan.evaluasi_shdr_buka` (ya/tidak). Kartu **Formulir Evaluasi SHDR** di `member/admin/` (31 Des 2026, menggantikan kartu Persetujuan-2): status, tombol Tutup/Buka, Lihat hasil & Excel lewat `atur_evaluasi_shdr` / `jumlah_evaluasi_shdr` / `hasil_evaluasi_shdr` (khusus admin). SQL: `member/evaluasi-shdr.sql`. Jawaban tidak boleh masuk repo.
 - **Pendaftaran & Presensi acara**: repo `infobpk/Pendaftaran-BPK`, Supabase proyek **Pendaftaran BPK**
   (ref `jryqiolpuaaujwrgddjk`, terpisah). Lihat `CLAUDE.md` di repo itu.

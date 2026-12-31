@@ -141,13 +141,7 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
 <div class="kartu" id="q1">
 <fieldset class="isi" id="k-q1">
 <legend><span class="no">1.</span> Kapan terakhir kali PD Anda mengadakan SHDR?&nbsp;<span class="wajib">*</span></legend>
-<div class="pilihan">
-<label><input type="radio" name="terakhir" value="2026"> 2026</label>
-<label><input type="radio" name="terakhir" value="2025"> 2025</label>
-<label><input type="radio" name="terakhir" value="2024"> 2024</label>
-<label><input type="radio" name="terakhir" value="Sebelum 2024"> Sebelum 2024</label>
-<label><input type="radio" name="terakhir" value="Belum pernah"> Belum pernah</label>
-</div>
+<select name="terakhir" aria-label="Terakhir kali mengadakan SHDR"><option value="">— Pilih —</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="Sebelum 2024">Sebelum 2024</option><option value="Belum pernah">Belum pernah</option></select>
 <div class="galat">Silakan pilih salah satu.</div>
 </fieldset>
 <div id="lanjut1" hidden><div class="isi lanjut" id="k-alasan1">
@@ -169,16 +163,8 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
 <fieldset class="isi" id="k-q3">
 <legend><span class="no">3.</span> Lewat jalur apa umat baru paling banyak bergabung dalam 2 tahun terakhir?&nbsp;<span class="wajib">*</span></legend>
 <p class="ket">Pilih maksimal 2.</p>
-<div class="pilihan">
-<label><input type="checkbox" name="jalur" value="SHDR"> SHDR</label>
-<label><input type="checkbox" name="jalur" value="Ajakan teman atau keluarga"> Ajakan teman atau keluarga</label>
-<label><input type="checkbox" name="jalur" value="Datang langsung ke PD"> Datang langsung ke PD</label>
-<label><input type="checkbox" name="jalur" value="KRK atau acara besar"> KRK atau acara besar</label>
-<label><input type="checkbox" name="jalur" value="Media sosial"> Media sosial</label>
-<label><input type="checkbox" name="jalur" value="Kegiatan paroki"> Kegiatan paroki</label>
-<label><input type="checkbox" name="jalur" value="Lainnya"> Lainnya</label>
-</div>
-<div class="galat">Pilih minimal satu.</div>
+<div class="duo"><div class="isi"><label for="jalur1">Jalur utama&nbsp;<span class="wajib">*</span></label><select id="jalur1" name="jalur1" aria-label="Jalur utama"><option value="">— Pilih —</option><option value="SHDR">SHDR</option><option value="Ajakan teman atau keluarga">Ajakan teman atau keluarga</option><option value="Datang langsung ke PD">Datang langsung ke PD</option><option value="KRK atau acara besar">KRK atau acara besar</option><option value="Media sosial">Media sosial</option><option value="Kegiatan paroki">Kegiatan paroki</option><option value="Lainnya">Lainnya</option></select></div><div class="isi"><label for="jalur2">Jalur kedua (boleh kosong)</label><select id="jalur2" name="jalur2" aria-label="Jalur kedua"><option value="">— Tidak ada —</option><option value="SHDR">SHDR</option><option value="Ajakan teman atau keluarga">Ajakan teman atau keluarga</option><option value="Datang langsung ke PD">Datang langsung ke PD</option><option value="KRK atau acara besar">KRK atau acara besar</option><option value="Media sosial">Media sosial</option><option value="Kegiatan paroki">Kegiatan paroki</option><option value="Lainnya">Lainnya</option></select></div></div>
+<div class="galat">Silakan pilih jalur utama.</div>
 </fieldset>
 <div class="isi lanjut" id="k-jalurLain" hidden>
 <label for="jalurLain">Sebutkan jalur lainnya&nbsp;<span class="wajib">*</span></label>
@@ -202,7 +188,7 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
 <div class="kartu" id="q5">
 <div class="isi" id="k-t5">
 <label class="judul" for="t5"><span class="no">5.</span> Pendampingan apa yang diberikan PD setelah SHDR, dan apa yang biasanya membuat peserta lanjut atau tidak lanjut?&nbsp;<span class="wajib" id="w5">*</span></label>
-<p class="ket"><b>Contoh pendampingan:</b> pertemuan lanjutan, kelompok kecil, disapa lewat WA atau dikunjungi, diajak ikut pelayanan.<br><b>Contoh alasan lanjut atau tidak:</b> merasa diterima, ada teman sebaya, jadwal tidak cocok, tempat terlalu jauh, tidak ada yang menyapa.<br>Mohon tidak menyebut nama peserta.</p>
+<p class="ket"><b>Contoh pendampingan:</b> pertemuan lanjutan, kelompok kecil, disapa lewat WA atau dikunjungi, diajak ikut pelayanan, dlsb.<br><b>Contoh alasan lanjut atau tidak:</b> merasa diterima, ada teman sebaya, jadwal tidak cocok, tempat terlalu jauh, tidak ada yang menyapa, dlsb.<br>Mohon tidak menyebut nama peserta.</p>
 <textarea id="t5" rows="5" maxlength="3000"></textarea>
 <div class="galat">Kolom ini wajib diisi.</div>
 </div>
@@ -211,13 +197,8 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
 <div class="kartu" id="q6">
 <fieldset class="isi" id="k-q6">
 <legend><span class="no">6.</span> Dalam bentuk apa PD Anda biasanya mengadakan SHDR?&nbsp;<span class="wajib">*</span></legend>
-<p class="ket">Mingguan = satu sesi tiap minggu. Weekend = semua sesi dalam satu akhir pekan.</p>
-<div class="pilihan">
-<label><input type="radio" name="bentuk" value="Mingguan"> Mingguan</label>
-<label><input type="radio" name="bentuk" value="Weekend"> Weekend</label>
-<label><input type="radio" name="bentuk" value="Mingguan dan weekend"> Mingguan dan weekend</label>
-<label><input type="radio" name="bentuk" value="Belum pernah mengadakan"> Belum pernah mengadakan</label>
-</div>
+<p class="ket">Mingguan = satu sesi tiap minggu. Weekend = semua sesi dalam satu atau dua akhir pekan.</p>
+<select name="bentuk" aria-label="Bentuk SHDR"><option value="">— Pilih —</option><option value="Mingguan">Mingguan</option><option value="Weekend">Weekend</option><option value="Mingguan dan weekend">Mingguan dan weekend</option><option value="Belum pernah mengadakan">Belum pernah mengadakan</option></select>
 <div class="galat">Silakan pilih salah satu.</div>
 </fieldset>
 </div>
@@ -225,12 +206,7 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
 <div class="kartu" id="q7">
 <fieldset class="isi" id="k-q7">
 <legend><span class="no">7.</span> Dibandingkan SHDR mingguan, bagaimana SHDR weekend dalam membawa peserta untuk aktif hadir di PD?&nbsp;<span class="wajib">*</span></legend>
-<div class="pilihan">
-<label><input type="radio" name="weekend" value="Lebih berhasil"> Lebih berhasil</label>
-<label><input type="radio" name="weekend" value="Sama saja"> Sama saja</label>
-<label><input type="radio" name="weekend" value="Kurang berhasil"> Kurang berhasil</label>
-<label><input type="radio" name="weekend" value="Belum bisa menilai"> Belum bisa menilai</label>
-</div>
+<select name="weekend" aria-label="Hasil SHDR weekend"><option value="">— Pilih —</option><option value="Lebih berhasil">Lebih berhasil</option><option value="Sama saja">Sama saja</option><option value="Kurang berhasil">Kurang berhasil</option><option value="Belum bisa menilai">Belum bisa menilai</option></select>
 <div class="galat">Silakan pilih salah satu.</div>
 </fieldset>
 </div>
@@ -238,7 +214,7 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
 <div class="kartu" id="q8">
 <div class="isi" id="k-t8">
 <label class="judul" for="t8"><span class="no">8.</span> Apa kelebihan dan kendala SHDR weekend?&nbsp;<span class="wajib" id="w8">*</span></label>
-<p class="ket">Misalnya waktu, biaya, tempat, jumlah peserta, kedalaman materi, atau suasana doa. Boleh kosong kalau belum bisa menilai.</p>
+<p class="ket">Misalnya waktu, biaya, tempat, jumlah peserta, kedalaman materi, suasana doa, dlsb. Boleh kosong kalau belum bisa menilai.</p>
 <textarea id="t8" rows="5" maxlength="3000"></textarea>
 <div class="galat">Kolom ini wajib diisi.</div>
 </div>
@@ -260,7 +236,7 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
 <div class="kartu" id="q10">
 <div class="isi" id="k-t10">
 <label class="judul" for="t10"><span class="no">10.</span> Apa yang perlu dipertahankan, diubah, atau dihentikan dari SHDR?&nbsp;<span class="wajib" id="w10">*</span></label>
-<p class="ket">Misalnya materi, durasi, cara penyampaian, sharing kelompok, atau pendampingan sesudahnya.</p>
+<p class="ket">Misalnya materi, durasi, cara penyampaian, sharing kelompok, pendampingan sesudahnya, dlsb.</p>
 <textarea id="t10" rows="5" maxlength="3000"></textarea>
 <div class="galat">Kolom ini wajib diisi.</div>
 </div>
@@ -302,8 +278,8 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
     $('#k-pd').classList.remove('salah');
   }
   dek.addEventListener('change',isiPD);
-  function nilai(n){ var r=f.querySelector('input[name="'+n+'"]:checked'); return r?r.value:''; }
-  function jalur(){ return [].map.call(f.querySelectorAll('input[name=jalur]:checked'),function(i){return i.value}); }
+  function nilai(n){ var s=f.querySelector('select[name="'+n+'"]'); if(s) return s.value; var r=f.querySelector('input[name="'+n+'"]:checked'); return r?r.value:''; }
+  function jalur(){ return [nilai('jalur1'),nilai('jalur2')].filter(Boolean); }
   function teks(id){ return $('#'+id).value.trim(); }
   function lama(){ return ['2024','Sebelum 2024','Belum pernah'].indexOf(nilai('terakhir'))>=0; }
   function pernah(){ return nilai('terakhir')!=='Belum pernah'; }
@@ -311,13 +287,17 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
   function atur(){
     $('#k-pdLain').hidden = pd.value!==LAIN;
     $('#lanjut1').hidden = !lama();
+    // Jalur kedua: baru aktif setelah jalur utama dipilih, dan tidak boleh sama
+    var j1=$('#jalur1'), j2=$('#jalur2');
+    if(!j1.value || j2.value===j1.value) j2.value='';
+    j2.disabled=!j1.value;
+    [].forEach.call(j2.options,function(o){ o.disabled=o.hidden=!!o.value && o.value===j1.value; });
     var j=jalur();
-    [].forEach.call(f.querySelectorAll('input[name=jalur]'),function(i){ i.disabled = !i.checked && j.length>=2; });
     $('#k-jalurLain').hidden = j.indexOf('Lainnya')<0;
     $('#w8').hidden = !menilai();
     $('#w5').hidden = !pernah();   // belum pernah mengadakan SHDR: no. 5 boleh kosong
   }
-  function bersih(e){ var k=e.target.closest('.isi'); if(k) k.classList.remove('salah'); }
+  function bersih(e){ var k=e.target.closest('.isi'); while(k){ k.classList.remove('salah'); k=k.parentElement.closest('.isi'); } }
   f.addEventListener('change',function(e){ atur(); bersih(e); });
   f.addEventListener('input',bersih);
 
@@ -332,7 +312,7 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
     tandai('k-q1', !!nilai('terakhir'));
     tandai('k-alasan1', !lama() || teks('alasan1').length>=2);
     tandai('k-q2', !!nilai('dari_shdr'));
-    tandai('k-q3', jalur().length>0);
+    tandai('k-q3', !!nilai('jalur1'));
     tandai('k-jalurLain', jalur().indexOf('Lainnya')<0 || teks('jalurLain').length>=2);
     tandai('k-q4', !!nilai('bertahan'));
     tandai('k-t5', !pernah() || teks('t5').length>=2);
