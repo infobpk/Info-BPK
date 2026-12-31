@@ -190,6 +190,7 @@ html.pub .tabs a[aria-current=page]{background:#cca006;border-color:#b38c00;colo
 .hk li:first-child{border-top:0}
 .hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start;max-width:920px}
 @media(max-width:899px){.hub{margin-top:16px}}
+.hub .kol{display:grid;gap:16px}.surel{margin:0}.surel a{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-weight:700;overflow-wrap:anywhere}
 .hub section{border:1px solid var(--line);border-radius:14px;padding:16px 18px 10px}.hub h2{margin:0 0 4px;font-size:22px;font-weight:800}
 .hk li .nm2{font-weight:700}.hk li .nm2 small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
 .hk li .ph2{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -703,11 +704,13 @@ MQ.addEventListener('change', placeF);
 
 const HK = {
   FKPM: [['', [['Prihandana', '+62 812 9514 077'], ['Purnomo', '+62 811 133 366']]]],
-  FKPP: [['', [['Ignatius', '+62 818 887 666']]], ['Tim FKPP', [['Abel', '+62 878 8880 0019', 'Tangerang 1 & 2'], ['Gunawan HP', '+62 811 987 050', 'Timur'], ['Hendry Yoga', '+62 816 709 232', 'Selatan & Pusat'], ['Ignatius', '+62 818 887 666', 'Komkat & Perduki'], ['Novita Hamdan', '+62 818 107 288', 'Bekasi & Utara'], ['Patricya Mok', '+62 812 8310 910', 'Barat 1 & 2']]]],
+  FKPP: [['', [['Ignatius', '+62 818 887 666', 'Komkat & Perduki']]], ['Tim FKPP', [['Abel', '+62 878 8880 0019', 'Tangerang 1 & 2'], ['Gunawan HP', '+62 811 987 050', 'Timur'], ['Hendry Yoga', '+62 816 709 232', 'Selatan & Pusat'], ['Novita Hamdan', '+62 818 107 288', 'Bekasi & Utara'], ['Patricya Mok', '+62 812 8310 910', 'Barat 1 & 2']]]],
 };
 // Semua kontak langsung tampil, tanpa klik FKPM/FKPP dulu (31 Des 2026, permintaan pengguna)
 function renderH() {
-  $('hlist').innerHTML = Object.keys(HK).map((k) => `<section><h2>${esc(k)}</h2>` + HK[k].map(([h, L]) => (h ? `<h3>${esc(h)}</h3>` : '') + `<ul>${L.map(([n, hp, ar]) => `<li><span class="nm2">${esc(n)}${ar ? `<small>${esc(ar)}</small>` : ''}</span><span style="display:flex;align-items:center;gap:10px"><span class="ph2">${esc(hp)}</span>${waOne(hp, 0, [hp])}</span></li>`).join('')}</ul>`).join('') + '</section>').join('');
+  const kotak = Object.keys(HK).map((k) => `<section><h2>${esc(k)}</h2>` + HK[k].map(([h, L]) => (h ? `<h3>${esc(h)}</h3>` : '') + `<ul>${L.map(([n, hp, ar]) => `<li><span class="nm2">${esc(n)}${ar ? `<small>${esc(ar)}</small>` : ''}</span><span style="display:flex;align-items:center;gap:10px"><span class="ph2">${esc(hp)}</span>${waOne(hp, 0, [hp])}</span></li>`).join('')}</ul>`).join('') + '</section>');
+  const surel = '<section><h2>Email</h2><p class="surel"><a href="mailto:info.bpkpkk.kaj@gmail.com">info.bpkpkk.kaj@gmail.com</a></p></section>';
+  $('hlist').innerHTML = `<div class="kol">${kotak[0]}${surel}</div>` + kotak.slice(1).join('');
 }
 
 
