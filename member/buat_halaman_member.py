@@ -425,7 +425,7 @@ def fkpp(sumber):
     s = s[:m.start()] + m.group(1) + json.dumps(F, ensure_ascii=False) + m.group(3) + s[m.end():]
     lama = r"!/^fotob?\/[a-z0-9-]+\.jpg$/.test(o[k])"
     assert s.count(lama) == 1, 'penyaring foto tidak ditemukan'
-    s = s.replace(lama, r"!/^(\.\.\/\.\.\/pewarta\/)?foto[b]?\/[a-z0-9-]+\.jpg$/.test(o[k])")
+    s = s.replace(lama, r"!/^(\.\.\/\.\.\/(pewarta|struktur)\/)?foto[b]?\/(pd\/)?[a-z0-9-]+\.(jpg|webp)$/.test(o[k])")
     # 3. Skrip utama ditunda sampai data siap.
     i = s.index('<script id="data"')
     j = s.index('<script>', i)

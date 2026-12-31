@@ -148,6 +148,7 @@ button.cnt{font:inherit;font-weight:700;color:var(--ink);background:none;border:
 .pdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;padding:14px 18px;background:var(--panel)}
 .pdc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .pdc h4{margin:0;font-size:16px;font-weight:800;line-height:1.25}.pdc h4 small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.kf{display:flex;align-items:center;gap:12px}.kf>div{min-width:0}.kf .av{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;font-size:18px}
 .pdc .row{font-size:14px}.pdc .row small{display:block;font-size:12px;color:var(--mute)}
 .wa{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;white-space:nowrap;min-height:32px;margin-right:10px}
 .wa:hover{text-decoration-color:#1fa855}.wa svg{flex:none;width:18px;height:18px}
@@ -1050,6 +1051,8 @@ function semAt(x, Y) {
   const S = SP2PD.get(x) || [];
   return S.map((s) => { const T = []; R.forEach((p) => (p.t || []).forEach((t) => { if (t.y === Y && t.sp.slice(0, 3) === s.no && t.sem === s.sem) T.push(t); })); T.sort((a, b) => a.m - b.m || a.d - b.d); return { s, T }; }).filter((o) => o.T.length).sort((a, b) => a.T[0].m - b.T[0].m || a.T[0].d - b.T[0].d);
 }
+// Foto koordinator di Data PD (31 Des 2026); peta foto diisi member/foto_fkpp.py dari halaman Struktur. Tanpa foto = inisial.
+const fotoPD = (n) => FOTO[n] ? `<img class="av" src="${esc(FOTO[n])}?v=202612290745" alt="Foto ${esc(n)}" loading="lazy" data-fz="${esc(n)}" title="Klik untuk memperbesar">` : `<span class="av av0" aria-hidden="true">${esc(initials(n))}</span>`;
 function renderP() {
   const a = $('pa2').value, q = $('pq').value.trim().toLowerCase(), hd = $('ph2').value, Y = yr();
   const pp2 = $('pp2'), prev = pp2.value;
@@ -1067,9 +1070,9 @@ function renderP() {
     const K = KO.area.filter((k) => k.a === d);
     const P = L.filter((x) => x.a === d).sort((x, y) => x.pd.localeCompare(y.pd, 'id', { sensitivity: 'base' }));
     return `<section class="dek"><div class="dek-h"><b>${esc(d)}</b><span>${P.length} PD</span></div>`
-      + (K.length ? `<div class="dek-k">${K.map((k) => `<div><small>${esc(k.r)}</small><b>${esc(k.n)}</b><br>${waBtn(k.hp)}</div>`).join('')}</div>` : '')
+      + (K.length ? `<div class="dek-k">${K.map((k) => `<div class="kf">${fotoPD(k.n)}<div><small>${esc(k.r)}</small><b>${esc(k.n)}</b><br>${waBtn(k.hp)}</div></div>`).join('')}</div>` : '')
       + `<div class="pdl">${P.map((x) => { const S = semAt(x, Y); return `<article class="pdc"><h4>${esc(x.pd)}<small>${esc(x.pa ? 'Paroki ' + x.pa : (x.a || ''))}</small></h4>`
-        + `<div class="row"><small>Koordinator PD</small>${x.ko ? `<b>${esc(x.ko)}</b><br>${waBtn(x.hp)}` : '<span class="sub">Belum ada data</span>'}</div>`
+        + `<div class="row${x.ko ? ' kf' : ''}">${x.ko ? fotoPD(x.ko) : ''}<div><small>Koordinator PD</small>${x.ko ? `<b>${esc(x.ko)}</b><br>${waBtn(x.hp)}` : '<span class="sub">Belum ada data</span>'}</div></div>`
         + `<div class="row"><small>Jadwal PD</small>${esc(x.j || '—')}</div>`
         + `<div class="row"><small>Jadwal seminar ${Y}</small>${S.length ? `<ul class="semlist">${S.map(({ s, T }) => `<li><b>${esc(s.sem)}</b> · SP ${esc(s.no)} · ${esc(s.pd)} · ${fmtD(T[0])}${T.length > 1 && (T[T.length - 1].m !== T[0].m || T[T.length - 1].d !== T[0].d) ? ' – ' + fmtD(T[T.length - 1]) : ''}</li>`).join('')}</ul>` : '<span class="sub">Belum ada</span>'}</div>`
         + (x.w && /^https?:\/\//i.test(x.w) ? `<div class="row"><small>Website</small>${webCell(x.w)}</div>` : '')

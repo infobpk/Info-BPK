@@ -53,6 +53,8 @@ GitHub Pages kadang menerbitkan commit **sebelumnya**, padahal push berhasil (te
   Link bawaan di HTML disembunyikan dan diganti daftar `UMUM` (sejak 20 Des 2026).
 - **Tombol Masuk (31 Des 2026, permintaan pengguna)** menggantikan kotak ID yang dijelaskan di bawah: `pasangLogin()` membuat tombol `.sn-login` di ujung kanan menu dan panel `#sn-panel` (ID, kata sandi, tampilkan kata sandi). Alur masuknya tetap sama.
 - **Kontak admin** (lupa kata sandi) = daftar Hubungi Kami di `pewarta/#hubungi` (keputusan pengguna); ditautkan dari panel Masuk dan layar login member.
+- **Tim FKPP: foto di Data PD** (koordinator PD, koordinator dekenat, FKPPD/FKPMD) memakai foto halaman Struktur: jalankan `python3 member/foto_fkpp.py` setiap foto di Struktur bertambah.
+- Kegiatan PDPKK, Data PD, dan jadwal di Struktur SENGAJA tetap di tiga tempat (keputusan pengguna 31 Des 2026).
 - **Tim FKPP: kotak cari** ikut ke tab Daftar, Profil, dan Pewarta & pengajar (`samaCari()`), mencari nama, PD, dekenat, paroki. Buka profil dari klik nama lewat `bukaProfil()`.
 - **HP: Daftar pewarta** (`pewarta/`, Versi Koordinator) tampil 20 nama + tombol "Tampilkan … nama lagi" (`nW`, `#wlagi`), saringan dilipat di tombol **Saring** (`#fsar`). Laptop tetap semua nama.
 - **Evaluasi SHDR** menyimpan isian sementara di browser (`bpk-evaluasi-shdr-draf`), dihapus setelah terkirim atau 14 hari.
