@@ -64,7 +64,7 @@ footer .kj b{color:var(--ink);font-weight:700}
 footer .kj-i{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 <footer><div class="wrap"><span>BPK PKK KAJ</span></div></footer>
-<script src="../member/nav.js?v=202612311745" defer></script>
+<script src="../member/nav.js?v=202612311800" defer></script>
 <script src="../member/config.js?v=202612231705" defer></script>
 <script>
 /* Hanya daftar tautan sesuai akses (window.BPKHakLayanan di nav.js); tidak memuat data. Penjaga sebenarnya aturan akses di Supabase
@@ -88,8 +88,7 @@ footer .kj-i{width:16px;height:16px;flex:none;background:currentColor;-webkit-ma
         ['Evaluasi', [h.koordinator && ['Evaluasi SHDR', 'Diisi koordinator PDPKK/Komkat/Perduki', '../evaluasi-shdr/'], ['Evaluasi Pengajaran Seminar', 'Belum tersedia'], ['Evaluasi Pewarta Mimbar', 'Belum tersedia']]]]],
       ['Laporan', [['Isi laporan', [h.pdpkk && ['Laporan Kegiatan PDPKK/Komkat/Perduki', 'Diisi koordinator', '../laporan/'], h.seksi && ['Laporan Kegiatan Seksi', 'Diisi seksi', '../laporan-seksi/']]],
         ['Hasil', [h.hasil && ['Hasil Laporan PDPKK/Komkat/Perduki', 'Laporan yang masuk', '../member/laporan/'], h.hasil && ['Hasil Laporan Seksi', 'Laporan yang masuk', '../member/laporan-seksi/'], h.admin && ['Hasil Evaluasi SHDR', 'Klik "Lihat hasil" di kartunya', '../member/admin/#h-es']]]]],
-      ['Presensi', [['', [h.presensi && ['Presensi Acara', 'Masuk dengan akun panitia', P + 'presensi/']]]]],
-      ['Adm', [['', [h.admin && ['Halaman Admin (ADM)', 'Unggah data, buka/tutup formulir, daftar member', '../member/admin/']]]]]];
+      ['Presensi', [['', [h.presensi && ['Presensi Acara', 'Masuk dengan akun panitia', P + 'presensi/']]]]]];
     el.innerHTML = G.map(function (g) {
       var s = g[1].map(function (q) { var a = q[1].filter(Boolean); return a.length || q[2] ? (q[0] ? '<h3>' + q[0] + '</h3>' : '') + (a.length ? '<div class="dft">' + a.map(kartu).join('') + '</div>' : '<p class="n">' + q[2] + '</p>') : ''; }).join('');
       return s ? '<section><h2>' + g[0] + '</h2>' + s + '</section>' : '';
