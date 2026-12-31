@@ -212,7 +212,10 @@ html body label.gq-asal,html body .gq-asal{display:none!important}
 .side .tabs a{grid-column:span 2;justify-content:center;text-align:center;min-height:46px;padding:4px 5px;font-size:14px;line-height:1.15}
 .side .tabs #t-jml,.side .tabs #t-sem,.side .tabs #t-dpd,.side .tabs #t-jdw{grid-column:span 3}
 .side .tabs:has(#t-add:not([hidden])) :is(#t-jml,#t-sem,#t-dpd){grid-column:span 2}.side .tabs #t-add{grid-column:span 3}}
-@media(max-width:350px){.side .tabs a{font-size:13px;padding:4px 3px}}</style>
+@media(max-width:350px){.side .tabs a{font-size:13px;padding:4px 3px}}
+/* Laptop: nama tab sama dengan HP, tinggi semua tombol seragam */
+.tabs .lpt{display:none}.tabs .hpt{display:inline}
+@media(min-width:601px){.side .tabs a{height:48px;min-height:48px;padding:0 13px;font-size:15px;line-height:1.15}}</style>
 </head><body>
 <div class="dlg" id="fdlg" hidden><div class="dlg-box fbox" role="dialog" aria-modal="true" aria-labelledby="fdlg-h"><img id="fdlg-i" alt=""><h4 id="fdlg-h"></h4><button type="button" class="dlg-x" id="fdlg-x">Tutup</button></div></div>
 <div class="dlg" id="stdlg" hidden><div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="stdlg-h"><h4 id="stdlg-h"></h4><div id="stdlg-b"></div><button type="button" class="dlg-x" id="stdlg-x">Tutup</button></div></div>
