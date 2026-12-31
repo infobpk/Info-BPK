@@ -177,7 +177,8 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 <h2 class="h-bln">Tahun & bulan</h2>
 <div class="mon"><label class="thn" id="thnL"><span class="sr">Pilih tahun</span><select id="thn" aria-label="Pilih tahun"></select><small id="thnN"></small></label>
 <select class="months" id="months" aria-label="Pilih bulan"></select></div>
-<section class="filters" id="filtersec" aria-label="Saring kegiatan">
+<style id="fsr-css">.fsr{display:none}@media screen and (max-width:899px){.filters .fsr{display:flex;align-items:center;justify-content:space-between;flex:1 1 100%;width:100%;min-height:46px;padding:0 16px;border:1px solid light-dark(#cbbcbe,#5a3d41);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}.fsr b{display:inline-block;min-width:22px;margin-left:8px;padding:0 6px;border-radius:999px;background:#c9a227;color:#1d1012;text-align:center;font-size:14px}.fsr b[hidden]{display:none}.fsr i{font-style:normal}.fsr[aria-expanded=true] i{transform:rotate(180deg)}.fsr:focus-visible{outline:3px solid #c9a227;outline-offset:2px}.filters.lipat>:not(.fsr){display:none!important}}</style>
+<section class="filters lipat" id="filtersec" aria-label="Saring kegiatan"><button type="button" class="fsr" id="fsr" aria-expanded="false"><span>Saring bidang, seksi, tempat<b id="fsrN" hidden></b></span><i aria-hidden="true">▾</i></button>
 <h2 class="h-bln" style="margin:0">Saring kegiatan</h2>
 <div class="msel" id="bidangW"><button type="button" id="bidang" class="msb" aria-haspopup="true" aria-expanded="false" aria-controls="bidangP"><span id="bidangT">Semua bidang</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="msp" id="bidangP" hidden role="group" aria-label="Pilih bidang (boleh lebih dari satu)"><div class="msh"><span>Pilih satu atau lebih</span><button type="button" id="bidangX">Kosongkan</button></div><div class="msl" id="bidangL"></div></div></div>
 <select id="seksi" aria-label="Seksi"><option value="">Semua seksi</option></select>
@@ -961,9 +962,16 @@ $('ceksec').addEventListener('click',ev=>{const t=ev.target;
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&APOPEN){APOPEN=false;renderApr()}});
 }
 </script>
-<script src="../nav.js?v=202612312214" defer></script>
+<script>
+/* HP: saringan bidang, seksi & tempat dilipat dalam satu tombol; angka = jumlah saringan aktif (31 Des 2026) */
+(function(){var F=document.getElementById('filtersec'),B=document.getElementById('fsr'),N=document.getElementById('fsrN'),g=function(i){return document.getElementById(i)};
+B.onclick=function(){B.setAttribute('aria-expanded',!F.classList.toggle('lipat'))};
+function h(){var s=g('seksi'),n=(g('bidangT').textContent.trim()!=='Semua bidang')+(g('seksiT')?g('seksiT').textContent.trim()!=='Semua seksi':!!s.value)+!!g('tempat').value,t=String(n);if(N.textContent!==t)N.textContent=t;N.hidden=!n}
+document.addEventListener('change',function(){setTimeout(h)});document.addEventListener('click',function(){setTimeout(h)});new MutationObserver(h).observe(g('bidangT'),{childList:true,characterData:true,subtree:true});h()})();
+</script>
+<script src="../nav.js?v=202612312217" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
-<script src="../config.js?v=202612311713"></script>
+<script src="../config.js?v=202612312219"></script>
 <script src="../akses.js?v=202612312109"></script>
 <script>
 (function () {

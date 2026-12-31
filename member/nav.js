@@ -7,7 +7,7 @@
      (versiAkses), sama dengan menu atas.
    - Sudah login, sesuai akses akun:
        Koordinator : Beranda, Kalender Kegiatan (umum), Pewarta & Pengajar
-       Harian      : Beranda, Pewarta & Pengajar, Kalender Kegiatan
+       Harian      : Beranda, Kalender Kegiatan, Pewarta & Pengajar
        Tim FKPP    : Beranda, Kalender Kegiatan (umum), Tim FKPP
        Kalender    : Beranda, Kalender Kegiatan (umum), Pewarta & Pengajar (umum)
        Admin       : Beranda, Kalender Kegiatan, Tim FKPP, Struktur, Layanan (berisi Laporan dll.; 31 Des 2026), ADM (halaman Unggah Data)
@@ -205,8 +205,8 @@
   }
   function menuDasar(akses) {
     if (akses.admin) return [KAL_HARIAN, PEW_TIM, STRUKTUR, UNGGAH];   // tab Pewarta & Pengajar disembunyikan, cukup Tim FKPP (31 Des 2026, permintaan pengguna)
-    if (akses.harian && akses.fkpp) return [PEW_TIM, KAL_HARIAN, STRUKTUR];
-    if (akses.harian) return [PEW_KOOR, KAL_HARIAN, STRUKTUR];
+    if (akses.harian && akses.fkpp) return [KAL_HARIAN, PEW_TIM, STRUKTUR];   // urutan sama untuk semua akun (31 Des 2026)
+    if (akses.harian) return [KAL_HARIAN, PEW_KOOR, STRUKTUR];
     if (akses.fkpp) return [KAL_UMUM, PEW_TIM, STRUKTUR];
     if (!akses.koordinator) return UMUM;   // Kordek/Seksi: halaman umum saja
     return [KAL_UMUM, PEW_KOOR, STRUKTUR];
@@ -505,6 +505,7 @@
     var tuju = null;
     if (p === jalur(akar + 'kalender/')) tuju = cari(function (L) { return L === KAL_HARIAN || L === KAL_UMUM; });
     else if (p === jalur(akar + 'pewarta/')) tuju = cari(function (L) { return L.path === 'member/koordinator/'; }) || cari(function (L) { return L === PEW_TIM; });
+    if (u.hash === '#hubungi' && tuju === PEW_TIM.path) return null;   // Tim FKPP tidak punya halaman Hubungi Kami
     if (!tuju || jalur(akar + tuju) === p) return null;
     return akar + tuju + u.search + u.hash;
   }
@@ -538,6 +539,20 @@
       'box-shadow:0 0 0 3px rgba(224,185,58,.55)!important}';
     (document.head || document.documentElement).appendChild(st);
   })();
+
+  // Kontak di bagian bawah semua halaman yang punya menu (31 Des 2026). Nomor WA hanya ada di Hubungi Kami (pewarta/#hubungi).
+  function pasangKontak() {
+    if (document.getElementById('bpk-kontak') || sini() === jalur(akar + 'member/admin/')) return;
+    var st = document.createElement('style');
+    st.textContent = '#bpk-kontak{flex:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 18px;padding:4px 16px 14px;font:500 15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;clear:both}' +
+      '#bpk-kontak a{display:inline-flex;align-items:center;min-height:40px;color:light-dark(#b3121f,#ff8a91);font-weight:700;text-decoration:underline;text-underline-offset:3px}#bpk-kontak a:focus-visible{outline:3px solid #c9a227;outline-offset:2px}@media print{#bpk-kontak{display:none}}';
+    document.head.appendChild(st);
+    var d = document.createElement('div');
+    d.id = 'bpk-kontak';
+    d.innerHTML = '<a href="' + akar + 'pewarta/#hubungi">Hubungi Kami</a><a href="mailto:info.bpkpkk.kaj@gmail.com">info.bpkpkk.kaj@gmail.com</a>';
+    document.body.appendChild(d);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pasangKontak); else pasangKontak();
 
   window.BPKNav = pasang;
 
