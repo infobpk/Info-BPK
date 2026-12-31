@@ -72,7 +72,7 @@
       '#sn-panel input:focus{outline:none;background:#fff;box-shadow:0 0 0 3px rgba(224,185,58,.55)}#sn-panel input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#b3121f}#sn-panel input[type=checkbox]:focus{outline:2px solid #c9a227;outline-offset:2px}' +
       '#sn-panel label.lp{display:flex;align-items:center;gap:8px;font-weight:500;color:#6d5a5c;margin:-4px 0 12px;min-height:28px}' +
       '#sn-panel .pj{color:#8a0f19;font-size:14px;font-weight:600;margin:0 0 10px}' +
-      '#sn-panel .ps{color:#6d5a5c;font-size:14px;margin:12px 0 0}' +
+      '#sn-panel .ps{color:#6d5a5c;font-size:14px;margin:12px 0 0}#sn-panel .ps a{display:inline-block;padding:4px 0;color:#b3121f;font-weight:700}' +
       '#sn-panel button{width:100%;height:46px;border:0;border-radius:10px;background:#b3121f;color:#fff;font:700 16px/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}#sn-panel button:disabled{opacity:.65;cursor:default}#sn-panel button:focus-visible{outline:3px solid #c9a227;outline-offset:2px}' +
       '@media(max-width:640px){html body .sitenav .sn-in.sn-ada-login .sn-l{display:none}html body .sitenav .sn-in.sn-ada-login .sn-s{display:inline}}' +
       '@media(max-width:480px){html body .sitenav:has(.sn-ada-login){padding-left:8px;padding-right:8px}html body .sitenav .sn-in.sn-ada-login{gap:0}' +
@@ -101,7 +101,7 @@
       '<label class="lp"><input type="checkbox"> Tampilkan kata sandi</label>' +
       '<p class="pj" role="alert" hidden></p>' +
       '<button type="submit">Masuk</button>' +
-      '<p class="ps">Lupa kata sandi atau belum punya akun? Hubungi admin BPK.</p>';
+      '<p class="ps">Lupa kata sandi atau belum punya akun? <a href="' + akar + 'pewarta/#hubungi">Hubungi Kami</a></p>';
     document.body.appendChild(f);
     var id = f.elements[0], pw = f.elements[1], lihat = f.elements[2], tb = f.querySelector('button'), pesan = f.querySelector('.pj');
     var tunjuk = function (t) { pesan.textContent = t || ''; pesan.hidden = !t; };
@@ -118,6 +118,7 @@
     buka.addEventListener('click', function () { tampil(f.hidden); });
     document.addEventListener('pointerdown', function (e) { if (!f.hidden && !f.contains(e.target) && !w.contains(e.target)) tampil(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !f.hidden) tampil(false, true); });
+    f.querySelector('.ps a').addEventListener('click', function () { tampil(false); });
     lihat.addEventListener('change', function () { pw.type = lihat.checked ? 'text' : 'password'; });
     id.addEventListener('keydown', function (e) { if (e.key === 'Enter' && id.value.trim() && !pw.value) { e.preventDefault(); pw.focus(); } });
     f.addEventListener('input', function () { tunjuk(''); });

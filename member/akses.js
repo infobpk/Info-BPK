@@ -115,7 +115,7 @@
       '<label class="gt"><input type="checkbox" id="bpk-l"> Tampilkan kata sandi</label>' +
       '<button class="gp" type="submit" id="bpk-s">Masuk</button>' +
       '<div class="ge" id="bpk-g" role="alert">' + esc(galat || '') + '</div></form>' +
-      '<p class="gn">Lupa kata sandi atau belum punya akun? Hubungi admin BPK.</p>' + kembali());
+      '<p class="gn">Lupa kata sandi atau belum punya akun? <a href="' + esc(opsi.akar || '../../') + 'pewarta/#hubungi">Hubungi Kami</a></p>' + kembali());
     var f = document.getElementById('bpk-f'), e = document.getElementById('bpk-e'), p = document.getElementById('bpk-p');
     try { var last = localStorage.getItem('bpk-email'); if (last) e.value = last; } catch (x) {}
     (e.value ? p : e).focus();

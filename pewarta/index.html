@@ -745,7 +745,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('hkm'
 
 
 function route(first) {
-  const h = first ? '#pewarta' : location.hash, k = h === '#kompetensi', kd = h === '#koordinator', hb = h === '#hubungi', pp = h === '#profil-pewarta' || h === '#profil', w = !k && !kd && !pp && !hb;
+  const h = first && location.hash !== '#hubungi' ? '#pewarta' : location.hash, k = h === '#kompetensi', kd = h === '#koordinator', hb = h === '#hubungi', pp = h === '#profil-pewarta' || h === '#profil', w = !k && !kd && !pp && !hb;
   $('v-komp').hidden = !k; $('v-pw').hidden = !w; $('v-pwp').hidden = !pp; $('v-kd').hidden = !kd; $('v-hub').hidden = !hb; if (!hb) { const pk = document.querySelector('#v-hub .picker'); if (pk) pk.hidden = false; $('hhint').hidden = false; $('t-hub').classList.remove('hoff'); } $('v-profil').hidden = true;
   $('t-hub').setAttribute('aria-current', hb ? 'page' : 'false');
   $('t-kd').setAttribute('aria-current', kd ? 'page' : 'false');
@@ -782,11 +782,12 @@ const step = (d) => { const L = list(); const i = L.findIndex((p) => p.n === cur
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
 // saat halaman dibuka, selalu mulai di tab Daftar pewarta & pengajar
-if (location.hash && location.hash !== '#pewarta') { try { history.replaceState(null, '', '#pewarta'); } catch (e) {} }
+if (location.hash && location.hash !== '#pewarta' && location.hash !== '#hubungi') {   // #hubungi: tautan dari panel Masuk
+  try { history.replaceState(null, '', '#pewarta'); } catch (e) {} }
 route(true);
 }
 </script>
-<script src="../member/nav.js?v=202612311910" defer></script>
-<script src="../member/config.js?v=202612311910" defer></script>
-<script src="../member/kunjungan.js?v=202612311910" data-hal="pewarta" defer></script>
+<script src="../member/nav.js?v=202612312109" defer></script>
+<script src="../member/config.js?v=202612312109" defer></script>
+<script src="../member/kunjungan.js?v=202612312109" data-hal="pewarta" defer></script>
 </body></html>

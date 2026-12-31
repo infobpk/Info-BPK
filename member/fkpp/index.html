@@ -253,7 +253,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 
   <section id="v-profil">
   <div class="picker pk2">
-    <label class="wide">Cari nama<input id="q" type="search" placeholder="Ketik nama…" autocomplete="off"></label>
+    <label class="wide">Cari nama<input id="q" type="search" placeholder="Ketik nama, PD, dekenat, atau paroki…" autocomplete="off"></label>
     <label class="wide">Pengajar<select id="pick"></select></label>
   </div>
   <div class="nav"><button id="prev" type="button">‹ Sebelumnya</button><button id="next" type="button">Berikutnya ›</button><span class="pos" id="pos"></span></div>
@@ -288,7 +288,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     <div class="picker">
       <label>Dekenat domisili<select id="wd"><option value="">Semua dekenat</option></select></label>
       <label>PDPKK / Komkat<select id="wk"><option value="">Semua</option></select></label>
-      <label>Cari nama / PD<input id="wq" type="search" placeholder="Ketik nama atau PD…" autocomplete="off"></label>
+      <label>Cari nama / PD<input id="wq" type="search" placeholder="Ketik nama, PD, dekenat, atau paroki…" autocomplete="off"></label>
     </div>
     <div class="grp" id="wgrp" role="group" aria-label="Kelompok"></div>
     <div class="split" id="wsplit" aria-hidden="true"></div>
@@ -453,7 +453,7 @@ const sems = [...new Set(R.flatMap((p) => p.c.map((c) => c[0])))].sort(semSort);
 let cur = null;
 function list() {
   const q = $('q').value.trim().toLowerCase();
-  return R.filter((p) => !q || p.n.toLowerCase().includes(q));
+  return R.filter((p) => !q || kMatch(p, q));
 }
 const initials = (n) => n.replace(/[^A-Za-zÀ-ÿ ]/g, ' ').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 function render() {
@@ -466,7 +466,7 @@ function render() {
     $('pick').innerHTML = opt('', 'Tidak ada pengajar yang cocok');
     $('prev').disabled = true; $('next').disabled = true;
     $('pos').textContent = '';
-    $('card').innerHTML = `<div class="msg err" style="max-width:none;margin-top:24px">Tidak ada nama pengajar yang cocok dengan “${esc(qq)}”. Periksa ejaan atau ketik sebagian nama saja.</div>`;
+    $('card').innerHTML = `<div class="msg err" style="max-width:none;margin-top:24px">Tidak ada nama pengajar yang cocok dengan “${esc(qq)}”. Periksa ejaan, ketik sebagian nama saja, atau cari di tab Pewarta &amp; pengajar.</div>`;
     $('komp').innerHTML = ''; $('riwayat').innerHTML = '';
     document.querySelectorAll('#v-profil h3, #v-profil .sub, #v-profil table').forEach((el) => { el.hidden = true; });
     return;
@@ -502,6 +502,8 @@ function render() {
   }).join('') : '<tr><td colspan="3" class="empty">Belum ada kompetensi tercatat.</td></tr>';
 }
 const go = (n) => { cur = n; render(); };
+// Nama diklik di tab lain: kalau tidak cocok dengan isi kotak cari, kotak cari dikosongkan supaya profil yang dibuka tetap orang itu.
+function bukaProfil(n) { samaCari(); cur = n; if (!list().some((p) => p.n === n)) GQN.forEach((id) => { $(id).value = ''; }); KV = ''; location.hash = 'profil'; }
 // ---------- Daftar per kompetensi ----------
 const URUT = ['PT', 'P', ...Array.from({length: 20}, (_, k) => String(k + 1))];
 let ksem = 'SHDR', ksesi = '', kage = '';
@@ -579,7 +581,7 @@ $('sesis').addEventListener('click', (e) => { const b = e.target.closest('button
 ['kd', 'kp', 'kpd', 'kst', 'kjs', 'kn'].forEach((id) => $(id).addEventListener('change', renderK));
 $('kq').addEventListener('input', renderK);
 $('klist').addEventListener('click', (e) => {
-  const b = e.target.closest('.nm'); if (b) { cur = b.dataset.n; location.hash = 'profil'; return; }
+  const b = e.target.closest('.nm'); if (b) { bukaProfil(b.dataset.n); return; }
   const f = e.target.closest('[data-f]'); if (!f) return;
   const k = f.dataset.f, v = f.dataset.v;
   $('kq').value = ''; $('kn').value = ''; $('kjs').value = '';
@@ -675,7 +677,7 @@ function renderS() {
   $('slist').innerHTML = rows.length ? rows.map((x) => `<tr><td class="code">${esc(x.no)}</td><td><span class="code">${esc(x.sem)}</span><span class="full">${esc(NAMA[x.sem] || '')}</span></td><td><b>${esc(x.pd)}</b></td><td>${esc(x.pa || '—')}</td><td>${esc(x.dk || '—')}</td><td style="white-space:nowrap">${x.d0 ? fmtD(x.d0) + (x.d1 && (x.d1.m !== x.d0.m || x.d1.d !== x.d0.d) ? ' – ' + fmtD(x.d1) : '') : '—'}</td><td class="num">${x.ses || '—'}</td><td class="num">${x.pg || '—'}</td></tr>`).join('') : '<tr><td colspan="8" class="empty">Tidak ada seminar yang cocok.</td></tr>';
 }
 $('sbars').addEventListener('click', (e) => { const b = e.target.closest('.bar'); if (b) { const k = +b.dataset.k; sPick = sPick === k ? null : k; renderS(); } });
-$('snames').addEventListener('click', (e) => { const b = e.target.closest('.nm'); if (b) { cur = b.dataset.n; location.hash = 'profil'; } });
+$('snames').addEventListener('click', (e) => { const b = e.target.closest('.nm'); if (b) { bukaProfil(b.dataset.n); } });
 ['sd', 'ss', 'spd'].forEach((id) => $(id).addEventListener('change', renderS));
 $('sq').addEventListener('input', renderS);
 // ---------- Jadwal hari ini ----------
@@ -722,7 +724,7 @@ $('jprev').addEventListener('click', () => shiftJ(-1));
 $('jnext').addEventListener('click', () => shiftJ(1));
 $('jtoday').addEventListener('click', () => { jd = todayWIB(); renderJ(); });
 $('jdate').addEventListener('change', (e) => { if (e.target.value) { jd = fromIso(e.target.value); renderJ(); } });
-$('v-jdw').addEventListener('click', (e) => { const b = e.target.closest('.nm'); if (b) { cur = b.dataset.n; location.hash = 'profil'; } });
+$('v-jdw').addEventListener('click', (e) => { const b = e.target.closest('.nm'); if (b) { bukaProfil(b.dataset.n); } });
 // ---------- Jumlah pewarta & pengajar ----------
 const PW = (D.pw || []).slice().sort((a, b) => a.n.localeCompare(b.n, 'id', { sensitivity: 'base' }));
 const GL = { mp: 'FKPM & FKPP', p: 'FKPP saja', m: 'FKPM saja' };
@@ -740,7 +742,7 @@ function renderWD() {
 }
 function renderW() {
   const d = $('wd').value, k = $('wk').value, q = $('wq').value.trim().toLowerCase();
-  const F = PW.filter((x) => (!d || x.d === d) && (!k || x.k === k) && (!q || [x.n, x.pd].join(' ').toLowerCase().includes(q)));
+  const F = PW.filter((x) => (!d || x.d === d) && (!k || x.k === k) && (!q || kMatch(x, q)));
   const c = { mp: 0, p: 0, m: 0 }; F.forEach((x) => c[x.g]++);
   const T = F.length, pc = (v) => T ? Math.round(v / T * 100) : 0;
   $('wgrp').innerHTML = `<button type="button" class="tot" data-g="" aria-pressed="${wg === ''}"><b>${T}</b><span>Semua</span><small>FKPM ${c.mp + c.m} · FKPP ${c.mp + c.p}</small></button>` + ['mp', 'p', 'm'].map((g) => `<button type="button" data-g="${g}" aria-pressed="${wg === g}"><b>${c[g]}</b><span>${esc(GL[g])}</span><small>${pc(c[g])}% dari ${T}</small></button>`).join('');
@@ -755,7 +757,7 @@ $('wgrp').addEventListener('click', (e) => { const b = e.target.closest('button'
 ['wd', 'wk'].forEach((id) => $(id).addEventListener('change', renderW));
 $('wq').addEventListener('input', renderW);
 $('wlist').addEventListener('click', (e) => {
-  const b = e.target.closest('.nm'); if (b) { cur = b.dataset.n; location.hash = 'profil'; return; }
+  const b = e.target.closest('.nm'); if (b) { bukaProfil(b.dataset.n); return; }
   const f = e.target.closest('[data-f]'); if (!f) return;
   const k = f.dataset.f, v = f.dataset.v;
   $('wq').value = '';
@@ -1127,6 +1129,9 @@ function placeKF() {
 }
 KMQ.addEventListener('change', placeKF);
 Object.entries(FCFG).forEach(([v, c]) => $(c.tab).addEventListener('click', (e) => { if (KMQ.matches && KV === v) { e.preventDefault(); c.open = !c.open; placeKF(); } else c.open = true; }));
+// Isi kotak cari ikut ke tab Daftar, Profil, dan Pewarta & pengajar (31 Des 2026).
+var GQN = ['kq', 'q', 'wq'];
+function samaCari() { const id = { komp: 'kq', profil: 'q', jml: 'wq' }[KV]; if (id) GQN.forEach((x) => { $(x).value = $(id).value; }); }
 function route() {
   const H = location.hash;
   const v = (H === '#data-pd' || H === '#koordinator-pd' || H === '#koordinator' || H === '#koordinator-dekenat') ? 'dpd' : H === '#tambah' ? 'add' : H === '#seminar' ? 'sem' : H === '#jumlah' ? 'jml' : H === '#jadwal' ? 'jdw' : H === '#statistik' ? 'stat' : H === '#kompetensi' ? 'komp' : (H === '#koordinator-pd' || H === '#koordinator') ? 'koor' : H === '#koordinator-dekenat' ? 'kdek' : H === '#profil' ? 'profil' : 'komp';
@@ -1142,7 +1147,7 @@ function route() {
   $('t-profil').setAttribute('aria-current', v === 'profil' ? 'page' : 'false');
   $('t-koor').setAttribute('aria-current', v === 'koor' ? 'page' : 'false');
   $('yr').closest('label').style.display = (v === 'koor' || v === 'kdek' || v === 'jdw' || v === 'jml' || v === 'add') ? 'none' : '';
-  KV = v; placeKF(); if (typeof gqSync === 'function') gqSync();
+  samaCari(); KV = v; placeKF(); if (typeof gqSync === 'function') gqSync();
   $('yrnote').hidden = v !== 'dpd'; $('pcount').hidden = v === 'dpd';
   if (v === 'komp') renderK(); else if (v === 'koor') renderO(); else if (v === 'kdek') renderD(); else if (v === 'stat') renderS(); else if (v === 'jdw') renderJ(); else if (v === 'jml') renderW(); else if (v === 'sem') renderM(); else if (v === 'dpd') renderP(); else render();
 }
@@ -1151,6 +1156,8 @@ var GQ = { komp: 'kq', profil: 'q', stat: 'sq', jml: 'wq', dpd: 'pq', koor: 'oq'
 Object.values(GQ).forEach((id) => { const l = $(id) && $(id).closest('label'); if (l) l.classList.add('gq-asal'); });
 function gqSync() { const id = GQ[KV], g = $('gq'); g.placeholder = id ? $(id).placeholder : 'Cari nama pengajar…'; if (document.activeElement !== g || id) g.value = id ? $(id).value : ''; g.setAttribute('aria-label', 'Cari: ' + g.placeholder.replace('…', '')); }
 $('gq').addEventListener('input', () => { const g = $('gq'), id = GQ[KV]; if (!id) { $('kq').value = g.value; location.hash = 'kompetensi'; return; } const el = $(id); el.value = g.value; el.dispatchEvent(new Event('input', { bubbles: true })); });
+// tombol Semua / klik saringan mengosongkan kotak cari tab: kotak di atas ikut
+document.addEventListener('click', (e) => { if (e.target.closest('.allb, [data-f], .fchip')) setTimeout(gqSync); });
 $('yr').addEventListener('change', route);
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
 $('q').addEventListener('input', () => { render(); });
@@ -1190,10 +1197,10 @@ $('next').addEventListener('click', () => step(1));
 route();
 }
 </script>
-<script src="../nav.js?v=202612311910" defer></script>
+<script src="../nav.js?v=202612312109" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=202612181712"></script>
-<script src="../akses.js?v=202612271125"></script>
+<script src="../akses.js?v=202612312109"></script>
 <script>
 // "Tambah perutusan": ditulis ke Google Sheet lewat Apps Script (member/fkpp-tulis.gs).
 // Hanya akun dengan hak fkpp_tulis (atau admin); hak itu diperiksa lagi oleh skripnya.
