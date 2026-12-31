@@ -85,6 +85,9 @@ label[data-gq][hidden]{display:none!important}
 html.pub .tabs{--blue:light-dark(#7a5f00,#e6bd2e);--blue-soft:light-dark(#fdf6dc,#2e2610);--blue-line:light-dark(#ecd98a,#6b5520)}
 html.pub .tabs a[aria-current=page]{background:#cca006;border-color:#b38c00;color:#241b00}
 .sems{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.ksl{display:none}
+@media(max-width:899px){#v-komp .sems{display:none}.ksl{display:block;margin-top:18px;font-size:14px;font-weight:700;color:var(--mute)}
+.ksl select{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 12px;border:1px solid var(--fire);border-radius:10px;background:var(--fire);color:var(--fire-ink);font:inherit;font-size:16px;font-weight:700;text-overflow:ellipsis}.ksl option{background:var(--bg);color:var(--ink)}.ksl select:focus-visible{outline:3px solid var(--gold,#c9a227);outline-offset:2px}}
 .sems button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .sems button span{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
 .sems button[aria-pressed=true]{background:var(--fire);border-color:var(--fire);color:var(--fire-ink)}
@@ -290,6 +293,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   </section>
 
   <section id="v-komp" hidden>
+    <label class="ksl">Seminar<select id="ksel"></select></label>
     <div class="sems" id="sems" role="group" aria-label="Pilih seminar"></div>
     <div class="sesiwrap" style="font-size:13px;color:var(--mute);font-weight:500;margin-top:18px">Sesi yang dikuasai<div class="sesis" id="sesis" role="group" aria-label="Pilih sesi"></div></div>
     <div class="picker">
@@ -445,6 +449,8 @@ function renderK() {
   const pd = kpd.value;
   const base = (p) => (!d || p.d === d) && (!pa || p.pa === pa) && (!pd || p.pd === pd);
   $('sems').innerHTML = sems.map((s) => `<button type="button" data-s="${esc(s)}" aria-pressed="${s === ksem}"${SEMN[s] ? ` data-tip="${esc(SEMN[s])}" aria-label="${esc(s)} – ${esc(SEMN[s])}"` : ''}>${esc(s)}</button>`).join('');
+  // HP: pilihan seminar berupa dropdown (31 Des 2026)
+  $('ksel').innerHTML = sems.map((s) => opt(s, `${s}${NAMA[s] ? ' – ' + NAMA[s] : ''} (${R.filter((p) => base(p) && p.c.some((c) => c[0] === s)).length})`)).join(''); $('ksel').value = ksem;
   const seen = new Set(); R.forEach((p) => p.c.forEach((c) => { if (c[0] === ksem) c[1].forEach((t) => seen.add(t)); }));
   const ses = sesiResmi(ksem, [...seen]);
   if (ksesi && !ses.includes(ksesi)) ksesi = '';
@@ -453,6 +459,7 @@ function renderK() {
   $('kcount').textContent = `TOTAL ${rows.length} pengajar`;
   $('klist').innerHTML = rows.length ? rows.map(({ p, c }) => `<tr><td><button type="button" class="nm" data-n="${esc(p.n)}">${esc(p.n)}</button><span class="kt">${p.pw ? 'Pengajar dan Pewarta' : 'Pengajar'}</span></td><td class="age">${p.age ? p.age + ' thn' : '—'}</td><td>${esc(p.pd || '—')}</td><td>${esc(p.d)}</td><td>${esc(p.pa || '—')}</td><td><div class="chips">${c[1].map((t) => `<span class="chip on">${esc(t)}</span>`).join('')}</div></td></tr>`).join('') : '<tr><td colspan="6" class="empty">Tidak ada pengajar yang cocok.</td></tr>';
 }
+$('ksel').addEventListener('change', (e) => { ksem = e.target.value; ksesi = ''; renderK(); });
 $('sems').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { ksem = b.dataset.s; ksesi = ''; renderK(); } });
 $('sesis').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { ksesi = b.dataset.t; renderK(); } });
 ['kd', 'kp', 'kpd'].forEach((id) => $(id).addEventListener('change', renderK));
@@ -728,7 +735,7 @@ function route(first) {
 // tandai pilihan yang sedang dipakai + jumlahnya di tab
 const markF = () => {
   setTimeout(() => { const n = $('fpw').querySelectorAll('select.f-on').length; $('fsar-n').hidden = !n; $('fsar-n').textContent = n; $('fsar').classList.toggle('ada', !!n); });
-  document.querySelectorAll('select, input[type=search]').forEach((el) => { if (el.id !== 'pick' && el.id !== 'ppick') el.classList.toggle('f-on', !!el.value.trim() && !el.closest('[data-gq]')); });
+  document.querySelectorAll('select, input[type=search]').forEach((el) => { if (el.id !== 'pick' && el.id !== 'ppick' && el.id !== 'ksel') el.classList.toggle('f-on', !!el.value.trim() && !el.closest('[data-gq]')); });
   FILT.forEach((f) => {
     const n = f.els.reduce((a, { el }) => a + el.querySelectorAll('.f-on').length, 0);
     const tab = $(TABOF[f.id]); let b = tab.querySelector('.fn');
@@ -760,7 +767,7 @@ route(true);
 </script>
 <script src="../nav.js?v=202612312109" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
-<script src="../config.js?v=202612312116"></script>
+<script src="../config.js?v=202612312130"></script>
 <script src="../akses.js?v=202612312109"></script>
 <script>
 BPKMember.mulai({

@@ -163,6 +163,9 @@ td a.web{color:var(--ink);overflow-wrap:anywhere;font-size:14px}
 .tabs a:focus-visible{outline:3px solid var(--tg);outline-offset:2px}
 .tabs a[aria-current=page]{color:#fff;background:var(--tg);border-color:var(--tg)}
 .sems{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.ksl{display:none}
+@media(max-width:900px){#v-komp .sems{display:none}.ksl{display:block;margin-top:18px;font-size:14px;font-weight:700;color:var(--mute)}
+.ksl select{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 12px;border:1px solid var(--fire);border-radius:10px;background:var(--fire);color:var(--fire-ink);font:inherit;font-size:16px;font-weight:700;text-overflow:ellipsis}.ksl option{background:var(--bg);color:var(--ink)}.ksl select:focus-visible{outline:3px solid var(--gold,#c9a227);outline-offset:2px}}
 .sems button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .sems button span{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
 .sems button[aria-pressed=true]{background:var(--fire);border-color:var(--fire);color:var(--fire-ink)}
@@ -359,6 +362,7 @@ html body label.gq-asal,html body .gq-asal{display:none!important}
   </section>
 
   <section id="v-komp" hidden>
+    <label class="ksl">Seminar<select id="ksel"></select></label>
     <div class="sems" id="sems" role="group" aria-label="Pilih seminar"></div>
     <div class="picker">
       <div class="wide" style="font-size:13px;color:var(--mute);font-weight:500">Sesi<div class="sesis" id="sesis" role="group" aria-label="Pilih sesi"></div></div><span id="kanchor" hidden></span>
@@ -523,6 +527,8 @@ function renderK() {
   const pd = kpd.value;
   const base = (p) => (!d || p.d === d) && (!pa || p.pa === pa) && (!pd || p.pd === pd) && (!st || p.s === st);
   $('sems').innerHTML = sems.map((s) => `<button type="button" data-s="${esc(s)}" title="${esc(NAMA[s] || s)}" aria-pressed="${s === ksem}">${esc(s)}<span>${R.filter((p) => base(p) && p.c.some((c) => c[0] === s)).length}</span></button>`).join('');
+  // HP: pilihan seminar berupa dropdown (31 Des 2026)
+  $('ksel').innerHTML = sems.map((s) => opt(s, `${s}${NAMA[s] ? ' – ' + NAMA[s] : ''} (${R.filter((p) => base(p) && p.c.some((c) => c[0] === s)).length})`)).join(''); $('ksel').value = ksem;
   const seen = new Set(); R.forEach((p) => p.c.forEach((c) => { if (c[0] === ksem) c[1].forEach((t) => seen.add(t)); }));
   const ses = sesiResmi(ksem, [...seen]);
   if (ksesi && !ses.includes(ksesi)) ksesi = '';
@@ -545,6 +551,7 @@ function renderK() {
   $('kcount').innerHTML = `${rows.length} pengajar <small>menguasai ${esc(ksem)}${ksesi ? ' sesi ' + esc(ksesi) : ''} · ${esc(NAMA[ksem] || '')} · dari total ${R.length} pengajar</small><button type="button" class="allb" id="k-all" title="Tampilkan kembali semua pengajar seminar ini">Semua</button>${kage !== '' ? `<button type="button" class="fchip" id="kage-x" title="Hapus saringan usia">Usia ${esc(kage)} ✕</button>` : ''}`;
   $('klist').innerHTML = rows.length ? rows.map(({ p, c }) => `<tr><td><span class="nmc">${FOTO[p.n] ? `<img class="av" src="${esc(FOTO[p.n])}?v=202612290745" alt="Foto ${esc(p.n)}" loading="lazy" data-fz="${esc(p.n)}" title="Klik untuk memperbesar">` : `<span class="av av0" aria-hidden="true">${esc(initials(p.n))}</span>`}<button type="button" class="nm" data-n="${esc(p.n)}">${esc(p.n)}</button></span></td><td class="num">${ageOf(p) != null ? fbtn('age', ageOf(p)) : '—'}</td><td class="num"><b>${ajar(p).length}</b></td><td class="num">${ajar(p, ksem).length}</td><td>${p.pd ? fbtn('kpd', p.pd) : '—'}</td><td>${p.d ? fbtn('kd', p.d) : '—'}</td><td>${p.pa ? fbtn('kp', p.pa, p.d) : '—'}</td><td>${p.hp ? waLink(hpParts(p.hp)[0], 'tel') : '—'}</td><td class="ses"><div class="chips">${c[1].map((t) => `<span class="chip on">${esc(t)}</span>`).join('')}</div></td><td>${p.s ? `<button type="button" class="st ${esc(stCls(p.s))}" data-f="kst" data-v="${esc(p.s)}" title="Tampilkan semua pengajar berstatus ${esc(p.s)}">${esc(p.s)}</button>` : '—'}${hasNote(p) ? `<button type="button" class="ki" data-st="${esc(p.n)}" title="Lihat keterangan">Keterangan</button>` : ''}</td></tr>`).join('') : '<tr><td colspan="10" class="empty">Tidak ada pengajar yang cocok.</td></tr>';
 }
+$('ksel').addEventListener('change', (e) => { ksem = e.target.value; ksesi = ''; renderK(); });
 $('sems').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { ksem = b.dataset.s; ksesi = ''; renderK(); } });
 $('sesis').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { ksesi = b.dataset.t; renderK(); } });
 ['kd', 'kp', 'kpd', 'kst', 'kjs', 'kn'].forEach((id) => $(id).addEventListener('change', renderK));
