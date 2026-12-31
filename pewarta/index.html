@@ -239,6 +239,10 @@ label:has(> .f-on){color:var(--ink);font-weight:700}
 .nmw{display:flex;align-items:center;gap:10px}
 .av{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--panel);border:1px solid var(--line);display:inline-grid;place-items:center;font-size:14px;font-weight:800;color:var(--mute)}
 .nmw .kt{margin-left:0;display:block}
+.fsar{display:none}
+@media screen and (max-width:899px){.fsar{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;margin-top:14px;padding:0 16px;border:1px solid var(--blue-line,#c9d8ee);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.fsar[hidden]{display:none}.fsar b{display:inline-block;min-width:22px;margin-left:8px;padding:0 6px;border-radius:999px;background:#c9a227;color:#1d1012;text-align:center;font-size:14px}.fsar b[hidden]{display:none}
+.fsar i{font-style:normal}.fsar[aria-expanded=true] i{transform:rotate(180deg)}.fsar.lagi{justify-content:center;margin:18px 0 8px}.fsar:focus-visible{outline:3px solid #c9a227;outline-offset:2px}#fpw.lipat{display:none}}
 @media(max-width:600px){.stack td .nmw{display:inline-flex;vertical-align:middle}}
 .zoomable{cursor:zoom-in}
 .pzm{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.78);cursor:zoom-out}
@@ -345,7 +349,8 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   </section>
 
   <section id="v-pw" hidden>
-    <div class="picker">
+    <button type="button" class="fsar" id="fsar" aria-expanded="false" aria-controls="fpw"><span>Saring<b id="fsar-n" hidden></b></span><i aria-hidden="true">▾</i></button>
+    <div class="picker lipat" id="fpw">
       <label hidden data-gq class="wide">Cari<input id="wq" type="search" placeholder="Nama, perutusan, dekenat, paroki…" autocomplete="off"></label>
       <label>Keanggotaan<select id="wt"><option value="">Semua</option><option value="pw">Pewarta saja</option><option value="pg">Pengajar saja</option><option value="both">Pengajar dan Pewarta</option></select></label>
       <label>PD/Komkat/Perduki<select id="wc"><option value="">Semua</option></select></label>
@@ -356,6 +361,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     </div>
     <p class="count" id="wcount"></p>
     <table class="stack"><thead><tr><th>Nama</th><th class="age">Usia</th><th>Perutusan</th><th>Dekenat domisili</th><th>Paroki domisili</th><th class="hp">WhatsApp</th></tr></thead><tbody id="wlist"></tbody></table>
+    <button type="button" class="fsar lagi" id="wlagi" hidden></button>
   </section>
 
 </div>
@@ -495,7 +501,11 @@ const usiaOk = (w, u) => !u || (u === 'x' ? !w.age : !!w.age && USIA.find((g) =>
 const cariW = (w) => w._c || (w._c = [w.n, TL[w.t], w.pd, w.k, w.d, w.pa].filter(Boolean).join(' | ').toLowerCase());
 // cocok kalau seluruh kata yang diketik ada berurutan; kalau tidak ada yang cocok, tiap kata dicari terpisah
 const cocokW = (w, q, frasa) => frasa ? cariW(w).includes(q) : q.split(/\s+/).every((t) => cariW(w).includes(t));
-function renderW() {
+// HP: tampil 20 nama dulu, tombol "Tampilkan lagi" menambah 40 (31 Des 2026). Laptop & cetak: semua nama.
+let nW = 20;
+const HPW = matchMedia('screen and (max-width:899px)');
+function renderW(lagi) {
+  if (lagi !== true) nW = 20;
   const q = $('wq').value.trim().toLowerCase(), d = $('wd').value, tp = $('wt').value, u = $('wu').value;
   const B0 = WA.filter((w) => (!tp || w.t === tp) && usiaOk(w, u));
   const wc = $('wc'), prevC = wc.value;
@@ -518,10 +528,15 @@ function renderW() {
   SELW = new Set(rows.map((w) => w.n));   // Profil & Kompetensi mengikuti hasil Daftar
   const cnt = (k) => rows.filter((w) => w.t === k).length;
   $('wcount').innerHTML = `TOTAL ${rows.length} ${tp ? esc(TL[tp].toLowerCase()) : 'orang'}${kc ? ' · ' + esc(kc) : ''}${u ? ' · ' + esc($('wu').selectedOptions[0].textContent.toLowerCase()) : ''}${tp ? '' : ` <small>${cnt('both')} pengajar dan pewarta · ${cnt('pw')} pewarta saja · ${cnt('pg')} pengajar saja</small>`}`;
-  $('wlist').innerHTML = rows.length ? rows.map((w) => `<tr><td><div class="nmw">${w.ph ? `<img class="av zoomable" src="${esc(w.ph)}?v=202612290745" alt="Foto ${esc(w.n)}" data-nm="${esc(w.n)}" title="Klik untuk memperbesar" loading="lazy" decoding="async">` : `<span class="av av0" aria-hidden="true">${esc(initials(w.n))}</span>`}<div><button type="button" class="nm" data-n="${esc(w.n)}" data-t="${w.t}">${esc(w.n)}</button><span class="kt">${TL[w.t]}</span></div></div></td><td class="age">${w.age ? w.age + ' thn' : '—'}</td><td>${fv('wk', w.pd)}</td><td>${fv('wd', w.d)}</td><td>${fv('wp', w.pa)}</td><td class="hp">${waLink(w.hp)}</td></tr>`).join('') : '<tr><td colspan="6" class="empty">Tidak ada data yang cocok.</td></tr>';
+  const tampil = HPW.matches ? rows.slice(0, nW) : rows, sisaW = rows.length - tampil.length;
+  $('wlagi').hidden = !sisaW; $('wlagi').textContent = `Tampilkan ${Math.min(40, sisaW)} nama lagi (dari ${sisaW})`;
+  $('wlist').innerHTML = rows.length ? tampil.map((w) => `<tr><td><div class="nmw">${w.ph ? `<img class="av zoomable" src="${esc(w.ph)}?v=202612290745" alt="Foto ${esc(w.n)}" data-nm="${esc(w.n)}" title="Klik untuk memperbesar" loading="lazy" decoding="async">` : `<span class="av av0" aria-hidden="true">${esc(initials(w.n))}</span>`}<div><button type="button" class="nm" data-n="${esc(w.n)}" data-t="${w.t}">${esc(w.n)}</button><span class="kt">${TL[w.t]}</span></div></div></td><td class="age">${w.age ? w.age + ' thn' : '—'}</td><td>${fv('wk', w.pd)}</td><td>${fv('wd', w.d)}</td><td>${fv('wp', w.pa)}</td><td class="hp">${waLink(w.hp)}</td></tr>`).join('') : '<tr><td colspan="6" class="empty">Tidak ada data yang cocok.</td></tr>';
 }
 ['wt', 'wc', 'wk', 'wd', 'wp', 'wu'].forEach((id) => $(id).addEventListener('change', renderW));
 $('wq').addEventListener('input', renderW);
+$('wlagi').addEventListener('click', () => { const a = nW; nW += 40; renderW(true); const b = $('wlist').rows[a]?.querySelector('.nm'); if (b) b.focus({ preventScroll: true }); });
+HPW.addEventListener('change', () => renderW(true));
+$('fsar').addEventListener('click', () => { const b = $('fpw').classList.toggle('lipat'); $('fsar').setAttribute('aria-expanded', !b); });
 ['wd', 'wt', 'wu', 'wc', 'wp', 'wk'].forEach((id) => $(id).addEventListener('change', () => { renderP(); renderK(); }));
 // klik Perutusan / Dekenat / Paroki di daftar -> tampilkan semua dari pilihan itu
 function fv(id, v) { return v ? `<button type="button" class="fv" data-f="${id}" data-v="${esc(v)}" title="Tampilkan semua dari ${esc(v)}">${esc(v)}</button>` : '—'; }
@@ -741,6 +756,7 @@ function route(first) {
 }
 // tandai pilihan yang sedang dipakai + jumlahnya di tab
 const markF = () => {
+  setTimeout(() => { const n = $('fpw').querySelectorAll('select.f-on').length; $('fsar-n').hidden = !n; $('fsar-n').textContent = n; $('fsar').classList.toggle('ada', !!n); });
   document.querySelectorAll('select, input[type=search]').forEach((el) => { if (el.id !== 'pick' && el.id !== 'ppick') el.classList.toggle('f-on', !!el.value.trim() && !el.closest('[data-gq]')); });
   FILT.forEach((f) => {
     const n = f.els.reduce((a, { el }) => a + el.querySelectorAll('.f-on').length, 0);
@@ -770,7 +786,7 @@ if (location.hash && location.hash !== '#pewarta') { try { history.replaceState(
 route(true);
 }
 </script>
-<script src="../member/nav.js?v=202612311800" defer></script>
-<script src="../member/config.js?v=202612241704" defer></script>
-<script src="../member/kunjungan.js?v=202612241704" data-hal="pewarta" defer></script>
+<script src="../member/nav.js?v=202612311910" defer></script>
+<script src="../member/config.js?v=202612311910" defer></script>
+<script src="../member/kunjungan.js?v=202612311910" data-hal="pewarta" defer></script>
 </body></html>

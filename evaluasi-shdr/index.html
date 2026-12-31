@@ -59,6 +59,7 @@ input[type=file]{font:inherit;max-width:100%}
 .galat{color:var(--merah);font-size:.88rem;margin-top:6px;display:none}
 .salah .galat{display:block}
 .salah input,.salah select,.salah textarea{border-color:var(--merah)}
+#draf{padding:10px 14px;border:1px solid #e3cf8a;border-radius:8px;margin-bottom:14px;background:#fff8e1;color:#1d1012}#draf[hidden]{display:none}#draf button{font:inherit;font-weight:700;color:#9d1526;background:none;border:0;padding:6px 0;min-height:36px;text-decoration:underline;cursor:pointer}
 #pesan{display:none;padding:12px 14px;border-radius:8px;margin-bottom:14px}
 #pesan.err{display:block;background:#fef3f2;border:1px solid #fecdca;color:var(--merah)}
 #selesai{display:none;text-align:center}
@@ -94,9 +95,10 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
 <h1>Seminar Hidup Dalam Roh (SHDR)</h1>
 </div>
 <div id="pesan" role="alert"></div>
+<div id="draf" role="status" hidden>Isian Anda sebelumnya sudah dipulihkan. <button type="button" id="ulang">Kosongkan, mulai dari awal</button></div>
 
 <form id="f" novalidate>
-<div class="kartu info">Formulir ini diisi oleh Koordinator, mewakili tim PDPKK / Komkat / Perduki, untuk mengevaluasi apakah SHDR masih relevan sebagai pintu masuk ke persekutuan doa karismatik. Angka boleh berupa perkiraan. Tanda <span class="wajib">*</span> berarti wajib diisi.</div>
+<div class="kartu info">Formulir ini diisi oleh Koordinator, mewakili tim PDPKK / Komkat / Perduki, untuk mengevaluasi apakah SHDR masih relevan sebagai pintu masuk ke persekutuan doa karismatik. Angka boleh berupa perkiraan. Tanda <span class="wajib">*</span> berarti wajib diisi. Isian tersimpan sementara di perangkat ini sampai dikirim.</div>
 
 <div class="kartu" id="q0">
 <div class="isi" id="k-dek">
@@ -364,14 +366,34 @@ select:disabled{background:#f6f1f1;color:var(--redup);opacity:1}
       if(r.error && (r.error.code==='42501' || /row-level security/i.test(r.error.message||''))){ btn.disabled=false; btn.textContent='Kirim'; tampilTutup(); return; }
       if(r.error){ gagal(r.error); return; }
       btn.disabled=false; btn.textContent='Kirim';
-      f.style.display='none'; $('#selesai').style.display='block'; window.scrollTo(0,0);
+      hapusDraf(); f.style.display='none'; $('#selesai').style.display='block'; window.scrollTo(0,0);
     }, gagal);
   });
-  function tampilTutup(){ f.style.display='none'; $('#selesai').style.display='none'; $('#tutup').hidden=false; window.scrollTo(0,0); }
+  function tampilTutup(){ $('#draf').hidden=true; f.style.display='none'; $('#selesai').style.display='none'; $('#tutup').hidden=false; window.scrollTo(0,0); }
   // Buka/tutup: Supabase > pengaturan > evaluasi_shdr_buka (ya/tidak)
   (function(){ var sb=klien(); if(sb) sb.rpc('evaluasi_shdr_buka').then(function(r){ if(!r.error && r.data===false) tampilTutup(); }, function(){}); })();
   $('#lagi').onclick=function(){ f.reset(); isiPD(); atur(); $('#selesai').style.display='none'; f.style.display=''; window.scrollTo(0,0); };
-  isiPD(); atur();
+  // Isian sementara (31 Des 2026): disimpan hanya di browser ini, dihapus setelah terkirim atau 14 hari tidak disentuh.
+  var KD='bpk-evaluasi-shdr-draf', tunda=null;
+  function kolom(){ return [].filter.call(f.elements,function(e){ return e.type!=='submit' && e.type!=='button' && (e.id||e.name); }); }
+  function kunci(e){ return e.type==='radio' ? 'r:'+e.name : e.id||e.name; }
+  function simpan(){
+    tunda=null; if(f.style.display==='none') return;
+    var o={}; kolom().forEach(function(e){ if(e.type==='radio'){ if(e.checked) o[kunci(e)]=e.value; } else if(e.value) o[kunci(e)]=e.value; });
+    try{ if(Object.keys(o).length) localStorage.setItem(KD,JSON.stringify({w:Date.now(),o:o})); else localStorage.removeItem(KD); }catch(x){}
+  }
+  function hapusDraf(){ clearTimeout(tunda); tunda=null; $('#draf').hidden=true; try{ localStorage.removeItem(KD); }catch(x){} }
+  function pulihkan(){
+    var d=null; try{ d=JSON.parse(localStorage.getItem(KD)||'null'); }catch(x){}
+    if(!d||!d.o) return; if(Date.now()-d.w>14*864e5){ hapusDraf(); return; }
+    if(d.o.dek){ dek.value=d.o.dek; isiPD(); }
+    kolom().forEach(function(e){ var v=d.o[kunci(e)]; if(v===undefined) return; if(e.type==='radio') e.checked=e.value===v; else e.value=v; });
+    $('#draf').hidden=false;
+  }
+  ['input','change'].forEach(function(t){ f.addEventListener(t,function(){ clearTimeout(tunda); tunda=setTimeout(simpan,300); }); });
+  addEventListener('pagehide',function(){ if(tunda){ clearTimeout(tunda); simpan(); } });
+  $('#ulang').onclick=function(){ if(!confirm('Kosongkan semua isian?')) return; hapusDraf(); f.reset(); isiPD(); atur(); window.scrollTo(0,0); };
+  isiPD(); pulihkan(); atur();
 })();
 </script>
 </body>

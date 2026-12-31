@@ -1,7 +1,7 @@
 /* Menu atas situs, sama di semua halaman.
    - Belum login (umum), sama di SEMUA halaman (juga halaman member yang meminta login): Beranda, Kalender Kegiatan,
-     Pewarta & Pengajar, Struktur (struktur/, tanpa password), dan di ujung kanan kotak login:
-     kotak ID; setelah ID diisi muncul kotak kata sandi. Setelah berhasil masuk, SEMUA akun ke Beranda (22 Des 2026).
+     Pewarta & Pengajar, Struktur (struktur/, tanpa password), dan di ujung kanan tombol Masuk:
+     panel berisi ID dan kata sandi (31 Des 2026). Setelah berhasil masuk, SEMUA akun ke Beranda (22 Des 2026).
      Akses Kalender (Kordek/Seksi): tanpa akses halaman khusus, hanya punya wajib_hadir.
    - Sudah login: tautan ke kalender/ dan pewarta/ di isi halaman (mis. Beranda, termasuk ?tgl=) dibuka di versi sesuai akses
      (versiAkses), sama dengan menu atas.
@@ -31,7 +31,7 @@
   function baca(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function jalur(u) { try { return new URL(u, location.href).pathname.replace(/index\.html$/, ''); } catch (e) { return u; } }
 
-  // --- Kotak login di ujung kanan menu (belum login) ---
+  // --- Tombol Masuk di ujung kanan menu (belum login) ---
   // Memakai pustaka Supabase yang sama dengan akses.js (dimuat hanya saat dibutuhkan) dan menyimpan login di
   // kunci yang sama ('bpk-member-auth'), jadi halaman member yang dibuka sesudahnya langsung mengenali login ini.
   var PUSTAKA = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';
@@ -60,74 +60,71 @@
     var st = document.createElement('style');
     st.id = 'sn-login-css';
     st.textContent =
-      'html body .sitenav form.sn-login{flex:none;display:flex;align-items:center;gap:6px;margin:0 0 0 auto;padding:0 0 0 8px;position:sticky;right:0;background:#1d1012;min-height:44px}' +
-      'html body .sitenav .sn-login input{font:600 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;width:240px;height:36px;padding:0 12px;border-radius:9px;border:2px solid #c9a227;background:#fff8e1;color:#1d1012;color-scheme:light;min-width:0;box-shadow:0 0 0 3px rgba(201,162,39,.18)}' +
-      'html body .sitenav .sn-login input:hover{background:#fff}' +
-      'html body .sitenav .sn-login input::placeholder{color:#8a6d55;font-weight:500}' +
-      'html body .sitenav .sn-login input:focus{outline:none;background:#fff;border-color:#e0b93a;box-shadow:0 0 0 3px rgba(224,185,58,.55)}' +
-      'html body .sitenav .sn-login [hidden]{display:none}' +
-      'html body .sitenav .sn-login button{flex:none;height:36px;padding:0 16px;border:0;border-radius:8px;background:#c9a227;color:#1d1012;font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}' +
-      'html body .sitenav .sn-login button:disabled{opacity:.65;cursor:default}' +
-      'html body .sitenav .sn-login button:focus-visible{outline:2px solid #fff;outline-offset:1px}' +
-      '.sn-login-pesan{position:fixed;z-index:1000;max-width:min(300px,calc(100vw - 16px));background:#fff;color:#8a0f19;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.28);padding:10px 12px;font:600 14px/1.35 "Plus Jakarta Sans",system-ui,sans-serif}' +
-      '.sn-login-pesan[hidden]{display:none}' +
-      // 16px: di bawah itu Safari iPhone memperbesar halaman saat kotak disentuh, lalu halaman tertinggal bergeser.
-      '@media(max-width:1099px){html body .sitenav .sn-login input{width:150px;font-size:16px}html body .sitenav form.sn-login.sn-lebar{position:absolute;right:0;left:0;top:0;bottom:0;z-index:2;justify-content:flex-end;padding:0 max(5vw,12px)}html body .sitenav form.sn-login.sn-lebar input{width:auto;flex:1 1 0;max-width:200px}}' +
-      '@media(max-width:600px){html body .sitenav form.sn-login{padding-left:4px}html body .sitenav .sn-login input{width:64px;padding:0 8px}' +
-      'html body .sitenav form.sn-login.sn-lebar{position:absolute;right:0;left:0;top:0;bottom:0;z-index:2;justify-content:flex-end;padding:0 max(5vw,12px)}' +
-      'html body .sitenav form.sn-login.sn-lebar input{width:auto;flex:1 1 0;max-width:180px}}' +
-      // Ada kotak login: label menu pendek dan jarak lebih rapat di layar sempit, supaya semua menu tetap terlihat.
+      'html body .sitenav .sn-login{flex:none;display:flex;align-items:center;margin-left:auto;padding-left:8px;position:sticky;right:0;background:#1d1012;min-height:44px}' +
+      'html body .sitenav .sn-login button{height:38px;padding:0 18px;border:0;border-radius:9px;background:#c9a227;color:#1d1012;font:700 15px/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}' +
+      'html body .sitenav .sn-login button:hover{background:#e0b93a}html body .sitenav .sn-login button:focus-visible{outline:3px solid #fff;outline-offset:1px}' +
+      '#sn-panel{position:fixed;z-index:1000;width:min(340px,calc(100vw - 16px));box-sizing:border-box;margin:0;padding:18px;background:#fff;color:#1d1012;color-scheme:light;border:1px solid #eadfe0;border-top:5px solid #c9a227;border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.3);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}' +
+      '#sn-panel[hidden],#sn-panel [hidden]{display:none}' +
+      '#sn-panel h2{margin:0 0 10px;font-size:19px;font-weight:800;line-height:1.2}' +
+      '#sn-panel label{display:block;font-size:14px;font-weight:700;margin:0 0 12px}' +
+      // 16px: di bawah itu Safari iPhone memperbesar halaman saat kotak disentuh.
+      '#sn-panel input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;height:46px;margin-top:4px;padding:0 12px;border:2px solid #c9a227;border-radius:10px;background:#fff8e1;color:#1d1012;font:600 16px/1.2 "Plus Jakarta Sans",system-ui,sans-serif}' +
+      '#sn-panel input:focus{outline:none;background:#fff;box-shadow:0 0 0 3px rgba(224,185,58,.55)}#sn-panel input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#b3121f}#sn-panel input[type=checkbox]:focus{outline:2px solid #c9a227;outline-offset:2px}' +
+      '#sn-panel label.lp{display:flex;align-items:center;gap:8px;font-weight:500;color:#6d5a5c;margin:-4px 0 12px;min-height:28px}' +
+      '#sn-panel .pj{color:#8a0f19;font-size:14px;font-weight:600;margin:0 0 10px}' +
+      '#sn-panel .ps{color:#6d5a5c;font-size:14px;margin:12px 0 0}' +
+      '#sn-panel button{width:100%;height:46px;border:0;border-radius:10px;background:#b3121f;color:#fff;font:700 16px/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}#sn-panel button:disabled{opacity:.65;cursor:default}#sn-panel button:focus-visible{outline:3px solid #c9a227;outline-offset:2px}' +
       '@media(max-width:640px){html body .sitenav .sn-in.sn-ada-login .sn-l{display:none}html body .sitenav .sn-in.sn-ada-login .sn-s{display:inline}}' +
       '@media(max-width:480px){html body .sitenav:has(.sn-ada-login){padding-left:8px;padding-right:8px}html body .sitenav .sn-in.sn-ada-login{gap:0}' +
-      'html body .sitenav .sn-in.sn-ada-login a{padding:0 6px}html body .sitenav .sn-in.sn-ada-login a.sn-home{padding-left:4px;margin-right:0}}' +
-      '@media(max-width:370px){html body .sitenav .sn-in.sn-ada-login a{padding:0 4px;font-size:13px}html body .sitenav .sn-login input{width:52px}}';
+      'html body .sitenav .sn-in.sn-ada-login a{padding:0 6px}html body .sitenav .sn-in.sn-ada-login a.sn-home{padding-left:4px;margin-right:0}' +
+      'html body .sitenav .sn-login{padding-left:4px}html body .sitenav .sn-login button{padding:0 10px;font-size:14px}}' +
+      '@media(max-width:370px){html body .sitenav .sn-in.sn-ada-login a{padding:0 4px;font-size:13px}html body .sitenav .sn-login button{padding:0 8px;font-size:13px}}' +
+      '@media print{#sn-panel{display:none}}';
     document.head.appendChild(st);
   }
+  // Tombol "Masuk" di ujung kanan menu (31 Des 2026, menggantikan kotak ID); diklik = panel ID & kata sandi.
   function pasangLogin(nav) {
     gayaLogin();
+    var w = document.createElement('span');
+    w.className = 'sn-login';
+    w.innerHTML = '<button type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sn-panel">Masuk</button>';
+    nav.appendChild(w);
+    var buka = w.firstChild;
     var f = document.createElement('form');
-    f.className = 'sn-login';
-    f.setAttribute('aria-label', 'Masuk halaman khusus');
-    f.noValidate = true;
+    f.id = 'sn-panel'; f.hidden = true; f.noValidate = true;
+    f.setAttribute('role', 'dialog');
+    f.setAttribute('aria-labelledby', 'sn-panel-j');
     f.innerHTML =
-      '<input name="username" type="text" placeholder="ID" aria-label="ID" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">' +
-      '<input name="password" type="password" placeholder="Kata sandi" aria-label="Kata sandi" autocomplete="current-password" enterkeyhint="go" hidden>' +
-      '<button type="submit" hidden>Masuk</button>';
-    nav.appendChild(f);
-    var id = f.elements[0], pw = f.elements[1], tb = f.querySelector('button');
-    var pesan = document.getElementById('sn-login-pesan');
-    if (!pesan) {
-      pesan = document.createElement('div');
-      pesan.id = 'sn-login-pesan'; pesan.className = 'sn-login-pesan'; pesan.setAttribute('role', 'alert'); pesan.hidden = true;
-      document.body.appendChild(pesan);
-    }
-    var tunjuk = function (t) {
-      if (!t) { pesan.hidden = true; return; }
-      pesan.textContent = t; pesan.hidden = false;
-      var r = f.getBoundingClientRect();
-      pesan.style.top = (r.bottom + 6) + 'px';
-      pesan.style.left = Math.max(8, Math.min(r.right, window.innerWidth - 8) - pesan.offsetWidth) + 'px';
+      '<h2 id="sn-panel-j">Masuk</h2>' +
+      '<label>ID<input name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>' +
+      '<label>Kata sandi<input name="password" type="password" autocomplete="current-password" enterkeyhint="go"></label>' +
+      '<label class="lp"><input type="checkbox"> Tampilkan kata sandi</label>' +
+      '<p class="pj" role="alert" hidden></p>' +
+      '<button type="submit">Masuk</button>' +
+      '<p class="ps">Lupa kata sandi atau belum punya akun? Hubungi admin BPK.</p>';
+    document.body.appendChild(f);
+    var id = f.elements[0], pw = f.elements[1], lihat = f.elements[2], tb = f.querySelector('button'), pesan = f.querySelector('.pj');
+    var tunjuk = function (t) { pesan.textContent = t || ''; pesan.hidden = !t; };
+    var letak = function () {
+      var r = buka.getBoundingClientRect(), lebar = f.offsetWidth;
+      f.style.top = (r.bottom + 8) + 'px';
+      f.style.left = Math.max(8, Math.min(r.right, document.documentElement.clientWidth - 8) - lebar) + 'px';
     };
-    var lebar = function () { f.classList.toggle('sn-lebar', !pw.hidden); };
-    var atur = function () {
-      var ada = id.value.trim() !== '';
-      pw.hidden = !ada; tb.hidden = !ada; lebar();
-      if (!ada) tunjuk('');
+    var tampil = function (ya, fokus) {
+      f.hidden = !ya; buka.setAttribute('aria-expanded', ya ? 'true' : 'false');
+      if (ya) { letak(); pustaka().catch(function () {}); (id.value ? pw : id).focus(); }   // siapkan pustaka lebih awal
+      else if (fokus) buka.focus();
     };
-    id.addEventListener('input', atur);
-    id.addEventListener('change', atur);
-    id.addEventListener('focus', function () { pustaka().catch(function () {}); }, { once: true });   // siapkan pustaka lebih awal
-    id.addEventListener('keydown', function (e) { if (e.key === 'Enter' && id.value.trim()) { e.preventDefault(); atur(); pw.focus(); } });
-    pw.addEventListener('input', function () { tunjuk(''); });
-    // Kotak kata sandi kosong dan fokus pindah keluar: kembali ke kotak ID saja (supaya menu tidak tertutup di HP).
-    f.addEventListener('focusout', function () {
-      setTimeout(function () { if (!f.contains(document.activeElement) && !id.value.trim()) atur(); }, 0);
-    });
-    setTimeout(atur, 400);   // isian otomatis dari pengelola kata sandi
+    buka.addEventListener('click', function () { tampil(f.hidden); });
+    document.addEventListener('pointerdown', function (e) { if (!f.hidden && !f.contains(e.target) && !w.contains(e.target)) tampil(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !f.hidden) tampil(false, true); });
+    lihat.addEventListener('change', function () { pw.type = lihat.checked ? 'text' : 'password'; });
+    id.addEventListener('keydown', function (e) { if (e.key === 'Enter' && id.value.trim() && !pw.value) { e.preventDefault(); pw.focus(); } });
+    f.addEventListener('input', function () { tunjuk(''); });
+    window.addEventListener('resize', function () { if (!f.hidden) letak(); });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!id.value.trim()) { id.focus(); return; }
-      if (pw.hidden) { atur(); pw.focus(); return; }
+      if (!id.value.trim()) { id.focus(); tunjuk('Isi ID.'); return; }
       if (!pw.value) { pw.focus(); tunjuk('Isi kata sandi.'); return; }
       var C = window.BPK_SUPABASE || {};
       if (!C.SUPABASE_URL || !C.SUPABASE_KEY) { tunjuk('Login belum diatur.'); return; }
@@ -167,7 +164,6 @@
         else gagal('Gagal masuk: ' + (m || 'coba lagi.'));
       });
     });
-    window.addEventListener('resize', function () { if (!pesan.hidden) tunjuk(pesan.textContent); });
   }
   var KAL_UMUM = { path: 'kalender/', l: 'Kalender Kegiatan', s: 'Kalender' };
   var KAL_HARIAN = { path: 'member/harian/', l: 'Kalender Kegiatan', s: 'Kalender' };
@@ -376,9 +372,9 @@
       grup.appendChild(k);
       nav.appendChild(grup);
     }
-    // Belum login: kotak login di ujung kanan (dipakai ulang kalau sudah ada, supaya isian tidak hilang).
+    // Belum login: tombol Masuk di ujung kanan (dipakai ulang kalau sudah ada, supaya isian tidak hilang).
     var lama = nav.querySelector('.sn-login');
-    if (masuk) { if (lama) lama.remove(); }
+    if (masuk) { if (lama) lama.remove(); var pn = document.getElementById('sn-panel'); if (pn) pn.remove(); }
     else if (lama) nav.appendChild(lama); else pasangLogin(nav);
     nav.classList.toggle('sn-ada-login', !masuk);
 

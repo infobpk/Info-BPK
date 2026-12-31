@@ -51,6 +51,9 @@ GitHub Pages kadang menerbitkan commit **sebelumnya**, padahal push berhasil (te
 - Belum login: menu SAMA di semua halaman, termasuk halaman member yang meminta login: Beranda, Kalender Kegiatan
   (`kalender/`), Pewarta & Pengajar (`pewarta/`), **Struktur (`struktur/`, umum tanpa password)**.
   Link bawaan di HTML disembunyikan dan diganti daftar `UMUM` (sejak 20 Des 2026).
+- **Tombol Masuk (31 Des 2026, permintaan pengguna)** menggantikan kotak ID yang dijelaskan di bawah: `pasangLogin()` membuat tombol `.sn-login` di ujung kanan menu dan panel `#sn-panel` (ID, kata sandi, tampilkan kata sandi). Alur masuknya tetap sama.
+- **HP: Daftar pewarta** (`pewarta/`, Versi Koordinator) tampil 20 nama + tombol "Tampilkan … nama lagi" (`nW`, `#wlagi`), saringan dilipat di tombol **Saring** (`#fsar`). Laptop tetap semua nama.
+- **Evaluasi SHDR** menyimpan isian sementara di browser (`bpk-evaluasi-shdr-draf`), dihapus setelah terkirim atau 14 hari.
 - Menu tarik-turun "Halaman Khusus" sudah DIHAPUS (20 Des 2026). Gantinya **kotak login di ujung kanan** (`pasangLogin()`):
   kotak ID; setelah ID diisi muncul kotak kata sandi + tombol Masuk. Pustaka Supabase (URL + SRI sama dengan halaman member)
   baru dimuat saat kotak ID disentuh. Login disimpan di kunci `bpk-member-auth` (sama dengan akses.js), akses ditulis ke
@@ -325,7 +328,7 @@ Hapus butir di bawah ini kalau sudah selesai:
 - **Tab Layanan** (`layanan/`, 31 Des 2026): **hanya admin** (`LAYANAN_UJI = true` di `nav.js`, permintaan pengguna); untuk admin menggantikan tab Laporan; ADM tetap tab tersendiri (keputusan pengguna). Hak dihitung `hakLayanan()`. Menu tanpa akses tidak ditampilkan (bukan abu-abu).
   Belum tersedia: Tema Pewartaan (daftar menyusul dari pengguna), Evaluasi Pengajaran Seminar & Evaluasi Pewarta Mimbar (untuk umum). Hasil & Presensi nanti juga untuk orang yang ditunjuk. Pendaftaran hanya tampil kalau sedang dibuka (`info_acara`).
   Kata yang dipakai di situs: "pertemuan rutin", bukan "temu doa rutin" (keputusan pengguna).
-  Kalau dibuka untuk umum, di HP kotak login pindah ke baris di atas tab supaya 5 tab muat.
+  Kalau dibuka untuk umum, di HP tombol Masuk pindah ke baris di atas tab supaya 5 tab muat.
 
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
 

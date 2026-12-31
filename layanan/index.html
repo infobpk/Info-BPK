@@ -64,7 +64,7 @@ footer .kj b{color:var(--ink);font-weight:700}
 footer .kj-i{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 <footer><div class="wrap"><span>BPK PKK KAJ</span></div></footer>
-<script src="../member/nav.js?v=202612311800" defer></script>
+<script src="../member/nav.js?v=202612311910" defer></script>
 <script src="../member/config.js?v=202612231705" defer></script>
 <script>
 /* Hanya daftar tautan sesuai akses (window.BPKHakLayanan di nav.js); tidak memuat data. Penjaga sebenarnya aturan akses di Supabase
@@ -76,7 +76,7 @@ footer .kj-i{width:16px;height:16px;flex:none;background:currentColor;-webkit-ma
   function kartu(x) { var i = '<b>' + esc(x[0]) + '</b><small>' + esc(x[1]) + '</small>'; return x[2] ? '<a href="' + esc(x[2]) + '"' + (/^https/.test(x[2]) ? ' target="_blank" rel="noopener"' : '') + '>' + i + '</a>' : '<div>' + i + '</div>'; }
   function gambar() {
     var h = window.BPKHakLayanan ? window.BPKHakLayanan() : null, el = document.getElementById('isi');
-    if (!h) { el.innerHTML = '<p class="n">Halaman ini belum dibuka untuk umum. Kalau Anda admin, masuk dulu dengan ID dan kata sandi lewat kotak login di atas.</p>'; return; }
+    if (!h) { el.innerHTML = '<p class="n">Halaman ini belum dibuka untuk umum. Kalau Anda admin, masuk dulu dengan ID dan kata sandi lewat tombol Masuk di kanan atas.</p>'; return; }
     var P = 'https://infobpk.github.io/Pendaftaran-BPK/', daftar = [], pesan = '';
     if (ACARA === null) pesan = 'Memeriksa pendaftaran…';
     else if (ACARA === false) pesan = 'Status pendaftaran belum bisa dibaca. Muat ulang halaman ini.';
