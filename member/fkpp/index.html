@@ -211,6 +211,12 @@ html body label.gq-asal,html body .gq-asal{display:none!important}
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <style id="nav-putih">/* halaman berlatar putih: tombol aktif di menu atas ikut putih */
 html body .sitenav{--band:#fff;--sn-aktif-teks:#1d1012}</style>
+<style id="tab-hp">/* HP: tab selalu 3 baris (31 Des 2026, permintaan pengguna). 7 tab = 3+2+2; ada Tambah perutusan = 3+3+2 */
+@media(max-width:600px){.side .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;overflow:visible}.side .tabs .kside{display:none!important}
+.side .tabs a{grid-column:span 2;justify-content:center;text-align:center;min-height:46px;padding:4px 5px;font-size:14px;line-height:1.15}
+.side .tabs #t-jml,.side .tabs #t-sem,.side .tabs #t-dpd,.side .tabs #t-jdw{grid-column:span 3}
+.side .tabs:has(#t-add:not([hidden])) :is(#t-jml,#t-sem,#t-dpd){grid-column:span 2}.side .tabs #t-add{grid-column:span 3}}
+@media(max-width:350px){.side .tabs a{font-size:13px;padding:4px 3px}}</style>
 </head><body>
 <style id="bpk-sticky">
 html body .sitenav{position:sticky;top:0;z-index:60;--snh:52px}

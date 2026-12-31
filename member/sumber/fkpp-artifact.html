@@ -207,6 +207,12 @@ h1.ttl{display:flex;align-items:center;gap:16px}.ttl .logo{flex:none;display:blo
 <style id="geser">#geser-k{touch-action:pan-y pinch-zoom}.geser{display:none}@media(hover:none) and (pointer:coarse){.geser{display:block;margin:8px 0 0;font-size:13px;color:var(--mute)}}</style><style>.gsrch{margin:0 0 14px}.gsrch label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 6px}.gsrch input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.gsrch input:focus{outline:2px solid var(--tg,#1f7a4d);outline-offset:1px}
 html body label.gq-asal,html body .gq-asal{display:none!important}
 @media(max-width:900px){.side .sstick{position:static}.gsrch label{display:none}.gsrch{margin:0 0 10px}}</style>
+<style id="tab-hp">/* HP: tab selalu 3 baris (31 Des 2026, permintaan pengguna). 7 tab = 3+2+2; ada Tambah perutusan = 3+3+2 */
+@media(max-width:600px){.side .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;overflow:visible}.side .tabs .kside{display:none!important}
+.side .tabs a{grid-column:span 2;justify-content:center;text-align:center;min-height:46px;padding:4px 5px;font-size:14px;line-height:1.15}
+.side .tabs #t-jml,.side .tabs #t-sem,.side .tabs #t-dpd,.side .tabs #t-jdw{grid-column:span 3}
+.side .tabs:has(#t-add:not([hidden])) :is(#t-jml,#t-sem,#t-dpd){grid-column:span 2}.side .tabs #t-add{grid-column:span 3}}
+@media(max-width:350px){.side .tabs a{font-size:13px;padding:4px 3px}}</style>
 </head><body>
 <div class="dlg" id="fdlg" hidden><div class="dlg-box fbox" role="dialog" aria-modal="true" aria-labelledby="fdlg-h"><img id="fdlg-i" alt=""><h4 id="fdlg-h"></h4><button type="button" class="dlg-x" id="fdlg-x">Tutup</button></div></div>
 <div class="dlg" id="stdlg" hidden><div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="stdlg-h"><h4 id="stdlg-h"></h4><div id="stdlg-b"></div><button type="button" class="dlg-x" id="stdlg-x">Tutup</button></div></div>
