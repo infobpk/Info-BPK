@@ -324,7 +324,7 @@
         var a = document.createElement('a');
         a.href = akar + L.path;
         a.setAttribute('data-sn-mbr', '');
-        if (sini === jalur(akar + L.path)) a.setAttribute('aria-current', 'page');
+        if (sini === jalur(akar + L.path) || (L.s === 'Kalender' && sini === jalur(akar + 'kalender/pdpkk/'))) a.setAttribute('aria-current', 'page');
         a.innerHTML = '<span class="sn-l">' + L.l + '</span><span class="sn-s">' + L.s + '</span>';
         if (akhir) nav.insertBefore(a, akhir); else nav.appendChild(a);
       });
@@ -394,7 +394,7 @@
   function pasangAkun(akses) {
     var lama = document.getElementById('bpk-akun');
     var sini = jalur(location.href);
-    if (!akses || (sini !== jalur(akar + 'kalender/') && sini !== jalur(akar))) { if (lama) lama.remove(); return; }
+    if (!akses || (sini !== jalur(akar + 'kalender/') && sini !== jalur(akar + 'kalender/pdpkk/') && sini !== jalur(akar))) { if (lama) lama.remove(); return; }
     if (lama) return;
     if (!document.getElementById('bpk-akun-css')) {
       var st = document.createElement('style');

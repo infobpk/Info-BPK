@@ -80,8 +80,16 @@ button,input,select{font:inherit;color:inherit}
 @media(min-width:2400px){.isi>.tahun{grid-template-columns:repeat(6,minmax(0,1fr))}.cal.ys .d{min-height:56px}}
 </style>
 <style id="logo-hp">.brand picture{display:flex;flex:none}@media(max-width:640px){.brand{column-gap:14px;row-gap:12px}.brand picture img{height:78px}.brand>div:not(.acts){flex:1 1 calc(100% - 92px);min-width:0}.top .brand h1{font-size:clamp(21px,6.5vw,30px)}}</style>
+<style id="kpl-css">
+.kpl{display:inline-flex;margin-top:12px;border:1px solid #1d1012;border-radius:11px;overflow:hidden;max-width:100%}
+.kpl a{display:flex;align-items:center;min-height:44px;padding:4px 16px;font-size:15px;font-weight:700;line-height:1.2;color:#1d1012;text-decoration:none;background:rgba(255,255,255,.35)}.kpl a+a{border-left:1px solid #1d1012}
+.kpl a:hover{background:rgba(255,255,255,.65)}.kpl a[aria-current]{background:#1d1012;color:#fff}.kpl a:focus-visible{outline:3px solid #b3121f;outline-offset:-3px}
+@media(max-width:640px){.kpl{display:flex;margin-top:10px}.kpl a{flex:1 1 0;justify-content:center;text-align:center;padding:4px 8px;font-size:14px}}
+@media print{.kpl{display:none}}
+</style>
 <header class="top">
 <div class="brand"><picture><source media="(max-width:640px)" srcset="../../kalender/logo-bawah.png" width="393" height="400"><img src="logo.png" alt="Logo BPK PKK KAJ" width="286" height="200"></picture><div><h1>Kalender Kegiatan BPK <span class="ver">versi Harian</span></h1><p class="upd"><span id="upd">Memuat data…</span> <button type="button" id="liveB" class="liveb" hidden>↻ Perbarui data</button><button type="button" id="csvB" class="liveb" hidden title="Import file CSV hasil unduhan Google Sheet">⇪ Import CSV</button><input type="file" id="csvF" accept=".csv,text/csv" hidden></p><p class="upd live" id="live" hidden><span id="liveT"></span></p><p class="upd vis" id="vis" hidden></p></div><div class="acts"><button type="button" class="act" id="rkBtn" aria-pressed="false">Rangkuman</button><button type="button" class="act" id="tbBtn" aria-pressed="false">Lihat Tabel</button><button type="button" class="act" id="cekBtn" aria-pressed="false">Perlu dicek <b id="cekN">0</b></button><a class="act add" href="https://forms.gle/wuGXSMNYzW7nLPx5A" target="_blank" rel="noopener noreferrer"><span>+ Tambah kegiatan<small>Membuka Google Form ↗</small></span></a></div></div>
+<nav class="kpl" aria-label="Pilih kalender"><a href="./" aria-current="true">Kegiatan BPK</a><a href="../../kalender/pdpkk/">Kegiatan PDPKK/<wbr>Komkat/<wbr>Perduki</a></nav>
 </header>
 
 <style>

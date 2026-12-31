@@ -313,6 +313,19 @@ Hapus butir di bawah ini kalau sudah selesai:
 - **MASA COBA: hanya admin situs yang bisa melihat dan mengisi** (permintaan pengguna 28 Des 2026). Untuk membuka, hanya atas permintaan pengguna: `SEKSI_UJI` → `false` di `seksi.js`, `adm_seksi()` di SQL → `m.admin or m.laporan`,
   lalu hubungkan akun ketua tiap seksi di halaman ADM (jabatan di tab "User ID", kolom I) dan buka tab Laporan. Rencana pengguna: tiap seksi masuk dengan ID & kata sandi dan hanya mengisi kegiatan seksinya.
 
+## Beranda dua kolom & Kegiatan PDPKK/Komkat/Perduki (31 Des 2026)
+
+- **Beranda** (susunan disetujui pengguna): kartu Kalender Kegiatan (tombol Kegiatan BPK → `kalender/`, Kegiatan PDPKK → `kalender/pdpkk/`) dan kartu Pewarta & Pengajar (logo tetap);
+  "Kegiatan hari ini" & "Kegiatan terdekat" (7 hari) dua kolom di laptop, tombol pilihan di HP (≤820 px). Pilihan dekenat hanya untuk kolom PDPKK.
+- **Halaman** `kalender/pdpkk/`: Kegiatan Rutin (per hari) dan Seminar (`#seminar`), menerima `?hari=0-6&dek=`. Tombol pilihan `.kpl` ada juga di kepala Kalender dan Versi Harian (sumber `harian-artifact.html`). Kunjungan dihitung sebagai `kalender`.
+- **Data** `kalender/pdpkk.json` dibuat `kalender/buat_pdpkk.py` (TANPA nama koordinator/pengajar & nomor HP): rutin dari `DEK` di `laporan/laporan.js`; seminar dari tab "8. SP" + tanggal di tab "7. Data Perutusan"
+  (`--sp`, `--perutusan` = hasil get_values). **Jalankan ulang setiap memperbarui data pewarta, dan setiap `DEK` berubah.** Baca keluarannya: baris SP belum lengkap, tanggal tak terbaca, jam belum ada → laporkan ke pengguna.
+  Jam seminar = jam temu doa PD; seminar weekend: jam dari surat perutusan lewat `--jam {"066-SHDR":"09.00"}` (keputusan pengguna). Jadwal "Sebulan 1x" tanpa minggu tidak ditaruh di tanggal tertentu.
+  `kalender/pdpkk.js` dipakai kedua halaman; naikkan `?v=` di Beranda dan `kalender/pdpkk/` kalau berubah.
+- **Tab Layanan (rencana, SENGAJA BELUM ditampilkan, permintaan pengguna 31 Des 2026)**: Tema Pewartaan (daftar menyusul dari pengguna), Formulir (Pendaftaran yang dibuka; Evaluasi SHDR untuk koordinator, Evaluasi Pengajaran Seminar & Pewarta Mimbar untuk umum),
+  Laporan & Hasil (admin + orang yang ditunjuk), Presensi (admin + orang yang ditunjuk), Adm (admin). Menu tanpa akses tidak ditampilkan (bukan abu-abu). Sampai dibuka, tab Laporan & ADM tetap seperti sebelumnya.
+  Kalau dibuka, di HP kotak login pindah ke baris di atas tab supaya 5 tab muat.
+
 ## Formulir lain (repo terpisah, sengaja tidak ditaruh di Halaman Utama)
 
 - **Formulir Persetujuan Data Pewarta & Pengajar**: repo `infobpk/Persetujuan-FKPMFKPP` (sejak 19 Des 2026 ada dua):

@@ -66,9 +66,9 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 @media(max-width:640px){.brand{gap:14px}.brand img{height:96px}.top p{font-size:14.5px;line-height:1.4}}
 .top h1{margin:0;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
 .top p{margin:6px 0 0;opacity:.85;max-width:60ch}
-.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:calc(-1 * clamp(52px,7vw,72px))}
-.big a{display:flex;align-items:center;gap:18px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 6px 20px rgba(29,16,18,.10);transition:transform .15s,border-color .15s}
-.big a:hover{transform:translateY(-2px);border-color:var(--red)}
+.big{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;margin-top:calc(-1 * clamp(52px,7vw,72px))}
+.big>*{display:flex;align-items:center;gap:18px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 6px 20px rgba(29,16,18,.10);transition:transform .15s,border-color .15s}
+.big>a:hover{transform:translateY(-2px);border-color:var(--red)}
 .big a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .big .ic{flex:none;height:76px;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 8px;border-radius:14px;background:#fff;border:1px solid #eadfe0}
 .big .ic img{height:100%;width:auto;display:block}
@@ -78,8 +78,12 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 .big .ic1 img{height:100%;width:100%;object-fit:contain}
 .big b{display:block;font-size:clamp(20px,2.4vw,24px);font-weight:800;line-height:1.15}
 .big span{display:block;color:var(--mute);font-size:15px;margin-top:3px}
+.big .kt>div{flex:1}.dp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.dp a{display:flex;align-items:center;min-height:52px;padding:8px 14px;border:1px solid light-dark(#cbbcbe,#5a3d41);border-radius:11px;background:var(--soft);font-weight:700;line-height:1.3;text-decoration:none}.dp a:hover{border-color:var(--red);color:var(--red)}
+@media(max-width:1000px){.dp{grid-template-columns:1fr}}
+@media(max-width:820px){.big{grid-template-columns:minmax(0,1fr)}}
 .big .ar{margin-left:auto;font-size:24px;color:var(--red);flex:none}
-@media(max-width:640px){.big{grid-template-columns:minmax(0,1fr)}.big a{padding:16px 18px;gap:14px}.big .ic{height:64px}.big .ic1{height:92px}}
+@media(max-width:640px){.big{grid-template-columns:minmax(0,1fr)}.big>*{padding:16px 18px;gap:14px}.big .ic{height:64px}.big .ic1{height:92px}}
 </style>
 <style>
 .sitenav{position:sticky;top:0;z-index:50}
@@ -89,7 +93,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 
 <div class="wrap">
 <nav class="big" aria-label="Halaman utama">
-  <a href="kalender/"><span class="ic ic1"><img src="kalender/logo-bawah.png" alt="" width="393" height="400"></span><div><b>Kalender Kegiatan</b><span id="kcount">Kegiatan BPK di tahun 2027</span></div><span class="ar" aria-hidden="true">→</span></a>
+  <div class="kt"><span class="ic ic1"><img src="kalender/logo-bawah.png" alt="" width="393" height="400"></span><div><b id="k-kal">Kalender Kegiatan</b><div class="dp" role="group" aria-labelledby="k-kal"><a href="kalender/">Kegiatan BPK</a><a href="kalender/pdpkk/">Kegiatan PDPKK/<wbr>Komkat/<wbr>Perduki</a></div></div></div>
   <a href="pewarta/"><span class="ic ic2"><img src="pewarta/logo/fkpm.png" alt="" width="227" height="320"><img src="pewarta/logo/fkpp.png" alt="" width="227" height="320"></span><div><b>Pewarta &amp; Pengajar</b><span>Data pewarta dan pengajar FKPM FKPP</span></div><span class="ar" aria-hidden="true">→</span></a>
 </nav>
 </div>
@@ -99,39 +103,42 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 .main{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,36px);padding-top:clamp(28px,4vw,48px);padding-bottom:48px;align-items:start}
 @media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
 h2{margin:0 0 14px;font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.01em;font-weight:800}
-.today{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
-.today .dt{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
-.today .dt b{font-size:clamp(48px,6vw,64px);line-height:1;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
-.today .dt span{font-weight:700;font-size:17px;line-height:1.25;display:flex;flex-direction:column;gap:2px}
-.today .dt small{display:block;font-weight:400;color:var(--mute);font-size:15px}
-.lib{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.lib{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px}
 .lib.cb{background:#f4a417;color:#1d1012}
-.none{color:var(--mute);margin:0}
-.none b{color:var(--ink)}
-.ev{display:grid;grid-template-columns:12px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
-.ev:first-child{border-top:0;padding-top:0}
-.ev i{width:12px;height:12px;border-radius:50%;margin-top:6px}
-.ev b{display:block;font-weight:700;line-height:1.35}
-.ev .meta{color:var(--mute);font-size:14px;line-height:1.45}
-.ev .meta .jm{color:var(--ink);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ev .bd{font-size:13px;font-weight:700}
-.days{display:flex;flex-direction:column;gap:0}
-.day{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.day:first-child{border-top:0;padding-top:0}
-.day .d{text-align:left;display:block;color:inherit;text-decoration:none;border-radius:10px;align-self:start}.day a.d:hover b,.day a.d:hover span{color:var(--red)}.day a.d:focus-visible,.today a.dt:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.today a.dt{color:inherit;text-decoration:none;width:fit-content;border-radius:10px}.today a.dt:hover span{color:var(--red)}.today a.nxl{color:inherit}.today a.nxl:hover{color:var(--red)}
-.day .d b{display:block;font-size:38px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
-.day .d span{display:block;font-size:14px;font-weight:700;margin-top:4px}
-.day .d small{display:block;font-size:13px;color:var(--mute)}
-.day .d em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:var(--red);margin-top:4px}
-.all{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;color:var(--red);text-decoration:none}
-.all:hover{text-decoration:underline}
+.jd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px}.jd h2{margin:0}
+#dek{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);height:44px;border:1px solid light-dark(#cbbcbe,#5a3d41);border-radius:10px;padding:0 10px;max-width:100%}
+.dt{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-bottom:14px}.dt a{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;border-radius:10px}
+.dt b{font-size:clamp(48px,6vw,60px);line-height:1;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.dt a>span{font-weight:700;font-size:17px;line-height:1.25}.dt small{display:block;font-weight:400;color:var(--mute);font-size:15px}.dt a:hover span{color:var(--red)}
+.none{color:var(--mute);margin:0}.none a{color:inherit;font-weight:700}
+.pilih{display:none}
+.papan{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.br{display:grid;grid-template-columns:1fr 1fr}.br.t{grid-template-columns:104px 1fr 1fr;border-top:1px solid var(--line)}.br.kp{background:var(--soft);font-weight:800;border-top:0}
+.s{padding:16px 18px}.kp .s{padding:11px 18px}.s.pd{border-left:1px solid var(--line)}
+.hr{display:block;padding:16px 0 16px 18px;color:inherit;text-decoration:none}.hr b{display:block;font-size:34px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.hr span{display:block;font-size:14px;font-weight:700;margin-top:4px}.hr small{display:block;font-size:13px;color:var(--mute)}
+.hr em{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--red);margin-top:4px}a.hr:hover b,a.hr:hover span{color:var(--red)}
+.s .lib{margin-bottom:10px}
+.ev{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);line-height:1.4}.ev:first-of-type{border-top:0;padding-top:0}
+.ev .j{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}.ev b{display:block;font-weight:700}.ev small{display:block;color:var(--mute);font-size:14px}.ev .bd{font-size:13px;font-weight:700}
+.cap{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 8px;margin-top:3px;background:light-dark(#fdebc8,#4a3410);color:light-dark(#6b4300,#ffd98a)}
+.lagi{font:inherit;font-weight:700;color:var(--red);background:none;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;text-align:left}.lagi:hover{text-decoration:underline}
+.cat{color:var(--mute);font-size:14px;margin:10px 0 0}
+.main a:focus-visible,.main button:focus-visible,#dek:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.all{display:inline-flex;align-items:center;min-height:44px;margin:8px 24px 0 0;font-weight:700;color:var(--red);text-decoration:none}.all:hover{text-decoration:underline}
+.sembunyi{display:none}
+@media(max-width:820px){
+.pilih{display:grid;grid-template-columns:1fr 1fr;border:1px solid light-dark(#cbbcbe,#5a3d41);border-radius:12px;overflow:hidden}
+.pilih button{font:inherit;font-weight:700;line-height:1.25;min-height:52px;padding:6px 10px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}.pilih [aria-pressed=true]{background:#b3121f;color:#fff}
+.br{grid-template-columns:minmax(0,1fr)}.br.t{grid-template-columns:86px minmax(0,1fr)}.br.kp{display:none}.br.kp+.br{border-top:0}
+.p-bpk .s.pd,.p-bpk #dek,.p-bpk .cat,.p-bpk .all.pd,.p-pd .s.bpk,.p-pd .all.bpk{display:none}.s.pd{border-left:0}.s{padding:14px}.hr{padding:14px 0 14px 14px}.hr b{font-size:30px}
+.p-bpk .br.xb,.p-pd .br.xp{display:none}.p-bpk .sembunyi.b{display:block}
+.jd select{width:100%}}
 .err{color:var(--mute)}
-@media(max-width:480px){.day{grid-template-columns:60px minmax(0,1fr);gap:12px}.day .d b{font-size:32px}.today{padding:18px}}
 </style>
-<main class="wrap main">
-  <section aria-labelledby="h-today"><h2 id="h-today">Kegiatan hari ini</h2><div class="today" id="today"><p class="none">Memuat kegiatan…</p></div></section>
-  <section aria-labelledby="h-next"><h2 id="h-next">Kegiatan terdekat</h2><div class="days" id="next"><p class="none">Memuat kegiatan…</p></div><a class="all" href="kalender/">Lihat semua di Kalender →</a></section>
+<main class="wrap main p-bpk" id="main">
+  <div class="pilih" role="group" aria-label="Pilih kegiatan"><button type="button" data-p="bpk" aria-pressed="true">Kegiatan BPK</button><button type="button" data-p="pd" aria-pressed="false">PDPKK/<wbr>Komkat/<wbr>Perduki</button></div>
+  <section aria-labelledby="h-today"><div class="jd"><h2 id="h-today">Kegiatan hari ini</h2><select id="dek" aria-label="Pilih dekenat atau kelompok PDPKK/Komkat/Perduki"><option value="">Semua dekenat dan kelompok</option></select></div><div id="today"><p class="none">Memuat kegiatan…</p></div></section>
+  <section aria-labelledby="h-next"><div class="jd"><h2 id="h-next">Kegiatan terdekat</h2></div><div id="next"><p class="none">Memuat kegiatan…</p></div><p class="cat">Temu doa menurut jadwal rutin tiap PD. Pada hari libur, jadwal bisa berubah.</p><a class="all bpk" href="kalender/">Lihat semua kegiatan BPK →</a><a class="all pd" href="kalender/pdpkk/">Lihat semua kegiatan PDPKK →</a></section>
 </main>
 
 <style>
@@ -141,15 +148,15 @@ footer .kj{display:inline-flex;align-items:center;gap:6px}
 footer .kj b{color:var(--ink);font-weight:700}
 footer .kj-i{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
-<footer><div class="wrap"><span>BPK PKK KAJ · Data kegiatan mengikuti Kalender Kegiatan BPK.</span><span id="kunjungan" class="kj" hidden></span></div></footer>
+<footer><div class="wrap"><span>BPK PKK KAJ · Data kegiatan mengikuti Kalender Kegiatan.</span><span id="kunjungan" class="kj" hidden></span></div></footer>
 
+<script src="kalender/pdpkk.js?v=202612311730"></script>
 <script>
 {
 const WARNA={'EVANGELISASI':'#b3121f','PEMBINAAN':'#f4a417','PELAYANAN':'#1f7a4d','PENGEMBANGAN':'#2b5fb4','SEKRETARIAT BPK':'#6b3fa0','YCCR':'#e0568a'};
 const LIBUR={'2027-01-01':['Tahun Baru 2027 Masehi',0],'2027-01-05':['Isra Mikraj Nabi Muhammad SAW',0],'2027-02-05':['Tahun Baru Imlek',1],'2027-02-06':['Tahun Baru Imlek 2578 Kongzili',0],'2027-03-08':['Hari Suci Nyepi',0],'2027-03-09':['Idul Fitri',1],'2027-03-10':['Idul Fitri 1448 H',0],'2027-03-11':['Idul Fitri 1448 H',0],'2027-03-12':['Idul Fitri',1],'2027-03-15':['Idul Fitri',1],'2027-03-25':['Wafat Yesus Kristus',1],'2027-03-26':['Wafat Yesus Kristus',0],'2027-03-28':['Paskah',0],'2027-05-01':['Hari Buruh',0],'2027-05-06':['Kenaikan Yesus Kristus',0],'2027-05-17':['Idul Adha 1448 H',0],'2027-05-18':['Idul Adha',1],'2027-05-19':['Hari Raya Waisak',1],'2027-05-20':['Hari Raya Waisak 2571 BE',0],'2027-06-01':['Hari Lahir Pancasila',0],'2027-06-06':['Tahun Baru Islam 1449 H',0],'2027-08-15':['Maulid Nabi Muhammad SAW',0],'2027-08-17':['Hari Kemerdekaan RI',0],'2027-12-24':['Kelahiran Yesus Kristus',1],'2027-12-25':['Hari Raya Natal',0],'2027-12-26':['Isra Mikraj Nabi Muhammad SAW',0]};
 const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-const JUMLAH=7;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -159,36 +166,41 @@ const nmB=b=>b?String(b).split(/\s*&\s*/).map(nm1).join(' & '):'';
 const wr=b=>WARNA[b]||WARNA[String(b||'').split(/\s*&\s*/)[0]]||'#8a7a7b';
 const now=new Date(),T=iso(now),t0=pd(T);
 const sel=(a,b)=>(a.m??9999)-(b.m??9999);
-const evHTML=e=>{const tp=[e.tempat,e.ruang].filter(Boolean).map(esc).join(' · ');const bd=nmB(e.bidang);
-  return `<div class="ev"><i style="background:${wr(e.bidang)}"></i><div><b>${esc(e.nama||'Kegiatan')}</b><div class="meta">${e.jam?`<span class="jm">${esc(e.jam)}</span>`:''}${e.jam&&tp?' · ':''}${tp}</div>${bd?`<div class="bd" style="color:${wr(e.bidang)}">${esc(bd)}${e.seksi?` <span style="color:var(--mute);font-weight:600">· ${esc(e.seksi)}</span>`:''}</div>`:''}</div></div>`};
+const jm=t=>String(t||'').split('-')[0].trim().replace(':','.').padStart(5,'0');
+const evB=e=>{const tp=[e.seksi,e.tempat,e.ruang].filter(Boolean).map(esc).join(' · ');
+  return `<div class="ev"><span class="j">${e.jam?esc(jm(e.jam)):''}</span><div><b>${esc(e.nama||'Kegiatan')}</b><small>${tp}</small><span class="bd" style="color:${wr(e.bidang)}">${esc(nmB(e.bidang))}</span></div></div>`};
+const evP=p=>`<div class="ev"><span class="j">${esc(p.j)}</span><div><b>${esc(p.n)}</b><small>${esc(p.dek)}</small></div></div>`;
+const evS=x=>`<div class="ev"><span class="j">${esc(x.j)}</span><div><b>${esc(x.pd)}</b><small>${esc(x.dek)}</small><span class="cap">${esc(x.k)}${x.s?' · '+esc(x.s):''}</span></div></div>`;
 const libHTML=k=>LIBUR[k]?`<span class="lib${LIBUR[k][1]?' cb':''}">${LIBUR[k][1]?'Cuti bersama: ':''}${esc(LIBUR[k][0])}</span>`:'';
 const sisa=k=>{const n=Math.round((pd(k)-t0)/864e5);return n===1?'Besok':`${n} hari lagi`};
-
-$('today').innerHTML=`<a class="dt" href="kalender/?tgl=${T}" title="Buka tanggal ini di Kalender"><b>${now.getDate()}</b><span>${HARI[now.getDay()]}<small>${BLN[now.getMonth()]} ${now.getFullYear()}</small></span></a><p class="none">Memuat kegiatan…</p>`;
-
-fetch('kalender/kegiatan.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
-  const dated=D.filter(e=>e.tgl);
-  const th=String(now.getFullYear()<2027?2027:now.getFullYear());
-  const nTh=dated.filter(e=>e.tgl.startsWith(th+'-')).length;
-  if(nTh)$('kcount').textContent=`Kegiatan BPK di tahun ${th}`;
-  const hariIni=dated.filter(e=>e.tgl===T).sort(sel);
-  const head=$('today').querySelector('.dt').outerHTML+libHTML(T);
-  const nextAll=dated.filter(e=>e.tgl>T).sort((a,b)=>a.tgl<b.tgl?-1:a.tgl>b.tgl?1:sel(a,b));
-  if(hariIni.length){$('today').innerHTML=head+hariIni.map(evHTML).join('')}
-  else{const nx=nextAll[0];
-    $('today').innerHTML=head+`<p class="none">Tidak ada kegiatan BPK hari ini.${nx?` Kegiatan berikutnya: <a class="nxl" href="kalender/?tgl=${nx.tgl}"><b>${HARI[pd(nx.tgl).getDay()]}, ${pd(nx.tgl).getDate()} ${BLN[pd(nx.tgl).getMonth()]} ${pd(nx.tgl).getFullYear()}</b></a> (${sisa(nx.tgl).toLowerCase()}).`:''}</p>`}
-  const pick=nextAll.slice(0,JUMLAH);
-  if(!pick.length){$('next').innerHTML='<p class="none">Belum ada kegiatan terjadwal berikutnya.</p>';return}
-  const by={};pick.forEach(e=>{(by[e.tgl]=by[e.tgl]||[]).push(e)});
-  $('next').innerHTML=Object.keys(by).sort().map(k=>{const d=pd(k);
-    return `<div class="day"><a class="d" href="kalender/?tgl=${k}" title="Buka tanggal ini di Kalender"><b>${d.getDate()}</b><span>${HARI[d.getDay()]}</span><small>${BLN[d.getMonth()].slice(0,3)} ${d.getFullYear()}</small><em>${sisa(k)}</em></a><div>${libHTML(k)}${by[k].map(evHTML).join('')}</div></div>`}).join('');
-}).catch(()=>{
-  const m='<p class="err">Data kegiatan gagal dimuat. Muat ulang halaman, atau buka langsung Kalender Kegiatan.</p>';
-  $('today').innerHTML=$('today').querySelector('.dt').outerHTML+m;$('next').innerHTML=m;
-});
+const kos=t=>`<p class="none">${t}</p>`,GAGAL=kos('Data gagal dimuat. Muat ulang halaman ini.');
+const kepala=`<div class="dt"><a href="kalender/?tgl=${T}" title="Buka tanggal ini di Kalender"><b>${now.getDate()}</b><span>${HARI[now.getDay()]}<small>${BLN[now.getMonth()]} ${now.getFullYear()}</small></span></a>${libHTML(T)}</div>`;
+const KPD='Kegiatan PDPKK/<wbr>Komkat/<wbr>Perduki';
+let B=null,PD=null,dek='',semua=false;   // B/PD: null = memuat, false = gagal
+function gambar(){
+  if(B===null||PD===null)return;
+  const D=B||[],hariIni=D.filter(e=>e.tgl===T).sort(sel),nanti=D.filter(e=>e.tgl>T).sort((a,b)=>a.tgl<b.tgl?-1:a.tgl>b.tgl?1:sel(a,b)),nx=nanti[0];
+  const berikut=nx?` Berikutnya: <a href="kalender/?tgl=${nx.tgl}">${HARI[pd(nx.tgl).getDay()]}, ${pd(nx.tgl).getDate()} ${BLN[pd(nx.tgl).getMonth()]}</a> (${sisa(nx.tgl).toLowerCase()}).`:'';
+  let kP=GAGAL;
+  if(PD){const s=BPKPD.seminar(PD,T,dek),r=BPKPD.rutin(PD,t0,T,dek),n=semua||r.length<=6?r.length:5;
+    kP=s.map(evS).join('')+r.slice(0,n).map(evP).join('')+(r.length>6?`<button type="button" class="lagi" id="semua">${semua?'Tampilkan lebih sedikit':`Lihat semua ${r.length} temu doa hari ini`}</button>`:'');
+    if(!s.length&&!r.length)kP=kos('Tidak ada temu doa rutin hari ini.')}
+  $('today').innerHTML=kepala+`<div class="papan"><div class="br kp"><div class="s bpk">Kegiatan BPK</div><div class="s pd">${KPD}</div></div><div class="br"><div class="s bpk">${B?hariIni.map(evB).join('')||kos('Tidak ada kegiatan BPK hari ini.'+berikut):GAGAL}</div><div class="s pd">${kP}</div></div></div>`;
+  let ada=false;
+  const baris=[1,2,3,4,5,6,7].map(i=>{const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i),k=iso(d),b=nanti.filter(e=>e.tgl===k),s=PD?BPKPD.seminar(PD,k,dek):[],r=PD?BPKPD.rutin(PD,d,k,dek).length:0,l=libHTML(k);if(b.length)ada=true;
+    return `<div class="br t${b.length||l?'':' xb'}${s.length||r?'':' xp'}"><a class="hr" href="kalender/?tgl=${k}" title="Buka tanggal ini di Kalender"><b>${d.getDate()}</b><span>${HARI[d.getDay()]}</span><small>${BLN[d.getMonth()].slice(0,3)} ${d.getFullYear()}</small><em>${sisa(k)}</em></a><div class="s bpk">${l}${b.map(evB).join('')||(B?kos('Tidak ada kegiatan BPK.'):GAGAL)}</div><div class="s pd">${s.map(evS).join('')}${r?`<a class="lagi" href="kalender/pdpkk/?hari=${d.getDay()}${dek?'&dek='+encodeURIComponent(dek):''}">${r} temu doa rutin</a>`:s.length?'':PD?kos('Tidak ada temu doa rutin.'):GAGAL}</div></div>`}).join('');
+  $('next').innerHTML=`${ada||!B?'':`<p class="none sembunyi b" style="margin-bottom:12px">Tidak ada kegiatan BPK dalam 7 hari ke depan.${berikut}</p>`}<div class="papan"><div class="br t kp"><div></div><div class="s bpk">Kegiatan BPK</div><div class="s pd">${KPD}</div></div>${baris}</div>`;
+  const q=$('semua');if(q)q.onclick=()=>{semua=!semua;gambar();$('semua').focus()};
+}
+$('today').innerHTML=kepala+kos('Memuat kegiatan…');
+const ambil=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+$('dek').onchange=e=>{dek=e.target.value;semua=false;gambar()};
+document.querySelectorAll('.pilih button').forEach(b=>b.onclick=()=>{$('main').classList.toggle('p-bpk',b.dataset.p==='bpk');$('main').classList.toggle('p-pd',b.dataset.p==='pd');document.querySelectorAll('.pilih button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ambil('kalender/kegiatan.json').then(d=>{B=d.filter(e=>e.tgl)},()=>{B=false}).then(gambar);
+ambil('kalender/pdpkk.json').then(d=>{PD=d;$('dek').insertAdjacentHTML('beforeend',BPKPD.dekenat(d).map(x=>`<option>${esc(x)}</option>`).join(''))},()=>{PD=false}).then(gambar);
 }
 </script>
-<script src="member/nav.js?v=202612290631" defer></script>
+<script src="member/nav.js?v=202612311713" defer></script>
 <script src="member/config.js?v=202612192051" defer></script>
 <script src="member/kunjungan.js?v=202612211205" data-hal="beranda" defer></script>
 </body>
