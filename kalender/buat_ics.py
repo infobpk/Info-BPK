@@ -66,7 +66,7 @@ def main():
         for g in (itertools.combinations(URUT, n) if n <= len(URUT) else [SEMUA]):
             L = [e for e in keg if set(g) & set(e['hadir'])]
             b = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BPK PKK KAJ//Rapat wajib//ID', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-                 'X-WR-CALNAME:Rapat Wajib BPK (' + esc(', '.join(NAMA[k] for k in g)) + ')', 'X-WR-TIMEZONE:Asia/Jakarta',
+                 'X-WR-CALNAME:Pertemuan Wajib BPK (' + esc(', '.join(NAMA[k] for k in g)) + ')', 'X-WR-TIMEZONE:Asia/Jakarta',
                  'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H']
             for e in L:
                 b += acara(e, cap)

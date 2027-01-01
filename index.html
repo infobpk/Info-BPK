@@ -134,8 +134,24 @@ h2{margin:0 0 14px;font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spaci
 .p-bpk .br.xb,.p-pd .br.xp{display:none}.p-bpk .sembunyi.b{display:block}
 .jd select{width:100%}}
 .err{color:var(--mute)}
+/* Pertemuan wajib saya (sesudah masuk) */
+.rw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rw a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-content:start;padding:18px;color:inherit;text-decoration:none;border-left:1px solid var(--line)}.rw a:first-child{border-left:0}
+.rw .tg{font-size:44px;line-height:1;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}.rw .hb{font-weight:700;font-size:15px;line-height:1.3}.rw .hb small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.rw .is{grid-column:1/-1;margin-top:8px;line-height:1.4}.rw .is b{display:block;font-size:17px;line-height:1.3}.rw .is small{display:block;color:var(--mute);font-size:14px;margin-top:2px}.rw .is em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--red);margin-top:6px}
+.rw a:hover .is b{color:var(--red)}
+.rw a.kini,.rw a.kini:hover .is b{background:#b3121f;color:#fff}.rw a.kini .tg,.rw a.kini small,.rw a.kini .is em{color:#fff}
+.rw a:focus-visible{outline-offset:-3px!important}
+.unt{color:var(--mute);font-size:15px;margin:-8px 0 14px}
+#s-rw .all{margin-right:0}
+.ikt{color:var(--mute);font-size:14px;margin:10px 0 0}
+.ti{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 8px;margin:3px 0 0;background:light-dark(#e3ebf8,#1d2f4d);color:light-dark(#1f4488,#b9d0f7)}
+.ev .wj{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 8px;margin:3px 0 0;background:#b3121f;color:#fff}.ev .ti+.wj{margin-left:6px}
+@media(max-width:820px){.rw{grid-template-columns:minmax(0,1fr)}.rw a{grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0;padding:14px;border-left:0;border-top:1px solid var(--line)}.rw a:first-child{border-top:0}
+.rw .tg{font-size:30px}.rw .hb{grid-column:1;font-size:14px}.rw .hb small{font-size:13px}.rw .is{grid-column:2;grid-row:1/3;margin-top:0}.rw .is b{font-size:16px}.rw .is em{margin-top:4px}}
 </style>
 <main class="wrap main p-bpk" id="main">
+  <section id="s-rw" aria-labelledby="h-rw" hidden><h2 id="h-rw">Pertemuan wajib saya</h2><p class="unt" id="rw-u"></p><div id="rw"><p class="none">Memuat pertemuan…</p></div></section>
   <div class="pilih" role="group" aria-label="Pilih kegiatan"><button type="button" data-p="bpk" aria-pressed="true">Kegiatan BPK</button><button type="button" data-p="pd" aria-pressed="false">PDPKK/<wbr>Komkat/<wbr>Perduki</button></div>
   <section aria-labelledby="h-today"><div class="jd"><h2 id="h-today">Kegiatan hari ini</h2><select id="dek" aria-label="Pilih dekenat atau kelompok PDPKK/Komkat/Perduki"><option value="">Semua dekenat dan kelompok</option></select></div><div id="today"><p class="none">Memuat kegiatan…</p></div></section>
   <section aria-labelledby="h-next"><div class="jd"><h2 id="h-next">Kegiatan terdekat</h2></div><div id="next"><p class="none">Memuat kegiatan…</p></div><p class="cat">Pertemuan rutin menurut jadwal tiap PD. Pada hari libur, jadwal bisa berubah.</p><a class="all bpk" href="kalender/">Lihat semua kegiatan BPK →</a><a class="all pd" href="kalender/pdpkk/">Lihat semua kegiatan PDPKK →</a></section>
@@ -151,6 +167,7 @@ footer .kj-i{width:16px;height:16px;flex:none;background:currentColor;-webkit-ma
 <footer><div class="wrap"><span>BPK PKK KAJ · Data kegiatan mengikuti Kalender Kegiatan.</span><span id="kunjungan" class="kj" hidden></span></div></footer>
 
 <script src="kalender/pdpkk.js?v=202612311745"></script>
+<script src="kalender/wajib-hadir.js?v=202701011015"></script>
 <script>
 {
 const WARNA={'EVANGELISASI':'#b3121f','PEMBINAAN':'#f4a417','PELAYANAN':'#1f7a4d','PENGEMBANGAN':'#2b5fb4','SEKRETARIAT BPK':'#6b3fa0','YCCR':'#e0568a'};
@@ -167,17 +184,28 @@ const wr=b=>WARNA[b]||WARNA[String(b||'').split(/\s*&\s*/)[0]]||'#8a7a7b';
 const now=new Date(),T=iso(now),t0=pd(T);
 const sel=(a,b)=>(a.m??9999)-(b.m??9999);
 const jm=t=>String(t||'').split('-')[0].trim().replace(':','.').padStart(5,'0');
+const WH=window.BPKHadir,rapatku=!!(WH&&WH.bolehTombol()),SAYA=WH?WH.saya():[];
+const cap=e=>(e.int?'<span class="ti">Internal</span>':'')+(rapatku&&SAYA.length&&WH.wajibSaya(e.hadir)?'<span class="wj">Anda wajib hadir</span>':'');
 const evB=e=>{const tp=[e.seksi,e.tempat,e.ruang].filter(Boolean).map(esc).join(' · ');
-  return `<div class="ev"><span class="j">${e.jam?esc(jm(e.jam)):''}</span><div><b>${esc(e.nama||'Kegiatan')}</b><small>${tp}</small><span class="bd" style="color:${wr(e.bidang)}">${esc(nmB(e.bidang))}</span></div></div>`};
+  return `<div class="ev"><span class="j">${e.jam?esc(jm(e.jam)):''}</span><div><b>${esc(e.nama||'Kegiatan')}</b><small>${tp}</small><span class="bd" style="color:${wr(e.bidang)}">${esc(nmB(e.bidang))}</span>${cap(e)?`<div>${cap(e)}</div>`:''}</div></div>`};
 const evP=p=>`<div class="ev"><span class="j">${esc(p.j)}</span><div><b>${esc(p.n)}</b><small>${esc(p.dek)}</small></div></div>`;
 const evS=x=>`<div class="ev"><span class="j">${esc(x.j)}</span><div><b>${esc(x.pd)}</b><small>${esc(x.dek)}</small><span class="cap">${esc(x.k)}${x.s?' · '+esc(x.s):''}</span></div></div>`;
 const libHTML=k=>LIBUR[k]?`<span class="lib${LIBUR[k][1]?' cb':''}">${LIBUR[k][1]?'Cuti bersama: ':''}${esc(LIBUR[k][0])}</span>`:'';
-const sisa=k=>{const n=Math.round((pd(k)-t0)/864e5);return n===1?'Besok':`${n} hari lagi`};
+const sisa=k=>{const n=Math.round((pd(k)-t0)/864e5);return n===0?'Hari ini':n===1?'Besok':`${n} hari lagi`};
 const kos=t=>`<p class="none">${t}</p>`,GAGAL=kos('Data gagal dimuat. Muat ulang halaman ini.');
 const kepala=`<div class="dt"><a href="kalender/?tgl=${T}" title="Buka tanggal ini di Kalender"><b>${now.getDate()}</b><span>${HARI[now.getDay()]}<small>${BLN[now.getMonth()]} ${now.getFullYear()}</small></span></a>${libHTML(T)}</div>`;
 const KPD='Kegiatan PDPKK/<wbr>Komkat/<wbr>Perduki';
-let B=null,PD=null,dek='',semua=false;   // B/PD: null = memuat, false = gagal
+let B=null,PD=null,dek='',semua=false,intK='';   // B/PD: null = memuat, false = gagal
+/* Pertemuan wajib saya: 3 pertemuan berikutnya, tidak dibatasi 7 hari. Admin: semua pertemuan yang punya daftar wajib hadir (sama dengan tombol di Kalender). */
+function gambarRapat(){
+  if(!rapatku)return;
+  $('s-rw').hidden=false;$('rw-u').textContent=SAYA.length?`Untuk kelompok ${WH.teks(SAYA).replace(/, ([^,]*)$/,' dan $1')}`:'Semua pertemuan yang punya daftar wajib hadir';
+  if(B===null)return;if(!B){$('rw').innerHTML=GAGAL;return}
+  const R=B.filter(e=>e.tgl>=T&&WH.lolos(e.hadir)).sort((a,b)=>a.tgl<b.tgl?-1:a.tgl>b.tgl?1:sel(a,b));
+  $('rw').innerHTML=R.length?`<div class="rw">${R.slice(0,3).map(e=>{const d=pd(e.tgl),n=e.tgl===T;return `<a href="kalender/?tgl=${e.tgl}"${n?' class="kini"':''}><span class="tg">${d.getDate()}</span><span class="hb">${HARI[d.getDay()]}<small>${BLN[d.getMonth()].slice(0,3)} ${d.getFullYear()}</small></span><span class="is"><b>${esc(e.nama)}</b><small>${[e.jam?'Pk '+esc(e.jam.replace(/:/g,'.').replace('-','–')):'',esc(e.tempat),esc(e.ruang)].filter(Boolean).join(' · ')}</small>${e.int?'<span class="ti">Internal</span>':''}<em>${sisa(e.tgl)}</em></span></a>`}).join('')}</div>${R.length>3?`<a class="all" href="kalender/?wajib=1">Lihat semua ${R.length} pertemuan wajib saya →</a>`:''}`:kos('Belum ada pertemuan wajib yang akan datang.');
+}
 function gambar(){
+  gambarRapat();
   if(B===null||PD===null)return;
   const D=B||[],hariIni=D.filter(e=>e.tgl===T).sort(sel),nanti=D.filter(e=>e.tgl>T).sort((a,b)=>a.tgl<b.tgl?-1:a.tgl>b.tgl?1:sel(a,b)),nx=nanti[0];
   const berikut=nx?` Berikutnya: <a href="kalender/?tgl=${nx.tgl}">${HARI[pd(nx.tgl).getDay()]}, ${pd(nx.tgl).getDate()} ${BLN[pd(nx.tgl).getMonth()]}</a> (${sisa(nx.tgl).toLowerCase()}).`:'';
@@ -185,7 +213,7 @@ function gambar(){
   if(PD){const s=BPKPD.seminar(PD,T,dek),r=BPKPD.rutin(PD,t0,T,dek),n=semua||r.length<=6?r.length:5;
     kP=s.map(evS).join('')+r.slice(0,n).map(evP).join('')+(r.length>6?`<button type="button" class="lagi" id="semua">${semua?'Tampilkan lebih sedikit':`Lihat semua ${r.length} pertemuan rutin hari ini`}</button>`:'');
     if(!s.length&&!r.length)kP=kos('Tidak ada pertemuan rutin hari ini.')}
-  $('today').innerHTML=kepala+`<div class="papan"><div class="br kp"><div class="s bpk">Kegiatan BPK</div><div class="s pd">${KPD}</div></div><div class="br"><div class="s bpk">${B?hariIni.map(evB).join('')||kos('Tidak ada kegiatan BPK hari ini.'+berikut):GAGAL}</div><div class="s pd">${kP}</div></div></div>`;
+  $('today').innerHTML=kepala+`<div class="papan"><div class="br kp"><div class="s bpk">Kegiatan BPK</div><div class="s pd">${KPD}</div></div><div class="br"><div class="s bpk">${B?hariIni.map(evB).join('')||kos('Tidak ada kegiatan BPK hari ini.'+berikut):GAGAL}</div><div class="s pd">${kP}</div></div></div>${intK?`<p class="ikt" role="status">${intK}</p>`:''}`;
   let ada=false;
   const baris=[1,2,3,4,5,6,7].map(i=>{const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i),k=iso(d),b=nanti.filter(e=>e.tgl===k),s=PD?BPKPD.seminar(PD,k,dek):[],r=PD?BPKPD.rutin(PD,d,k,dek).length:0,l=libHTML(k);if(b.length)ada=true;
     return `<div class="br t${b.length||l?'':' xb'}${s.length||r?'':' xp'}"><a class="hr" href="kalender/?tgl=${k}" title="Buka tanggal ini di Kalender"><b>${d.getDate()}</b><span>${HARI[d.getDay()]}</span><small>${BLN[d.getMonth()].slice(0,3)} ${d.getFullYear()}</small><em>${sisa(k)}</em></a><div class="s bpk">${l}${b.map(evB).join('')||(B?kos('Tidak ada kegiatan BPK.'):GAGAL)}</div><div class="s pd">${s.map(evS).join('')}${r?`<a class="lagi" href="kalender/pdpkk/?hari=${d.getDay()}${dek?'&dek='+encodeURIComponent(dek):''}">${r} pertemuan rutin</a>`:s.length?'':PD?kos('Tidak ada pertemuan rutin.'):GAGAL}</div></div>`}).join('');
@@ -196,7 +224,13 @@ $('today').innerHTML=kepala+kos('Memuat kegiatan…');
 const ambil=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
 $('dek').onchange=e=>{dek=e.target.value;semua=false;gambar()};
 document.querySelectorAll('.pilih button').forEach(b=>b.onclick=()=>{$('main').classList.toggle('p-bpk',b.dataset.p==='bpk');$('main').classList.toggle('p-pd',b.dataset.p==='pd');document.querySelectorAll('.pilih button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-ambil('kalender/kegiatan.json').then(d=>{B=d.filter(e=>e.tgl)},()=>{B=false}).then(gambar);
+const umum=ambil('kalender/kegiatan.json').then(d=>{B=d.filter(e=>e.tgl)},()=>{B=false}).then(gambar);
+/* Akun Harian & Admin: kegiatan internal menyusul dari Supabase (member/internal.js), lalu digabung ke kolom Kegiatan BPK. */
+{let a=null;try{a=localStorage.getItem('bpk-member-auth')&&JSON.parse(localStorage.getItem('bpk-member-akses')||'null')}catch(e){}
+ if(a&&(a.harian||a.admin)){intK='Memuat kegiatan internal…';
+  addEventListener('DOMContentLoaded',()=>{const s=document.createElement('script');s.src='member/internal.js?v=202701011100';
+   const gagal=e=>{intK=e&&e.message==='dipakai'?'Kegiatan internal tidak ditampilkan karena ID ini sedang dipakai di perangkat lain.':e&&e.message==='login'?'Kegiatan internal tidak ditampilkan. Keluar lalu masuk lagi untuk melihatnya.':'Kegiatan internal gagal dimuat. Muat ulang halaman ini.';umum.then(gambar)};
+   s.onerror=gagal;s.onload=()=>Promise.all([BPKInternal(!!a.admin),umum]).then(([L])=>{intK='';if(B)B=B.concat(L);gambar()}).catch(gagal);document.head.appendChild(s)})}}
 ambil('kalender/pdpkk.json').then(d=>{PD=d;$('dek').insertAdjacentHTML('beforeend',BPKPD.dekenat(d).map(x=>`<option>${esc(x)}</option>`).join(''))},()=>{PD=false}).then(gambar);
 }
 </script>

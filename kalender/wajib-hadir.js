@@ -49,12 +49,12 @@
   }
   /* atribut kelas untuk titik tanggal di kalender */
   function cls(h) { return wajibSaya(h) ? ' class="whd"' : ''; }
-  /* tombol saring "Rapat wajib saya" (teks sama untuk semua akun): akun dengan kelompok -> hanya rapatnya; Admin -> semua rapat wajib hadir */
+  /* tombol saring "Pertemuan wajib saya" (teks sama untuk semua akun): akun dengan kelompok -> hanya rapatnya; Admin -> semua rapat wajib hadir */
   function lolos(h) { return SAYA.length ? wajibSaya(h) : !!(h && h.length); }
   function pasangTombol(b) {
     if (!b) return;
     if (SAYA.length) {
-      b.title = 'Tampilkan hanya rapat yang wajib Anda hadiri (' + teks(SAYA) + ')';
+      b.title = 'Tampilkan hanya pertemuan yang wajib Anda hadiri (' + teks(SAYA) + ')';
     }
     /* saat aktif teksnya "Lihat semua kegiatan"; nama saringan tetap di data-nama (dipakai PDF) */
     var nama = b.textContent, judul = b.title;
@@ -84,9 +84,9 @@
     var g = SAYA.length ? SAYA : URUT;
     var c = catat(), sudah = g.every(function (k) { return c.w.indexOf(k) >= 0; }), kembar = sudah || !API.hitungAda ? 0 : API.hitungAda(g);
     dialogKalender('https://infobpk.my.id/kalender/ics/' + g.join('-').toLowerCase() + '.ics',
-      'Semua rapat wajib Anda (' + teks(g) + ') masuk sekaligus.' +
+      'Semua pertemuan wajib Anda (' + teks(g) + ') masuk sekaligus.' +
       (sudah ? ' Kalender ini sudah pernah Anda tambahkan dari browser ini. Tidak perlu ditambahkan lagi, kecuali belum muncul atau sudah Anda hapus.' : '') +
-      (kembar ? ' ' + kembar + ' rapat sudah ada di kalender pilihan Anda dan akan muncul dua kali. Hapus dulu yang lama.' : ''), '',
+      (kembar ? ' ' + kembar + ' pertemuan sudah ada di kalender pilihan Anda dan akan muncul dua kali. Hapus dulu yang lama.' : ''), '',
       function () { ubahCatat(function (d) { g.forEach(function (k) { if (d.w.indexOf(k) < 0) d.w.push(k); }); d.x = []; }); });
   }
   /* Catatan di browser ini: apa yang sudah ditambahkan ke kalender, supaya tidak dobel. Situs tidak bisa membaca Google Kalender.
@@ -112,7 +112,7 @@
         /* satu kegiatan: simpan salinannya, bisa langsung dari HP Android */
         (satu ? '<a class="whg whs" target="_blank" rel="noopener" href="' + esc(satu) + '">Simpan kegiatan ini</a><small>Masuk ke Google Kalender, bisa langsung dari HP. Ini salinan, jadi tidak ikut berubah kalau jadwalnya pindah.</small>' : '') +
         '<a class="whg" target="_blank" rel="noopener" href="https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent('https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(wc)) + '">' + (satu ? 'Google Kalender, ikut diperbarui' : 'Google Kalender') + '</a>' +
-        '<small>Buka dari laptop atau komputer, cukup satu kali. Pilih atau masuk ke akun Google Anda, lalu setujui. Sesudah itu rapatnya muncul juga di HP dengan akun Google yang sama.</small>' +
+        '<small>Buka dari laptop atau komputer, cukup satu kali. Pilih atau masuk ke akun Google Anda, lalu setujui. Sesudah itu pertemuannya muncul juga di HP dengan akun Google yang sama.</small>' +
         '<a class="whg" href="' + wc + '">iPhone, iPad, atau Mac</a><small>Memakai aplikasi Kalender Apple. Bisa langsung dari HP.</small>' +
         '<button type="button" class="whg" id="wh-salin">Salin link kalender</button><small>Untuk Google Kalender: Kalender lain, +, Dari URL. Bisa juga untuk Outlook.</small>' +
         '<button type="button" class="whtt" id="wh-kx">Tutup</button>';

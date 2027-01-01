@@ -199,7 +199,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - `kalender.py` (skill perbarui-situs-bpk) menjabarkan kolom itu ke field `hadir` di `kalender/kegiatan.json` (urutan baku) dan TIDAK
   menganggapnya kolom seksi. Versi Harian menjabarkan sendiri dari data mentah lewat `BPKHadir.urai()`.
 - `kalender/wajib-hadir.js` (dipakai `kalender/index.html` dan Versi Harian lewat `../../kalender/wajib-hadir.js`): baris "Wajib hadir:" berisi
-  label yang bisa diklik → jendela daftar nama; tombol saring **Rapat wajib saya** (teks sama untuk semua akun; Admin: semua rapat yang punya daftar wajib hadir; paling atas, sebelum kotak cari; di `kalender/` hanya tampil untuk akun Koordinator/Harian/Admin/Kalender yang login lewat `BPKHadir.bolehTombol()`, tidak untuk pengunjung umum & Tim FKPP; warna merah `#b3121f` (sama dengan label "Anda wajib hadir") tulisan putih, saat aktif hitam `#1d1012` dan teksnya jadi "Lihat semua kegiatan" (nama saringan untuk PDF di `data-nama`); 22 Des 2026); ikut di tabel, pencarian, dan PDF.
+  label yang bisa diklik → jendela daftar nama; tombol saring **Pertemuan wajib saya** (dulu "Rapat wajib saya", diganti 1 Jan 2027 atas permintaan pengguna; kata di layar: "pertemuan", bukan "rapat"; teks sama untuk semua akun; Admin: semua rapat yang punya daftar wajib hadir; paling atas, sebelum kotak cari; di `kalender/` hanya tampil untuk akun Koordinator/Harian/Admin/Kalender yang login lewat `BPKHadir.bolehTombol()`, tidak untuk pengunjung umum & Tim FKPP; warna merah `#b3121f` (sama dengan label "Anda wajib hadir") tulisan putih, saat aktif hitam `#1d1012` dan teksnya jadi "Lihat semua kegiatan" (nama saringan untuk PDF di `data-nama`); 22 Des 2026); ikut di tabel, pencarian, dan PDF.
 - Daftar nama: `kalender/kelompok.json`, dibuat `python3 kalender/buat_kelompok.py` dari data Struktur umum (`struktur/index.html`, tanpa WA).
   **Jalankan ulang setiap kali Struktur diperbarui.** Kalau `wajib-hadir.js` berubah, naikkan `?v=` di kedua halaman.
 - **Tanda per akun** (22 Des 2026): kolom `member.wajib_hadir text[]` (SQL `member/wajib-hadir.sql`; kode yang boleh: HARIAN, SEKSI, KORDEK, KOORDINATOR; akun Korbid = HARIAN).
@@ -210,7 +210,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
   Selatan 1 = HARIAN+KOORDINATOR, Keluarga Kasih Yesus = SEKSI+KOORDINATOR (Kordek Timur = Laurentius Prajogi, bukan Patricya Mok/St. Gabriel); Tim FKPP & admin kosong (keputusan pengguna). Akun baru: isi kolom ini juga.
 - **Tombol "+ Google Kalender" per kegiatan dihapus** (25 Des 2026, permintaan pengguna): semua lewat centang. `gkUrl()` tetap dipakai: kalau hanya satu
   kegiatan dicentang, jendela kalender menampilkan "Simpan kegiatan ini" (salinan, bisa dari HP Android) lewat `accounts.google.com/AccountChooser?continue=`.
-- **Tombol "+ Tambah ke kalender saya"** (25 Des 2026): di bawah tombol Rapat wajib saya saat saringannya aktif (Kalender & Versi Harian, dari
+- **Tombol "+ Tambah ke kalender saya"** (25 Des 2026): di bawah tombol Pertemuan wajib saya saat saringannya aktif (Kalender & Versi Harian, dari
   `wajib-hadir.js` `bukaKalender()`). Kalender langganan `kalender/ics/<kelompok>.ics` dibuat `kalender/buat_ics.py`, dijalankan otomatis oleh
   `saring_umum.py`: **push juga folder `kalender/ics/` setiap data kalender diperbarui.** Nama file ics jangan diganti (sudah dilanggan orang).
 - **Unduh Excel & PDF** (27 Des 2026, tab Tabel, `kalender/unduh-excel.js` + `kalender/lib/exceljs.min.js`): Kalender umum untuk semua orang tanpa akun, TANPA biaya;
@@ -329,6 +329,10 @@ Hapus butir di bawah ini kalau sudah selesai:
 
 - **Beranda** (susunan disetujui pengguna): kartu Kalender Kegiatan (tombol Kegiatan BPK → `kalender/`, Kegiatan PDPKK → `kalender/pdpkk/`) dan kartu Pewarta & Pengajar (logo tetap);
   "Kegiatan hari ini" & "Kegiatan terdekat" (7 hari) dua kolom di laptop, tombol pilihan di HP (≤820 px). Pilihan dekenat hanya untuk kolom PDPKK.
+- **Pertemuan wajib saya di Beranda** (tahap 3, 1 Jan 2027, disetujui pengguna): di atas "Kegiatan hari ini", hanya akun yang punya tombol itu di Kalender (`BPKHadir.bolehTombol()`; Tim FKPP & pengunjung umum tidak),
+  3 pertemuan terdekat tanpa batas 7 hari, hari ini = latar merah; "Lihat semua …" membuka Kalender / Versi Harian dengan `?wajib=1` (saringan langsung aktif).
+- **Kegiatan internal di Beranda** (akun Harian & Admin): `member/internal.js` mengambil baris `harian` dari Supabase setelah login, hanya yang sidiknya ada di `kalender/sembunyikan.json`, diberi tanda biru "Internal".
+  Meminta giliran ID lalu langsung melepasnya; ID sedang dipakai di perangkat lain = kegiatan internal tidak tampil. Kalau pustaka Supabase dinaikkan, ganti juga `PUSTAKA`/`PUSTAKA_SRI` di sini; kalau file ini berubah, naikkan `?v=` di `index.html`.
 - **Halaman** `kalender/pdpkk/`: Kegiatan Rutin (per hari) dan Seminar (`#seminar`), menerima `?hari=0-6&dek=`. Tombol pilihan `.kpl` ada juga di kepala Kalender dan Versi Harian (sumber `harian-artifact.html`). Kunjungan dihitung sebagai `kalender`.
 - **Data** `kalender/pdpkk.json` dibuat `kalender/buat_pdpkk.py` (TANPA nama koordinator/pengajar & nomor HP): rutin dari `DEK` di `laporan/laporan.js`; seminar dari tab "8. SP" + tanggal di tab "7. Data Perutusan"
   (`--sp`, `--perutusan` = hasil get_values). **Jalankan ulang setiap memperbarui data pewarta, dan setiap `DEK` berubah.** Baca keluarannya: baris SP belum lengkap, tanggal tak terbaca, jam belum ada → laporkan ke pengguna.
