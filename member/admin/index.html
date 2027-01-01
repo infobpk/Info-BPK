@@ -80,6 +80,13 @@ td.c,th.c{text-align:center}
 #ubah input{width:20px;height:20px;min-height:0;flex:none;margin:0;accent-color:var(--red)}
 #ubah fieldset.dua{display:grid;grid-template-columns:1fr 1fr}
 #ubah fieldset.dua legend{grid-column:1/-1}
+#izin{width:min(560px,94vw);max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg);color:var(--ink)}
+#izin::backdrop{background:rgba(0,0,0,.45)}
+#izin h2{font-size:19px;line-height:1.3;margin:0 0 4px}
+#izin input[type=search]{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+.izb{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+.izb>span{flex:1 1 200px}.izb small{display:block;color:var(--mute);font-size:13px}
+.izb label{display:flex;gap:8px;align-items:center;margin:0;font-weight:400;cursor:pointer}.izb input{width:20px;height:20px;margin:0;accent-color:var(--red)}
 #hasil .lf{min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font-weight:600;white-space:nowrap;cursor:pointer}
 #foto{width:min(460px,94vw);border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);color:var(--ink)}
 #foto::backdrop{background:rgba(0,0,0,.6)}
@@ -167,7 +174,8 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       <p class="now" id="now-es">Memeriksa status formulir…</p>
       <p class="now" id="jml-es" style="margin-top:-8px"></p>
       <p class="now" style="margin:0"><a href="../../evaluasi-shdr/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
-      <div class="tb"><button class="go" id="b-es" type="button" disabled>…</button><button class="go dua" id="h-esbtn" type="button">Lihat hasil</button></div>
+      <p class="now" id="baca-evaluasi_shdr"></p>
+      <div class="tb"><button class="go" id="b-es" type="button" disabled>…</button><button class="go dua" id="h-esbtn" type="button">Lihat hasil</button><button class="go dua" type="button" data-hasil="evaluasi_shdr" disabled>Atur akses</button></div>
       <div class="msg" id="m-es" role="status"></div>
     </section>
     <section class="card gE nt" aria-labelledby="h-ps">
@@ -187,13 +195,15 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       <div class="kp"><img class="lg b" src="../../kalender/logo-bawah.png" alt=""><h3 id="h-l">Laporan Kegiatan PDPKK/Komkat/Perduki</h3></div>
       <p class="now">Status: <b>MASA COBA</b>, hanya admin yang melihat.</p>
       <p class="now">Laporan untuk pleno kecil. Di halaman laporan Anda juga mengatur ID koordinator dan ADM laporan.</p>
-      <div class="tb"><a class="go" href="../laporan/">Lihat laporan</a><a class="go dua" href="../../laporan/">Isi formulir</a></div>
+      <p class="now" id="baca-laporan_pd"></p>
+      <div class="tb"><a class="go" href="../laporan/">Lihat laporan</a><a class="go dua" href="../../laporan/">Isi formulir</a><button class="go dua" type="button" data-hasil="laporan_pd" disabled>Atur akses</button></div>
     </section>
     <section class="card gL" aria-labelledby="h-ls">
       <div class="kp"><img class="lg b" src="../../kalender/logo-bawah.png" alt=""><h3 id="h-ls">Laporan Kegiatan Seksi</h3></div>
       <p class="now">Status: <b>MASA COBA</b>, hanya admin yang melihat.</p>
       <p class="now">Pelaksanaan dan biaya kegiatan seksi. Di halaman laporan Anda juga mengatur akun pengisi.</p>
-      <div class="tb"><a class="go" href="../laporan-seksi/">Lihat laporan</a><a class="go dua" href="../../laporan-seksi/">Isi formulir</a></div>
+      <p class="now" id="baca-laporan_seksi"></p>
+      <div class="tb"><a class="go" href="../laporan-seksi/">Lihat laporan</a><a class="go dua" href="../../laporan-seksi/">Isi formulir</a><button class="go dua" type="button" data-hasil="laporan_seksi" disabled>Atur akses</button></div>
     </section>
   </div>
   </section>
@@ -316,6 +326,18 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   </fieldset>
   <p class="msg" id="ub-m" role="status"></p>
   <div class="tb"><button type="button" class="go" id="ub-s">Simpan</button><button type="button" class="go dua" id="ub-x">Tutup</button></div>
+</dialog>
+<dialog id="izin" aria-labelledby="iz-j">
+  <h2 id="iz-j"></h2>
+  <p class="now">Orang yang dipilih hanya bisa membaca hasil formulir ini, tanpa masuk ADM. Admin selalu bisa.</p>
+  <p class="now">Bisa diatur dari sekarang. Orangnya baru bisa membuka hasil setelah tab Layanan dibuka untuk mereka.</p>
+  <div id="iz-ada"></div>
+  <label for="iz-c">Tambah pembaca</label>
+  <input type="search" id="iz-c" placeholder="Ketik nama atau ID" autocomplete="off">
+  <div id="iz-t"></div>
+  <p class="msg" id="iz-m" role="status"></p>
+  <p class="now">Tanpa izin unduh, tombol Excel tidak tampil. Orang itu tetap bisa menyalin atau memotret layar.</p>
+  <div class="tb"><button type="button" class="go dua" id="iz-x">Tutup</button></div>
 </dialog>
 <dialog id="foto" aria-labelledby="foto-j">
   <h2 id="foto-j"></h2>
@@ -719,6 +741,50 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     Object.assign(m, r.data); tabel(); msg('ub-m', 'Tersimpan. Berlaku setelah orangnya keluar lalu masuk lagi.', 'ok');
   });
 
+  // --- Atur akses: siapa boleh membaca hasil formulir mana (tabel hasil_akses, fungsi atur_hasil(); SQL member/hasil-akses.sql) ---
+  var IZ = [], IZF = '', IZN = { evaluasi_shdr: 'Evaluasi SHDR', laporan_pd: 'Laporan Kegiatan PDPKK/Komkat/Perduki', laporan_seksi: 'Laporan Kegiatan Seksi' };
+  function izOrang(id) { return MEM.find(function (m) { return m.user_id === id; }); }
+  function izNama(m) { return m ? m.nama || BPKMember.namaTampil(m.email) : 'Akun tidak ditemukan'; }
+  function izIsi(f) { return IZ.filter(function (x) { return x.formulir === f; }).sort(function (a, b) { return izNama(izOrang(a.user_id)).localeCompare(izNama(izOrang(b.user_id)), 'id'); }); }
+  async function izMuat() {
+    var r = await sb.from('hasil_akses').select('formulir,user_id,unduh');
+    if (!r.error) IZ = r.data || [];
+    Object.keys(IZN).forEach(function (f) {
+      var a = izIsi(f), t = a.slice(0, 3).map(function (x) { return izNama(izOrang(x.user_id)) + (x.unduh ? ' (unduh)' : ''); }).join(', ') + (a.length > 3 ? ', dan ' + (a.length - 3) + ' lainnya' : '');
+      $('baca-' + f).textContent = r.error ? 'Pembaca hasil belum bisa dibaca: ' + r.error.message : 'Pembaca hasil: ' + (t || 'hanya admin');
+      document.querySelector('[data-hasil="' + f + '"]').disabled = !!r.error;
+    });
+    return r.error;
+  }
+  function izGambar() {
+    var baris = function (m, kanan) { return '<div class="izb"><span>' + esc(izNama(m)) + '<small>' + esc(m ? 'ID: ' + BPKMember.namaTampil(m.email) : '') + '</small></span>' + kanan + '</div>'; };
+    $('iz-ada').innerHTML = izIsi(IZF).map(function (x) {
+      return baris(izOrang(x.user_id), '<label><input type="checkbox" data-u="' + esc(x.user_id) + '"' + (x.unduh ? ' checked' : '') + '>Boleh unduh</label><button type="button" class="ub" data-h="' + esc(x.user_id) + '">Hapus</button>');
+    }).join('') || '<p class="now">Belum ada pembaca selain admin.</p>';
+    var q = $('iz-c').value.trim().toLowerCase(), sudah = izIsi(IZF).map(function (x) { return x.user_id; });
+    var L = q.length < 2 ? [] : MEM.filter(function (m) { return !m.admin && sudah.indexOf(m.user_id) < 0 && ((m.nama || '') + ' ' + BPKMember.namaTampil(m.email)).toLowerCase().indexOf(q) >= 0; });
+    $('iz-t').innerHTML = L.slice(0, 8).map(function (m) { return baris(m, '<button type="button" class="ub" data-t="' + esc(m.user_id) + '">Tambah</button>'); }).join('') +
+      (q.length >= 2 && !L.length ? '<p class="now">Tidak ada akun yang cocok.</p>' : L.length > 8 ? '<p class="now">' + (L.length - 8) + ' akun lain juga cocok. Ketik nama lebih lengkap.</p>' : '');
+  }
+  async function izSimpan(id, lihat, unduh, teks) {
+    msg('iz-m', 'Menyimpan…');
+    var r; try { r = await sb.rpc('atur_hasil', { p_formulir: IZF, p_user: id, p_lihat: lihat, p_unduh: unduh }); } catch (e) { r = { error: e }; }
+    var g = r.error || await izMuat();
+    izGambar();
+    msg('iz-m', g ? 'Belum tersimpan: ' + (g.message || 'coba lagi') : teks, g ? 'err' : 'ok');
+  }
+  document.querySelectorAll('[data-hasil]').forEach(function (b) {
+    b.addEventListener('click', function () { IZF = b.dataset.hasil; $('iz-j').textContent = 'Pembaca hasil ' + IZN[IZF]; $('iz-c').value = ''; msg('iz-m', ''); izGambar(); $('izin').showModal(); });
+  });
+  $('iz-c').addEventListener('input', izGambar);
+  $('iz-x').addEventListener('click', function () { $('izin').close(); });
+  $('izin').addEventListener('change', function (e) { var id = e.target.dataset.u; if (id) izSimpan(id, true, e.target.checked, izNama(izOrang(id)) + (e.target.checked ? ' sekarang boleh mengunduh.' : ' sekarang hanya bisa melihat.')); });
+  $('izin').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.t) { $('iz-c').value = ''; izSimpan(b.dataset.t, true, false, izNama(izOrang(b.dataset.t)) + ' sudah ditambahkan, hanya melihat.'); }
+    if (b.dataset.h && confirm('Cabut izin ' + izNama(izOrang(b.dataset.h)) + '?')) izSimpan(b.dataset.h, false, false, 'Izin ' + izNama(izOrang(b.dataset.h)) + ' sudah dicabut.');
+  });
+
   // --- Pengunjung situs (khusus admin): laporan_kunjungan() hanya bisa dipanggil akun admin ---
   var KJ = [], KJ_H = 'situs', KJ_R = 'hari';
   var NAMA_HAL = { situs: 'Seluruh situs', beranda: 'Beranda', kalender: 'Kalender Kegiatan', pewarta: 'Pewarta & Pengajar', struktur: 'Struktur',
@@ -849,6 +915,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       var r = await sb.from('member').select('*').order('email');
       MEM = r.data || [];
       tabel();
+      izMuat();
     }
   });
 })();

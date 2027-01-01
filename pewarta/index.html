@@ -275,7 +275,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 <div class="wrap">
   <header class="hdr"><div class="logos"><img src="logo/fkpm.png" alt="Logo FKPM BPK PKK KAJ"><img src="logo/fkpp.png" alt="Logo FKPP BPK PKK KAJ"></div><h1>Data Pewarta &amp; Pengajar</h1></header>
   <div class="stamp" id="stamp"></div>
-  <aside class="side" id="side"><label class="gsrch"><span class="gsl">Cari</span><input id="gq" type="search" placeholder="Nama, perutusan, dekenat, paroki…" autocomplete="off"></label><nav class="tabs" aria-label="Tampilan"><a href="#pewarta" id="t-pw"><span>Daftar<span class="lpt"> pewarta &amp; pengajar</span><span class="hpt"> nama</span></span></a><a href="#profil-pewarta" id="t-pwp"><span>Profil<span class="lpt"> pewarta &amp; pengajar</span></span></a><a href="#kompetensi" id="t-komp"><span>Kompetensi<span class="lpk"> pengajar</span></span></a><hr class="tsep" aria-hidden="true"><a href="#koordinator" id="t-kd">Data PD/Komkat/Perduki</a><a href="#hubungi" id="t-hub">Hubungi Kami</a></nav><div id="sidef"></div></aside>
+  <aside class="side" id="side"><label class="gsrch"><span class="gsl">Cari</span><input id="gq" type="search" placeholder="Nama, perutusan, dekenat, paroki…" autocomplete="off"></label><nav class="tabs" aria-label="Tampilan"><a href="#pewarta" id="t-pw"><span>Daftar<span class="lpt"> pewarta &amp; pengajar</span><span class="hpt"> nama</span></span></a><a href="#profil-pewarta" id="t-pwp"><span>Profil<span class="lpt"> pewarta &amp; pengajar</span></span></a><a href="#kompetensi" id="t-komp"><span>Kompetensi<span class="lpk"> pengajar</span></span></a><a href="#tema" id="t-tema" hidden style="display:none">Tema Pewartaan</a><hr class="tsep" aria-hidden="true"><a href="#koordinator" id="t-kd">Data PD/Komkat/Perduki</a><a href="#hubungi" id="t-hub">Hubungi Kami</a></nav><div id="sidef"></div></aside>
 
   <section id="v-profil">
   <div class="picker">
@@ -313,6 +313,12 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   <div class="nav"><button id="pprev" type="button">‹ Sebelumnya</button><button id="pnext" type="button">Berikutnya ›</button><span class="pos" id="ppos"></span></div>
   <p class="geser">Geser kartu ke kiri atau kanan untuk melihat profil lain.</p>
   <div id="pcard"></div>
+  </section>
+
+  <section id="v-tema" hidden>
+    <h2 style="margin:0 0 6px;font-size:22px">Tema Pewartaan</h2>
+    <p style="margin:0;font-size:17px"><b>Segera hadir.</b></p>
+    <p style="margin:6px 0 0;max-width:60ch">Tema pewartaan tiap bulan akan tampil di sini, khusus untuk koordinator dan pewarta.</p>
   </section>
 
   <section id="v-hub" hidden>
@@ -703,7 +709,7 @@ function placeF() {
 }
 document.querySelector('.side .tabs').addEventListener('click', (e) => {
   const a = e.target.closest('a'); if (!a) return;
-  if (!MQ.matches || a.id === 't-hub') return;   // Hubungi Kami tidak punya saringan
+  if (!MQ.matches || a.id === 't-hub' || a.id === 't-tema') return;   // Hubungi Kami tidak punya saringan
   if (a.getAttribute('aria-current') === 'page') { e.preventDefault(); fOpen = !fOpen; placeF(); }
   else fOpen = true;
 });
@@ -721,15 +727,19 @@ function renderH() {
 }
 
 
+// Tema Pewartaan (1 Jan 2027): khusus koordinator & pewarta, jadi tabnya hanya ada di Versi Koordinator. Isinya nanti dari Supabase, jangan ditulis di sini.
+const TEMA = location.pathname.includes('/member/koordinator');
+if (TEMA) { $('t-tema').hidden = false; $('t-tema').style.display = ''; }
 function route(first) {
-  const h = first && location.hash !== '#hubungi' ? '#pewarta' : location.hash, k = h === '#kompetensi', kd = h === '#koordinator', hb = h === '#hubungi', pp = h === '#profil-pewarta' || h === '#profil', w = !k && !kd && !pp && !hb;
-  $('v-komp').hidden = !k; $('v-pw').hidden = !w; $('v-pwp').hidden = !pp; $('v-kd').hidden = !kd; $('v-hub').hidden = !hb; $('v-profil').hidden = true;
+  const h = first && location.hash !== '#hubungi' ? '#pewarta' : location.hash, k = h === '#kompetensi', kd = h === '#koordinator', hb = h === '#hubungi', pp = h === '#profil-pewarta' || h === '#profil', tm = TEMA && h === '#tema', w = !k && !kd && !pp && !hb && !tm;
+  $('v-komp').hidden = !k; $('v-pw').hidden = !w; $('v-pwp').hidden = !pp; $('v-kd').hidden = !kd; $('v-hub').hidden = !hb; $('v-tema').hidden = !tm; $('v-profil').hidden = true;
+  $('t-tema').setAttribute('aria-current', tm ? 'page' : 'false');
   $('t-hub').setAttribute('aria-current', hb ? 'page' : 'false');
   $('t-kd').setAttribute('aria-current', kd ? 'page' : 'false');
   $('t-komp').setAttribute('aria-current', k ? 'page' : 'false');
   $('t-pw').setAttribute('aria-current', w ? 'page' : 'false');
   $('t-pwp').setAttribute('aria-current', pp ? 'page' : 'false');
-  if (k) renderK(); else if (pp) renderP(); else if (kd) renderD(); else if (hb) renderH(); else renderW(); placeF(); markF();
+  if (k) renderK(); else if (pp) renderP(); else if (kd) renderD(); else if (hb) renderH(); else if (!tm) renderW(); placeF(); markF();
 }
 // tandai pilihan yang sedang dipakai + jumlahnya di tab
 const markF = () => {

@@ -345,9 +345,11 @@ Hapus butir di bawah ini kalau sudah selesai:
   **Susunan kartu** (1 Jan 2027, disetujui pengguna): dua bagian, **Isi Formulir** dan **Lihat Hasil**, kelompok Pendaftaran (merah), Evaluasi (biru), Laporan (hijau); ikon = logo BPK / FKPP (pengajaran) / FKPM (pewarta mimbar).
   ADM memakai kelompok yang sama + Data Pewarta (Persetujuan-1, tidak tampil di Layanan, dibagikan lewat tautan) + Situs dan member. `member/admin/#hasil-es` langsung membuka hasil Evaluasi SHDR.
   **Rencana yang sudah disetujui, belum dibuat** (1 Jan 2027; kerjakan atas permintaan pengguna):
-  - Izin membaca hasil per formulir dan per orang, Lihat dan Unduh terpisah; pembaca hasil tidak masuk ADM.
+  - **Izin membaca hasil: database & tombol Atur akses SUDAH dipasang** (1 Jan 2027, SQL `member/hasil-akses.sql`): tabel `hasil_akses` (formulir `evaluasi_shdr` / `laporan_pd` / `laporan_seksi`, `unduh`), fungsi `boleh_hasil()` dan `atur_hasil()`.
+    Hanya izin baca; Persetujuan-1 sengaja tidak ikut. BELUM: halaman hasil untuk pembaca (akses.js/nav.js masih hanya admin & ADM laporan; tombol Excel harus mengikuti `unduh`). Kerjakan sebelum tab Layanan dibuka.
+    Hati-hati: saat Evaluasi yang baru dibuat, tambahkan kodenya ke `check` tabel itu.
   - Akun pewarta: masuk dengan nama + kata sandi sendiri; undangan lewat email (tautan sekali pakai, 7 hari) dari Gmail BPK via Apps Script (batas 100 penerima/hari); tanpa email = tautan lewat WA; yang sudah punya akun lama dihubungkan.
-  - Tema Pewartaan: tab di Pewarta & Pengajar dan Tim FKPP (bukan di Layanan), per bulan, hanya koordinator & pewarta; datanya di Supabase, jangan di repo.
+  - Tema Pewartaan: tab `#tema` SUDAH ada di Versi Koordinator dan Tim FKPP, isinya masih "Segera hadir" (1 Jan 2027; kodenya di `pewarta/index.html`, disembunyikan di halaman umum lewat `TEMA`). Menunggu daftar tema per bulan dari pengguna; hanya koordinator & pewarta; datanya di Supabase, jangan di repo.
   - Evaluasi Pewarta Mimbar: diisi umat (tanpa login, nama wajib) dan koordinator (pertanyaan tambahan; pilihan tema hanya di sini). Evaluasi Pengajaran Seminar: diisi peserta. PERTANYAAN BELUM FINAL.
   - Pewarta melihat "Evaluasi Pewartaan untuk Saya" / pengajar "Evaluasi Pengajaran untuk Saya", tanpa nama pengisi (hanya admin yang melihat); saran tampil setelah disetujui admin. Akun pewarta/pengajar tidak mendapat formulir evaluasi.
   - Pendaftaran & Presensi tetap memakai aturan dan akun panitia yang ada; akun petugas untuk semua acara dan bisa dinonaktifkan. Perubahan halaman Presensi menunggu pengguna.

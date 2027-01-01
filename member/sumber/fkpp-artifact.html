@@ -210,8 +210,8 @@ html body label.gq-asal,html body .gq-asal{display:none!important}
 <style id="tab-hp">/* HP: tab selalu 3 baris (31 Des 2026, permintaan pengguna). 7 tab = 3+2+2; ada Tambah perutusan = 3+3+2 */
 @media(max-width:600px){.side .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;overflow:visible}.side .tabs .kside{display:none!important}
 .side .tabs a{grid-column:span 2;justify-content:center;text-align:center;min-height:46px;padding:4px 5px;font-size:14px;line-height:1.15}
-.side .tabs #t-jml,.side .tabs #t-sem,.side .tabs #t-dpd,.side .tabs #t-jdw{grid-column:span 3}
-.side .tabs:has(#t-add:not([hidden])) :is(#t-jml,#t-sem,#t-dpd){grid-column:span 2}.side .tabs #t-add{grid-column:span 3}}
+.side .tabs #t-jml,.side .tabs #t-sem{grid-column:span 3}
+.side .tabs:has(#t-add:not([hidden])) :is(#t-jml,#t-sem){grid-column:span 2}}
 @media(max-width:350px){.side .tabs a{font-size:13px;padding:4px 3px}}
 /* Laptop: nama tab sama dengan HP, tinggi semua tombol seragam */
 .tabs .lpt{display:none}.tabs .hpt{display:inline}
@@ -227,7 +227,7 @@ html body label.gq-asal,html body .gq-asal{display:none!important}
   <div class="lay">
   <aside class="side">
   <div class="sstick"><div class="gsrch"><label for="gq">Cari</label><input id="gq" type="search" autocomplete="off" placeholder="Cari…"></div>
-  <nav class="tabs" aria-label="Tampilan"><a href="#kompetensi" id="t-komp"><span>Daftar <span class="lpt">pengajar</span><span class="hpt">nama</span></span></a><div class="kside" id="fb-komp" hidden><div class="picker" id="fp-komp"></div></div><a href="#profil" id="t-profil"><span>Profil<span class="lpt"> pengajar</span></span></a><div class="kside" id="fb-profil" hidden><div class="picker" id="fp-profil"></div></div><a href="#koordinator-dekenat" id="t-kdek" hidden>Koordinator Dekenat</a><a href="#koordinator-pd" id="t-koor" hidden>Koordinator PD</a><a href="#statistik" id="t-stat">Statistik</a><a href="#jumlah" id="t-jml">Pewarta &amp; pengajar</a><div class="kside" id="fb-jml" hidden><div class="picker" id="fp-jml"></div></div><a href="#seminar" id="t-sem">Seminar</a><div class="kside" id="fb-sem" hidden><div class="picker" id="fp-sem"></div></div><a href="#data-pd" id="t-dpd">Data PD</a><div class="kside" id="fb-dpd" hidden><div class="picker" id="fp-dpd"></div></div><a href="#jadwal" id="t-jdw">Jadwal hari ini</a><a href="#tambah" id="t-add" hidden>Tambah perutusan</a></nav>
+  <nav class="tabs" aria-label="Tampilan"><a href="#kompetensi" id="t-komp"><span>Daftar <span class="lpt">pengajar</span><span class="hpt">nama</span></span></a><div class="kside" id="fb-komp" hidden><div class="picker" id="fp-komp"></div></div><a href="#profil" id="t-profil"><span>Profil<span class="lpt"> pengajar</span></span></a><div class="kside" id="fb-profil" hidden><div class="picker" id="fp-profil"></div></div><a href="#koordinator-dekenat" id="t-kdek" hidden>Koordinator Dekenat</a><a href="#koordinator-pd" id="t-koor" hidden>Koordinator PD</a><a href="#statistik" id="t-stat">Statistik</a><a href="#jumlah" id="t-jml">Pewarta &amp; pengajar</a><div class="kside" id="fb-jml" hidden><div class="picker" id="fp-jml"></div></div><a href="#seminar" id="t-sem">Seminar</a><div class="kside" id="fb-sem" hidden><div class="picker" id="fp-sem"></div></div><a href="#data-pd" id="t-dpd">Data PD</a><div class="kside" id="fb-dpd" hidden><div class="picker" id="fp-dpd"></div></div><a href="#tema" id="t-tema">Tema Pewartaan</a><a href="#jadwal" id="t-jdw">Jadwal hari ini</a><a href="#tambah" id="t-add" hidden>Tambah perutusan</a></nav>
   </aside>
   <div class="main">
   <div class="yrrow"><label class="yr">Tahun<select id="yr"></select></label><p class="count" id="yrnote" hidden></p></div>
@@ -252,6 +252,12 @@ html body label.gq-asal,html body .gq-asal{display:none!important}
   <p class="sub">Dari tab Data Perutusan. Paroki diambil dari tab SP bila nomor SP dan seminarnya cocok.</p>
   <table class="stack"><thead><tr><th>Tanggal</th><th>Seminar</th><th>Sesi</th><th>Tempat</th><th>Paroki</th><th>No SP</th></tr></thead><tbody id="riwayat"></tbody></table>
   </div>
+  </section>
+
+  <section id="v-tema" hidden>
+    <h2 style="margin:0 0 6px;font-size:22px">Tema Pewartaan</h2>
+    <p style="margin:0;font-size:17px"><b>Segera hadir.</b></p>
+    <p style="margin:6px 0 0;max-width:60ch">Tema pewartaan tiap bulan akan tampil di sini, khusus untuk koordinator dan pewarta.</p>
   </section>
 
   <section id="v-jdw" hidden>
@@ -1122,9 +1128,10 @@ var GQN = ['kq', 'q', 'wq'];
 function samaCari() { const id = { komp: 'kq', profil: 'q', jml: 'wq' }[KV]; if (id) GQN.forEach((x) => { $(x).value = $(id).value; }); }
 function route() {
   const H = location.hash;
-  const v = (H === '#data-pd' || H === '#koordinator-pd' || H === '#koordinator' || H === '#koordinator-dekenat') ? 'dpd' : H === '#tambah' ? 'add' : H === '#seminar' ? 'sem' : H === '#jumlah' ? 'jml' : H === '#jadwal' ? 'jdw' : H === '#statistik' ? 'stat' : H === '#kompetensi' ? 'komp' : (H === '#koordinator-pd' || H === '#koordinator') ? 'koor' : H === '#koordinator-dekenat' ? 'kdek' : H === '#profil' ? 'profil' : 'komp';
-  $('v-komp').hidden = v !== 'komp'; $('v-profil').hidden = v !== 'profil'; $('v-koor').hidden = v !== 'koor'; $('v-kdek').hidden = v !== 'kdek'; $('v-stat').hidden = v !== 'stat'; $('v-jdw').hidden = v !== 'jdw'; $('v-jml').hidden = v !== 'jml'; $('v-sem').hidden = v !== 'sem'; $('v-add').hidden = v !== 'add'; $('v-dpd').hidden = v !== 'dpd';
+  const v = (H === '#data-pd' || H === '#koordinator-pd' || H === '#koordinator' || H === '#koordinator-dekenat') ? 'dpd' : H === '#tambah' ? 'add' : H === '#seminar' ? 'sem' : H === '#jumlah' ? 'jml' : H === '#jadwal' ? 'jdw' : H === '#tema' ? 'tema' : H === '#statistik' ? 'stat' : H === '#kompetensi' ? 'komp' : (H === '#koordinator-pd' || H === '#koordinator') ? 'koor' : H === '#koordinator-dekenat' ? 'kdek' : H === '#profil' ? 'profil' : 'komp';
+  $('v-komp').hidden = v !== 'komp'; $('v-profil').hidden = v !== 'profil'; $('v-koor').hidden = v !== 'koor'; $('v-kdek').hidden = v !== 'kdek'; $('v-stat').hidden = v !== 'stat'; $('v-jdw').hidden = v !== 'jdw'; $('v-jml').hidden = v !== 'jml'; $('v-sem').hidden = v !== 'sem'; $('v-add').hidden = v !== 'add'; $('v-dpd').hidden = v !== 'dpd'; $('v-tema').hidden = v !== 'tema';
   $('t-dpd').setAttribute('aria-current', v === 'dpd' ? 'page' : 'false');
+  $('t-tema').setAttribute('aria-current', v === 'tema' ? 'page' : 'false');
   $('t-add').setAttribute('aria-current', v === 'add' ? 'page' : 'false');
   $('t-sem').setAttribute('aria-current', v === 'sem' ? 'page' : 'false');
   $('t-jml').setAttribute('aria-current', v === 'jml' ? 'page' : 'false');
@@ -1134,10 +1141,10 @@ function route() {
   $('t-komp').setAttribute('aria-current', v === 'komp' ? 'page' : 'false');
   $('t-profil').setAttribute('aria-current', v === 'profil' ? 'page' : 'false');
   $('t-koor').setAttribute('aria-current', v === 'koor' ? 'page' : 'false');
-  $('yr').closest('label').style.display = (v === 'koor' || v === 'kdek' || v === 'jdw' || v === 'jml' || v === 'add') ? 'none' : '';
+  $('yr').closest('label').style.display = (v === 'koor' || v === 'kdek' || v === 'jdw' || v === 'jml' || v === 'add' || v === 'tema') ? 'none' : '';
   samaCari(); KV = v; placeKF(); if (typeof gqSync === 'function') gqSync();
   $('yrnote').hidden = v !== 'dpd'; $('pcount').hidden = v === 'dpd';
-  if (v === 'komp') renderK(); else if (v === 'koor') renderO(); else if (v === 'kdek') renderD(); else if (v === 'stat') renderS(); else if (v === 'jdw') renderJ(); else if (v === 'jml') renderW(); else if (v === 'sem') renderM(); else if (v === 'dpd') renderP(); else render();
+  if (v === 'komp') renderK(); else if (v === 'koor') renderO(); else if (v === 'kdek') renderD(); else if (v === 'stat') renderS(); else if (v === 'jdw') renderJ(); else if (v === 'jml') renderW(); else if (v === 'sem') renderM(); else if (v === 'dpd') renderP(); else if (v !== 'tema') render();
 }
 /* Kotak cari kiri atas: mencari di tab yang sedang dibuka (kotak cari per tab disembunyikan). */
 var GQ = { komp: 'kq', profil: 'q', stat: 'sq', jml: 'wq', dpd: 'pq', koor: 'oq', kdek: 'dq' };
