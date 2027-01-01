@@ -85,7 +85,7 @@ footer .kj b{color:var(--ink);font-weight:700}
 footer .kj-i{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 <footer><div class="wrap"><span>BPK PKK KAJ · Jadwal PDPKK, Komkat, dan Perduki.</span></div></footer>
-<script src="../pdpkk.js?v=202612311745"></script>
+<script src="../pdpkk.js?v=202701011100"></script>
 <script>
 {
 const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
@@ -100,11 +100,12 @@ function gambar(){
   if(!D)return;
   if(sub==='seminar'){const a=D.seminar.filter(x=>x.t[x.t.length-1].tgl>=T&&(!dek||x.dek===dek));
     $('isi').innerHTML=a.map(x=>`<section class="sm"><h2>${esc(x.n)} (${esc(x.k)})</h2><p>${esc(x.pd)} · ${esc(x.dek)}</p><ul>${x.t.map(t=>`<li${t.tgl<T?' class="lewat"':''}>${t.s?`<small>${esc(t.s)}</small>`:''}${tg(t.tgl)}${t.j?`, ${esc(t.j)}`:''}</li>`).join('')}</ul></section>`).join('')||`<p class="n">Belum ada seminar yang akan datang${dek?' di kelompok ini':''}.</p>`;return}
-  if(hanya){const r=BPKPD.rutin(D,d8(hanya),hanya,dek),s=BPKPD.seminar(D,hanya,dek);
-    $('isi').innerHTML=`<p class="n"><b>${tg(hanya)}: ${r.length} PD/Komkat/Perduki</b><br>Pada hari libur, jadwal bisa berubah. Pastikan ke PD masing-masing.</p>`+
+  if(hanya){const r=BPKPD.rutin(D,d8(hanya),hanya,dek),s=BPKPD.seminar(D,hanya,dek),q=BPKPD.belum(D,d8(hanya),hanya,dek);
+    $('isi').innerHTML=`<p class="n"><b>${tg(hanya)}: ${r.length+q.length} PD/Komkat/Perduki</b><br>Pada hari libur, jadwal bisa berubah. Pastikan ke PD masing-masing.</p>`+
       (s.length?`<ul class="dft">${s.map(x=>`<li><b>${esc(x.pd)}</b><small>${esc(x.dek)}</small><span>Seminar ${esc(x.k)}${x.s?', '+esc(x.s):''}${x.j?', pk '+esc(x.j):''}</span></li>`).join('')}</ul>`:'')+
-      (r.length?`<ul class="dft">${r.map(kartu).join('')}</ul>`:`<p class="n">Tidak ada pertemuan rutin di tanggal ini${dek?' untuk kelompok ini':''}.</p>`)+
-      `<div class="hari" style="margin-top:22px"><button type="button" data-h="${hr}">Lihat semua jadwal hari ${HARI[hr]}</button></div>`;return}
+      (r.length?`<ul class="dft">${r.map(kartu).join('')}</ul>`:q.length?'':`<p class="n">Tidak ada pertemuan rutin di tanggal ini${dek?' untuk kelompok ini':''}.</p>`)+
+      (q.length?`<p class="n" style="margin-top:22px"><b>Belum pasti minggunya (${q.length})</b><br>Jadwalnya hari ${HARI[hr]}, tetapi tidak setiap minggu. Pastikan ke PD masing-masing.</p><ul class="dft">${q.map(kartu).join('')}</ul>`:'')+
+      `<div class="hari" style="margin-top:22px"><button type="button" data-h="${hr}" style="grid-column:1/-1">Lihat semua jadwal hari ${HARI[hr]}</button></div>`;return}
   const a=D.rutin.filter(p=>!dek||p.dek===dek),u=(x,y)=>(parseFloat(x.j)||99)-(parseFloat(y.j)||99),h=a.filter(p=>p.h===hr).sort(u),z=a.filter(p=>p.h<0);
   $('isi').innerHTML=`<div class="hari" role="group" aria-label="Pilih hari">${[1,2,3,4,5,6,0].map(i=>`<button type="button" data-h="${i}" aria-pressed="${i===hr}">${HARI[i]}</button>`).join('')}</div>`+
     (h.length?`<p class="n">${h.length} PDPKK/Komkat/Perduki pada hari ${HARI[hr]}<br>Pada hari libur, jadwal bisa berubah. Pastikan ke PD masing-masing.</p><ul class="dft">${h.map(kartu).join('')}</ul>`:`<p class="n">Tidak ada pertemuan rutin hari ${HARI[hr]}${dek?' di kelompok ini':''}.</p>`)+
