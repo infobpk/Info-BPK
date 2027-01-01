@@ -99,11 +99,11 @@ footer .kj-i{width:16px;height:16px;flex:none;background:currentColor;-webkit-ma
         ['Pendaftaran', 'gP', daftar.concat([h.presensi && ['Presensi Acara', 'Mencatat kehadiran peserta, khusus petugas. Masuk dengan akun panitia.', 'Buka presensi', P + 'presensi/']]), pesan],
         ['Evaluasi', 'gE', [h.koordinator && ['Evaluasi SHDR', 'Penyelenggaraan SHDR di PD, diisi koordinator', 'Isi formulir', '../evaluasi-shdr/'],
           ['Evaluasi Pengajaran Seminar', 'Pengajar dan materi tiap sesi seminar', '', '', 'p'], ['Evaluasi Pewarta Mimbar', 'Pewarta yang melayani di pertemuan PD', '', '', 'm']]],
-        ['Laporan', 'gL', [h.pdpkk && ['Laporan Kegiatan PDPKK/Komkat/Perduki', 'Kegiatan PD, Komkat, dan Perduki untuk pleno kecil', 'Isi formulir', '../laporan/'],
+        ['Laporan', 'gL', [h.pdpkk && ['Laporan Koordinator', 'Kegiatan PD, Komkat, dan Perduki untuk pleno kecil', 'Isi formulir', '../laporan/'],
           h.seksi && ['Laporan Kegiatan Seksi', 'Pelaksanaan dan biaya kegiatan seksi', 'Isi formulir', '../laporan-seksi/']]]]],
       ['Lihat Hasil', [
         ['Evaluasi', 'gE', [h.hasil.evaluasi_shdr && ['Hasil Evaluasi SHDR', 'Jawaban terbaru dari tiap PD', 'Lihat hasil', '../member/hasil-evaluasi-shdr/']]],
-        ['Laporan', 'gL', [h.hasil.laporan_pd && ['Hasil Laporan PDPKK/Komkat/Perduki', 'Laporan yang masuk dari koordinator', 'Lihat hasil', '../member/laporan/'],
+        ['Laporan', 'gL', [h.hasil.laporan_pd && ['Hasil Laporan Koordinator', 'Laporan yang masuk dari koordinator', 'Lihat hasil', '../member/laporan/'],
           h.hasil.laporan_seksi && ['Hasil Laporan Seksi', 'Laporan yang masuk dari seksi', 'Lihat hasil', '../member/laporan-seksi/']]]], true]];
     el.innerHTML = G.map(function (g) {
       var s = g[1].map(function (q) {

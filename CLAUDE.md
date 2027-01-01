@@ -256,12 +256,13 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 - Tombol-tombol bidang diganti satu dropdown `#bidang` (permintaan pengguna, supaya tidak ramai): boleh pilih lebih dari satu, dengan titik warna dan jumlah kegiatan
   (`isiBidang()`, `bidangLabel()`, pilihan disimpan di `sel`). Sama di `kalender/index.html` dan Versi Harian (`member/sumber/harian-artifact.html`). Di HP dropdown ini sebaris penuh, di atas Seksi dan Tempat.
 
-## Laporan PDPKK (26 Des 2026)
+## Laporan Koordinator (dulu "Laporan PDPKK", 26 Des 2026)
 
+- Nama di semua layar: **Laporan Koordinator** (permintaan pengguna 1 Jan 2027; dulu "Laporan Kegiatan PDPKK/Komkat/Perduki"). Kode `laporan_pd`, nama tabel, alamat halaman, dan judul file Excel per PD/dekenat tidak berubah. "Kegiatan PDPKK" di Kalender adalah hal lain dan tetap.
 - **Formulir** `laporan/` (login koordinator) dan **halaman ADM laporan** `member/laporan/` (lihat, unduh Excel, ID koordinator, tunjuk ADM).
-  Tidak tampil untuk umum dan `noindex`; tautannya: tab Laporan (setelah login) dan kartu **Laporan Kegiatan PDPKK/Komkat/Perduki** di `member/admin/` (khusus admin, kelompok Laporan; kartu Laporan Kegiatan Seksi di sebelahnya). Kode bersama: `laporan/laporan.js` (daftar PD `DEK`, tanggal `PLENO`, susunan bagian `SEC`,
+  Tidak tampil untuk umum dan `noindex`; tautannya: tab Laporan (setelah login) dan kartu **Laporan Koordinator** di `member/admin/` (khusus admin, kelompok Laporan; kartu Laporan Kegiatan Seksi di sebelahnya). Kode bersama: `laporan/laporan.js` (daftar PD `DEK`, tanggal `PLENO`, susunan bagian `SEC`,
   pembuat Excel lewat ExcelJS). Kalau `laporan.js` berubah, naikkan `?v=` di kedua halaman.
-- Kepala formulir: `kalender/logo.png` + judul "Formulir Laporan Kegiatan PDPKK/Komkat/Perduki" (halaman ADM: "Laporan Kegiatan PDPKK/Komkat/Perduki"; seksi: "(Formulir) Laporan Kegiatan Seksi"; judul huruf besar tiap kata, tombol & keterangan hanya di awal kalimat, permintaan pengguna 28 Des 2026); bagian diberi huruf A–G sesuai urutan `SEC`, H = Masukan (permintaan pengguna).
+- Kepala formulir: `kalender/logo.png` + judul "Formulir Laporan Koordinator" (halaman ADM: "Laporan Koordinator"; seksi: "(Formulir) Laporan Kegiatan Seksi"; judul huruf besar tiap kata, tombol & keterangan hanya di awal kalimat, permintaan pengguna 28 Des 2026); bagian diberi huruf A–G sesuai urutan `SEC`, H = Masukan (permintaan pengguna).
 - Bagian A–F: pilihan bulan (E sama seperti C = bulan pleno + 2 bulan sebelumnya; F sama seperti D = 3 bulan sesudahnya; permintaan pengguna) punya "Tidak ada kegiatan" (`r.m=='-'`), dikirim sebagai satu baris dengan nama "Tidak ada kegiatan". Bagian G: pilihan "Kegiatan persekutuan doa" → Ada / Tidak ada kegiatan (`r.z=='-'`), dikirim sebagai nama PD + "Tidak ada kegiatan" di kolom jadwal temu doa. Tombol Keluar meminta konfirmasi.
   Keterangan bagian A & B khusus "Koordinator Dekenat" ada di `dk` pada `SEC` (27 Des 2026); yang lain memakai `d`.
 - **Tab Laporan sedang DISEMBUNYIKAN, hanya admin yang melihat** (`LAPORAN_UJI = true` di `nav.js`, permintaan pengguna 27 Des 2026). Untuk membuka: ubah ke `false`,

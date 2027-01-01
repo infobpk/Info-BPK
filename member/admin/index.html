@@ -192,7 +192,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   <h2 id="g-l">Laporan</h2>
   <div class="grid">
     <section class="card gL" aria-labelledby="h-l">
-      <div class="kp"><img class="lg b" src="../../kalender/logo-bawah.png" alt=""><h3 id="h-l">Laporan Kegiatan PDPKK/Komkat/Perduki</h3></div>
+      <div class="kp"><img class="lg b" src="../../kalender/logo-bawah.png" alt=""><h3 id="h-l">Laporan Koordinator</h3></div>
       <p class="now">Status: <b>MASA COBA</b>, hanya admin yang melihat.</p>
       <p class="now">Laporan untuk pleno kecil. Di halaman laporan Anda juga mengatur ID koordinator dan ADM laporan.</p>
       <p class="now" id="baca-laporan_pd"></p>
@@ -742,7 +742,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   });
 
   // --- Atur akses: siapa boleh membaca hasil formulir mana (tabel hasil_akses, fungsi atur_hasil(); SQL member/hasil-akses.sql) ---
-  var IZ = [], IZF = '', IZN = { evaluasi_shdr: 'Evaluasi SHDR', laporan_pd: 'Laporan Kegiatan PDPKK/Komkat/Perduki', laporan_seksi: 'Laporan Kegiatan Seksi' };
+  var IZ = [], IZF = '', IZN = { evaluasi_shdr: 'Evaluasi SHDR', laporan_pd: 'Laporan Koordinator', laporan_seksi: 'Laporan Kegiatan Seksi' };
   function izOrang(id) { return MEM.find(function (m) { return m.user_id === id; }); }
   function izNama(m) { return m ? m.nama || BPKMember.namaTampil(m.email) : 'Akun tidak ditemukan'; }
   function izIsi(f) { return IZ.filter(function (x) { return x.formulir === f; }).sort(function (a, b) { return izNama(izOrang(a.user_id)).localeCompare(izNama(izOrang(b.user_id)), 'id'); }); }
