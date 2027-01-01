@@ -62,6 +62,8 @@ Claude menyiapkan dua jenis file:
 | File untuk GitHub | `kalender/kegiatan.json` + `kalender/index.html`, atau `pewarta/index.html` | timpa di folder repo, lalu Commit dan Push |
 | File RAHASIA | `data-harian.json`, `data-koordinator.json` | unggah di `/member/admin/`, **jangan disimpan di repo** |
 
+Formulir unggah ada di kartu **Data halaman member**, klik **Unggah manual (cadangan)** untuk membukanya. Biasanya tidak diperlukan: Claude menulis langsung ke Supabase.
+
 Saat mengunggah di Unggah Data, isi kotak **"Data per"** dengan waktu data diambil dari Sheet,
 misalnya `14 Des 2026, 13.05 WIB`.
 

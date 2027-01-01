@@ -98,6 +98,8 @@ GitHub Pages kadang menerbitkan commit **sebelumnya**, padahal push berhasil (te
   TERPISAH (tidak menambah "situs"), hanya setelah login berhasil: `akses.js` → `hitungKunjungan()` memuat `kunjungan.js`
   dengan `data-hal` setelah `tutupGate()`. Baris "N pengunjung" juga tampil di bawah halaman itu. Admin tidak dihitung.
   Di grafik Admin ada grup pilihan "Halaman khusus". Kalau `kunjungan.js` berubah, naikkan juga `?v=` di `hitungKunjungan()`.
+- Halaman Admin: kartu **Data halaman member** (1 Jan 2027, permintaan pengguna): waktu data Koordinator, Harian, Tim FKPP selalu terlihat; tiga formulir unggah dilipat di
+  `<details id="unggah-manual">` "Unggah manual (cadangan)", dipakai hanya kalau konektor Supabase gagal. Untuk pengunggah harian (bukan admin) bagian itu langsung terbuka.
 - Halaman Admin (`member/admin/`): kartu **Pengunjung situs**, khusus akun admin (dihapus untuk non-admin): kotak Hari ini /
   7 hari / Bulan ini / Total, pilihan halaman, grafik batang per hari (30 hari) atau per bulan (12 bulan), tooltip, tabel angka.
 

@@ -84,6 +84,14 @@ td.c,th.c{text-align:center}
 #hasil table{min-width:900px}
 #hasil td{vertical-align:top}
 #hasil td.w{min-width:220px;max-width:300px;white-space:normal;overflow-wrap:anywhere}
+/* Data halaman member: status terlihat, unggah manual dilipat */
+.dtm{grid-column:1/-1}
+.dtm h3{font-size:16px;margin:0 0 4px}
+.dt-s,.dt-u{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.dt-s .now{margin:0}
+.dtm details{margin-top:16px;border-top:1px solid var(--line)}
+.dtm summary{cursor:pointer;color:var(--mute);font-weight:600;font-size:14px;padding:12px 0}
+.dt-u{gap:24px}
 /* Pengunjung situs (khusus admin) */
 .kjc{grid-column:1/-1}
 .kjc .kj-t{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0 14px}
@@ -162,48 +170,59 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       <p class="now" style="margin:0"><a href="../../laporan/" target="_blank" rel="noopener">Isi formulir laporan kegiatan ↗</a></p>
       <a class="go" href="../laporan/" style="display:inline-flex;align-items:center;text-decoration:none">Lihat laporan kegiatan</a>
     </section>
-    <section class="card" aria-labelledby="h-k">
-      <h2 id="h-k">Pewarta &amp; Pengajar (Versi Koordinator)</h2>
-      <p class="now" id="now-k">Memeriksa data saat ini…</p>
-      <ol>
-        <li>Minta Claude memperbarui data Pewarta &amp; Pengajar dan menyiapkan file data koordinator.</li>
-        <li>Pilih file itu di bawah: <b>data-koordinator.json</b> atau file HTML versi koordinator.</li>
-      </ol>
-      <label for="f-k">File data koordinator</label>
-      <input id="f-k" type="file" accept=".json,.html,.htm,application/json,text/html">
-      <div class="prev" id="p-k" hidden></div>
-      <button class="go" id="b-k" type="button" disabled>Unggah data koordinator</button>
-      <div class="msg" id="m-k" role="status"></div>
-    </section>
-
-    <section class="card" aria-labelledby="h-h">
-      <h2 id="h-h">Kalender Kegiatan (Versi Harian)</h2>
-      <p class="now" id="now-h">Memeriksa data saat ini…</p>
-      <ol>
-        <li>Minta Claude memperbarui data Kalender Harian dan menyiapkan file <b>data-harian.json</b> (atau unduh CSV dari Google Sheet "Form responses 1").</li>
-        <li>Pilih file itu di bawah, periksa teks "Data per", lalu unggah.</li>
-      </ol>
-      <label for="f-h">File data harian (.json atau .csv)</label>
-      <input id="f-h" type="file" accept=".json,.csv,application/json,text/csv">
-      <label for="l-h">Teks "Data per"</label>
-      <input id="l-h" type="text" placeholder="contoh: 13 Des 2026, 10.30 WIB" aria-describedby="l-h-k">
-      <p class="now" id="l-h-k" style="margin:6px 0 0">Isi dengan waktu data diambil dari Google Sheet, bukan waktu unggah.</p>
-      <div class="prev" id="p-h" hidden></div>
-      <button class="go" id="b-h" type="button" disabled>Unggah data harian</button>
-      <div class="msg" id="m-h" role="status"></div>
-    </section>
-    <section class="card" aria-labelledby="h-f">
-      <h2 id="h-f">Tim FKPP</h2>
-      <p class="now" id="now-f">Memeriksa data saat ini…</p>
-      <ol>
-        <li>Minta Claude menyiapkan file <b>data-fkpp.json</b> (RAHASIA).</li>
-        <li>Pilih file itu di bawah, periksa ringkasannya, lalu unggah.</li>
-      </ol>
-      <label for="f-f">File data Tim FKPP</label>
-      <input id="f-f" type="file" accept=".json,.html,.htm,application/json,text/html">
-      <div class="prev" id="p-f" hidden></div>
-      <button class="go" id="b-f" type="button" disabled>Unggah data Tim FKPP</button>
-      <div class="msg" id="m-f" role="status"></div>
+    <section class="card dtm" aria-labelledby="h-dt">
+      <h2 id="h-dt">Data halaman member</h2>
+      <p class="now">Untuk memperbarui, cukup minta Claude: <b>"Perbarui data kalender"</b> atau <b>"Perbarui data pewarta"</b> (termasuk Tim FKPP). Tidak perlu mengunggah file.</p>
+      <div class="dt-s">
+        <div><h3>Pewarta &amp; Pengajar (Versi Koordinator)</h3><p class="now" id="now-k">Memeriksa data saat ini…</p></div>
+        <div><h3>Kalender Kegiatan (Versi Harian)</h3><p class="now" id="now-h">Memeriksa data saat ini…</p></div>
+        <div><h3>Tim FKPP</h3><p class="now" id="now-f">Memeriksa data saat ini…</p></div>
+      </div>
+      <details id="unggah-manual">
+        <summary>Unggah manual (cadangan)</summary>
+        <p class="now">Pakai bagian ini hanya kalau Claude tidak bisa menulis langsung ke Supabase dan memberi Anda file untuk diunggah.</p>
+        <div class="dt-u">
+        <section aria-labelledby="h-k">
+          <h3 id="h-k">Pewarta &amp; Pengajar (Versi Koordinator)</h3>
+          <ol>
+            <li>Minta Claude memperbarui data Pewarta &amp; Pengajar dan menyiapkan file data koordinator.</li>
+            <li>Pilih file itu di bawah: <b>data-koordinator.json</b> atau file HTML versi koordinator.</li>
+          </ol>
+          <label for="f-k">File data koordinator</label>
+          <input id="f-k" type="file" accept=".json,.html,.htm,application/json,text/html">
+          <div class="prev" id="p-k" hidden></div>
+          <button class="go" id="b-k" type="button" disabled>Unggah data koordinator</button>
+          <div class="msg" id="m-k" role="status"></div>
+        </section>
+        <section aria-labelledby="h-h">
+          <h3 id="h-h">Kalender Kegiatan (Versi Harian)</h3>
+          <ol>
+            <li>Minta Claude memperbarui data Kalender Harian dan menyiapkan file <b>data-harian.json</b> (atau unduh CSV dari Google Sheet "Form responses 1").</li>
+            <li>Pilih file itu di bawah, periksa teks "Data per", lalu unggah.</li>
+          </ol>
+          <label for="f-h">File data harian (.json atau .csv)</label>
+          <input id="f-h" type="file" accept=".json,.csv,application/json,text/csv">
+          <label for="l-h">Teks "Data per"</label>
+          <input id="l-h" type="text" placeholder="contoh: 13 Des 2026, 10.30 WIB" aria-describedby="l-h-k">
+          <p class="now" id="l-h-k" style="margin:6px 0 0">Isi dengan waktu data diambil dari Google Sheet, bukan waktu unggah.</p>
+          <div class="prev" id="p-h" hidden></div>
+          <button class="go" id="b-h" type="button" disabled>Unggah data harian</button>
+          <div class="msg" id="m-h" role="status"></div>
+        </section>
+        <section aria-labelledby="h-f">
+          <h3 id="h-f">Tim FKPP</h3>
+          <ol>
+            <li>Minta Claude menyiapkan file <b>data-fkpp.json</b> (RAHASIA).</li>
+            <li>Pilih file itu di bawah, periksa ringkasannya, lalu unggah.</li>
+          </ol>
+          <label for="f-f">File data Tim FKPP</label>
+          <input id="f-f" type="file" accept=".json,.html,.htm,application/json,text/html">
+          <div class="prev" id="p-f" hidden></div>
+          <button class="go" id="b-f" type="button" disabled>Unggah data Tim FKPP</button>
+          <div class="msg" id="m-f" role="status"></div>
+        </section>
+        </div>
+      </details>
     </section>
     <section class="card kjc" aria-labelledby="h-v">
       <h2 id="h-v">Pengunjung situs</h2>
@@ -760,6 +779,10 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
         // Pengunggah harian: hanya bagian Kalender Kegiatan (Versi Harian).
         $('h-k').closest('section').remove();
         $('h-f').closest('section').remove();
+        $('now-k').closest('div').remove();
+        $('now-f').closest('div').remove();
+        document.querySelectorAll('.dtm > .now, .dtm details > .now, .dtm summary').forEach(function (e) { e.style.display = 'none'; });
+        $('unggah-manual').open = true;
         $('h-p1').closest('section').remove();
         $('h-es').closest('section').remove();
         $('h-d').closest('section').remove();
