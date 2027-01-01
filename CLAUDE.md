@@ -328,12 +328,13 @@ Hapus butir di bawah ini kalau sudah selesai:
 ## Beranda dua kolom & Kegiatan PDPKK/Komkat/Perduki (31 Des 2026)
 
 - **Beranda** (susunan disetujui pengguna): kartu Kalender Kegiatan (tombol Kegiatan BPK → `kalender/`, Kegiatan PDPKK → `kalender/pdpkk/`) dan kartu Pewarta & Pengajar (logo tetap);
-  "Kegiatan hari ini" & "Kegiatan terdekat" (7 hari) dua kolom di laptop, tombol pilihan di HP (≤820 px). Pilihan dekenat hanya untuk kolom PDPKK.
+  "Kegiatan hari ini" = dua kolom (di HP bertumpuk): Kegiatan BPK lengkap, kolom PDPKK hanya jumlah ("Kegiatan rutin: n PD/Komkat/Perduki", dan "Seminar: n …" kalau ada) dengan tautan ke `kalender/pdpkk/?tgl=`;
+  "Kegiatan terdekat" (7 hari) = hanya kegiatan BPK dan hanya tanggal yang ada kegiatannya (permintaan pengguna 1 Jan 2027; pilihan dekenat & tombol pilihan HP di Beranda dihapus).
 - **Pertemuan wajib saya di Beranda** (tahap 3, 1 Jan 2027, disetujui pengguna): di atas "Kegiatan hari ini", hanya akun yang punya tombol itu di Kalender (`BPKHadir.bolehTombol()`; Tim FKPP & pengunjung umum tidak),
-  3 pertemuan terdekat tanpa batas 7 hari, hari ini = latar merah; "Lihat semua …" membuka Kalender / Versi Harian dengan `?wajib=1` (saringan langsung aktif).
+  3 pertemuan terdekat tanpa batas 7 hari, hari ini = latar merah; "Lihat semua …" membuka Kalender / Versi Harian dengan `?wajib=1` (saringan aktif, langsung bentuk Tabel).
 - **Kegiatan internal di Beranda** (akun Harian & Admin): `member/internal.js` mengambil baris `harian` dari Supabase setelah login, hanya yang sidiknya ada di `kalender/sembunyikan.json`, diberi tanda biru "Internal".
   Meminta giliran ID lalu langsung melepasnya; ID sedang dipakai di perangkat lain = kegiatan internal tidak tampil. Kalau pustaka Supabase dinaikkan, ganti juga `PUSTAKA`/`PUSTAKA_SRI` di sini; kalau file ini berubah, naikkan `?v=` di `index.html`.
-- **Halaman** `kalender/pdpkk/`: Kegiatan Rutin (per hari) dan Seminar (`#seminar`), menerima `?hari=0-6&dek=`. Tombol pilihan `.kpl` ada juga di kepala Kalender dan Versi Harian (sumber `harian-artifact.html`). Kunjungan dihitung sebagai `kalender`.
+- **Halaman** `kalender/pdpkk/`: Kegiatan Rutin (per hari) dan Seminar (`#seminar`), menerima `?hari=0-6&dek=` dan `?tgl=YYYY-MM-DD` (hanya PD yang berkegiatan di tanggal itu, sama dengan angka di Beranda). Tombol pilihan `.kpl` ada juga di kepala Kalender dan Versi Harian (sumber `harian-artifact.html`). Kunjungan dihitung sebagai `kalender`.
 - **Data** `kalender/pdpkk.json` dibuat `kalender/buat_pdpkk.py` (TANPA nama koordinator/pengajar & nomor HP): rutin dari `DEK` di `laporan/laporan.js`; seminar dari tab "8. SP" + tanggal di tab "7. Data Perutusan"
   (`--sp`, `--perutusan` = hasil get_values). **Jalankan ulang setiap memperbarui data pewarta, dan setiap `DEK` berubah.** Baca keluarannya: baris SP belum lengkap, tanggal tak terbaca, jam belum ada → laporkan ke pengguna.
   Jam seminar = jam temu doa PD; seminar weekend: jam dari surat perutusan lewat `--jam {"066-SHDR":"09.00"}` (keputusan pengguna). Jadwal "Sebulan 1x" tanpa minggu tidak ditaruh di tanggal tertentu.

@@ -650,9 +650,9 @@ fetch('kegiatan.json').then(r=>r.json()).then(d=>{
   bulan=-1;
   const q=new URLSearchParams(location.search).get('tgl');
   if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)&&thnAda().includes(+q.slice(0,4))){TH=+q.slice(0,4);isiBulan();bulan=+q.slice(5,7)-1;pilih=q}
-  const keWajib=new URLSearchParams(location.search).get('wajib')==='1'&&!$('wajib').hidden;   // ?wajib=1 dari Beranda
-  if(keWajib)$('wajib').click();else render();
-  if((pilih||keWajib)&&innerWidth<=820){const ag=document.querySelector('.agenda');if(ag)setTimeout(()=>ag.scrollIntoView({block:'start'}),50)}
+  const keWajib=new URLSearchParams(location.search).get('wajib')==='1'&&!$('wajib').hidden;   // ?wajib=1 dari Beranda: saringan aktif, langsung bentuk Tabel
+  if(keWajib){tb=true;$('wajib').click()}else render();
+  if(pilih&&innerWidth<=820){const ag=document.querySelector('.agenda');if(ag)setTimeout(()=>ag.scrollIntoView({block:'start'}),50)}
 }).catch(()=>{$('upd').textContent='Data kegiatan gagal dimuat. Muat ulang halaman.'});
 }
 </script>

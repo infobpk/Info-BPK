@@ -92,20 +92,26 @@ const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BL=['Jan',
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const U=new URLSearchParams(location.search),now=new Date(),T=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 const d8=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},tg=s=>{const d=d8(s);return `${HARI[d.getDay()]}, ${d.getDate()} ${BL[d.getMonth()]} ${d.getFullYear()}`};
-let D=null,sub=location.hash==='#seminar'?'seminar':'rutin',hr=/^[0-6]$/.test(U.get('hari')||'')?+U.get('hari'):now.getDay(),dek='';
+let D=null,sub=location.hash==='#seminar'?'seminar':'rutin',hr=/^[0-6]$/.test(U.get('hari')||'')?+U.get('hari'):now.getDay(),dek='',hanya=/^\d{4}-\d{2}-\d{2}$/.test(U.get('tgl')||'')&&!isNaN(d8(U.get('tgl')))?U.get('tgl'):'';   // ?tgl= dari Beranda: hanya PD yang berkegiatan di tanggal itu
+if(hanya)hr=d8(hanya).getDay();
 const kartu=p=>`<li><b>${esc(p.n)}</b><small>${esc(p.dek)}</small>${p.t?`<span>${esc(p.t)}</span>`:''}</li>`;
 function gambar(){
   document.querySelectorAll('.sub button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sub));
   if(!D)return;
   if(sub==='seminar'){const a=D.seminar.filter(x=>x.t[x.t.length-1].tgl>=T&&(!dek||x.dek===dek));
     $('isi').innerHTML=a.map(x=>`<section class="sm"><h2>${esc(x.n)} (${esc(x.k)})</h2><p>${esc(x.pd)} · ${esc(x.dek)}</p><ul>${x.t.map(t=>`<li${t.tgl<T?' class="lewat"':''}>${t.s?`<small>${esc(t.s)}</small>`:''}${tg(t.tgl)}${t.j?`, ${esc(t.j)}`:''}</li>`).join('')}</ul></section>`).join('')||`<p class="n">Belum ada seminar yang akan datang${dek?' di kelompok ini':''}.</p>`;return}
+  if(hanya){const r=BPKPD.rutin(D,d8(hanya),hanya,dek),s=BPKPD.seminar(D,hanya,dek);
+    $('isi').innerHTML=`<p class="n"><b>${tg(hanya)}: ${r.length} PD/Komkat/Perduki</b><br>Pada hari libur, jadwal bisa berubah. Pastikan ke PD masing-masing.</p>`+
+      (s.length?`<ul class="dft">${s.map(x=>`<li><b>${esc(x.pd)}</b><small>${esc(x.dek)}</small><span>Seminar ${esc(x.k)}${x.s?', '+esc(x.s):''}${x.j?', pk '+esc(x.j):''}</span></li>`).join('')}</ul>`:'')+
+      (r.length?`<ul class="dft">${r.map(kartu).join('')}</ul>`:`<p class="n">Tidak ada pertemuan rutin di tanggal ini${dek?' untuk kelompok ini':''}.</p>`)+
+      `<div class="hari" style="margin-top:22px"><button type="button" data-h="${hr}">Lihat semua jadwal hari ${HARI[hr]}</button></div>`;return}
   const a=D.rutin.filter(p=>!dek||p.dek===dek),u=(x,y)=>(parseFloat(x.j)||99)-(parseFloat(y.j)||99),h=a.filter(p=>p.h===hr).sort(u),z=a.filter(p=>p.h<0);
   $('isi').innerHTML=`<div class="hari" role="group" aria-label="Pilih hari">${[1,2,3,4,5,6,0].map(i=>`<button type="button" data-h="${i}" aria-pressed="${i===hr}">${HARI[i]}</button>`).join('')}</div>`+
     (h.length?`<p class="n">${h.length} PDPKK/Komkat/Perduki pada hari ${HARI[hr]}<br>Pada hari libur, jadwal bisa berubah. Pastikan ke PD masing-masing.</p><ul class="dft">${h.map(kartu).join('')}</ul>`:`<p class="n">Tidak ada pertemuan rutin hari ${HARI[hr]}${dek?' di kelompok ini':''}.</p>`)+
     (z.length?`<p class="n" style="margin-top:26px">Harinya belum ada di data: ${z.map(p=>esc(p.n)).join('; ')}</p>`:'');
 }
 document.querySelectorAll('.sub button').forEach(b=>b.onclick=()=>{sub=b.dataset.s;history.replaceState(null,'',location.pathname+location.search+(sub==='seminar'?'#seminar':''));gambar()});
-$('isi').onclick=e=>{const b=e.target.closest('[data-h]');if(b){hr=+b.dataset.h;gambar();document.querySelector(`[data-h="${hr}"]`).focus()}};
+$('isi').onclick=e=>{const b=e.target.closest('[data-h]');if(b){hr=+b.dataset.h;if(hanya){hanya='';history.replaceState(null,'',location.pathname+'?hari='+hr)}gambar();document.querySelector(`[data-h="${hr}"]`).focus()}};
 $('dek').onchange=e=>{dek=e.target.value;gambar()};
 gambar();
 fetch('../pdpkk.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;const L=BPKPD.dekenat(d);$('dek').insertAdjacentHTML('beforeend',L.map(x=>`<option>${esc(x)}</option>`).join(''));if(L.includes(U.get('dek'))){dek=U.get('dek');$('dek').value=dek}gambar()}).catch(()=>{$('isi').innerHTML='<p class="n">Jadwal gagal dimuat. Muat ulang halaman ini.</p>'});
