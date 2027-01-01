@@ -329,7 +329,7 @@ Hapus butir di bawah ini kalau sudah selesai:
 
 - **Beranda** (susunan disetujui pengguna): kartu Kalender Kegiatan (tombol Kegiatan BPK → `kalender/`, Kegiatan PDPKK → `kalender/pdpkk/`) dan kartu Pewarta & Pengajar (logo tetap);
   "Kegiatan hari ini" = dua kolom (di HP bertumpuk): Kegiatan BPK lengkap, kolom PDPKK hanya jumlah ("Kegiatan rutin: n PD/Komkat/Perduki", dan "Seminar: n …" kalau ada) dengan tautan ke `kalender/pdpkk/?tgl=`;
-  "Kegiatan terdekat" (7 hari) = hanya kegiatan BPK dan hanya tanggal yang ada kegiatannya (permintaan pengguna 1 Jan 2027; pilihan dekenat & tombol pilihan HP di Beranda dihapus).
+  "Kegiatan terdekat" = semua kegiatan BPK di 4 tanggal berikutnya yang ada kegiatannya, tanpa batas hari (permintaan pengguna 1 Jan 2027; sebelumnya seminggu ke depan; pilihan dekenat & tombol pilihan HP di Beranda dihapus).
 - **Pertemuan wajib saya di Beranda** (tahap 3, 1 Jan 2027, disetujui pengguna): di atas "Kegiatan hari ini", hanya akun yang punya tombol itu di Kalender (`BPKHadir.bolehTombol()`; Tim FKPP & pengunjung umum tidak),
   3 pertemuan terdekat tanpa batas 7 hari, hari ini = latar merah; "Lihat semua …" membuka Kalender / Versi Harian dengan `?wajib=1` (saringan aktif, langsung bentuk Tabel).
 - **Kegiatan internal di Beranda** (akun Harian & Admin): `member/internal.js` mengambil baris `harian` dari Supabase setelah login, hanya yang sidiknya ada di `kalender/sembunyikan.json`, diberi tanda biru "Internal".

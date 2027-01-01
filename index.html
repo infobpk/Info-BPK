@@ -146,7 +146,7 @@ h2{margin:0 0 14px;font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spaci
 <main class="wrap main" id="main">
   <section id="s-rw" aria-labelledby="h-rw" hidden><h2 id="h-rw">Pertemuan wajib saya</h2><p class="unt" id="rw-u"></p><div id="rw"><p class="none">Memuat pertemuan…</p></div></section>
   <section aria-labelledby="h-today"><h2 id="h-today">Kegiatan hari ini</h2><div id="today"><p class="none">Memuat kegiatan…</p></div></section>
-  <section aria-labelledby="h-next"><h2 id="h-next">Kegiatan terdekat</h2><p class="unt" id="next-u"></p><div id="next"><p class="none">Memuat kegiatan…</p></div><a class="all" href="kalender/">Lihat semua kegiatan BPK →</a></section>
+  <section aria-labelledby="h-next"><h2 id="h-next">Kegiatan terdekat</h2><p class="unt">Kegiatan BPK berikutnya</p><div id="next"><p class="none">Memuat kegiatan…</p></div><a class="all" href="kalender/">Lihat semua kegiatan BPK →</a></section>
 </main>
 
 <style>
@@ -203,13 +203,11 @@ function gambar(){
   if(PD){const s=BPKPD.seminar(PD,T,'').length,r=BPKPD.rutin(PD,t0,T,'').length+BPKPD.belum(PD,t0,T,'').length,u=`kalender/pdpkk/?tgl=${T}`;
     kP=(r?`<a class="lagi" href="${u}">Kegiatan rutin: ${r} PD/Komkat/Perduki →</a>`:'')+(s?`<a class="lagi" href="${u}">Seminar: ${s} PD/Komkat/Perduki →</a>`:'')||kos('Tidak ada kegiatan rutin hari ini.')}
   $('today').innerHTML=kepala+`<div class="papan"><div class="br kp"><div class="s bpk">Kegiatan BPK</div><div class="s pd">${KPD}</div></div><div class="br"><div class="s bpk"><h3 class="ks">Kegiatan BPK</h3>${B?hariIni.map(evB).join('')||kos('Tidak ada kegiatan BPK hari ini.'+berikut):GAGAL}</div><div class="s pd"><h3 class="ks">${KPD}</h3>${kP}</div></div></div>${intK?`<p class="ikt" role="status">${intK}</p>`:''}`;
-  /* Kegiatan terdekat: hanya kegiatan BPK, hanya tanggal yang ada kegiatannya, 7 hari ke depan */
-  const baris=[1,2,3,4,5,6,7].map(i=>{const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i),k=iso(d),b=nanti.filter(e=>e.tgl===k);if(!b.length)return '';
-    return `<div class="br t"><a class="hr" href="kalender/?tgl=${k}" title="Buka tanggal ini di Kalender"><b>${d.getDate()}</b><span>${HARI[d.getDay()]}</span><small>${BLN[d.getMonth()].slice(0,3)} ${d.getFullYear()}</small><em>${sisa(k)}</em></a><div class="s">${libHTML(k)}${b.map(evB).join('')}</div></div>`}).join('');
-  $('next').innerHTML=!B?GAGAL:baris?`<div class="papan">${baris}</div>`:kos(`Tidak ada kegiatan BPK dalam 7 hari ke depan.${berikut}`);
+  /* Kegiatan terdekat: semua kegiatan BPK di 4 tanggal berikutnya yang ada kegiatannya (permintaan pengguna 1 Jan 2027) */
+  const baris=[...new Set(nanti.map(e=>e.tgl))].slice(0,4).map(k=>{const d=pd(k);
+    return `<div class="br t"><a class="hr" href="kalender/?tgl=${k}" title="Buka tanggal ini di Kalender"><b>${d.getDate()}</b><span>${HARI[d.getDay()]}</span><small>${BLN[d.getMonth()].slice(0,3)} ${d.getFullYear()}</small><em>${sisa(k)}</em></a><div class="s">${libHTML(k)}${nanti.filter(e=>e.tgl===k).map(evB).join('')}</div></div>`}).join('');
+  $('next').innerHTML=!B?GAGAL:baris?`<div class="papan">${baris}</div>`:kos('Belum ada kegiatan BPK yang akan datang.');
 }
-{const a=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+1),z=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+7),f=d=>`${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}`;
- $('next-u').textContent=`Kegiatan BPK seminggu ke depan: ${a.getMonth()===z.getMonth()?a.getDate():f(a)} – ${f(z)}`}
 $('today').innerHTML=kepala+kos('Memuat kegiatan…');
 const ambil=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
 const umum=ambil('kalender/kegiatan.json').then(d=>{B=d.filter(e=>e.tgl)},()=>{B=false}).then(gambar);
