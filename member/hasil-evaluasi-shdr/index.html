@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Hasil Evaluasi SHDR</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1012);--ink:light-dark(#16090c,#fff5f3);--soft:light-dark(#faeeec,#2b191c);--mute:light-dark(#4d3439,#dcc6c8);--line:light-dark(#8d666b,#9b767b);--red:#9d1526;--act:light-dark(#9d1526,#ff9d9f);--field:light-dark(#fff,#1b1012)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1100px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2{font-weight:800;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:26px}p{margin:0;max-width:68ch}
+button{font:700 16px/1.2 Archivo,Arial,sans-serif;min-height:44px;padding:10px 18px;border-radius:6px;border:1.5px solid var(--act);background:none;color:var(--act);cursor:pointer}
+button.p{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid #e8a33d;outline-offset:2px}
+label{display:block;font-weight:700;font-size:15px;line-height:1.35}
+input,textarea,select{display:block;width:100%;margin-top:4px;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:5px;background:var(--field);color:var(--ink);font:500 16px/1.4 Archivo,Arial,sans-serif}
+textarea{resize:vertical}::placeholder{color:var(--mute);opacity:.85}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;align-items:end}
+@media(min-width:520px) and (max-width:959px){.g:has(>label:nth-last-child(4)){grid-template-columns:1fr 1fr}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}.bad{border:2px solid var(--act)}
+.msg{font-weight:700;color:var(--act)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header a.situs{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:6px;color:#fff;font-weight:700;text-decoration:none}header a.situs:hover{background:#fff;color:#9d1526}
+header .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}header .w>div{flex:1 1 330px}
+header{background:var(--red);color:#fff;padding-block:26px}header h1{font-size:clamp(30px,5vw,42px)}header p{margin-top:8px}header a{color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}[hidden]{display:none!important}section{padding-block:26px}.soft{background:var(--soft)}.n{font-size:22px;font-weight:800}
+.it{border-top:1px solid var(--line);padding:14px 0}.it h3{margin:0;font-size:18px}.it .bar{margin-top:10px}.it p{color:var(--mute)}
+.isi{margin-top:14px}.isi h4{margin:16px 0 4px;font-size:16px}.isi dl{margin:0 0 10px;padding:8px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(110px,220px) 1fr;gap:2px 14px}.isi dt{color:var(--mute)}.isi dd{margin:0;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--act);text-decoration:underline}.blm{columns:260px;margin:8px 0 0;padding-left:20px}
+</style></head><body>
+<header><div class="w"><div><h1>Hasil Evaluasi SHDR</h1><p id="peran">Jawaban terbaru dari tiap PD.</p></div><a class="situs" href="../../">← Kembali</a></div></header>
+<main><section><div class="w"><div class="g"><label>Dekenat / kelompok<select id="dek"></select></label><label>Cari PD atau isi jawaban<input id="cari" type="search"></label></div>
+<div class="bar" style="margin-top:18px"><button class="p" id="xl" hidden>Unduh Excel</button><button id="segar">Muat ulang</button></div>
+<p class="msg" id="msg" role="status" style="margin-top:12px"></p></div></section>
+<section class="soft"><div class="w"><p class="n" id="jml"></p><div id="list" style="margin-top:14px"></div></div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script src="../config.js?v=202612231705"></script>
+<script src="../akses.js?v=202701012030"></script>
+<script src="../../laporan/laporan.js?v=13"></script>
+<script>
+{
+/* Dibuka admin dan orang yang diberi izin lewat ADM > Atur akses. Data dari hasil_evaluasi_shdr(), dijaga Supabase. Urutan kolom sama dengan KOLES di member/admin/index.html. */
+const $=i=>document.getElementById(i),m=$('msg');let sb,A=[],buka='';
+const daftar=v=>Array.isArray(v)?v.join(', '):v,jam=t=>t?new Date(t).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WIB':'';
+const KOL=[['Dikirim','dikirim',24],['Dekenat / kelompok','dekenat',20],['PD','pd',36],['Jumlah tim','jumlah_tim',12],['Rata-rata kehadiran','rata_kehadiran',14],['Usia tim','usia_tim',16],['Usia umat','usia_umat',16],['1. SHDR terakhir','terakhir_shdr',22],['1. Alasan tidak mengadakan','alasan_tidak_mengadakan',44],['2. Tim dari SHDR (per 10)','dari_shdr',14],['3. Jalur umat baru','jalur',40],['3. Jalur lainnya','jalur_lain',30],['4. Masih aktif (per 10)','bertahan',14],['4. Keterangan','bertahan_ket',30],['5. Pendampingan','pendampingan',44],['6. Bentuk SHDR','bentuk_shdr',26],['7. SHDR weekend','hasil_weekend',26],['8. Kelebihan & kendala weekend','catatan_weekend',44],['9. Relevansi (1-5)','relevansi',12],['9. Alasan','alasan_relevansi',44],['10. Usulan','usulan',44]];
+const sel=(k,x)=>{const v=k=='dikirim'?jam(x[k]):daftar(x[k]);return v==null?'':String(v)},kunci=x=>x.dekenat+'|'+x.pd;
+const pilih=()=>{const d=$('dek').value,q=$('cari').value.trim().toLowerCase();return A.filter(x=>(!d||x.dekenat==d)&&(!q||KOL.some(k=>sel(k[1],x).toLowerCase().includes(q)))).sort((x,y)=>String(x.dekenat).localeCompare(y.dekenat)||String(x.pd).localeCompare(y.pd))};
+function gambar(){const a=pilih();$('jml').textContent=a.length==A.length?`${A.length} PD sudah mengisi`:`${a.length} dari ${A.length} PD`;$('xl').disabled=!a.length;
+ $('list').innerHTML=a.map(x=>{const k=kunci(x),b=buka==k;return`<div class="it"><h3>${esc(x.pd)}</h3><p>${esc(x.dekenat)}. Dikirim ${esc(jam(x.dikirim))}</p><div class="bar"><button data-b="${esc(k)}" aria-expanded="${b}">${b?'Tutup':'Lihat'}</button></div>${b?`<div class="isi"><dl>${KOL.slice(3).filter(c=>sel(c[1],x)).map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(sel(c[1],x))}</dd>`).join('')}</dl></div>`:''}</div>`}).join('')||`<p>${A.length?'Tidak ada yang cocok dengan pilihan ini.':'Belum ada jawaban.'}</p>`}
+async function muat(){const{data,error}=await sb.rpc('hasil_evaluasi_shdr');if(error)throw error;A=data||[];const v=$('dek').value;$('dek').innerHTML='<option value="">Semua</option>'+[...new Set(A.map(x=>x.dekenat))].sort().map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');$('dek').value=v;if($('dek').selectedIndex<0)$('dek').value='';gambar()}
+const coba=async f=>{try{await f()}catch(e){m.textContent=BPKMember.pesanGalat(e)}};
+$('dek').addEventListener('input',gambar);$('cari').addEventListener('input',gambar);
+$('segar').onclick=()=>coba(async()=>{m.textContent='Memuat…';await muat();m.textContent='Data terbaru sudah dimuat.'});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button')?.dataset.b;if(b!=null){buka=buka==b?'':b;gambar()}});
+$('xl').onclick=()=>coba(async()=>{m.textContent='Menyiapkan Excel…';try{const X=await excel(),wb=new X.Workbook(),w=wb.addWorksheet('Evaluasi SHDR');w.columns=[{header:'No',width:6},...KOL.map(k=>({header:k[0],width:k[2]}))];w.getRow(1).font={bold:true};w.views=[{state:'frozen',ySplit:1}];
+ pilih().forEach((x,i)=>w.addRow([i+1,...KOL.map(k=>sel(k[1],x))]));w.eachRow(r=>r.alignment={wrapText:true,vertical:'top'});const f='Hasil Evaluasi SHDR'+($('dek').value?' '+$('dek').value.replace(/[^\w -]+/g,' '):'')+'.xlsx';unduh(await wb.xlsx.writeBuffer(),f);m.textContent='Excel siap: '+f}catch{m.textContent='Excel belum terunduh. Coba lagi.'}});
+BPKMember.mulai({hal:'evaluasi_shdr',hasil:'evaluasi_shdr',judul:'Hasil Evaluasi SHDR',akar:'../../',siap:async x=>{sb=x.sb;$('xl').hidden=!x.izin.unduh;await muat()}});
+}
+</script></body></html>

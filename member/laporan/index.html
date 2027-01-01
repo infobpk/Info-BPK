@@ -32,7 +32,7 @@ button:disabled{opacity:.45;cursor:not-allowed}[hidden]{display:none!important}s
 .isi{margin-top:14px}.isi h4{margin:16px 0 4px;font-size:16px}.isi dl{margin:0 0 10px;padding:8px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(110px,220px) 1fr;gap:2px 14px}.isi dt{color:var(--mute)}.isi dd{margin:0;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--act);text-decoration:underline}.blm{columns:260px;margin:8px 0 0;padding-left:20px}
 </style></head><body>
-<header><div class="w"><div><h1>Laporan Kegiatan PDPKK/<wbr>Komkat/<wbr>Perduki</h1><p>Khusus ADM laporan.</p></div><a class="situs" href="../../">← Kembali</a></div></header>
+<header><div class="w"><div><h1>Laporan Kegiatan PDPKK/<wbr>Komkat/<wbr>Perduki</h1><p id="peran">Khusus ADM laporan.</p></div><a class="situs" href="../../">← Kembali</a></div></header>
 <main><section><div class="w"><div class="g">
 <label>Pleno kecil<select id="pleno"></select></label>
 <label>Dekenat / kelompok<select id="dek"></select></label>
@@ -54,11 +54,11 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <p class="msg" id="m-orang" role="status" style="margin-top:12px"></p></div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=202612231705"></script>
-<script src="../akses.js?v=202612312109"></script>
+<script src="../akses.js?v=202701012030"></script>
 <script src="../../laporan/laporan.js?v=13"></script>
 <script>
 {
-const $=i=>document.getElementById(i),m=$('msg');let sb,A=[],buka=0,hapus=0;
+const $=i=>document.getElementById(i),m=$('msg');let sb,A=[],buka=0,hapus=0,BACA=false,XL=true;/* BACA = pembaca yang diberi izin (ADM > Atur akses): tanpa hapus & isi formulir; XL = boleh unduh Excel */
 const jam=t=>new Date(t).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WIB';
 /* data kiriman orang luar: rapikan bentuknya dulu, tampilkan selalu lewat esc() */
 const rapi=l=>{const i=l.isi||{},t={};for(const s of SEC)t[s.id]=(Array.isArray(i.t?.[s.id])?i.t[s.id]:[]).slice(0,500).filter(r=>r&&typeof r=='object').map(r=>Object.fromEntries(['n',...s.c.map(c=>c[0])].map(k=>[k,one(typeof r[k]=='object'?'':r[k])])));return{...l,isi:{t,masukan:typeof i.masukan=='string'?i.masukan:'',adm:typeof i.adm=='string'?i.adm:''}}};
@@ -81,8 +81,8 @@ function unduhan(){const{a}=pilih(),k=$('dek').value,p=$('pleno').value,b=a.filt
 const isiPd=()=>{const k=$('dek').value,o=d=>d[1].map(x=>`<option value="${esc(d[0]+'|'+x[0])}">${esc(x[0])}</option>`).join('');$('pd').innerHTML='<option value="">Semua</option>'+(k?o(DEK.find(d=>d[0]==k)):DEK.map(d=>`<optgroup label="${esc(d[0])}">${o(d)}</optgroup>`).join(''))};
 function gambar(){const{semua,a}=pilih(),k=$('dek').value,n=$('pd').value,ada=new Set(semua.map(l=>l.dek+'|'+l.nama)),b=DEK.filter(d=>!k||d[0]==k).flatMap(d=>d[1].filter(x=>!ada.has(d[0]+'|'+x[0])&&(!n||n==d[0]+'|'+x[0])).map(x=>[d[0],x[0],x[1]]));
  $('jml').textContent=`${semua.length} laporan masuk`;$('sblm').textContent=`${b.length} belum mengirim`;$('blm').innerHTML=b.map(x=>`<li>${esc(x[1])} (${esc(x[0])}), ${esc(x[2])}</li>`).join('');
- const z=unduhan();TB.forEach((i,j)=>{$(i).hidden=!z[j];if(z[j]){$(i).textContent=z[j][0];$(i).disabled=!z[j][1]}});
- $('list').innerHTML=a.map(l=>`<div class="it"><h3>${esc(l.nama)}</h3><p>${esc(l.dek)}. Dilaporkan oleh ${esc(l.pelapor)}${l.isi.adm?` (diisikan oleh ${esc(l.isi.adm)})`:''}, ${esc(jam(l.dikirim))}${l.lama?`. Kiriman terbaru dari ${l.lama+1}`:''}</p><div class="bar"><button data-b="${l.id}" aria-expanded="${buka==l.id}">${buka==l.id?'Tutup':'Lihat'}</button><button data-x="${l.id}">Unduh Excel</button>${hapus==l.id?`<span>Hapus kiriman ini untuk selamanya?</span><button class="p" data-y="${l.id}">Ya, hapus</button><button data-h="0">Batal</button>`:`<button data-h="${l.id}">Hapus</button>`}</div>${buka==l.id?isi(l):''}</div>`).join('')||'<p>Belum ada laporan untuk pilihan ini.</p>'}
+ const z=XL?unduhan():[];TB.forEach((i,j)=>{$(i).hidden=!z[j];if(z[j]){$(i).textContent=z[j][0];$(i).disabled=!z[j][1]}});
+ $('list').innerHTML=a.map(l=>`<div class="it"><h3>${esc(l.nama)}</h3><p>${esc(l.dek)}. Dilaporkan oleh ${esc(l.pelapor)}${l.isi.adm?` (diisikan oleh ${esc(l.isi.adm)})`:''}, ${esc(jam(l.dikirim))}${l.lama?`. Kiriman terbaru dari ${l.lama+1}`:''}</p><div class="bar"><button data-b="${l.id}" aria-expanded="${buka==l.id}">${buka==l.id?'Tutup':'Lihat'}</button>${XL?`<button data-x="${l.id}">Unduh Excel</button>`:''}${hapus==l.id?`<span>Hapus kiriman ini untuk selamanya?</span><button class="p" data-y="${l.id}">Ya, hapus</button><button data-h="0">Batal</button>`:BACA?'':`<button data-h="${l.id}">Hapus</button>`}</div>${buka==l.id?isi(l):''}</div>`).join('')||'<p>Belum ada laporan untuk pilihan ini.</p>'}
 const coba=async f=>{try{await f()}catch(e){m.textContent=BPKMember.pesanGalat(e)}};
 $('dek').innerHTML='<option value="">Semua</option>'+DEK.map(d=>`<option>${esc(d[0])}</option>`).join('');
 isiPd();$('dek').addEventListener('input',isiPd);
@@ -124,6 +124,6 @@ $('k-unduh').onclick=()=>coba(async()=>{const X=await excel(),wb=new X.Workbook(
  for(const d of DEK)for(const x of d[1])if(!ada.has(d[0]+'|'+x[0]))w.addRow([d[0],x[0],x[1]]);unduh(await wb.xlsx.writeBuffer(),'Daftar ID koordinator.xlsx')});
 $('k-list').addEventListener('click',async e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('a'in d){atr=d.a;gk();return}const u=d.r||d.t,a=K.find(x=>x.user_id==u);
  try{const{error}=await sb.rpc('atur_akun_pd',{p_user:u,p_aktif:d.t?!a.aktif:null,p_sandi:d.r?$('k-baru').value:null});if(error)throw error;atr='';mk.textContent=d.r?`Kata sandi awal ${a.id_login} sudah diganti. Berikan langsung ke orangnya.`:`ID ${a.id_login} ${a.aktif?'dinonaktifkan':'diaktifkan'}.`;await kord()}catch(x){mk.textContent='Belum tersimpan: '+x.message}});
-BPKMember.mulai({hal:'laporan',judul:'Laporan Kegiatan PDPKK/Komkat/Perduki (ADM)',akar:'../../',siap:async x=>{sb=x.sb;await muat();if(x.member.admin){$('orang').hidden=$('kord').hidden=false;await anggota();await kord()}}});
+BPKMember.mulai({hal:'laporan',hasil:'laporan_pd',judul:'Laporan Kegiatan PDPKK/Komkat/Perduki',akar:'../../',siap:async x=>{sb=x.sb;BACA=!x.member.admin&&!x.member.laporan;XL=!BACA||x.izin.unduh;if(BACA){$('isi-form').hidden=true;$('peran').textContent=XL?'Anda bisa melihat dan mengunduh laporan.':'Anda bisa melihat laporan.'}await muat();if(x.member.admin){$('orang').hidden=$('kord').hidden=false;await anggota();await kord()}}});
 }
 </script></body></html>

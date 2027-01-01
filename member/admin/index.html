@@ -330,14 +330,14 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
 <dialog id="izin" aria-labelledby="iz-j">
   <h2 id="iz-j"></h2>
   <p class="now">Orang yang dipilih hanya bisa membaca hasil formulir ini, tanpa masuk ADM. Admin selalu bisa.</p>
-  <p class="now">Bisa diatur dari sekarang. Orangnya baru bisa membuka hasil setelah tab Layanan dibuka untuk mereka.</p>
+  <p class="now">Kirim tautan hasilnya ke orang itu. Ia masuk dengan ID dan kata sandinya sendiri.</p>
   <div id="iz-ada"></div>
   <label for="iz-c">Tambah pembaca</label>
   <input type="search" id="iz-c" placeholder="Ketik nama atau ID" autocomplete="off">
   <div id="iz-t"></div>
   <p class="msg" id="iz-m" role="status"></p>
   <p class="now">Tanpa izin unduh, tombol Excel tidak tampil. Orang itu tetap bisa menyalin atau memotret layar.</p>
-  <div class="tb"><button type="button" class="go dua" id="iz-x">Tutup</button></div>
+  <div class="tb"><button type="button" class="go" id="iz-s">Salin tautan hasil</button><button type="button" class="go dua" id="iz-x">Tutup</button></div>
 </dialog>
 <dialog id="foto" aria-labelledby="foto-j">
   <h2 id="foto-j"></h2>
@@ -356,10 +356,10 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   <div class="bd"><div class="tbl"><table id="hasil-t"></table></div></div>
 </dialog>
 
-<script src="../nav.js?v=202612312230" defer></script>
+<script src="../nav.js?v=202701012030" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=202612231705"></script>
-<script src="../akses.js?v=202612312109"></script>
+<script src="../akses.js?v=202701012030"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -777,6 +777,11 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
     b.addEventListener('click', function () { IZF = b.dataset.hasil; $('iz-j').textContent = 'Pembaca hasil ' + IZN[IZF]; $('iz-c').value = ''; msg('iz-m', ''); izGambar(); $('izin').showModal(); });
   });
   $('iz-c').addEventListener('input', izGambar);
+  var IZL = { evaluasi_shdr: 'hasil-evaluasi-shdr/', laporan_pd: 'laporan/', laporan_seksi: 'laporan-seksi/' };
+  $('iz-s').addEventListener('click', function () {
+    var u = new URL('../' + IZL[IZF], location.href).href;
+    navigator.clipboard.writeText(u).then(function () { msg('iz-m', 'Tautan sudah disalin: ' + u, 'ok'); }, function () { msg('iz-m', 'Salin tautan ini: ' + u); });
+  });
   $('iz-x').addEventListener('click', function () { $('izin').close(); });
   $('izin').addEventListener('change', function (e) { var id = e.target.dataset.u; if (id) izSimpan(id, true, e.target.checked, izNama(izOrang(id)) + (e.target.checked ? ' sekarang boleh mengunduh.' : ' sekarang hanya bisa melihat.')); });
   $('izin').addEventListener('click', function (e) {

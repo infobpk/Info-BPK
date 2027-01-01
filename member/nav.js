@@ -142,15 +142,17 @@
         if (r.error) throw r.error;
         user = r.data.user;
         try { localStorage.setItem('bpk-email', id.value.trim()); } catch (x) {}
-        return sb.from('member').select('*').eq('user_id', user.id).maybeSingle();
-      }).then(function (r) {
+        return Promise.all([sb.from('member').select('*').eq('user_id', user.id).maybeSingle(), sb.from('hasil_akses').select('formulir,unduh').eq('user_id', user.id)]);
+      }).then(function (d) {
+        var r = d[0], H = {};
         if (r.error) throw r.error;
+        (d[1].data || []).forEach(function (x) { H[x.formulir] = x.unduh ? 2 : 1; });   // izin membaca hasil (ADM > Atur akses)
         var m = r.data || {};
         var a = { nama: (m.nama ? String(m.nama).trim() : '') || id.value.trim(),
           koordinator: !!(m.koordinator || m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis), harian: !!(m.harian || m.unggah_harian),
           fkpp: !!(m.fkpp || m.fkpp_tulis), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian),
-          laporan: !!(m.laporan || m.admin), wajib: Array.isArray(m.wajib_hadir) ? m.wajib_hadir : [] };
-        if (!a.koordinator && !a.admin && !a.laporan && !a.wajib.length) {
+          laporan: !!(m.laporan || m.admin), wajib: Array.isArray(m.wajib_hadir) ? m.wajib_hadir : [], hasil: H };
+        if (!a.koordinator && !a.admin && !a.laporan && !a.wajib.length && !Object.keys(H).length) {
           return sb.auth.signOut({ scope: 'local' }).then(function () { gagal('ID ini belum punya akses ke halaman khusus. Hubungi admin BPK.'); });
         }
         try { localStorage.setItem('bpk-member-akses', JSON.stringify(a)); } catch (x) {}
@@ -191,8 +193,8 @@
   var LAYANAN = { path: 'layanan/', l: 'Layanan', s: 'Layanan' };
   function hakLayanan(akses) {
     if (!akses || (LAYANAN_UJI && !akses.admin)) return null;
-    var h = hakLaporan(akses), w = akses.wajib || [], adm = !!akses.admin;
-    return { admin: adm, koordinator: adm || w.indexOf('KOORDINATOR') >= 0, pdpkk: h.pdpkk, seksi: h.seksi, hasil: h.adm, presensi: adm };
+    var h = hakLaporan(akses), w = akses.wajib || [], H = akses.hasil || {}, adm = !!akses.admin;
+    return { admin: adm, koordinator: adm || w.indexOf('KOORDINATOR') >= 0, pdpkk: h.pdpkk, seksi: h.seksi, hasil: { evaluasi_shdr: adm || !!H.evaluasi_shdr, laporan_pd: h.adm || !!H.laporan_pd, laporan_seksi: adm || !!H.laporan_seksi }, presensi: adm };
   }
   window.BPKHakLayanan = function () { return baca('bpk-member-auth') ? hakLayanan(baca('bpk-member-akses')) : null; };
   function susunMenu(akses) {

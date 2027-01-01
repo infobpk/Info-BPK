@@ -118,7 +118,7 @@ gambar();
 fetch('../pdpkk.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;const L=BPKPD.dekenat(d);$('dek').insertAdjacentHTML('beforeend',L.map(x=>`<option>${esc(x)}</option>`).join(''));if(L.includes(U.get('dek'))){dek=U.get('dek');$('dek').value=dek}gambar()}).catch(()=>{$('isi').innerHTML='<p class="n">Jadwal gagal dimuat. Muat ulang halaman ini.</p>'});
 }
 </script>
-<script src="../../member/nav.js?v=202612312230" defer></script>
+<script src="../../member/nav.js?v=202701012030" defer></script>
 <script src="../../member/config.js?v=202612231705" defer></script>
 <script src="../../member/kunjungan.js?v=202612211205" data-hal="kalender" defer></script>
 </body>

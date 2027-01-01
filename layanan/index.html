@@ -70,7 +70,7 @@ footer .kj b{color:var(--ink);font-weight:700}
 footer .kj-i{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 <footer><div class="wrap"><span>BPK PKK KAJ</span></div></footer>
-<script src="../member/nav.js?v=202612312230" defer></script>
+<script src="../member/nav.js?v=202701012030" defer></script>
 <script src="../member/config.js?v=202612231705" defer></script>
 <script>
 /* Hanya daftar tautan sesuai akses (window.BPKHakLayanan di nav.js); tidak memuat data. Penjaga sebenarnya aturan akses di Supabase
@@ -102,9 +102,9 @@ footer .kj-i{width:16px;height:16px;flex:none;background:currentColor;-webkit-ma
         ['Laporan', 'gL', [h.pdpkk && ['Laporan Kegiatan PDPKK/Komkat/Perduki', 'Kegiatan PD, Komkat, dan Perduki untuk pleno kecil', 'Isi formulir', '../laporan/'],
           h.seksi && ['Laporan Kegiatan Seksi', 'Pelaksanaan dan biaya kegiatan seksi', 'Isi formulir', '../laporan-seksi/']]]]],
       ['Lihat Hasil', [
-        ['Evaluasi', 'gE', [h.admin && ['Hasil Evaluasi SHDR', 'Jawaban terbaru dari tiap PD', 'Lihat hasil', '../member/admin/#hasil-es']]],
-        ['Laporan', 'gL', [h.hasil && ['Hasil Laporan PDPKK/Komkat/Perduki', 'Laporan yang masuk dari koordinator', 'Lihat hasil', '../member/laporan/'],
-          h.hasil && ['Hasil Laporan Seksi', 'Laporan yang masuk dari seksi', 'Lihat hasil', '../member/laporan-seksi/']]]], true]];
+        ['Evaluasi', 'gE', [h.hasil.evaluasi_shdr && ['Hasil Evaluasi SHDR', 'Jawaban terbaru dari tiap PD', 'Lihat hasil', '../member/hasil-evaluasi-shdr/']]],
+        ['Laporan', 'gL', [h.hasil.laporan_pd && ['Hasil Laporan PDPKK/Komkat/Perduki', 'Laporan yang masuk dari koordinator', 'Lihat hasil', '../member/laporan/'],
+          h.hasil.laporan_seksi && ['Hasil Laporan Seksi', 'Laporan yang masuk dari seksi', 'Lihat hasil', '../member/laporan-seksi/']]]], true]];
     el.innerHTML = G.map(function (g) {
       var s = g[1].map(function (q) {
         var a = q[2].filter(Boolean);

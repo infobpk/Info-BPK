@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="../../laporan-seksi/seksi.css?v=2">
 </head><body>
-<header><div class="w"><div><h1>Laporan Kegiatan Seksi</h1><p>Khusus pengelola laporan.</p></div><a class="situs" href="../../">← Kembali</a></div></header>
+<header><div class="w"><div><h1>Laporan Kegiatan Seksi</h1><p id="peran">Khusus pengelola laporan.</p></div><a class="situs" href="../../">← Kembali</a></div></header>
 <main><section><div class="w"><div class="g">
 <label>Bulan / periode<select id="per"></select></label><label>Bidang<select id="bid"></select></label><label>Seksi<select id="sek"></select></label>
 <label>Status<select id="st"><option value="">Semua</option><option value="terlaksana">Terlaksana</option><option value="tidak">Tidak terlaksana</option><option value="blm">Belum dilaporkan</option></select></label>
@@ -20,12 +20,12 @@
 <p class="msg" id="m-akun" role="status" style="margin-top:12px"></p><div id="a-list"></div></div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="../config.js?v=202612231705"></script>
-<script src="../akses.js?v=202612312109"></script>
+<script src="../akses.js?v=202701012030"></script>
 <script src="../../laporan/laporan.js?v=13"></script>
 <script src="../../laporan-seksi/seksi.js?v=3"></script>
 <script>
 {
-const $=i=>document.getElementById(i),m=$('msg');let sb,K=[],L=[],buka='',hapus='',M=[],P=[],KEL=null,semuaAkun=false;
+const $=i=>document.getElementById(i),m=$('msg');let sb,K=[],L=[],buka='',hapus='',M=[],P=[],KEL=null,semuaAkun=false,BACA=false;/* BACA = pembaca yang diberi izin (ADM > Atur akses): tanpa hapus & isi formulir */
 /* pilihan seksi mengikuti bidang */
 function isiSek(){const b=$('bid').value,v=$('sek').value,a=[...new Set([...K,...L].filter(x=>!b||pecahBidang(x.bidang).includes(b)).flatMap(x=>x.seksi))].sort((x,y)=>namaSeksi(x).localeCompare(namaSeksi(y)));$('sek').innerHTML='<option value="">Semua</option>'+a.map(x=>`<option value="${esc(x)}">${esc(namaSeksi(x))}</option>`).join('');$('sek').value=v;if($('sek').selectedIndex<0)$('sek').value=''}
 async function muat(){const[k,l]=await Promise.all([kegiatan('../../'),ambilLaporan(sb)]);K=k;L=[...terbaru(l).values()];const p=$('per').value,bd=$('bid').value,kode=[...new Set([...K,...L].flatMap(x=>x.seksi))].sort((x,y)=>namaSeksi(x).localeCompare(namaSeksi(y)));
@@ -37,7 +37,7 @@ const pilihan=()=>{const s=$('sek').value,p=$('per').value,t=$('st').value,q=one
 function gambar(){const{l,b}=pilih(),z=tampil(),ku=new Set(K.map(kunciLap)),R=rekap(l,b),j=k=>R.reduce((a,r)=>a+r[k],0);
  $('rek').innerHTML='<thead><tr><th>Bidang</th><th>Seksi</th><th>Kegiatan</th><th>Terlaksana</th><th>Tidak terlaksana</th><th>Belum dilaporkan</th><th>Pemasukan</th><th>Pengeluaran</th><th>Selisih</th></tr></thead><tbody>'+(R.map(r=>`<tr><td>${esc(r.bidang)}</td><td>${esc(r.nama)}</td><td>${r.n}</td><td>${r.ya}</td><td>${r.tdk}</td><td>${r.blm}</td><td>${rp(r.masuk)}</td><td>${rp(r.keluar)}</td><td>${rp(r.masuk-r.keluar)}</td></tr>`).join('')||'<tr><td colspan="9">Belum ada kegiatan yang lewat atau dilaporkan.</td></tr>')+(R.length>1?`<tr><th>Jumlah</th><th></th><th>${j('n')}</th><th>${j('ya')}</th><th>${j('tdk')}</th><th>${j('blm')}</th><th>${rp(j('masuk'))}</th><th>${rp(j('keluar'))}</th><th>${rp(j('masuk')-j('keluar'))}</th></tr>`:'')+'</tbody>';
  const a=[...z.l,...z.b].sort((x,y)=>x.tgl.localeCompare(y.tgl));$('jml').textContent=`${a.length} kegiatan`;$('xl').textContent=`Unduh Excel ${pilihan()} (${a.length})`;$('xl').disabled=!a.length;
- $('list').innerHTML=a.slice(0,500).map(x=>`<div class="it"><h3>${esc(x.nama)}</h3><p>${esc(hariTgl(x.tgl))}. ${esc(namaSemua(x.seksi))} (Bidang ${esc(semuaBidang(x.bidang))})</p>${!x.id?'<p class="st">Belum dilaporkan</p>':`<p class="st ${x.status=='tidak'?'tdk':'ya'}">${x.status=='tidak'?'Tidak terlaksana':'Terlaksana, pengeluaran '+rp(jumlah(x.isi.keluar))}</p><p>Dilaporkan ${esc(x.pelapor)}, ${esc(jamKirim(x.dikirim))}${x.lama?`. Kiriman terbaru dari ${x.lama+1}`:''}${ku.has(kunciLap(x))?'':'. Tanggal atau nama kegiatan ini sudah berubah di kalender'}</p><div class="bar"><button data-b="${x.id}" aria-expanded="${buka==x.id}">${buka==x.id?'Tutup':'Lihat'}</button>${hapus==x.id?`<span>Hapus kiriman ini untuk selamanya?</span><button class="p" data-y="${x.id}">Ya, hapus</button><button data-h="">Batal</button>`:`<button data-h="${x.id}">Hapus</button>`}</div>${buka==x.id?isiLap(x):''}`}</div>`).join('')+(a.length>500?'<p class="it">Hanya 500 kegiatan pertama yang tampil. Excel tetap berisi semuanya.</p>':'')||'<p>Belum ada laporan untuk pilihan ini.</p>'}
+ $('list').innerHTML=a.slice(0,500).map(x=>`<div class="it"><h3>${esc(x.nama)}</h3><p>${esc(hariTgl(x.tgl))}. ${esc(namaSemua(x.seksi))} (Bidang ${esc(semuaBidang(x.bidang))})</p>${!x.id?'<p class="st">Belum dilaporkan</p>':`<p class="st ${x.status=='tidak'?'tdk':'ya'}">${x.status=='tidak'?'Tidak terlaksana':'Terlaksana, pengeluaran '+rp(jumlah(x.isi.keluar))}</p><p>Dilaporkan ${esc(x.pelapor)}, ${esc(jamKirim(x.dikirim))}${x.lama?`. Kiriman terbaru dari ${x.lama+1}`:''}${ku.has(kunciLap(x))?'':'. Tanggal atau nama kegiatan ini sudah berubah di kalender'}</p><div class="bar"><button data-b="${x.id}" aria-expanded="${buka==x.id}">${buka==x.id?'Tutup':'Lihat'}</button>${hapus==x.id?`<span>Hapus kiriman ini untuk selamanya?</span><button class="p" data-y="${x.id}">Ya, hapus</button><button data-h="">Batal</button>`:BACA?'':`<button data-h="${x.id}">Hapus</button>`}</div>${buka==x.id?isiLap(x):''}`}</div>`).join('')+(a.length>500?'<p class="it">Hanya 500 kegiatan pertama yang tampil. Excel tetap berisi semuanya.</p>':'')||'<p>Belum ada laporan untuk pilihan ini.</p>'}
 const coba=async(f,o=m)=>{try{await f()}catch(e){o.textContent=BPKMember.pesanGalat(e)}};
 $('bid').addEventListener('input',isiSek);
 for(const i of['per','bid','sek','st','cari'])$(i).addEventListener('input',gambar);
@@ -61,6 +61,6 @@ async function akun(){const[a,b]=await Promise.all([sb.from('member').select('us
 const atur=async(u,s,y)=>{const{error}=await sb.rpc('atur_seksi_akun',{p_user:u,p_seksi:s,p_boleh:y});if(error)throw error;await akun()};
 $('a-tambah').onclick=()=>coba(async()=>{const u=$('a-akun').value,s=$('a-sek').value;if(!u||!s||u=='*'){ma.textContent='Pilih seksi dan akun dulu.';return}await atur(u,s,true);ma.textContent='Akun pengisi '+namaSeksi(s)+' sekarang '+sebut(M.find(x=>x.user_id==u))+'.'},ma);
 $('a-list').addEventListener('click',e=>{const d=e.target.dataset;if(d.u)coba(async()=>{await atur(d.u,d.s,false);ma.textContent='Akun dilepas dari '+namaSeksi(d.s)+'.'},ma)});
-BPKMember.mulai({hal:'laporan',judul:'Laporan Kegiatan Seksi (ADM)',akar:'../../',siap:async x=>{sb=x.sb;if(!pengelola(x.member)){document.querySelector('main').innerHTML='<section><div class="w"><p class="n">Laporan kegiatan seksi belum dibuka. Untuk sementara hanya admin situs yang bisa melihatnya.</p></div></section>';return}await muat();if(x.member.admin){$('akun').hidden=false;await akun()}}});
+BPKMember.mulai({hal:'laporan',hasil:'laporan_seksi',judul:'Laporan Kegiatan Seksi',akar:'../../',siap:async x=>{sb=x.sb;BACA=!pengelola(x.member);if(BACA&&!x.izin.lihat){document.querySelector('main').innerHTML='<section><div class="w"><p class="n">Laporan kegiatan seksi belum dibuka. Untuk sementara hanya admin situs yang bisa melihatnya.</p></div></section>';return}if(BACA){$('isi-form').hidden=true;$('xl').hidden=!x.izin.unduh;$('peran').textContent=x.izin.unduh?'Anda bisa melihat dan mengunduh laporan.':'Anda bisa melihat laporan.'}await muat();if(x.member.admin){$('akun').hidden=false;await akun()}}});
 }
 </script></body></html>

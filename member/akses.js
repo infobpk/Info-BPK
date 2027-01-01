@@ -1,6 +1,8 @@
 /* Area Member BPK PKK KAJ - login & cek akses (Supabase).
    Dipakai oleh member/koordinator, member/harian, member/fkpp, dan member/admin.
-   Halaman memanggil BPKMember.mulai({ hal, judul, akar, siap }). */
+   Halaman memanggil BPKMember.mulai({ hal, judul, akar, siap }).
+   Halaman hasil formulir menambah hasil: '<formulir>' (tabel hasil_akses, member/hasil-akses.sql): orang yang diberi izin lewat
+   ADM > Atur akses ikut boleh masuk, dan siap() menerima izin = { lihat, unduh }. */
 (function () {
   'use strict';
   var DIR_AKSES = ((document.currentScript && document.currentScript.src) || '').replace(/[^\/]*$/, '');
@@ -175,9 +177,9 @@
   // Nama yang ditampilkan: kolom "nama" di tabel member, kalau kosong pakai ID login.
   function namaAkun(m, email) { var n = m && m.nama ? String(m.nama).trim() : ''; return n || namaTampil(email); }
 
-  function simpanAkses(m, email) {
+  function simpanAkses(m, email, hasil) {
     try {
-      if (m) localStorage.setItem('bpk-member-akses', JSON.stringify({ nama: namaAkun(m, email), koordinator: !!(m.koordinator || m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis), harian: !!(m.harian || m.unggah_harian), fkpp: !!(m.fkpp || m.fkpp_tulis), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian), laporan: !!(m.laporan || m.admin), wajib: Array.isArray(m.wajib_hadir) ? m.wajib_hadir : [] }));
+      if (m) localStorage.setItem('bpk-member-akses', JSON.stringify({ nama: namaAkun(m, email), koordinator: !!(m.koordinator || m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis), harian: !!(m.harian || m.unggah_harian), fkpp: !!(m.fkpp || m.fkpp_tulis), admin: !!m.admin, unggah: !!(m.admin || m.unggah_harian), laporan: !!(m.laporan || m.admin), wajib: Array.isArray(m.wajib_hadir) ? m.wajib_hadir : [], hasil: hasil || {} }));
       else localStorage.removeItem('bpk-member-akses');
     } catch (x) {}
     if (window.BPKNav) window.BPKNav();
@@ -333,18 +335,23 @@
     var giliran = klaim();
     giliran.catch(function () {});
     if (HAL_DATA[opsi.hal]) { DULUAN[opsi.hal] = ambilData(opsi.hal); DULUAN[opsi.hal].catch(function () {}); }
-    return sb.from('member').select('*').eq('user_id', user.id).maybeSingle().then(function (r) {
+    var izinHasil = sb.from('hasil_akses').select('formulir,unduh').eq('user_id', user.id).then(function (r) {
+      if (r.error && opsi.hasil) throw r.error;
+      var h = {}; (r.data || []).forEach(function (x) { h[x.formulir] = x.unduh ? 2 : 1; }); return h;   // 1 = lihat, 2 = lihat + unduh
+    });
+    return Promise.all([sb.from('member').select('*').eq('user_id', user.id).maybeSingle(), izinHasil]).then(function (d) {
+      var r = d[0], H = d[1];
       if (r.error) throw r.error;
-      var m = r.data || {};
-      simpanAkses(m, user.email);
+      var m = r.data || {}, izin = { lihat: !!(m.admin || H[opsi.hasil]), unduh: !!(m.admin || H[opsi.hasil] === 2) };
+      simpanAkses(m, user.email, H);
       var boleh = opsi.hal === 'admin' ? (m.admin || m.unggah_harian) : (m[opsi.hal] || m.admin || (opsi.hal === 'harian' && m.unggah_harian) || (opsi.hal === 'koordinator' && (m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis)) || (opsi.hal === 'fkpp' && m.fkpp_tulis) || (opsi.hal === 'struktur' && (m.koordinator || m.harian || m.unggah_harian || m.fkpp || m.fkpp_tulis)));
-      if (!boleh) { layarTanpaAkses(user.email); return; }
+      if (!boleh && !(opsi.hasil && izin.lihat)) { layarTanpaAkses(user.email); return; }
       var cek = m.admin ? Promise.resolve({ ok: true }) : giliran;
       return cek.then(function (h) {
         if (h && h.ok === false) { layarDipakai(user.email, h, false); return; }
         sudah = true;
         layarMuat('Memuat data…');
-        return Promise.resolve(opsi.siap({ sb: sb, user: user, member: m })).then(function () {
+        return Promise.resolve(opsi.siap({ sb: sb, user: user, member: m, izin: izin })).then(function () {
           tutupGate();
           hitungKunjungan(opsi.hal);
           pasangBar(user.email, m);

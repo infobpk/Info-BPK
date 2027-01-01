@@ -346,13 +346,15 @@ Hapus butir di bawah ini kalau sudah selesai:
   ADM memakai kelompok yang sama + Data Pewarta (Persetujuan-1, tidak tampil di Layanan, dibagikan lewat tautan) + Situs dan member. `member/admin/#hasil-es` langsung membuka hasil Evaluasi SHDR.
   **Rencana yang sudah disetujui, belum dibuat** (1 Jan 2027; kerjakan atas permintaan pengguna):
   - **Izin membaca hasil: database & tombol Atur akses SUDAH dipasang** (1 Jan 2027, SQL `member/hasil-akses.sql`): tabel `hasil_akses` (formulir `evaluasi_shdr` / `laporan_pd` / `laporan_seksi`, `unduh`), fungsi `boleh_hasil()` dan `atur_hasil()`.
-    Hanya izin baca; Persetujuan-1 sengaja tidak ikut. BELUM: halaman hasil untuk pembaca (akses.js/nav.js masih hanya admin & ADM laporan; tombol Excel harus mengikuti `unduh`). Kerjakan sebelum tab Layanan dibuka.
+    Hanya izin baca; Persetujuan-1 sengaja tidak ikut. **Halaman hasil untuk pembaca** (1 Jan 2027): `member/hasil-evaluasi-shdr/`, `member/laporan/`, `member/laporan-seksi/` memakai `BPKMember.mulai({hal, hasil:'<formulir>'})`;
+    `siap()` menerima `izin = {lihat, unduh}`. Pembaca tidak melihat Hapus, Isi formulir, dan bagian ID/akun; tombol Excel hanya kalau `unduh` (tampilan saja, datanya tetap bisa disalin). Izin ikut disimpan di `bpk-member-akses` (`hasil`: 1 = lihat, 2 = unduh) untuk kartu Layanan.
+    Selama Layanan masih khusus admin, tautannya dibagikan dari jendela Atur akses (tombol Salin tautan hasil). Kolom hasil SHDR ada di dua tempat: `KOLES` (ADM) dan `KOL` (halaman hasil).
     Hati-hati: saat Evaluasi yang baru dibuat, tambahkan kodenya ke `check` tabel itu.
   - Akun pewarta: masuk dengan nama + kata sandi sendiri; undangan lewat email (tautan sekali pakai, 7 hari) dari Gmail BPK via Apps Script (batas 100 penerima/hari); tanpa email = tautan lewat WA; yang sudah punya akun lama dihubungkan.
   - Tema Pewartaan: tab `#tema` SUDAH ada di Versi Koordinator dan Tim FKPP, isinya masih "Segera hadir" (1 Jan 2027; kodenya di `pewarta/index.html`, disembunyikan di halaman umum lewat `TEMA`). Menunggu daftar tema per bulan dari pengguna; hanya koordinator & pewarta; datanya di Supabase, jangan di repo.
   - Evaluasi Pewarta Mimbar: diisi umat (tanpa login, nama wajib) dan koordinator (pertanyaan tambahan; pilihan tema hanya di sini). Evaluasi Pengajaran Seminar: diisi peserta. PERTANYAAN BELUM FINAL.
   - Pewarta melihat "Evaluasi Pewartaan untuk Saya" / pengajar "Evaluasi Pengajaran untuk Saya", tanpa nama pengisi (hanya admin yang melihat); saran tampil setelah disetujui admin. Akun pewarta/pengajar tidak mendapat formulir evaluasi.
-  - Pendaftaran & Presensi tetap memakai aturan dan akun panitia yang ada. Tombol **Atur petugas** di kartu Pendaftaran ADM SUDAH dipasang (1 Jan 2027) dan membuka `Pendaftaran-BPK/presensi/#petugas`; lihat CLAUDE.md repo itu. Perubahan halaman Presensi menunggu pengguna.
+  - Pendaftaran & Presensi tetap memakai aturan dan akun panitia yang ada. Tombol **Atur petugas** di kartu Pendaftaran ADM SUDAH dipasang (1 Jan 2027) dan membuka `Pendaftaran-BPK/presensi/#petugas`; lihat CLAUDE.md repo itu. Halaman Presensi sudah dicek pengguna dan oke (1 Jan 2027).
   Belum tersedia: Evaluasi Pengajaran Seminar & Evaluasi Pewarta Mimbar. Hasil & Presensi nanti juga untuk orang yang ditunjuk. Pendaftaran hanya tampil kalau sedang dibuka (`info_acara`).
   Kata yang dipakai di situs: "pertemuan rutin", bukan "temu doa rutin" (keputusan pengguna).
   Kalau dibuka untuk umum, di HP tombol Masuk pindah ke baris di atas tab supaya 5 tab muat.
