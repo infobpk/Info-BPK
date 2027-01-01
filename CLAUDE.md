@@ -352,7 +352,7 @@ Hapus butir di bawah ini kalau sudah selesai:
   - Tema Pewartaan: tab `#tema` SUDAH ada di Versi Koordinator dan Tim FKPP, isinya masih "Segera hadir" (1 Jan 2027; kodenya di `pewarta/index.html`, disembunyikan di halaman umum lewat `TEMA`). Menunggu daftar tema per bulan dari pengguna; hanya koordinator & pewarta; datanya di Supabase, jangan di repo.
   - Evaluasi Pewarta Mimbar: diisi umat (tanpa login, nama wajib) dan koordinator (pertanyaan tambahan; pilihan tema hanya di sini). Evaluasi Pengajaran Seminar: diisi peserta. PERTANYAAN BELUM FINAL.
   - Pewarta melihat "Evaluasi Pewartaan untuk Saya" / pengajar "Evaluasi Pengajaran untuk Saya", tanpa nama pengisi (hanya admin yang melihat); saran tampil setelah disetujui admin. Akun pewarta/pengajar tidak mendapat formulir evaluasi.
-  - Pendaftaran & Presensi tetap memakai aturan dan akun panitia yang ada; akun petugas untuk semua acara dan bisa dinonaktifkan. Perubahan halaman Presensi menunggu pengguna.
+  - Pendaftaran & Presensi tetap memakai aturan dan akun panitia yang ada. Tombol **Atur petugas** di kartu Pendaftaran ADM SUDAH dipasang (1 Jan 2027) dan membuka `Pendaftaran-BPK/presensi/#petugas`; lihat CLAUDE.md repo itu. Perubahan halaman Presensi menunggu pengguna.
   Belum tersedia: Evaluasi Pengajaran Seminar & Evaluasi Pewarta Mimbar. Hasil & Presensi nanti juga untuk orang yang ditunjuk. Pendaftaran hanya tampil kalau sedang dibuka (`info_acara`).
   Kata yang dipakai di situs: "pertemuan rutin", bukan "temu doa rutin" (keputusan pengguna).
   Kalau dibuka untuk umum, di HP tombol Masuk pindah ke baris di atas tab supaya 5 tab muat.
