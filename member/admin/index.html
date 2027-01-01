@@ -24,9 +24,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta
 .wrap{max-width:1120px;margin:0 auto;padding:28px max(5vw,16px) 90px}
 h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
 .lede{color:var(--mute);margin:0 0 24px;max-width:70ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px}
 .card{border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:20px 22px;background:var(--bg)}
-.card h2{font-size:19px;margin:0 0 4px}
+.card h3{font-size:19px;line-height:1.3;margin:0 0 4px}
+.grp{margin-bottom:34px}.grp>h2{font-size:clamp(21px,2.6vw,26px);line-height:1.2;font-weight:800;margin:0 0 12px}
+.card{--w:var(--gold);border-top-color:var(--w)}.gP{--w:light-dark(#8a1a2c,#e2788a)}
+.gE{--w:light-dark(#1f5f8b,#7db8de)}.gL{--w:light-dark(#0b6b50,#58c3a0)}.gD{--w:light-dark(#6b4a9a,#b79be0)}
+.lg{height:58px;width:auto;flex:none;align-self:flex-start}.lg.b{filter:brightness(0)}
+@media(prefers-color-scheme:dark){.lg{filter:invert(1)}.lg.b{filter:none}}
+.card.nt{border-style:dashed;border-top-style:solid}.kp{display:flex;gap:12px;align-items:center;margin-bottom:10px}.kp .lg{height:54px}.card .kp h3{margin:0}
+.ct{background:var(--soft);border-radius:10px;padding:8px 12px;margin:12px 0 0!important}a.go{display:inline-flex;align-items:center;text-decoration:none}
 .now{font-size:14px;color:var(--mute);margin:0 0 14px}
 .now b{color:var(--ink)}
 ol{margin:0 0 14px;padding-left:20px;color:var(--mute);font-size:14px}
@@ -41,7 +48,7 @@ button{font:inherit;cursor:pointer}
 .msg{margin-top:10px;font-size:14px;min-height:20px}
 .msg.ok{color:var(--ok)}.msg.err{color:var(--red)}
 .mem{margin-top:28px}
-.mem h2{font-size:19px;margin:0 0 4px}
+.mem h3{font-size:19px;margin:0 0 4px}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
 table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -86,7 +93,7 @@ td.c,th.c{text-align:center}
 #hasil td.w{min-width:220px;max-width:300px;white-space:normal;overflow-wrap:anywhere}
 /* Data halaman member: status terlihat, unggah manual dilipat */
 .dtm{grid-column:1/-1}
-.dtm h3{font-size:16px;margin:0 0 4px}
+.dtm h4{font-size:16px;margin:0 0 4px}
 .dt-s,.dt-u{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
 .dt-s .now{margin:0}
 .dtm details{margin-top:16px;border-top:1px solid var(--line)}
@@ -139,51 +146,88 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   <h1>Halaman Admin (ADM)</h1>
   <p class="lede">Data di halaman ini disimpan di Supabase, bukan di GitHub, jadi hanya member yang punya akses yang bisa melihatnya. Unggahan baru langsung menggantikan data lama.</p>
 
+  <section class="grp" aria-labelledby="g-p">
+  <h2 id="g-p">Pendaftaran</h2>
   <div class="grid">
-    <section class="card" aria-labelledby="h-p1">
-      <h2 id="h-p1">Formulir Persetujuan-1 (Data Pewarta &amp; Pengajar)</h2>
-      <p class="now" id="now-p1">Memeriksa status formulir…</p>
-      <p class="now" id="jml-p1" style="margin-top:-8px"></p>
-      <p class="now" style="margin:0"><a href="https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-1/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
-      <div class="tb"><button class="go" id="b-p1" type="button" disabled>…</button><button class="go dua" id="h-p1btn" type="button">Lihat hasil</button></div>
-      <div class="msg" id="m-p1" role="status"></div>
+    <section class="card gP" aria-labelledby="h-d">
+      <div class="kp"><img class="lg b" src="../../kalender/logo-bawah.png" alt=""><h3 id="h-d">Formulir Pendaftaran Acara</h3></div>
+      <p class="now" id="now-d">Memeriksa status formulir…</p>
+      <p class="now" id="acara-d" style="margin-top:-8px"></p>
+      <p class="now" style="margin:0"><a href="https://infobpk.github.io/Pendaftaran-BPK/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
+      <a class="go" href="https://infobpk.github.io/Pendaftaran-BPK/presensi/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Kelola di halaman Presensi ↗</a>
+      <p class="now" style="margin:8px 0 0">Formulir pendaftaran memakai akun panitia sendiri. Masuk sebagai admin panitia, lalu klik tombol <b>Tutup pendaftaran</b> / <b>Buka pendaftaran</b>.</p>
     </section>
-    <section class="card" aria-labelledby="h-es">
-      <h2 id="h-es">Formulir Evaluasi SHDR</h2>
+  </div>
+  </section>
+  <section class="grp" aria-labelledby="g-e">
+  <h2 id="g-e">Evaluasi</h2>
+  <div class="grid">
+    <section class="card gE" aria-labelledby="h-es">
+      <div class="kp"><img class="lg b" src="../../kalender/logo-bawah.png" alt=""><h3 id="h-es">Formulir Evaluasi SHDR</h3></div>
       <p class="now" id="now-es">Memeriksa status formulir…</p>
       <p class="now" id="jml-es" style="margin-top:-8px"></p>
       <p class="now" style="margin:0"><a href="../../evaluasi-shdr/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
       <div class="tb"><button class="go" id="b-es" type="button" disabled>…</button><button class="go dua" id="h-esbtn" type="button">Lihat hasil</button></div>
       <div class="msg" id="m-es" role="status"></div>
     </section>
-    <section class="card" aria-labelledby="h-d">
-      <h2 id="h-d">Formulir Pendaftaran Acara</h2>
-      <p class="now" id="now-d">Memeriksa status formulir…</p>
-      <p class="now" id="acara-d" style="margin-top:-8px"></p>
-      <p class="now" style="margin:0"><a href="https://infobpk.github.io/Pendaftaran-BPK/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
-      <a class="go" href="https://infobpk.github.io/Pendaftaran-BPK/presensi/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Buka / tutup di halaman Presensi ↗</a>
-      <p class="now" style="margin:8px 0 0">Formulir pendaftaran memakai akun panitia sendiri. Masuk sebagai admin panitia, lalu klik tombol <b>Tutup pendaftaran</b> / <b>Buka pendaftaran</b>.</p>
+    <section class="card gE nt" aria-labelledby="h-ps">
+      <div class="kp"><img class="lg p" src="../../pewarta/logo/fkpp.png" alt=""><h3 id="h-ps">Evaluasi Pengajaran Seminar</h3></div>
+      <p class="now">Belum tersedia. Pertanyaannya masih disusun.</p>
     </section>
-    <section class="card" aria-labelledby="h-l">
-      <h2 id="h-l">Laporan Kegiatan PDPKK/Komkat/Perduki</h2>
-      <p class="now">Laporan kegiatan PD, komunitas, kategorial, dan Perduki untuk pleno kecil: lihat dan unduh laporan, atur ID koordinator, dan tunjuk ADM laporan.</p>
-      <p class="now" style="margin:0"><a href="../../laporan/" target="_blank" rel="noopener">Isi formulir laporan kegiatan ↗</a></p>
-      <a class="go" href="../laporan/" style="display:inline-flex;align-items:center;text-decoration:none">Lihat laporan kegiatan</a>
+    <section class="card gE nt" aria-labelledby="h-pm">
+      <div class="kp"><img class="lg m" src="../../pewarta/logo/fkpm.png" alt=""><h3 id="h-pm">Evaluasi Pewarta Mimbar</h3></div>
+      <p class="now">Belum tersedia. Pertanyaannya masih disusun.</p>
     </section>
+  </div>
+  </section>
+  <section class="grp" aria-labelledby="g-l">
+  <h2 id="g-l">Laporan</h2>
+  <div class="grid">
+    <section class="card gL" aria-labelledby="h-l">
+      <div class="kp"><img class="lg b" src="../../kalender/logo-bawah.png" alt=""><h3 id="h-l">Laporan Kegiatan PDPKK/Komkat/Perduki</h3></div>
+      <p class="now">Status: <b>MASA COBA</b>, hanya admin yang melihat.</p>
+      <p class="now">Laporan untuk pleno kecil. Di halaman laporan Anda juga mengatur ID koordinator dan ADM laporan.</p>
+      <div class="tb"><a class="go" href="../laporan/">Lihat laporan</a><a class="go dua" href="../../laporan/">Isi formulir</a></div>
+    </section>
+    <section class="card gL" aria-labelledby="h-ls">
+      <div class="kp"><img class="lg b" src="../../kalender/logo-bawah.png" alt=""><h3 id="h-ls">Laporan Kegiatan Seksi</h3></div>
+      <p class="now">Status: <b>MASA COBA</b>, hanya admin yang melihat.</p>
+      <p class="now">Pelaksanaan dan biaya kegiatan seksi. Di halaman laporan Anda juga mengatur akun pengisi.</p>
+      <div class="tb"><a class="go" href="../laporan-seksi/">Lihat laporan</a><a class="go dua" href="../../laporan-seksi/">Isi formulir</a></div>
+    </section>
+  </div>
+  </section>
+  <section class="grp" aria-labelledby="g-d">
+  <h2 id="g-d">Data Pewarta</h2>
+  <div class="grid">
+    <section class="card gD" aria-labelledby="h-p1">
+      <div class="kp"><img class="lg m" src="../../pewarta/logo/fkpm.png" alt=""><h3 id="h-p1">Formulir Persetujuan-1 (Data Pewarta &amp; Pengajar)</h3></div>
+      <p class="now" id="now-p1">Memeriksa status formulir…</p>
+      <p class="now" id="jml-p1" style="margin-top:-8px"></p>
+      <p class="now" style="margin:0"><a href="https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-1/" target="_blank" rel="noopener">Lihat formulir ↗</a></p>
+      <div class="tb"><button class="go" id="b-p1" type="button" disabled>…</button><button class="go dua" id="h-p1btn" type="button">Lihat hasil</button><button class="go dua" id="tautan-p1" type="button">Salin tautan</button></div>
+      <p class="now ct">Tidak tampil di Layanan. Dibagikan lewat tautan, hasilnya hanya untuk admin.</p>
+      <div class="msg" id="m-p1" role="status"></div>
+    </section>
+  </div>
+  </section>
+  <section class="grp" aria-labelledby="g-s">
+  <h2 id="g-s">Situs dan member</h2>
+  <div class="grid">
     <section class="card dtm" aria-labelledby="h-dt">
-      <h2 id="h-dt">Data halaman member</h2>
+      <h3 id="h-dt">Data halaman member</h3>
       <p class="now">Untuk memperbarui, cukup minta Claude: <b>"Perbarui data kalender"</b> atau <b>"Perbarui data pewarta"</b> (termasuk Tim FKPP). Tidak perlu mengunggah file.</p>
       <div class="dt-s">
-        <div><h3>Pewarta &amp; Pengajar (Versi Koordinator)</h3><p class="now" id="now-k">Memeriksa data saat ini…</p></div>
-        <div><h3>Kalender Kegiatan (Versi Harian)</h3><p class="now" id="now-h">Memeriksa data saat ini…</p></div>
-        <div><h3>Tim FKPP</h3><p class="now" id="now-f">Memeriksa data saat ini…</p></div>
+        <div><h4>Pewarta &amp; Pengajar (Versi Koordinator)</h4><p class="now" id="now-k">Memeriksa data saat ini…</p></div>
+        <div><h4>Kalender Kegiatan (Versi Harian)</h4><p class="now" id="now-h">Memeriksa data saat ini…</p></div>
+        <div><h4>Tim FKPP</h4><p class="now" id="now-f">Memeriksa data saat ini…</p></div>
       </div>
       <details id="unggah-manual">
         <summary>Unggah manual (cadangan)</summary>
         <p class="now">Pakai bagian ini hanya kalau Claude tidak bisa menulis langsung ke Supabase dan memberi Anda file untuk diunggah.</p>
         <div class="dt-u">
         <section aria-labelledby="h-k">
-          <h3 id="h-k">Pewarta &amp; Pengajar (Versi Koordinator)</h3>
+          <h4 id="h-k">Pewarta &amp; Pengajar (Versi Koordinator)</h4>
           <ol>
             <li>Minta Claude memperbarui data Pewarta &amp; Pengajar dan menyiapkan file data koordinator.</li>
             <li>Pilih file itu di bawah: <b>data-koordinator.json</b> atau file HTML versi koordinator.</li>
@@ -195,7 +239,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
           <div class="msg" id="m-k" role="status"></div>
         </section>
         <section aria-labelledby="h-h">
-          <h3 id="h-h">Kalender Kegiatan (Versi Harian)</h3>
+          <h4 id="h-h">Kalender Kegiatan (Versi Harian)</h4>
           <ol>
             <li>Minta Claude memperbarui data Kalender Harian dan menyiapkan file <b>data-harian.json</b> (atau unduh CSV dari Google Sheet "Form responses 1").</li>
             <li>Pilih file itu di bawah, periksa teks "Data per", lalu unggah.</li>
@@ -210,7 +254,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
           <div class="msg" id="m-h" role="status"></div>
         </section>
         <section aria-labelledby="h-f">
-          <h3 id="h-f">Tim FKPP</h3>
+          <h4 id="h-f">Tim FKPP</h4>
           <ol>
             <li>Minta Claude menyiapkan file <b>data-fkpp.json</b> (RAHASIA).</li>
             <li>Pilih file itu di bawah, periksa ringkasannya, lalu unggah.</li>
@@ -225,7 +269,7 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       </details>
     </section>
     <section class="card kjc" aria-labelledby="h-v">
-      <h2 id="h-v">Pengunjung situs</h2>
+      <h3 id="h-v">Pengunjung situs</h3>
       <p class="now" id="now-v">Memuat hitungan pengunjung…</p>
       <div class="kj-t" id="kj-t"></div>
       <div class="kj-c">
@@ -241,9 +285,10 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       <details><summary>Lihat angka dalam tabel</summary><div class="tbl"><table id="kj-tb"></table></div></details>
     </section>
   </div>
+  </section>
 
   <section class="mem" aria-labelledby="h-m">
-    <h2 id="h-m">Daftar member</h2>
+    <h3 id="h-m">Daftar member</h3>
     <p class="now">Untuk mengubah akses, cari namanya lalu klik <b>Ubah</b>. Untuk orang yang belum punya akun, klik <b>Tambah akun</b>.</p>
     <div class="f"><label for="q" style="margin:0">Cari</label><input id="q" type="search" placeholder="ID, email, atau nama"><button type="button" class="go" id="ub-t">+ Tambah akun</button><span id="cnt"></span></div>
     <div class="tbl"><table><thead><tr><th>ID / Email</th><th>Nama</th><th class="c">Akses</th><th>Wajib hadir</th><th class="c">Koordinator</th><th class="c">Harian</th><th class="c">Penyetuju</th><th class="c">Unggah Harian</th><th class="c">Tim FKPP</th><th class="c">Tulis FKPP</th><th class="c">Admin</th></tr></thead><tbody id="tm"><tr><td colspan="11">Memuat…</td></tr></tbody></table></div>
@@ -769,6 +814,11 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
   var kjTunda = null;
   window.addEventListener('resize', function () { if (!KJ.length) return; clearTimeout(kjTunda); kjTunda = setTimeout(kjGambar, 120); });
 
+  $('tautan-p1').addEventListener('click', function () {
+    var u = 'https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-1/';
+    navigator.clipboard.writeText(u).then(function () { msg('m-p1', 'Tautan formulir sudah disalin.', 'ok'); }, function () { msg('m-p1', 'Salin tautan ini: ' + u); });
+  });
+
   BPKMember.mulai({
     hal: 'admin',
     judul: 'Halaman Admin (ADM)',
@@ -777,23 +827,20 @@ html body .sitenav a[aria-current=page],html body .sitenav a[aria-current=page]:
       sb = x.sb;
       if (!x.member.admin) {
         // Pengunggah harian: hanya bagian Kalender Kegiatan (Versi Harian).
-        $('h-k').closest('section').remove();
-        $('h-f').closest('section').remove();
+        ['g-p', 'g-e', 'g-l', 'g-d'].forEach(function (i) { $(i).closest('section').remove(); });
+        ['h-k', 'h-f', 'h-v'].forEach(function (i) { $(i).closest('section').remove(); });
+        $('g-s').remove();
         $('now-k').closest('div').remove();
         $('now-f').closest('div').remove();
         document.querySelectorAll('.dtm > .now, .dtm details > .now, .dtm summary').forEach(function (e) { e.style.display = 'none'; });
         $('unggah-manual').open = true;
-        $('h-p1').closest('section').remove();
-        $('h-es').closest('section').remove();
-        $('h-d').closest('section').remove();
-        $('h-l').closest('section').remove();
-        $('h-v').closest('section').remove();
         document.querySelector('section.mem').remove();
         document.querySelector('main h1').textContent = 'Unggah data Kalender Harian';
         document.querySelector('.grid').style.gridTemplateColumns = 'minmax(0,1fr)';
         await status();
         return;
       }
+      if (location.hash === '#hasil-es') $('h-esbtn').click();   // dari Layanan > Lihat Hasil
       await status();
       statusPersetujuan1();
       statusEvaluasiShdr();

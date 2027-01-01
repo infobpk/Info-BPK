@@ -259,7 +259,7 @@ ikuti urutan baris lama (rows, pw, koor.pd) dan sisipkan yang baru, supaya tamba
 ## Laporan PDPKK (26 Des 2026)
 
 - **Formulir** `laporan/` (login koordinator) dan **halaman ADM laporan** `member/laporan/` (lihat, unduh Excel, ID koordinator, tunjuk ADM).
-  Tidak tampil untuk umum dan `noindex`; tautannya: tab Laporan (setelah login) dan kartu **Laporan Kegiatan PDPKK/Komkat/Perduki** di `member/admin/` (khusus admin, sesudah Formulir Pendaftaran Acara). Kode bersama: `laporan/laporan.js` (daftar PD `DEK`, tanggal `PLENO`, susunan bagian `SEC`,
+  Tidak tampil untuk umum dan `noindex`; tautannya: tab Laporan (setelah login) dan kartu **Laporan Kegiatan PDPKK/Komkat/Perduki** di `member/admin/` (khusus admin, kelompok Laporan; kartu Laporan Kegiatan Seksi di sebelahnya). Kode bersama: `laporan/laporan.js` (daftar PD `DEK`, tanggal `PLENO`, susunan bagian `SEC`,
   pembuat Excel lewat ExcelJS). Kalau `laporan.js` berubah, naikkan `?v=` di kedua halaman.
 - Kepala formulir: `kalender/logo.png` + judul "Formulir Laporan Kegiatan PDPKK/Komkat/Perduki" (halaman ADM: "Laporan Kegiatan PDPKK/Komkat/Perduki"; seksi: "(Formulir) Laporan Kegiatan Seksi"; judul huruf besar tiap kata, tombol & keterangan hanya di awal kalimat, permintaan pengguna 28 Des 2026); bagian diberi huruf A–G sesuai urutan `SEC`, H = Masukan (permintaan pengguna).
 - Bagian A–F: pilihan bulan (E sama seperti C = bulan pleno + 2 bulan sebelumnya; F sama seperti D = 3 bulan sesudahnya; permintaan pengguna) punya "Tidak ada kegiatan" (`r.m=='-'`), dikirim sebagai satu baris dengan nama "Tidak ada kegiatan". Bagian G: pilihan "Kegiatan persekutuan doa" → Ada / Tidak ada kegiatan (`r.z=='-'`), dikirim sebagai nama PD + "Tidak ada kegiatan" di kolom jadwal temu doa. Tombol Keluar meminta konfirmasi.
@@ -342,7 +342,16 @@ Hapus butir di bawah ini kalau sudah selesai:
   Jam seminar = jam temu doa PD; seminar weekend: jam dari surat perutusan lewat `--jam {"066-SHDR":"09.00"}` (keputusan pengguna). Jadwal "Sebulan 1x" tanpa minggu tidak ditaruh di tanggal tertentu.
   `kalender/pdpkk.js` dipakai kedua halaman; naikkan `?v=` di Beranda dan `kalender/pdpkk/` kalau berubah.
 - **Tab Layanan** (`layanan/`, 31 Des 2026): **hanya admin** (`LAYANAN_UJI = true` di `nav.js`, permintaan pengguna); untuk admin menggantikan tab Laporan; ADM tetap tab tersendiri (keputusan pengguna). Hak dihitung `hakLayanan()`. Menu tanpa akses tidak ditampilkan (bukan abu-abu).
-  Belum tersedia: Tema Pewartaan (daftar menyusul dari pengguna), Evaluasi Pengajaran Seminar & Evaluasi Pewarta Mimbar (untuk umum). Hasil & Presensi nanti juga untuk orang yang ditunjuk. Pendaftaran hanya tampil kalau sedang dibuka (`info_acara`).
+  **Susunan kartu** (1 Jan 2027, disetujui pengguna): dua bagian, **Isi Formulir** dan **Lihat Hasil**, kelompok Pendaftaran (merah), Evaluasi (biru), Laporan (hijau); ikon = logo BPK / FKPP (pengajaran) / FKPM (pewarta mimbar).
+  ADM memakai kelompok yang sama + Data Pewarta (Persetujuan-1, tidak tampil di Layanan, dibagikan lewat tautan) + Situs dan member. `member/admin/#hasil-es` langsung membuka hasil Evaluasi SHDR.
+  **Rencana yang sudah disetujui, belum dibuat** (1 Jan 2027; kerjakan atas permintaan pengguna):
+  - Izin membaca hasil per formulir dan per orang, Lihat dan Unduh terpisah; pembaca hasil tidak masuk ADM.
+  - Akun pewarta: masuk dengan nama + kata sandi sendiri; undangan lewat email (tautan sekali pakai, 7 hari) dari Gmail BPK via Apps Script (batas 100 penerima/hari); tanpa email = tautan lewat WA; yang sudah punya akun lama dihubungkan.
+  - Tema Pewartaan: tab di Pewarta & Pengajar dan Tim FKPP (bukan di Layanan), per bulan, hanya koordinator & pewarta; datanya di Supabase, jangan di repo.
+  - Evaluasi Pewarta Mimbar: diisi umat (tanpa login, nama wajib) dan koordinator (pertanyaan tambahan; pilihan tema hanya di sini). Evaluasi Pengajaran Seminar: diisi peserta. PERTANYAAN BELUM FINAL.
+  - Pewarta melihat "Evaluasi Pewartaan untuk Saya" / pengajar "Evaluasi Pengajaran untuk Saya", tanpa nama pengisi (hanya admin yang melihat); saran tampil setelah disetujui admin. Akun pewarta/pengajar tidak mendapat formulir evaluasi.
+  - Pendaftaran & Presensi tetap memakai aturan dan akun panitia yang ada; akun petugas untuk semua acara dan bisa dinonaktifkan. Perubahan halaman Presensi menunggu pengguna.
+  Belum tersedia: Evaluasi Pengajaran Seminar & Evaluasi Pewarta Mimbar. Hasil & Presensi nanti juga untuk orang yang ditunjuk. Pendaftaran hanya tampil kalau sedang dibuka (`info_acara`).
   Kata yang dipakai di situs: "pertemuan rutin", bukan "temu doa rutin" (keputusan pengguna).
   Kalau dibuka untuk umum, di HP tombol Masuk pindah ke baris di atas tab supaya 5 tab muat.
 
